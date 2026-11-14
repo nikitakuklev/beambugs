@@ -108,8 +108,10 @@ class Entry:
 
     def gate_failures(self, reproduction: dict) -> list[str]:
         failures = []
-        if not reproduction["current"]:
-            r = reproduction["last_reproduced"]
+        r = reproduction["last_reproduced"]
+        if r is None:
+            failures.append("no executed run")
+        elif not reproduction["current"]:
             failures.append(
                 f"no current run (latest {r['date']} on {r['code']['ref']}, "
                 f"committed {r['code']['committed']})"
@@ -433,11 +435,19 @@ def reproduction(provenance: dict, config: dict, commits: UpstreamCommits) -> di
     """The entry's last reproduction and whether it is current.
 
     Last reproduced is the most recent current reproducing run (`verified` when it
-    reproduced, or any found or confirmed run), else the most recent
-    reproducing run. A run is current when it is the recorded head verification, its
-    commit was at most CURRENT_DAYS old on the run date, or the commit was still the
-    branch tip. A `verified` run that did not reproduce is reported beside it; that head
-    run keeps a fixed defect's entry current."""
+    reproduced, or any found or confirmed run that executed), else the most recent
+    reproducing run. A found or confirmed session with `executed: false` read source
+    without running anything, so it is not a run. A run is current when it is the
+    recorded head verification, its commit was at most CURRENT_DAYS old on the run date,
+    or the commit was still the branch tip. A `verified` run that did not reproduce is
+    reported beside it; that head run keeps a fixed defect's entry current. An entry
+    with no executed run has no last reproduction and is not current."""
+
+    def executed(run: dict) -> bool:
+        flag = run.get("executed", True)
+        if not isinstance(flag, bool):
+            raise LedgerError(f"provenance executed must be true or false, not {flag!r}")
+        return flag
 
     def code(run: dict) -> dict:
         c = run["code"]
@@ -473,11 +483,14 @@ def reproduction(provenance: dict, config: dict, commits: UpstreamCommits) -> di
     verified = provenance.get("verified")
     if verified and verified.get("result") not in ("reproduced", "not reproduced"):
         raise LedgerError(f"verified.result {verified.get('result')!r}")
-    runs = [run for role in ROLES for run in provenance.get(role, [])]
+    sessions = [run for role in ROLES for run in provenance.get(role, [])]
+    if not sessions and not verified:
+        raise LedgerError("provenance has no run")
+    runs = [run for run in sessions if executed(run)]
     if verified and verified["result"] == "reproduced":
         runs.append(verified)
     if not runs:
-        raise LedgerError("provenance has no run")
+        return {"last_reproduced": None, "current": False}
     # Most recent first; on the same day the head verification ranks first.
     runs.sort(key=lambda r: (str(r["date"]), r is verified), reverse=True)
     last = next((r for r in runs if current(r)), None)

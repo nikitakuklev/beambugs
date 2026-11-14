@@ -16,7 +16,7 @@ ledger, the templates or the exporter, then regenerate.
 | `area`, `priority`, `severity`, `level` | Classification; see `docs/methodology.md`. |
 | `locations` | Source permalinks of the faulty code. |
 | `upstream` | Linked issues and PRs: `repository`, `number`, `kind`, `url`, `relation` (`filed` from this evidence; others' `report` of the defect, `fix` of it, or `discussion` of it or its cause). Live state is shown on the site only. |
-| `provenance` | `found` and `confirmed` lists (`model`, `effort`, `date`, `code` {`ref`, `commit`, `build`}, optional `scope`), `verified` (last recorded run on a head build). |
+| `provenance` | `found` and `confirmed` lists (`model`, `effort`, `date`, `code` {`ref`, `commit`, `build`}, optional `scope`, and `executed: false` for a session that read source and ran nothing), `verified` (last recorded run on a head build). |
 | `last_reproduced` | Most recent current reproducing run (else the most recent one, for a defect fixed upstream): `date`, `code` {`ref` (ledger label), `repository`, `commit`, `committed` (commit date), `release` (the upstream tag on the commit, or null)}, `head` (the commit was the development-branch head), `head_not_reproduced` (the head run, when it no longer reproduces). |
 | `models` | Distinct models in `found` and `confirmed`. |
 | `reproducers` | Download paths relative to `page`: `<ID>*.py`/`.jl`/`.sh` scripts and input directories are local to the entry; imported `_*.py` helpers (including transitive imports) use `../helpers/<name>.py`. |
@@ -45,8 +45,9 @@ shows their source. Entry pages link to each required helper's source and downlo
   it is the `verified` head run, its commit was at most `CURRENT_DAYS` (7)
   days old on the run date, or the commit is still the tip of the code's
   `branch` in `codes.yaml`; a `verified` run that no longer reproduces keeps a
-  fixed defect current. `--check` reports the gate without writing under
-  `docs/`. The exporter fails on malformed ledger input instead of skipping it.
+  fixed defect current. A `found` or `confirmed` session with `executed: false`
+  read source and is not a run. `--check` reports the gate without writing under
+  `docs/`, but it updates the commit cache `tools/commits.json`. The exporter fails on malformed ledger input instead of skipping it.
 - Publication is permanent. A defect fixed before its entry reaches `origin/main`
   leaves the ledger; a published one stays as a fixed entry (its `verified` run
   does not reproduce). The exporter, including `--check`, fails when an entry

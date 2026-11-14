@@ -20,9 +20,9 @@ An entry is published when all of these hold:
 
 A run is **current** when it ran on the head of the code's development branch, or on a commit at most seven days old on the day of the run. Upstream code changes faster than every entry can be rerun; the week bounds how much upstream change a reproduction can miss. For a code made of several packages, a head run uses the code's head with the newest version of each package that the code accepts.
 
-A published entry stays on the site. When upstream fixes the defect, a run on the development head that no longer reproduces it marks the entry as fixed; the *Show fixed* switch above each code's table hides fixed entries.
+A published entry stays on the site. When upstream fixes the defect, a run on the development head that no longer reproduces it marks the entry as fixed: its page gains a *Status* row naming that run, and a *Fixed* label marks its row in the code table. The *Show fixed* switch above each code's table hides fixed entries.
 
-*Last reproduced* gives the date of the most recent current run that reproduced the defect, and the code it ran: the release when the commit carries an upstream tag, otherwise the commit.
+*Last reproduced* gives the date of the most recent current run that reproduced the defect, and the code it ran: the release when the commit carries an upstream tag, otherwise the commit. A session that only read source counts toward the two models but is not a run.
 
 ## Evidence levels
 

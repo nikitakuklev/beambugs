@@ -16,6 +16,11 @@ hide:
 {% set r = e.last_reproduced %}
 {% set pkg = r.code.ref.split()[0] if code.repositories else code.name %}
 | Last reproduced | {{ r.date }} on {{ pkg }} {% if r.code.release %}release [{{ r.code.release }}](https://github.com/{{ r.code.repository }}/tree/{{ r.code.release }}) (`{{ r.code.commit[:7] }}`){% else %}commit [`{{ r.code.commit[:7] }}`](https://github.com/{{ r.code.repository }}/commit/{{ r.code.commit }}), committed {{ r.code.committed }}{% endif %} |
+{% if r.head_not_reproduced %}
+{% set fixed = r.head_not_reproduced %}
+{% set fixed_pkg = fixed.code.ref.split()[0] if code.repositories else code.name %}
+| Status | **Fixed upstream**: not reproduced on {{ fixed.date }} with {{ fixed_pkg }} {% if fixed.code.release %}release [{{ fixed.code.release }}](https://github.com/{{ fixed.code.repository }}/tree/{{ fixed.code.release }}) (`{{ fixed.code.commit[:7] }}`){% else %}commit [`{{ fixed.code.commit[:7] }}`](https://github.com/{{ fixed.code.repository }}/commit/{{ fixed.code.commit }}){% endif %} (head build) |
+{% endif %}
 {% if e.tags %}
 | Tags | {% for t in e.tags %}<span class="bb-tag">{{ t }}</span> {% endfor %}[?](../../methodology.md#tags) |
 {% endif %}

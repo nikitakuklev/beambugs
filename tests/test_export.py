@@ -1,6 +1,7 @@
 """Exercise shared-helper publication from a ledger through generated downloads."""
 
 import json
+from collections.abc import Set as AbstractSet
 from pathlib import Path
 
 import yaml
@@ -59,7 +60,7 @@ def provenance(runs: str, verified: str = "") -> str:
     return f"**Provenance.**\n```yaml\n{runs}{verified}```\n"
 
 
-def isolate(tmp_path: Path, monkeypatch, published: set[str] = frozenset()) -> None:
+def isolate(tmp_path: Path, monkeypatch, published: AbstractSet[str] = frozenset()) -> None:
     """Export into tmp_path, with `published` as the IDs on the public site."""
     monkeypatch.setattr(export, "ROOT", tmp_path)
     monkeypatch.setattr(export, "DOCS", tmp_path / "docs")
@@ -147,6 +148,10 @@ def test_shared_helpers(tmp_path, monkeypatch):
 def test_current_run_gate(tmp_path, monkeypatch):
     """Publication needs a head run or a commit at most CURRENT_DAYS old on the run date."""
     isolate(tmp_path, monkeypatch)
+    monkeypatch.setattr(
+        export.UpstreamCommits, "release",
+        lambda self, repo, commit: "v2.0" if commit == "head01" else None,
+    )
     seed_commits(
         tmp_path,
         {
@@ -164,6 +169,13 @@ def test_current_run_gate(tmp_path, monkeypatch):
         "TRK-03": provenance(RUNS.format(commit="tip001")),
         "TRK-04": provenance(RUNS.format(commit="stale1"), VERIFIED.format(result="reproduced")),
         "TRK-05": provenance(RUNS.format(commit="stale1"), VERIFIED.format(result="not reproduced")),
+        # A source-reading session on a fresh commit is not a run; the executed one is stale.
+        "TRK-06": provenance(
+            "found:\n  - model: first\n    date: 2026-01-02\n    executed: false\n"
+            "    code: {ref: release, commit: fresh1}\n"
+            "confirmed:\n  - model: second\n    date: 2026-01-02\n"
+            "    code: {ref: release, commit: stale1}\n"
+        ),
     }
     ledger = tmp_path / "alpha"
     (ledger / "repro").mkdir(parents=True)
@@ -190,6 +202,17 @@ def test_current_run_gate(tmp_path, monkeypatch):
     assert records["TRK-04"]["date"] == "2026-01-03" and records["TRK-04"]["head"]
     assert records["TRK-05"]["code"]["commit"] == "stale1"
     assert records["TRK-05"]["head_not_reproduced"]["code"]["commit"] == "head01"
+    # A fixed entry keeps its actual reproduction date and exposes the passing head run.
+    fixed_page = (tmp_path / "docs/alpha/TRK-05/index.md").read_text()
+    assert "| Last reproduced | 2026-01-02" in fixed_page
+    assert "| Status | **Fixed upstream**: not reproduced on 2026-01-03" in fixed_page
+    assert "release [v2.0](https://github.com/example/alpha/tree/v2.0) (`head01`)" in fixed_page
+    present_page = (tmp_path / "docs/alpha/TRK-04/index.md").read_text()
+    assert "| Last reproduced | 2026-01-03" in present_page
+    assert "| Status |" not in present_page
+    index = (tmp_path / "docs/alpha/index.md").read_text()
+    assert '[TRK-05](TRK-05/index.md) <span class="bb-fixed">Fixed</span>' in index
+    assert index.count('class="bb-fixed"') == 1
 
 
 def test_published_entries_stay(tmp_path, monkeypatch):
