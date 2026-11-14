@@ -13,6 +13,7 @@ hide:
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-10-22 on BeamTracking release [v0.8.7](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.8.7) (`65e343f`) |
+| Status | **Fixed upstream**: not reproduced on 2026-11-07 with BeamTracking commit [`0bf3585`](https://github.com/bmad-sim/BeamTracking.jl/commit/0bf3585fdc9c) (head build) |
 | Pull request | [[gh:https://github.com/bmad-sim/BeamTracking.jl/pull/370]], fix |
 | Source | [`BeamTracking.jl/src/types.jl:80-86`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/src/types.jl#L80-L86)<br>[`BeamTracking.jl/src/callbacks.jl:61`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/src/callbacks.jl#L61)<br>[`SciBmad.jl/docs/src/track.md:155-177`](https://github.com/bmad-sim/SciBmad.jl/blob/5f0fb83ac8899c1e26d4522ccc8e54c59633307f/docs/src/track.md#L155-L177) |
 

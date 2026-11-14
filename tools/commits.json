@@ -51,13 +51,19 @@
   "0bf3585fdc9c": {
    "committed": "2026-10-28",
    "sha": "0bf3585fdc9c5b41859b23b92854376b933a4fe6",
-   "superseded": false,
+   "superseded": true,
    "tip_seen": null
   },
   "65e343f9afda": {
    "committed": "2026-10-13",
    "sha": "65e343f9afda8a208fdfaeb487d615b0ca5a408e",
    "superseded": true,
+   "tip_seen": null
+  },
+  "b4cc40a246ed": {
+   "committed": "2026-11-11",
+   "sha": "b4cc40a246ed71dbaf2fb5f7f77e7c96f0b39919",
+   "superseded": false,
    "tip_seen": null
   },
   "d8e45fdc25db": {
@@ -71,6 +77,12 @@
   "35fe0162c72d": {
    "committed": "2026-10-13",
    "sha": "35fe0162c72d0899a02a67eb929e8a900a165bc1",
+   "superseded": true,
+   "tip_seen": null
+  },
+  "9ccd9a382f5b": {
+   "committed": "2026-11-09",
+   "sha": "9ccd9a382f5b6d9995c0e8b6ec732589b212542f",
    "superseded": false,
    "tip_seen": null
   }
@@ -145,13 +157,31 @@
    "sha": "c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3",
    "superseded": true,
    "tip_seen": null
+  },
+  "cd5c056855fb": {
+   "committed": "2026-11-13",
+   "sha": "cd5c056855fb61db4923961880c4285a30b1b251",
+   "superseded": false,
+   "tip_seen": null
+  },
+  "dcefbd50e0da": {
+   "committed": "2026-11-05",
+   "sha": "dcefbd50e0da846087ea8719f2a7e27413fe004a",
+   "superseded": true,
+   "tip_seen": null
   }
  },
  "mattsignorelli/BatchSolve.jl": {
+  "64b2e9cc9fb2": {
+   "committed": "2026-11-09",
+   "sha": "64b2e9cc9fb26781c4704c3a7663627a374f78b8",
+   "superseded": false,
+   "tip_seen": null
+  },
   "ac41c095255d": {
    "committed": "2026-09-22",
    "sha": "ac41c095255df9a3d4f33c4242a4e5d69e32a7ec",
-   "superseded": false,
+   "superseded": true,
    "tip_seen": null
   }
  },
@@ -183,6 +213,18 @@
    "sha": "64e13f596c879cb28edded913e3c97261a3401f2",
    "superseded": false,
    "tip_seen": "2026-11-07"
+  },
+  "b7409a9fddcf": {
+   "committed": "2026-11-12",
+   "sha": "b7409a9fddcfc2c68c2dad66f2ea2e80fbc1f156",
+   "superseded": false,
+   "tip_seen": null
+  },
+  "cbf03dc74ca7": {
+   "committed": "2026-11-13",
+   "sha": "cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a",
+   "superseded": false,
+   "tip_seen": null
   }
  },
  "xsuite/xdeps": {
@@ -205,12 +247,30 @@
    "sha": "3f06c8791ea54ed2c38bdc40a39cc70487d8a419",
    "superseded": false,
    "tip_seen": null
+  },
+  "c453e93bce93": {
+   "committed": "2026-11-13",
+   "sha": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+   "superseded": false,
+   "tip_seen": null
+  },
+  "e69895004a89": {
+   "committed": "2026-11-09",
+   "sha": "e69895004a8968024a88dec7a436d5738118f833",
+   "superseded": false,
+   "tip_seen": null
   }
  },
  "xsuite/xobjects": {
   "dfe34ae824bd": {
    "committed": "2026-10-16",
    "sha": "dfe34ae824bd8b202015f4350e655238b5bb9511",
+   "superseded": false,
+   "tip_seen": null
+  },
+  "fa6d954aa2ad": {
+   "committed": "2026-11-09",
+   "sha": "fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3",
    "superseded": false,
    "tip_seen": null
   }
@@ -221,9 +281,27 @@
    "sha": "2633e528018af2e2de24db94122fbab7956ab12e",
    "superseded": false,
    "tip_seen": null
+  },
+  "4938a85c97a1": {
+   "committed": "2026-11-13",
+   "sha": "4938a85c97a1d70784723393d5add99332ce0973",
+   "superseded": false,
+   "tip_seen": null
   }
  },
  "xsuite/xsuite": {
+  "2a67ca5368b9": {
+   "committed": "2026-11-09",
+   "sha": "2a67ca5368b92affaf08093a077e982a3863cef2",
+   "superseded": false,
+   "tip_seen": null
+  },
+  "b04bac5604e6": {
+   "committed": "2026-11-13",
+   "sha": "b04bac5604e67eaa10d7055514f0c44b26b4ac97",
+   "superseded": false,
+   "tip_seen": null
+  },
   "e0913e0a1802": {
    "committed": "2026-10-19",
    "sha": "e0913e0a18028b2fce06991aebed6150876124b3",
@@ -238,9 +316,21 @@
   }
  },
  "xsuite/xtrack": {
+  "19dcb5902ce9": {
+   "committed": "2026-11-09",
+   "sha": "19dcb5902ce994d716f7cb07ed4419279ee6dee0",
+   "superseded": false,
+   "tip_seen": null
+  },
   "3cd8bfca8d7c": {
    "committed": "2026-10-26",
    "sha": "3cd8bfca8d7c611ba413088d3d343bc469e57006",
+   "superseded": false,
+   "tip_seen": null
+  },
+  "81c4ad1e396d": {
+   "committed": "2026-11-13",
+   "sha": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
    "superseded": false,
    "tip_seen": null
   },

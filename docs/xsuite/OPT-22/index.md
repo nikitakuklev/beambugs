@@ -12,7 +12,7 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on xtrack release [v0.118.6](https://github.com/xsuite/xtrack/tree/v0.118.6) (`f09e0fb`) |
+| Last reproduced | 2026-11-13 on xtrack release [v0.119.0](https://github.com/xsuite/xtrack/tree/v0.119.0) (`81c4ad1`) |
 | Tags | <span class="bb-tag">experimental</span> [?](../../methodology.md#tags) |
 | Pull request | [[gh:https://github.com/xsuite/xtrack/pull/879#issuecomment-6659447765]] |
 | Discussed in | [[gh:https://github.com/xsuite/xtrack/pull/879#issuecomment-6659483842]] |

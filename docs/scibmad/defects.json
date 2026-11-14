@@ -6494,6 +6494,204 @@
  },
  {
   "code": "scibmad",
+  "id": "OPT-39",
+  "title": "Short `inv!` destinations with parameters terminate Julia",
+  "area": "Optics and maps",
+  "priority": "P3",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "GTPSA's public `inv!` accepts a destination vector with only nv entries, nv being the number of variables, when the map to invert also carries np > 0 parameters, and passes it to the native inverse, which reads nv + np destination entries. Inverting the six-variable linear map (x, pₓ) → (x + pₓ, pₓ), with the other variables and one parameter unchanged, into a six-entry destination terminates Julia with a segmentation fault, for real and complex coefficients; with three parameters and seven entries the native library aborts on a false descriptor mismatch. With nv + np entries the same call returns the exact inverse (x − pₓ, pₓ). GTPSA's low-level documentation states that nv entries suffice.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`src/methods.jl:532-544`",
+    "url": "https://github.com/bmad-sim/GTPSA.jl/blob/a5790a7deaa62c13d3edc168d5f98b15e8a3c490/src/methods.jl#L532-L544"
+   },
+   {
+    "label": "`:539`",
+    "url": "https://github.com/bmad-sim/GTPSA.jl/blob/a5790a7deaa62c13d3edc168d5f98b15e8a3c490/src/methods.jl#L539"
+   },
+   {
+    "label": "`src/low_level/rtpsa.jl:2128-2145`",
+    "url": "https://github.com/bmad-sim/GTPSA.jl/blob/a5790a7deaa62c13d3edc168d5f98b15e8a3c490/src/low_level/rtpsa.jl#L2128-L2145"
+   },
+   {
+    "label": "`src/low_level/ctpsa.jl:2958-2975`",
+    "url": "https://github.com/bmad-sim/GTPSA.jl/blob/a5790a7deaa62c13d3edc168d5f98b15e8a3c490/src/low_level/ctpsa.jl#L2958-L2975"
+   },
+   {
+    "label": "`methods.jl:519-530`",
+    "url": "https://github.com/bmad-sim/GTPSA.jl/blob/a5790a7deaa62c13d3edc168d5f98b15e8a3c490/src/methods.jl#L519-L530"
+   }
+  ],
+  "upstream": [
+   {
+    "repository": "bmad-sim/GTPSA.jl",
+    "number": 102,
+    "kind": "issue",
+    "url": "https://github.com/bmad-sim/GTPSA.jl/issues/102",
+    "relation": "discussion"
+   },
+   {
+    "repository": "bmad-sim/GTPSA.jl",
+    "number": 180,
+    "kind": "issue",
+    "url": "https://github.com/bmad-sim/GTPSA.jl/issues/180",
+    "relation": "discussion"
+   }
+  ],
+  "provenance": {
+   "found": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "date": "2026-10-28",
+     "code": {
+      "ref": "GTPSA 1.5.6",
+      "commit": "a5790a7deaa6",
+      "build": "source and disassembly of the installed GTPSA_jll 1.7.1+0 library; no short-destination call executed"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "GTPSA 1.5.6",
+      "commit": "a5790a7deaa6",
+      "build": "Julia 1.13.2, GTPSA_jll 1.7.1+0, Linux x86_64, CPU, Float64 and ComplexF64, one thread"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-11-13",
+    "code": {
+     "ref": "GTPSA main",
+     "commit": "a5790a7deaa6",
+     "build": "GTPSA main (1.5.6, equal to the pin) with GTPSA_jll 1.7.1+0, the newest; loaded through the managed SciBmad 0.6.0 environment; Julia 1.13.2, CPU, one thread"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-13",
+   "code": {
+    "ref": "GTPSA main",
+    "repository": "bmad-sim/GTPSA.jl",
+    "commit": "a5790a7deaa6",
+    "committed": "2026-07-13",
+    "release": "v1.5.6"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "gpt-6-astra",
+   "gpt-6.1-sol"
+  ],
+  "reproducers": [
+   "OPT-39.py",
+   "../helpers/_scibmad.py"
+  ],
+  "requirements": [],
+  "page": "scibmad/OPT-39/"
+ },
+ {
+  "code": "scibmad",
+  "id": "OPT-40",
+  "title": "Newton convergence documentation omits linear-solver failure precedence",
+  "area": "Optics and maps",
+  "priority": "P4",
+  "severity": "Documentation or example mismatch",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "The docstring of BatchSolve's `newton!`, which `newton` calls, says an iteration has converged when the residual norm is below `abstol` or the step is small relative to the iterate, for single and batched problems. Each iteration first computes the Newton step, and when the default CPU linear solver meets a singular Jacobian it returns NaN and the solve reports failure, even at an exact root. For F(x, y) = (x² + y² − 1, x − c) started at (1, 0), an exact root for c = 1 where the Jacobian has rank one, `newton` reports failure after zero iterations with residual 0 and `abstol` = 10⁻¹²; c = 1 − 2⁻⁴⁸ gives residual 3.553 × 10⁻¹⁵ and the same failure. BatchSolve's own tests require this failure, so the documentation needs the qualification.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`src/rootfinders/newton.jl:164-170`",
+    "url": "https://github.com/mattsignorelli/BatchSolve.jl/blob/ac41c095255df9a3d4f33c4242a4e5d69e32a7ec/src/rootfinders/newton.jl#L164-L170"
+   },
+   {
+    "label": "`:215-235`",
+    "url": "https://github.com/mattsignorelli/BatchSolve.jl/blob/ac41c095255df9a3d4f33c4242a4e5d69e32a7ec/src/rootfinders/newton.jl#L215-L235"
+   },
+   {
+    "label": "`:254-276`",
+    "url": "https://github.com/mattsignorelli/BatchSolve.jl/blob/ac41c095255df9a3d4f33c4242a4e5d69e32a7ec/src/rootfinders/newton.jl#L254-L276"
+   },
+   {
+    "label": "`src/linear_solver.jl:18-79`",
+    "url": "https://github.com/mattsignorelli/BatchSolve.jl/blob/ac41c095255df9a3d4f33c4242a4e5d69e32a7ec/src/linear_solver.jl#L18-L79"
+   },
+   {
+    "label": "`test/newton_test.jl:110-114`",
+    "url": "https://github.com/mattsignorelli/BatchSolve.jl/blob/ac41c095255df9a3d4f33c4242a4e5d69e32a7ec/test/newton_test.jl#L110-L114"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "date": "2026-10-29",
+     "code": {
+      "ref": "BatchSolve 0.1.5",
+      "commit": "ac41c095255d",
+      "build": "release sources, Julia 1.13.2, CPU, Float64, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "BatchSolve 0.1.5",
+      "commit": "ac41c095255d",
+      "build": "installed release sources equal to the pin; SciBmad ae9423d703b4; Julia 1.13.2, CPU, Float64, one thread"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-11-13",
+    "code": {
+     "ref": "BatchSolve main",
+     "commit": "64b2e9cc9fb26781c4704c3a7663627a374f78b8",
+     "build": "head build, every package at main: BatchSolve 0.1.6 64b2e9cc9fb2, SciBmad 0.7.1 c751bca8c966; Julia 1.13.2, CPU, Float64, one thread"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-13",
+   "code": {
+    "ref": "BatchSolve main",
+    "repository": "mattsignorelli/BatchSolve.jl",
+    "commit": "64b2e9cc9fb2",
+    "committed": "2026-11-09",
+    "release": "v0.1.6"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "gpt-6-astra",
+   "gpt-6.1-sol"
+  ],
+  "reproducers": [
+   "OPT-40.jl"
+  ],
+  "requirements": [],
+  "page": "scibmad/OPT-40/"
+ },
+ {
+  "code": "scibmad",
   "id": "COL-01",
   "title": "IBS source statistics include lost particles",
   "area": "Collective effects and spin",
@@ -7895,11 +8093,11 @@
   "id": "COL-14",
   "title": "Sagan RF spin impulses omit the superimposed solenoid vector potential",
   "area": "Collective effects and spin",
-  "priority": "P3",
+  "priority": "P2",
   "severity": "Wrong physics",
   "level": "Reproduced, independently rechecked",
   "tags": [],
-  "summary": "A `SaganCavity` with a superimposed solenoid field and zero active RF length (`L_active=0`) uses canonical transverse momenta directly in its RF spin kick instead of first subtracting the solenoid vector potential. By the Thomas–BMT equation, a longitudinal electric field gives no spin rotation for longitudinal mechanical motion, and independent high-precision solenoid transport preserves an initially longitudinal spin. For off-axis protons initially moving and polarized longitudinally, with P₀c (reference momentum times light speed) twice the rest energy, a 0.4300 m element of normalized solenoid strength 1.400 m⁻¹ and RF energy gain 1.877 keV produces a maximum transverse spin of 2.727 × 10⁻⁷ instead of zero. Zero-solenoid and pure-solenoid controls pass.",
+  "summary": "A `SaganCavity` with a superimposed solenoid field evaluates the Thomas–BMT spin rotation of its RF energy and edge kicks with canonical transverse momenta, without subtracting the solenoid vector potential. With zero active RF length, longitudinally moving and polarized off-axis protons with reference momentum P₀ = 2mc (m the proton mass), normalized solenoid strength 1.400 m⁻¹ and energy gain 1.877 keV acquire transverse spin up to 2.727 × 10⁻⁷ instead of zero. In a 0.4000 m, 100.0 MHz cavity with finite active length and strength 0.3000 m⁻¹, the transverse spin's linear response to voltage for a 250.0 MeV/c proton 5.831 mm off axis is wrong by 68.42% to 69.39% for 0 to 256 RF cells, against an analytic solution of the linearized Lorentz and Thomas–BMT equations. Zero-solenoid controls pass.",
   "justification": null,
   "locations": [
    {
@@ -7907,16 +8105,32 @@
     "url": "https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/sagan_cavity_bl.jl#L38-L50"
    },
    {
+    "label": "`:53-67`",
+    "url": "https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/sagan_cavity_bl.jl#L53-L67"
+   },
+   {
     "label": "`src/kernels/sagan_cavity.jl:35-57`",
     "url": "https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L35-L57"
    },
    {
-    "label": "`sagan_cavity.jl:179-216`",
-    "url": "https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L179-L216"
+    "label": "`sagan_cavity_thick!`, `:62-122`",
+    "url": "https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L62-L122"
    },
    {
-    "label": "`sagan_cavity.jl:196-198,216`",
+    "label": "`sagan_cavity_kick!`, `:179-218`",
+    "url": "https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L179-L218"
+   },
+   {
+    "label": "`sagan_cavity_fringe!`, `:242-287`",
+    "url": "https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L242-L287"
+   },
+   {
+    "label": "`:196-216`",
     "url": "https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L196-L216"
+   },
+   {
+    "label": "`:269-285`",
+    "url": "https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L269-L285"
    },
    {
     "label": "`src/kernels/spin.jl:79-80`",
@@ -7933,6 +8147,10 @@
    {
     "label": "`166-167`",
     "url": "https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-physics.md#L166-L167"
+   },
+   {
+    "label": "`sagancavity-physics.md:86-90`",
+    "url": "https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-physics.md#L86-L90"
    },
    {
     "label": "`sagancavity-physics.md:104-107`",
@@ -7963,26 +8181,37 @@
       "commit": "d8e45fdc25db",
       "build": "source, Julia 1.13.2, CPU, Float64, serial"
      }
+    },
+    {
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "BeamTracking main",
+      "commit": "0bf3585fdc9c",
+      "build": "BeamTracking 0.8.7 pin with SciBmad ae9423d703b4, Julia 1.13.2, CPU, Float64, scalar and explicit SIMD, one thread"
+     },
+     "scope": "finite active length and RF edge kicks"
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "BeamTracking main",
-     "commit": "0bf3585fdc9c",
-     "build": "main-branch sources of 2026-10-29 (SciBmad ae9423d703b4, BeamTracking 0bf3585fdc9c, AtomicAndPhysicalConstants 750a9f276b7d), Julia 1.13.2, CPU, one thread"
+     "commit": "b4cc40a246ed71dbaf2fb5f7f77e7c96f0b39919",
+     "build": "head build, every package at main: BeamTracking 0.9.2 b4cc40a246ed, SciBmad 0.7.1 c751bca8c966, Beamlines 0.12.1 9ccd9a382f5b, AtomicAndPhysicalConstants 0.12.0 2ae54dc7d74e; Julia 1.13.2, CPU, Float64, scalar and explicit SIMD, one thread"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "BeamTracking main",
     "repository": "bmad-sim/BeamTracking.jl",
-    "commit": "0bf3585fdc9c",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "b4cc40a246ed",
+    "committed": "2026-11-11",
+    "release": "v0.9.2"
    },
    "head": true,
    "head_not_reproduced": null
@@ -7992,7 +8221,8 @@
    "gpt-6.1-sol"
   ],
   "reproducers": [
-   "COL-14.jl"
+   "COL-14.jl",
+   "COL-14-b.jl"
   ],
   "requirements": [],
   "page": "scibmad/COL-14/"
@@ -10326,6 +10556,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-10-22",
+     "executed": false,
      "code": {
       "ref": "bmad-ecosystem 20261020-0",
       "commit": "19b8afb46a40",
@@ -10338,6 +10569,7 @@
      "model": "gpt-6-sol",
      "effort": "xhigh",
      "date": "2026-10-22",
+     "executed": false,
      "code": {
       "ref": "bmad-ecosystem 20261020-0",
       "commit": "19b8afb46a40",
@@ -11252,5 +11484,201 @@
   ],
   "requirements": [],
   "page": "scibmad/LAT-26/"
+ },
+ {
+  "code": "scibmad",
+  "id": "LAT-27",
+  "title": "`BMultipoleParams` example contradicts its ratio-preservation rule",
+  "area": "Lattice and API",
+  "priority": "P4",
+  "severity": "Documentation or example mismatch",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "The `BMultipoleParams` docstring states that changing a multipole's normalization preserves the ratio of its normal and skew strengths, then gives an example that violates that rule. For an element of length 0.4000 m built with `Kn1=0.1, Ks1=0.2`, the example sets `Kn1L = 0.3`, which leaves the integrated skew strength at 0.08000 m⁻¹ and the skew/normal ratio at 0.2667, and then sets `Bn1 = 0.5` T/m. Preserving the ratio requires `Bs1` = 0.1333 T/m, as exact arithmetic and two single-step conversion paths give; the docstring asserts 0.3333 T/m, the value the strength setter produces, which changes the ratio to 0.6667. The asserted expression uses the skew coefficient before integration.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`Beamlines.jl/src/bmultipole.jl:46-55`",
+    "url": "https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/bmultipole.jl#L46-L55"
+   },
+   {
+    "label": "Parameter Groups page",
+    "url": "https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/docs/src/parameters.md#L13-L16"
+   },
+   {
+    "label": "`Beamlines.jl/src/virtual.jl:140-145`",
+    "url": "https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/virtual.jl#L140-L145"
+   },
+   {
+    "label": "`bmultipole.jl:22-32`",
+    "url": "https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/bmultipole.jl#L22-L32"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "date": "2026-10-29",
+     "code": {
+      "ref": "Beamlines 0.11.0",
+      "commit": "35fe0162c72d",
+      "build": "source (SciBmad 5f0fb83ac889, BeamTracking d8e45fdc25db, Beamlines 35fe0162c72d), Julia 1.13.2, CPU, Float64, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "Beamlines 0.11.0",
+      "commit": "35fe0162c72d",
+      "build": "installed release sources equal to the pin; SciBmad ae9423d703b4; Julia 1.13.2, CPU, Float64, one thread"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-11-13",
+    "code": {
+     "ref": "Beamlines main",
+     "commit": "9ccd9a382f5b6d9995c0e8b6ec732589b212542f",
+     "build": "head build, every package at main: Beamlines 0.12.1 9ccd9a382f5b, SciBmad 0.7.1 c751bca8c966, BeamTracking 0.9.2 b4cc40a246ed, AtomicAndPhysicalConstants 0.12.0 2ae54dc7d74e; Julia 1.13.2, CPU, Float64, one thread"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-13",
+   "code": {
+    "ref": "Beamlines main",
+    "repository": "bmad-sim/Beamlines.jl",
+    "commit": "9ccd9a382f5b",
+    "committed": "2026-11-09",
+    "release": "v0.12.1"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "gpt-6-astra",
+   "gpt-6.1-sol"
+  ],
+  "reproducers": [
+   "LAT-27.jl"
+  ],
+  "requirements": [],
+  "page": "scibmad/LAT-27/"
+ },
+ {
+  "code": "scibmad",
+  "id": "LAT-28",
+  "title": "Bmad SciBmad writer emits an undefined tracking method and element constructors",
+  "area": "Lattice and API",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Bmad's `bmad_to_scibmad` writes SciBmad lattice files that name a tracking method and element constructors SciBmad does not define, and reports a complete translation. Periodic planar wigglers and undulators are emitted as `LineElement` with `tracking_method = Yoshida(...)`, and electron-gun, field-map, floor-shift, fiducial, converter, thick-multipole and fixer elements as `EGun`, `EMField`, `FloorShift`, `Fiducial`, `Converter`, `ThickMultipole` and `Fixer`. Loading such a file stops with `UndefVarError`, although the writer must flag what it cannot translate. A 2.000 m, ten-period, 1.000 T wiggler for 3.000 GeV/c electrons loads once `Yoshida` is replaced by SciBmad's `Implicit` integrator and `LineElement` by `LatElement`. Null elements and rampers are skipped and load.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`bmad/output/write_lattice_scibmad_format.f90:98-160`",
+    "url": "https://github.com/bmad-sim/bmad-ecosystem/blob/dcefbd50e0da846087ea8719f2a7e27413fe004a/bmad/output/write_lattice_scibmad_format.f90#L98-L160"
+   },
+   {
+    "label": "`:162-164`",
+    "url": "https://github.com/bmad-sim/bmad-ecosystem/blob/dcefbd50e0da846087ea8719f2a7e27413fe004a/bmad/output/write_lattice_scibmad_format.f90#L162-L164"
+   },
+   {
+    "label": "`:707-743`",
+    "url": "https://github.com/bmad-sim/bmad-ecosystem/blob/dcefbd50e0da846087ea8719f2a7e27413fe004a/bmad/output/write_lattice_scibmad_format.f90#L707-L743"
+   },
+   {
+    "label": "`:244-245`",
+    "url": "https://github.com/bmad-sim/bmad-ecosystem/blob/dcefbd50e0da846087ea8719f2a7e27413fe004a/bmad/output/write_lattice_scibmad_format.f90#L244-L245"
+   },
+   {
+    "label": "`:11-13`",
+    "url": "https://github.com/bmad-sim/bmad-ecosystem/blob/dcefbd50e0da846087ea8719f2a7e27413fe004a/bmad/output/write_lattice_scibmad_format.f90#L11-L13"
+   },
+   {
+    "label": "`Beamlines.jl/src/Beamlines.jl:2-73`",
+    "url": "https://github.com/bmad-sim/Beamlines.jl/blob/9ccd9a382f5b6d9995c0e8b6ec732589b212542f/src/Beamlines.jl#L2-L73"
+   },
+   {
+    "label": "`src/tracking_methods.jl:1-94`",
+    "url": "https://github.com/bmad-sim/Beamlines.jl/blob/9ccd9a382f5b6d9995c0e8b6ec732589b212542f/src/tracking_methods.jl#L1-L94"
+   },
+   {
+    "label": "`BeamTracking.jl/src/tracking_methods.jl:1-52`",
+    "url": "https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/tracking_methods.jl#L1-L52"
+   },
+   {
+    "label": "`Beamlines.jl/src/element.jl:226-246`",
+    "url": "https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/element.jl#L226-L246"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "date": "2026-10-22",
+     "executed": false,
+     "code": {
+      "ref": "bmad-ecosystem 20261020-0",
+      "commit": "19b8afb46a40",
+      "build": "source reading of the writer and the SciBmad 0.6.0 release packages; nothing executed"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "bmad-ecosystem 20261105-0",
+      "commit": "dcefbd50e0da",
+      "build": "production bmad_to_scibmad; SciBmad ae9423d703b4, BeamTracking 0bf3585fdc9c, Beamlines 35fe0162c72d; Julia 1.13.2, CPU, one thread"
+     },
+     "scope": "planar wigglers, undulators and eight constructors; not NullEle, Ramper or RFBend"
+    }
+   ],
+   "verified": {
+    "date": "2026-11-13",
+    "code": {
+     "ref": "bmad-ecosystem main",
+     "commit": "cd5c056855fb61db4923961880c4285a30b1b251",
+     "build": "source build of main (GNU Fortran 15.3.0, OpenMP, serial); SciBmad head build, every package at main: SciBmad 0.7.1 c751bca8c966, Beamlines 0.12.1 9ccd9a382f5b, BeamTracking 0.9.2 b4cc40a246ed; Julia 1.13.2, CPU, one thread"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-13",
+   "code": {
+    "ref": "bmad-ecosystem main",
+    "repository": "bmad-sim/bmad-ecosystem",
+    "commit": "cd5c056855fb",
+    "committed": "2026-11-13",
+    "release": null
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6.1-sol"
+  ],
+  "reproducers": [
+   "LAT-28.jl"
+  ],
+  "requirements": [],
+  "page": "scibmad/LAT-28/"
  }
 ]

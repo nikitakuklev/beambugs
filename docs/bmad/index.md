@@ -31,8 +31,9 @@ Tags are explained in [Methodology](../methodology.md#tags).
 Some reproducers also need: cpymad, h5py, mpmath, pysdds, scipy.
 
 A script that needs more than this states it in a `Setup:` paragraph of its description.
-Each entry's *Last reproduced* names the release or commit its reproducer last ran on, and its
-provenance table gives the build of every run.
+Each entry's *Last reproduced* names the release or commit on which the defect last reproduced.
+A fixed entry also shows its passing head check. The provenance table gives the discovery
+and confirmation builds.
 
 ## Defects
 
@@ -40,12 +41,12 @@ provenance table gives the build of every run.
 
 | ID | Priority | Defect | Area | Failure | Last reproduced | Issue | PR |
 |---|---|---|---|---|---|---|---|
-| [TRK-14](TRK-14/index.md)<span class="bb-fixed"></span> | P1 | An lcavity with is_on = False still accelerates and focuses the beam | Tracking, RF, fields and spin | Wrong physics | 2026-10-21 ([20261020-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261020-0)) | [[gh:https://github.com/bmad-sim/bmad-ecosystem/issues/2222 filed]] | [[gh:https://github.com/bmad-sim/bmad-ecosystem/pull/2223 filed]] |
+| [TRK-14](TRK-14/index.md) <span class="bb-fixed">Fixed</span> | P1 | An lcavity with is_on = False still accelerates and focuses the beam | Tracking, RF, fields and spin | Wrong physics | 2026-10-21 ([20261020-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261020-0)) | [[gh:https://github.com/bmad-sim/bmad-ecosystem/issues/2222 filed]] | [[gh:https://github.com/bmad-sim/bmad-ecosystem/pull/2223 filed]] |
 | [COL-09](COL-09/index.md) | P1 | S-based FFT space charge gives full kicks at both element endpoints | Collective effects | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
 | [XLT-05](XLT-05/index.md) | P1 | Embedded steering kicks delete the host magnet on export <span class="bb-tag">partly-source-only</span> | Translators | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
 | [XLT-06](XLT-06/index.md) | P1 | MAD-X bend export omits the design field and doubles its error <span class="bb-tag">partly-source-only</span> | Translators | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
 | [XLT-07](XLT-07/index.md) | P1 | MAD-X bend import treats total k0 as a field error | Translators | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
-| [XLT-13](XLT-13/index.md)<span class="bb-fixed"></span> | P1 | MAD-X skew-multipole export reverses the kick <span class="bb-tag">partly-source-only</span> | Translators | Wrong physics | 2026-10-20 ([20261020-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261020-0)) | [[gh:https://github.com/bmad-sim/bmad-ecosystem/issues/2228 filed]] | [[gh:https://github.com/bmad-sim/bmad-ecosystem/pull/2229 filed]] |
+| [XLT-13](XLT-13/index.md) <span class="bb-fixed">Fixed</span> | P1 | MAD-X skew-multipole export reverses the kick <span class="bb-tag">partly-source-only</span> | Translators | Wrong physics | 2026-10-20 ([20261020-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261020-0)) | [[gh:https://github.com/bmad-sim/bmad-ecosystem/issues/2228 filed]] | [[gh:https://github.com/bmad-sim/bmad-ecosystem/pull/2229 filed]] |
 | [XLT-16](XLT-16/index.md) | P1 | MAD-X import drops pure-skew normal-magnet strengths | Translators | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
 | [XLT-17](XLT-17/index.md) | P1 | The manual and MAD-X RF exporter use the wrong phase sign <span class="bb-tag">partly-source-only</span> | Translators | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
 | [XLT-21](XLT-21/index.md) | P1 | MAD-X and MAD8 export ignores is_on <span class="bb-tag">partly-source-only</span> | Translators | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
@@ -107,7 +108,7 @@ provenance table gives the build of every run.
 | [COL-15](COL-15/index.md) | P2 | Cathode image cutoff compares against the total field instead of the bunch field | Collective effects | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
 | [COL-21](COL-21/index.md) | P2 | Transverse slice space charge inherits the last shielding-image factor <span class="bb-tag">partly-source-only</span> | Collective effects | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
 | [COL-23](COL-23/index.md) | P2 | Coupled IBS diffusion is rotated with transposed eigenvectors | Collective effects | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
-| [COL-24](COL-24/index.md)<span class="bb-fixed"></span> | P2 | IBS formulas use charge magnitude instead of charge squared in the classical radius <span class="bb-tag">partly-source-only</span> | Collective effects | Wrong physics | 2026-10-21 ([20261020-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261020-0)) | [[gh:https://github.com/bmad-sim/bmad-ecosystem/issues/2230 filed]] | [[gh:https://github.com/bmad-sim/bmad-ecosystem/pull/2231 filed]] |
+| [COL-24](COL-24/index.md) <span class="bb-fixed">Fixed</span> | P2 | IBS formulas use charge magnitude instead of charge squared in the classical radius <span class="bb-tag">partly-source-only</span> | Collective effects | Wrong physics | 2026-10-21 ([20261020-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261020-0)) | [[gh:https://github.com/bmad-sim/bmad-ecosystem/issues/2230 filed]] | [[gh:https://github.com/bmad-sim/bmad-ecosystem/pull/2231 filed]] |
 | [COL-26](COL-26/index.md) | P2 | The default disabled envelope excitation injects negative diffusion | Collective effects | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
 | [COL-27](COL-27/index.md) | P2 | Longitudinal IBS equilibrium balances RMS spread instead of variance | Collective effects | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
 | [COL-28](COL-28/index.md) | P2 | Normal quadrupole gradient creates a fictitious vertical-energy damping term | Collective effects | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
@@ -116,7 +117,7 @@ provenance table gives the build of every run.
 | [COL-48](COL-48/index.md) | P2 | Classic and Raubenheimer Coulomb logs omit the documented upper impact-parameter cap <span class="bb-tag">partly-source-only</span> | Collective effects | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
 | [COL-49](COL-49/index.md) | P2 | Polarized long-range wake modes project onto the wrong geometric axis | Collective effects | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
 | [COL-50](COL-50/index.md) | P2 | Fundamental wakes lose elapsed phase during absolute-time tracking | Collective effects | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
-| [COL-58](COL-58/index.md)<span class="bb-fixed"></span> | P2 | Gaussian table smoothing omits the squared index | Collective effects | Wrong physics | 2026-10-20 ([20261020-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261020-0)) |  | [[gh:https://github.com/bmad-sim/bmad-ecosystem/pull/2225]] |
+| [COL-58](COL-58/index.md) <span class="bb-fixed">Fixed</span> | P2 | Gaussian table smoothing omits the squared index | Collective effects | Wrong physics | 2026-10-20 ([20261020-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261020-0)) |  | [[gh:https://github.com/bmad-sim/bmad-ecosystem/pull/2225]] |
 | [COL-59](COL-59/index.md) | P2 | Tabulated-wake origin depends on particle storage order <span class="bb-tag">partly-source-only</span> | Collective effects | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
 | [COL-60](COL-60/index.md) | P2 | A table-support error marks only the final array particle lost <span class="bb-tag">partly-source-only</span> | Collective effects | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |
 | [COL-66](COL-66/index.md) | P2 | Wake kicks omit the witness charge state and source species sign <span class="bb-tag">partly-source-only</span> | Collective effects | Wrong physics | 2026-11-05 ([20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0)) |  |  |

@@ -6104,6 +6104,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-06",
+     "executed": false,
      "code": {
       "ref": "26.10",
       "commit": "615921c6867c895cf3a8fcf1d12991079d0f7d75",
@@ -6206,6 +6207,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-06",
+     "executed": false,
      "code": {
       "ref": "26.10",
       "commit": "615921c6867c",

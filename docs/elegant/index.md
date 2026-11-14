@@ -27,8 +27,9 @@ Tags are explained in [Methodology](../methodology.md#tags).
 Some reproducers also need: mpmath, pysdds, scipy.
 
 A script that needs more than this states it in a `Setup:` paragraph of its description.
-Each entry's *Last reproduced* names the release or commit its reproducer last ran on, and its
-provenance table gives the build of every run.
+Each entry's *Last reproduced* names the release or commit on which the defect last reproduced.
+A fixed entry also shows its passing head check. The provenance table gives the discovery
+and confirmation builds.
 
 ## Defects
 

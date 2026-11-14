@@ -47,23 +47,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -133,23 +133,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -211,23 +211,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -294,23 +294,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -380,23 +380,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -458,23 +458,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -536,23 +536,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -614,23 +614,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -673,6 +673,13 @@
     "kind": "pull",
     "url": "https://github.com/xsuite/xtrack/pull/923",
     "relation": "fix"
+   },
+   {
+    "repository": "xsuite/xtrack",
+    "number": 922,
+    "kind": "pull",
+    "url": "https://github.com/xsuite/xtrack/pull/922",
+    "relation": "discussion"
    }
   ],
   "provenance": {
@@ -701,11 +708,11 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37b",
-     "build": "source-compiled HEAD package set, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "not reproduced"
    }
@@ -721,13 +728,13 @@
    },
    "head": false,
    "head_not_reproduced": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
      "repository": "xsuite/xtrack",
-     "commit": "f09e0fbda37b",
-     "committed": "2026-10-29",
-     "release": "v0.118.6"
+     "commit": "81c4ad1e396d",
+     "committed": "2026-11-13",
+     "release": "v0.119.0"
     },
     "head": true
    }
@@ -793,23 +800,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -875,23 +882,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37b",
-     "build": "source-compiled HEAD package set, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -958,23 +965,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37b",
-     "build": "source-compiled HEAD package set, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -1014,7 +1021,15 @@
     "url": "https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/beam_elements/exciter.py#L33-L36"
    }
   ],
-  "upstream": [],
+  "upstream": [
+   {
+    "repository": "xsuite/xtrack",
+    "number": 933,
+    "kind": "pull",
+    "url": "https://github.com/xsuite/xtrack/pull/933",
+    "relation": "fix"
+   }
+  ],
   "provenance": {
    "found": [
     {
@@ -1041,23 +1056,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37b",
-     "build": "source-compiled HEAD package set, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -1124,23 +1139,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37b",
-     "build": "source-compiled HEAD package set, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -1211,23 +1226,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37b",
-     "build": "source-compiled HEAD package set, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -1303,23 +1318,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37b",
-     "build": "source-compiled HEAD package set, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -1393,23 +1408,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37b",
-     "build": "source-compiled HEAD package set, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -1526,23 +1541,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, forced kernel compilation from these sources, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -1648,23 +1663,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, forced kernel compilation from these sources, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -1774,23 +1789,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, forced kernel compilation from these sources, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -1873,23 +1888,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, forced kernel compilation from these sources, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -1977,23 +1992,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, forced kernel compilation from these sources, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -2104,23 +2119,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, forced kernel compilation from these sources, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -2242,23 +2257,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, forced kernel compilation from these sources, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -2342,23 +2357,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, forced kernel compilation from these sources, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -2477,23 +2492,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, forced kernel compilation from these sources, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -2589,23 +2604,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, forced kernel compilation from these sources, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -2742,23 +2757,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, forced kernel compilation from these sources, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -2896,23 +2911,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, forced kernel compilation from these sources, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -2930,6 +2945,109 @@
    "numpy"
   ],
   "page": "xsuite/TRK-29/"
+ },
+ {
+  "code": "xsuite",
+  "id": "TRK-30",
+  "title": "Unsliced Bend omits all quantum-radiation photon records",
+  "area": "Tracking",
+  "priority": "P3",
+  "severity": "Silent wrong result",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "With quantum radiation (`model='quantum'`) and internal photon logging started for `Bend`, tracking through an unsliced Bend leaves the photon record empty, although every emission removes energy from the particles. A static magnetic field does no work, so the recorded photon energies must equal the particles' energy loss, as they do for a Multipole carrying the same field. For 4,096 electrons at 3.000 GeV/c in a 1.200 m bend of radius 20.00 m, the particles lose 13.98 MeV in total, matching the classical synchrotron-radiation loss within statistics, yet zero photons are recorded. Logging leaves the tracked coordinates unchanged, and the default and exact-body bend models both fail.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`Bend_track_local_particle`, bend.h:31–44",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/elements_src/bend.h#L31-L44"
+   },
+   {
+    "label": "`magnet_radiation`, track_magnet_radiation.h:246–265",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/elements_src/track_magnet_radiation.h#L246-L265"
+   },
+   {
+    "label": "when a record exists, synrad_spectrum.h:505",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/headers/synrad_spectrum.h#L505"
+   },
+   {
+    "label": "Multipole wrapper, multipole.h:36–42",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/elements_src/multipole.h#L36-L42"
+   },
+   {
+    "label": "`Line.configure_radiation`, line.py:5016–5036",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/line.py#L5016-L5036"
+   },
+   {
+    "label": "`start_internal_logging_for_elements_of_type`, line.py:5317–5337",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/line.py#L5317-L5337"
+   },
+   {
+    "label": "`Bend`, bend.py:65–80",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/bend.py#L65-L80"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "date": "2026-10-28",
+     "code": {
+      "ref": "xtrack 0.118.2",
+      "commit": "ad5e808cdc5b",
+      "build": "installed packages, prebuilt kernels (compilation forbidden), CPU, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xtrack 0.119.0",
+      "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+      "build": "Xsuite 0.69.0 head set, serial CPU prebuilt kernels (compilation forbidden), double"
+     },
+     "scope": "unsliced Bend quantum photon logging on serial CPU"
+    }
+   ],
+   "verified": {
+    "date": "2026-11-13",
+    "code": {
+     "ref": "xtrack main",
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-13",
+   "code": {
+    "ref": "xtrack main",
+    "repository": "xsuite/xtrack",
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "gpt-6-astra",
+   "gpt-6.1-sol"
+  ],
+  "reproducers": [
+   "TRK-30.py"
+  ],
+  "requirements": [
+   "numpy",
+   "scipy"
+  ],
+  "page": "xsuite/TRK-30/"
  },
  {
   "code": "xsuite",
@@ -2985,23 +3103,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -3067,23 +3185,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -3147,23 +3265,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -3230,23 +3348,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -3313,23 +3431,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -3391,23 +3509,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -3469,23 +3587,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -3547,23 +3665,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -3629,23 +3747,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -3711,17 +3829,17 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xdeps main",
-     "commit": "64847952ef3a",
-     "build": "HEAD source archives of all seven packages, local xdeps extension build, CPU, serial"
+     "commit": "64847952ef3ab1f882e2f51ba5d697dd5f6a088b",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xdeps main",
     "repository": "xsuite/xdeps",
@@ -3799,17 +3917,17 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xdeps main",
-     "commit": "64847952ef3a",
-     "build": "HEAD source archives of all seven packages, local xdeps extension build, CPU, serial"
+     "commit": "64847952ef3ab1f882e2f51ba5d697dd5f6a088b",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xdeps main",
     "repository": "xsuite/xdeps",
@@ -3883,23 +4001,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37b",
-     "build": "HEAD source archives of all seven packages, local xdeps extension build, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -3967,23 +4085,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37b",
-     "build": "HEAD source archives of all seven packages, kernels compiled from source, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4058,23 +4176,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37b",
-     "build": "HEAD source archives of all seven packages, kernels compiled from source, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4146,23 +4264,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37b",
-     "build": "HEAD source archives of all seven packages, kernels compiled from source, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4257,23 +4375,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4364,23 +4482,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4472,23 +4590,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4576,23 +4694,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4688,23 +4806,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4803,23 +4921,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4908,23 +5026,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -5022,11 +5140,11 @@
     }
    ],
    "verified": {
-    "date": "2026-11-06",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37b",
-     "build": "complete Xtrack head source, installed companion packages, forced kernel compilation, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "not reproduced"
    }
@@ -5042,13 +5160,13 @@
    },
    "head": false,
    "head_not_reproduced": {
-    "date": "2026-11-06",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
      "repository": "xsuite/xtrack",
-     "commit": "f09e0fbda37b",
-     "committed": "2026-10-29",
-     "release": "v0.118.6"
+     "commit": "81c4ad1e396d",
+     "committed": "2026-11-13",
+     "release": "v0.119.0"
     },
     "head": true
    }
@@ -5156,11 +5274,11 @@
     }
    ],
    "verified": {
-    "date": "2026-11-06",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37b",
-     "build": "complete Xtrack head source, installed companion packages, forced kernel compilation, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "not reproduced"
    }
@@ -5176,13 +5294,13 @@
    },
    "head": false,
    "head_not_reproduced": {
-    "date": "2026-11-06",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
      "repository": "xsuite/xtrack",
-     "commit": "f09e0fbda37b",
-     "committed": "2026-10-29",
-     "release": "v0.118.6"
+     "commit": "81c4ad1e396d",
+     "committed": "2026-11-13",
+     "release": "v0.119.0"
     },
     "head": true
    }
@@ -5301,23 +5419,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -5392,23 +5510,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -5428,6 +5546,182 @@
    "scipy"
   ],
   "page": "xsuite/OPT-26/"
+ },
+ {
+  "code": "xsuite",
+  "id": "OPT-27",
+  "title": "Explicit scalar-open reverse Twiss negates transverse phase advances",
+  "area": "Optics and matching",
+  "priority": "P2",
+  "severity": "Silent wrong result",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Open Twiss with reverse=True and scalar initial optics returns negative transverse phase advances when the line's reverse default is absent or false. The transverse envelopes propagate correctly, but relative-phase matching receives the wrong sign. An 80.00 m eight-cell focusing channel gives −0.7759 instead of +0.7759 turns in both planes, a −200.0% error established by the analytic cell matrix. Independent envelope integration and native particle backtracking confirm the sign in a finite-length quadrupole channel. Forward and periodic Twiss, table-derived initialization, and scalar reversal selected through the line default give the required phases.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "TwissInit._finish_initialization",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/twiss/twiss_init.py#L194-L202"
+   },
+   {
+    "label": "_build_twiss_init_from_inputs",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/twiss/twiss_init.py#L627-L659"
+   },
+   {
+    "label": "Twiss input contract",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/twiss/twiss.py#L130-L172"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xtrack 0.119.0 / xsuite 0.69.0 main set",
+      "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+      "build": "source worktrees, prebuilt serial CPU kernels, double, compilation forbidden"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xtrack 0.119.0 / xsuite 0.69.0 main set",
+      "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+      "build": "source worktrees, prebuilt serial CPU kernels, double, compilation forbidden"
+     },
+     "scope": "uncoupled scalar-open reverse transverse phases with unset/false default"
+    }
+   ],
+   "verified": {
+    "date": "2026-11-13",
+    "code": {
+     "ref": "xtrack main",
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "Xsuite 0.69.0 seven-package head source set; serial prebuilt CPU kernels, double, runtime compilation forbidden"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-13",
+   "code": {
+    "ref": "xtrack main",
+    "repository": "xsuite/xtrack",
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "gpt-6-astra",
+   "gpt-6.1-sol"
+  ],
+  "reproducers": [
+   "OPT-27.py"
+  ],
+  "requirements": [
+   "numpy"
+  ],
+  "page": "xsuite/OPT-27/"
+ },
+ {
+  "code": "xsuite",
+  "id": "OPT-28",
+  "title": "4D periodic Twiss rejects stable fixed-qs segment maps on the longitudinal determinant",
+  "area": "Optics and matching",
+  "priority": "P3",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Periodic `twiss(method='4d')` raises a determinant-tolerance error for a stable `LineSegmentMap` in `linear_fixed_qs` mode once its synchrotron tune Qs exceeds 0.01007 at the default tolerance. The 4D calculation suppresses energy changes, which leaves a longitudinal block of determinant cos(2πQs), and the periodic solver checks the determinant of the full 6×6 matrix although it restricts the stability test to the transverse block. The transverse map is symplectic, and its Courant–Snyder solution follows from the prescribed tunes and beta functions. A 240.0 m, 3.000 GeV/c positron ring model with Qs = 0.01200 fails with a 0.2841% determinant deficit against the 0.2000% tolerance. Open 4D and ordinary 6D Twiss return the expected optics.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "Twiss input preparation, twiss_defaults_and_input_preparation.py:412–413",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/twiss/twiss_defaults_and_input_preparation.py#L412-L413"
+   },
+   {
+    "label": "fixed-qs branch of `longitudinal_motion`, linesegmentmap.h:197–229",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/elements_src/linesegmentmap.h#L197-L229"
+   },
+   {
+    "label": "`get_linear_normal_form`, linear_normal_form.py:97–118",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/linear_normal_form.py#L97-L118"
+   },
+   {
+    "label": "periodic solution, periodic_solution.py:159–166",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/twiss/periodic_solution.py#L159-L166"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "date": "2026-10-29",
+     "code": {
+      "ref": "xtrack 0.118.2",
+      "commit": "ad5e808cdc5b",
+      "build": "installed wheels, prebuilt kernels (compilation forbidden), CPU, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xtrack 0.119.0",
+      "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+      "build": "Xsuite 0.69.0 head set, serial prebuilt kernels (compilation forbidden), CPU, double; also installed Xtrack 0.118.2"
+     },
+     "scope": "periodic 4D fixed-qs segment maps, including nonzero dispersion"
+    }
+   ],
+   "verified": {
+    "date": "2026-11-13",
+    "code": {
+     "ref": "xtrack main",
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-13",
+   "code": {
+    "ref": "xtrack main",
+    "repository": "xsuite/xtrack",
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "gpt-6-astra",
+   "gpt-6.1-sol"
+  ],
+  "reproducers": [
+   "OPT-28.py"
+  ],
+  "requirements": [
+   "numpy"
+  ],
+  "page": "xsuite/OPT-28/"
  },
  {
   "code": "xsuite",
@@ -5477,23 +5771,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "223b4fa134a1",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "223b4fa134a1",
-    "committed": "2026-10-16",
-    "release": "v0.27.5"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -5560,23 +5854,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "223b4fa134a1",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "223b4fa134a1",
-    "committed": "2026-10-16",
-    "release": "v0.27.5"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -5649,23 +5943,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "223b4fa134a1",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "223b4fa134a1",
-    "committed": "2026-10-16",
-    "release": "v0.27.5"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -5731,23 +6025,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "223b4fa134a1",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "223b4fa134a1",
-    "committed": "2026-10-16",
-    "release": "v0.27.5"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -5813,23 +6107,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "223b4fa134a1",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "223b4fa134a1",
-    "committed": "2026-10-16",
-    "release": "v0.27.5"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -5924,23 +6218,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "3f06c8791ea5",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "3f06c8791ea5",
-    "committed": "2026-10-29",
-    "release": "v0.27.7"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -6007,23 +6301,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xcoll main",
-     "commit": "64e13f596c87",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xcoll main",
     "repository": "xsuite/xcoll",
-    "commit": "64e13f596c87",
-    "committed": "2026-10-01",
-    "release": "v0.12.5"
+    "commit": "cbf03dc74ca7",
+    "committed": "2026-11-13",
+    "release": null
    },
    "head": true,
    "head_not_reproduced": null
@@ -6086,23 +6380,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xcoll main",
-     "commit": "64e13f596c87",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xcoll main",
     "repository": "xsuite/xcoll",
-    "commit": "64e13f596c87",
-    "committed": "2026-10-01",
-    "release": "v0.12.5"
+    "commit": "cbf03dc74ca7",
+    "committed": "2026-11-13",
+    "release": null
    },
    "head": true,
    "head_not_reproduced": null
@@ -6165,23 +6459,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xcoll main",
-     "commit": "64e13f596c87",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xcoll main",
     "repository": "xsuite/xcoll",
-    "commit": "64e13f596c87",
-    "committed": "2026-10-01",
-    "release": "v0.12.5"
+    "commit": "cbf03dc74ca7",
+    "committed": "2026-11-13",
+    "release": null
    },
    "head": true,
    "head_not_reproduced": null
@@ -6244,23 +6538,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xcoll main",
-     "commit": "64e13f596c87",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xcoll main",
     "repository": "xsuite/xcoll",
-    "commit": "64e13f596c87",
-    "committed": "2026-10-01",
-    "release": "v0.12.5"
+    "commit": "cbf03dc74ca7",
+    "committed": "2026-11-13",
+    "release": null
    },
    "head": true,
    "head_not_reproduced": null
@@ -6323,23 +6617,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "3f06c8791ea5",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "3f06c8791ea5",
-    "committed": "2026-10-29",
-    "release": "v0.27.7"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -6403,23 +6697,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "3f06c8791ea5",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "3f06c8791ea5",
-    "committed": "2026-10-29",
-    "release": "v0.27.7"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -6488,23 +6782,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xcoll main",
-     "commit": "64e13f596c87",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xcoll main",
     "repository": "xsuite/xcoll",
-    "commit": "64e13f596c87",
-    "committed": "2026-10-01",
-    "release": "v0.12.5"
+    "commit": "cbf03dc74ca7",
+    "committed": "2026-11-13",
+    "release": null
    },
    "head": true,
    "head_not_reproduced": null
@@ -6567,23 +6861,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xcoll main",
-     "commit": "64e13f596c87",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xcoll main",
     "repository": "xsuite/xcoll",
-    "commit": "64e13f596c87",
-    "committed": "2026-10-01",
-    "release": "v0.12.5"
+    "commit": "cbf03dc74ca7",
+    "committed": "2026-11-13",
+    "release": null
    },
    "head": true,
    "head_not_reproduced": null
@@ -6646,23 +6940,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xcoll main",
-     "commit": "64e13f596c87",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xcoll main",
     "repository": "xsuite/xcoll",
-    "commit": "64e13f596c87",
-    "committed": "2026-10-01",
-    "release": "v0.12.5"
+    "commit": "cbf03dc74ca7",
+    "committed": "2026-11-13",
+    "release": null
    },
    "head": true,
    "head_not_reproduced": null
@@ -6731,23 +7025,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "3f06c8791ea5",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "3f06c8791ea5",
-    "committed": "2026-10-29",
-    "release": "v0.27.7"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -6814,23 +7108,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "3f06c8791ea5",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "3f06c8791ea5",
-    "committed": "2026-10-29",
-    "release": "v0.27.7"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -6908,23 +7202,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "3f06c8791ea5",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "3f06c8791ea5",
-    "committed": "2026-10-29",
-    "release": "v0.27.7"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -7003,23 +7297,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "3f06c8791ea5",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "3f06c8791ea5",
-    "committed": "2026-10-29",
-    "release": "v0.27.7"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -7100,23 +7394,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "3f06c8791ea5",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "3f06c8791ea5",
-    "committed": "2026-10-29",
-    "release": "v0.27.7"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -7219,23 +7513,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "3f06c8791ea54ed2c38bdc40a39cc70487d8a419",
-     "build": "main source archives of all seven Xsuite packages (xfields 0.27.7; xsuite v0.67.2+1 fb7df34faa78, xtrack 0.118.6 f09e0fbda37b, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "3f06c8791ea5",
-    "committed": "2026-10-29",
-    "release": "v0.27.7"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -7355,16 +7649,25 @@
       "build": "installed packages, prebuilt kernels (compilation forbidden), CPU, double, serial"
      }
     }
-   ]
+   ],
+   "verified": {
+    "date": "2026-11-13",
+    "code": {
+     "ref": "xcoll main",
+     "commit": "cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
+    },
+    "result": "reproduced"
+   }
   },
   "last_reproduced": {
-   "date": "2026-11-06",
+   "date": "2026-11-13",
    "code": {
-    "ref": "xcoll 0.12.5",
+    "ref": "xcoll main",
     "repository": "xsuite/xcoll",
-    "commit": "64e13f596c87",
-    "committed": "2026-10-01",
-    "release": "v0.12.5"
+    "commit": "cbf03dc74ca7",
+    "committed": "2026-11-13",
+    "release": null
    },
    "head": true,
    "head_not_reproduced": null
@@ -7469,23 +7772,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "3f06c8791ea54ed2c38bdc40a39cc70487d8a419",
-     "build": "main source archives of all seven Xsuite packages (xfields 0.27.7; xsuite v0.67.2+1 fb7df34faa78, xtrack 0.118.6 f09e0fbda37b, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "3f06c8791ea5",
-    "committed": "2026-10-29",
-    "release": "v0.27.7"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -7576,23 +7879,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "3f06c8791ea54ed2c38bdc40a39cc70487d8a419",
-     "build": "main source archives of all seven Xsuite packages (xfields 0.27.7; xsuite v0.67.2+1 fb7df34faa78, xtrack 0.118.6 f09e0fbda37b, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "3f06c8791ea5",
-    "committed": "2026-10-29",
-    "release": "v0.27.7"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -7690,23 +7993,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "3f06c8791ea54ed2c38bdc40a39cc70487d8a419",
-     "build": "main source archives of all seven Xsuite packages (xfields 0.27.7; xsuite v0.67.2+1 fb7df34faa78, xtrack 0.118.6 f09e0fbda37b, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "3f06c8791ea5",
-    "committed": "2026-10-29",
-    "release": "v0.27.7"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -7806,16 +8109,25 @@
       "build": "installed packages, prebuilt kernels (compilation forbidden), CPU, double, serial"
      }
     }
-   ]
+   ],
+   "verified": {
+    "date": "2026-11-13",
+    "code": {
+     "ref": "xcoll main",
+     "commit": "cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
+    },
+    "result": "reproduced"
+   }
   },
   "last_reproduced": {
-   "date": "2026-11-06",
+   "date": "2026-11-13",
    "code": {
-    "ref": "xcoll 0.12.5",
+    "ref": "xcoll main",
     "repository": "xsuite/xcoll",
-    "commit": "64e13f596c87",
-    "committed": "2026-10-01",
-    "release": "v0.12.5"
+    "commit": "cbf03dc74ca7",
+    "committed": "2026-11-13",
+    "release": null
    },
    "head": true,
    "head_not_reproduced": null
@@ -7905,23 +8217,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xfields main",
-     "commit": "3f06c8791ea54ed2c38bdc40a39cc70487d8a419",
-     "build": "main source archives of all seven Xsuite packages (xfields 0.27.7; xsuite v0.67.2+1 fb7df34faa78, xtrack 0.118.6 f09e0fbda37b, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xfields main",
     "repository": "xsuite/xfields",
-    "commit": "3f06c8791ea5",
-    "committed": "2026-10-29",
-    "release": "v0.27.7"
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -7941,6 +8253,106 @@
    "scipy"
   ],
   "page": "xsuite/COL-27/"
+ },
+ {
+  "code": "xsuite",
+  "id": "COL-28",
+  "title": "IBS Coulomb-log widths apply an extra β₀² to momentum dispersion",
+  "area": "Collective effects",
+  "priority": "P2",
+  "severity": "Wrong physics",
+  "level": "Reproduced, independently rechecked",
+  "tags": [
+   "partly-source-only"
+  ],
+  "summary": "Analytical intrabeam-scattering (IBS) rates in both the Nagaitsev and Bjorken–Mtingwa formalisms compute the Coulomb logarithm from beam widths whose dispersive part is Dσδβ₀² instead of Dσδ, where D is the momentum dispersion, σδ the rms relative momentum spread and β₀ the reference speed over c. Below the ultrarelativistic limit this shrinks the maximum impact parameter and lowers every growth rate. Tracked closed-orbit derivatives establish the dispersive displacement Dδ, and native MAD-X IBS on matching averaged optics uses the full width. For 3.000×10⁷ protons at β₀ = 0.4200 with D = 2.300 m and σδ = 0.001400, the logarithm is 14.76 instead of 15.90 and every growth rate is 7.127% too small in magnitude.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`AnalyticalIBS.coulomb_log`, _analytical.py:271–395",
+    "url": "https://github.com/xsuite/xfields/blob/c453e93bce93866a6ae65a8557569b1a128fbdb7/xfields/ibs/_analytical.py#L271-L395"
+   },
+   {
+    "label": "Lines 368–369",
+    "url": "https://github.com/xsuite/xfields/blob/c453e93bce93866a6ae65a8557569b1a128fbdb7/xfields/ibs/_analytical.py#L368-L369"
+   },
+   {
+    "label": "line 748",
+    "url": "https://github.com/xsuite/xfields/blob/c453e93bce93866a6ae65a8557569b1a128fbdb7/xfields/ibs/_analytical.py#L748"
+   },
+   {
+    "label": "line 1436",
+    "url": "https://github.com/xsuite/xfields/blob/c453e93bce93866a6ae65a8557569b1a128fbdb7/xfields/ibs/_analytical.py#L1436"
+   },
+   {
+    "label": "the maximum impact parameter as the smaller of σₓ and the Debye length, xfields.tex:2514–2523",
+    "url": "https://github.com/xsuite/xsuite/blob/b04bac5604e67eaa10d7055514f0c44b26b4ac97/docs/physics_manual/xfields.tex#L2514-L2523"
+   },
+   {
+    "label": "MAD-X `ibs`, ibsdb.f90",
+    "url": "https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/ibsdb.f90"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "date": "2026-10-29",
+     "code": {
+      "ref": "xfields 0.27.5",
+      "commit": "223b4fa134a1",
+      "build": "installed wheel, prebuilt kernels, compilation forbidden, CPU, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xfields 0.28.0",
+      "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+      "build": "Xsuite 0.69.0 head set, xtrack 0.119.0, serial prebuilt kernels (compilation forbidden), CPU, double; cpymad 1.19.0, MAD-X 5.09.03"
+     },
+     "scope": "finite-β dispersion widths in the shared analytical IBS Coulomb log"
+    }
+   ],
+   "verified": {
+    "date": "2026-11-13",
+    "code": {
+     "ref": "xfields main",
+     "commit": "c453e93bce93866a6ae65a8557569b1a128fbdb7",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-13",
+   "code": {
+    "ref": "xfields main",
+    "repository": "xsuite/xfields",
+    "commit": "c453e93bce93",
+    "committed": "2026-11-13",
+    "release": "v0.28.0"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "gpt-6-astra",
+   "gpt-6.1-sol"
+  ],
+  "reproducers": [
+   "COL-28.py"
+  ],
+  "requirements": [
+   "numpy"
+  ],
+  "page": "xsuite/COL-28/"
  },
  {
   "code": "xsuite",
@@ -7986,23 +8398,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xpart main",
-     "commit": "2633e528018a",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "4938a85c97a1d70784723393d5add99332ce0973",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xpart main",
     "repository": "xsuite/xpart",
-    "commit": "2633e528018a",
-    "committed": "2026-10-16",
-    "release": "v0.23.23"
+    "commit": "4938a85c97a1",
+    "committed": "2026-11-13",
+    "release": "v0.23.24"
    },
    "head": true,
    "head_not_reproduced": null
@@ -8065,23 +8477,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -8143,23 +8555,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -8226,23 +8638,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, forced kernel compilation from these sources with GCC 15.2.0, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -8309,23 +8721,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-26",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "3cd8bfca8d7c",
-     "build": "main-branch source, forced kernel compilation, CPU, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, source mode, compilation enabled; no tracking kernel compiled, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-26",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "3cd8bfca8d7c",
-    "committed": "2026-10-26",
-    "release": "v0.118.4"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -8392,17 +8804,17 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xdeps main",
-     "commit": "64847952ef3a",
-     "build": "HEAD source archives, Python only (launcher set forced kernel compilation; no kernel executed), serial"
+     "commit": "64847952ef3ab1f882e2f51ba5d697dd5f6a088b",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, source mode, compilation enabled; no tracking kernel compiled, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xdeps main",
     "repository": "xsuite/xdeps",
@@ -8467,23 +8879,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xpart main",
-     "commit": "2633e528018a",
-     "build": "HEAD source archives, Python only (launcher set forced kernel compilation; no kernel executed), serial"
+     "commit": "4938a85c97a1d70784723393d5add99332ce0973",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xpart main",
     "repository": "xsuite/xpart",
-    "commit": "2633e528018a",
-    "committed": "2026-10-16",
-    "release": "v0.23.23"
+    "commit": "4938a85c97a1",
+    "committed": "2026-11-13",
+    "release": "v0.23.24"
    },
    "head": true,
    "head_not_reproduced": null
@@ -8547,23 +8959,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xpart main",
-     "commit": "2633e528018a",
-     "build": "HEAD source archives, Python only (launcher set forced kernel compilation; no kernel executed), serial"
+     "commit": "4938a85c97a1d70784723393d5add99332ce0973",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xpart main",
     "repository": "xsuite/xpart",
-    "commit": "2633e528018a",
-    "committed": "2026-10-16",
-    "release": "v0.23.23"
+    "commit": "4938a85c97a1",
+    "committed": "2026-11-13",
+    "release": "v0.23.24"
    },
    "head": true,
    "head_not_reproduced": null
@@ -8641,23 +9053,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xpart main",
-     "commit": "2633e528018a",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "4938a85c97a1d70784723393d5add99332ce0973",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xpart main",
     "repository": "xsuite/xpart",
-    "commit": "2633e528018a",
-    "committed": "2026-10-16",
-    "release": "v0.23.23"
+    "commit": "4938a85c97a1",
+    "committed": "2026-11-13",
+    "release": "v0.23.24"
    },
    "head": true,
    "head_not_reproduced": null
@@ -8744,23 +9156,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -8859,23 +9271,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -8952,23 +9364,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -9089,23 +9501,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -9183,23 +9595,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -9272,23 +9684,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -9381,23 +9793,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -9498,23 +9910,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -9598,11 +10010,11 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "not reproduced"
    }
@@ -9618,13 +10030,13 @@
    },
    "head": false,
    "head_not_reproduced": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
      "repository": "xsuite/xtrack",
-     "commit": "f09e0fbda37b",
-     "committed": "2026-10-29",
-     "release": "v0.118.6"
+     "commit": "81c4ad1e396d",
+     "committed": "2026-11-13",
+     "release": "v0.119.0"
     },
     "head": true
    }
@@ -9750,23 +10162,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -9908,23 +10320,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -9982,6 +10394,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-06",
+     "executed": false,
      "code": {
       "ref": "xsuite 0.66.3",
       "commit": "e0913e0a1802",
@@ -10002,22 +10415,22 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xsuite main",
-     "commit": "fb7df34faa78eb977b91d46a1b1079c62bbd35dc",
-     "build": "main source archives of all seven Xsuite packages (xsuite v0.67.2+1; xtrack 0.118.6 f09e0fbda37b, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "b04bac5604e67eaa10d7055514f0c44b26b4ac97",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, physics manual read from the xsuite head worktree, Python particle conversion, no tracking kernel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xsuite main",
     "repository": "xsuite/xsuite",
-    "commit": "fb7df34faa78",
-    "committed": "2026-11-02",
+    "commit": "b04bac5604e6",
+    "committed": "2026-11-13",
     "release": null
    },
    "head": true,
@@ -10161,23 +10574,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -10297,23 +10710,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -10394,23 +10807,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -10510,23 +10923,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -10636,23 +11049,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -10752,23 +11165,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-13",
     "code": {
      "ref": "xtrack main",
-     "commit": "f09e0fbda37bf01616ed5b9fb9c53dae1d432b57",
-     "build": "main source archives of all seven Xsuite packages (xtrack 0.118.6; xsuite v0.67.2+1 fb7df34faa78, xfields 0.27.7 3f06c8791ea5, xpart 0.23.23 2633e528018a, xobjects 0.7.2 dfe34ae824bd, xdeps 0.11.1 64847952ef3a, xcoll 0.12.5 64e13f596c87), xdeps Cython extension built in place, serial kernels prebuilt once from these sources into the xsuite archive, run-time compilation forbidden, CPU, double, serial"
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-13",
    "code": {
     "ref": "xtrack main",
     "repository": "xsuite/xtrack",
-    "commit": "f09e0fbda37b",
-    "committed": "2026-10-29",
-    "release": "v0.118.6"
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
    },
    "head": true,
    "head_not_reproduced": null
@@ -10788,6 +11201,707 @@
    "numpy"
   ],
   "page": "xsuite/IO-28/"
+ },
+ {
+  "code": "xsuite",
+  "id": "IO-29",
+  "title": "Fixed-qs LineSegmentMap fails dictionary and JSON round trips",
+  "area": "Lattices, particles and I/O",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Saving a LineSegmentMap with a prescribed synchrotron tune and reloading its dictionary or JSON raises AssertionError. For nonzero tune, the serializer retains four zero RF arrays that the fixed-tune constructor requires to be absent; at zero tune, omitted defaults also select the wrong mode. Reloading should preserve the element and its parameters, as required by the dictionary and JSON interfaces. A documented 26.00 km, 7.000 TeV/c proton-ring model saves successfully but restores zero of one lines. Nonlinear-RF round trips and the fixed-tune element's ordinary in-memory copy succeed.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "LineSegmentMap.__init__",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/line_segment_map.py#L303-L332"
+   },
+   {
+    "label": "HybridClass serialization",
+    "url": "https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/hybrid_class.py#L293-L355"
+   },
+   {
+    "label": "constructor contract",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/line_segment_map.py#L151-L183"
+   },
+   {
+    "label": "save/load contract",
+    "url": "https://github.com/xsuite/xsuite/blob/b04bac5604e67eaa10d7055514f0c44b26b4ac97/docs/environment.rst#L1055-L1084"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xtrack 0.119.0 / Xsuite 0.69.0 head set",
+      "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+      "build": "source, Python serialization, CPU, float64, serial; no tracking kernel"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xtrack 0.119.0 / Xsuite 0.69.0 head set",
+      "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+      "build": "source, Python serialization, CPU, float64, serial; no tracking kernel"
+     },
+     "scope": "fixed-qs element, Line and Environment dictionary/JSON reloads, including zero tune"
+    }
+   ],
+   "verified": {
+    "date": "2026-11-13",
+    "code": {
+     "ref": "xtrack main",
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "Xsuite 0.69.0 seven-package head source set; Python serialization, CPU, float64, serial; no tracking kernel"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-13",
+   "code": {
+    "ref": "xtrack main",
+    "repository": "xsuite/xtrack",
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "gpt-6-astra",
+   "gpt-6.1-sol"
+  ],
+  "reproducers": [
+   "IO-29.py"
+  ],
+  "requirements": [],
+  "page": "xsuite/IO-29/"
+ },
+ {
+  "code": "xsuite",
+  "id": "IO-30",
+  "title": "Leading-empty filling splits return an invalid bunch selection",
+  "area": "Lattices, particles and I/O",
+  "priority": "P4",
+  "severity": "Silent wrong result",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Splitting a nonempty binary filling pattern that starts with an empty slot among multiple processes returns −1 and omits the final nonnegative bunch ordinal. A valid partition contains every ordinal from zero through the number of bunches minus one exactly once, as established by direct enumeration and integer conservation. A 72-bunch train split four ways returns 71 valid ordinals and one negative index, an invalid fraction of 1.389%; the multibunch generator rejects that selection. Patterns with slot zero occupied and single-chunk splits return valid selections.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "split_filling_pattern",
+    "url": "https://github.com/xsuite/xpart/blob/4938a85c97a1d70784723393d5add99332ce0973/xpart/matched_gaussian.py#L239-L273"
+   },
+   {
+    "label": "shared filling and selection contract",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/_filling_pattern.py#L51-L112"
+   },
+   {
+    "label": "0, N).\nThe [multibunch generator",
+    "url": "https://github.com/xsuite/xpart/blob/4938a85c97a1d70784723393d5add99332ce0973/xpart/matched_gaussian.py#L492-L505"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xpart 0.23.24",
+      "commit": "4938a85c97a1d70784723393d5add99332ce0973",
+      "build": "Xsuite 0.69.0 head source set; Python/NumPy split; CPU serial prebuilt generation; compilation forbidden"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xpart 0.23.24",
+      "commit": "4938a85c97a1d70784723393d5add99332ce0973",
+      "build": "Xsuite 0.69.0 head source set; Python/NumPy invariants; CPU serial double prebuilt generation; compilation forbidden"
+     },
+     "scope": "leading-empty multi-chunk ordinal partition and head generation rejection"
+    }
+   ],
+   "verified": {
+    "date": "2026-11-13",
+    "code": {
+     "ref": "xpart main",
+     "commit": "4938a85c97a1d70784723393d5add99332ce0973",
+     "build": "Xsuite 0.69.0 seven-package head source set; Python/NumPy partition checks and serial prebuilt CPU generation, double, compilation forbidden"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-13",
+   "code": {
+    "ref": "xpart main",
+    "repository": "xsuite/xpart",
+    "commit": "4938a85c97a1",
+    "committed": "2026-11-13",
+    "release": "v0.23.24"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "gpt-6-astra",
+   "gpt-6.1-sol"
+  ],
+  "reproducers": [
+   "IO-30.py",
+   "IO-30-generation.py"
+  ],
+  "requirements": [
+   "numpy"
+  ],
+  "page": "xsuite/IO-30/"
+ },
+ {
+  "code": "xsuite",
+  "id": "IO-31",
+  "title": "Optics-assigned collimators serialize mutually exclusive jaw and gap fields",
+  "area": "Lattices, particles and I/O",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Saving a finite-jaw collimator after assigning reference optics produces both physical jaw positions and gaps in beam-size units. Reloading raises ValueError because the constructor forbids both representations, although the save/load contract requires preservation of the physical geometry. For a 0.6000 m absorber with jaws at ±2.000 mm in a 7.000 TeV/c proton beam, the saved gap is 9.234 beam sizes and neither the element nor its line reloads. BlackAbsorber, BlackCrystal, EverestCollimator and EverestCrystal dictionaries all exhibit the conflict. Unassigned zero-tilt jaw-only absorbers and assigned fully open jaws reload successfully.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "BaseCollimator serialization and constructor",
+    "url": "https://github.com/xsuite/xcoll/blob/cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a/xcoll/beam_elements/base.py#L270-L314"
+   },
+   {
+    "label": "Gap getters",
+    "url": "https://github.com/xsuite/xcoll/blob/cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a/xcoll/beam_elements/base.py#L991-L1016"
+   },
+   {
+    "label": "BaseCrystal",
+    "url": "https://github.com/xsuite/xcoll/blob/cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a/xcoll/beam_elements/base.py#L1225-L1275"
+   },
+   {
+    "label": "HybridClass.to_dict and _static_from_dict",
+    "url": "https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/hybrid_class.py#L294-L343"
+   },
+   {
+    "label": "save/load contract",
+    "url": "https://github.com/xsuite/xsuite/blob/b04bac5604e67eaa10d7055514f0c44b26b4ac97/docs/environment.rst#L1055-L1084"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xcoll 0.13.1 main, Xsuite 0.69.0 head set",
+      "commit": "cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a",
+      "build": "Python 3.13.12, CPU, binary64, one numerical thread, no kernels"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xcoll 0.13.1 main, Xsuite 0.69.0 head set",
+      "commit": "cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a",
+      "build": "Python 3.13.12, CPU, binary64, one numerical thread, no tracking kernels"
+     },
+     "scope": "optics-assigned BlackAbsorber element/line/environment reloads; BlackCrystal, EverestCollimator and EverestCrystal dictionaries on head"
+    }
+   ],
+   "verified": {
+    "date": "2026-11-13",
+    "code": {
+     "ref": "xcoll main",
+     "commit": "cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a",
+     "build": "Xsuite 0.69.0 seven-package head source set; Python serialization, CPU, binary64, serial; no tracking kernels"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-13",
+   "code": {
+    "ref": "xcoll main",
+    "repository": "xsuite/xcoll",
+    "commit": "cbf03dc74ca7",
+    "committed": "2026-11-13",
+    "release": null
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "gpt-6-astra",
+   "gpt-6.1-sol"
+  ],
+  "reproducers": [
+   "IO-31.py",
+   "IO-31-classes.py"
+  ],
+  "requirements": [
+   "numpy"
+  ],
+  "page": "xsuite/IO-31/"
+ },
+ {
+  "code": "xsuite",
+  "id": "IO-32",
+  "title": "MAD-X export leaves embedded multipoles of thick magnets inactive",
+  "area": "Lattices, particles and I/O",
+  "priority": "P2",
+  "severity": "Wrong physics",
+  "level": "Reproduced, independently rechecked",
+  "tags": [
+   "partly-source-only"
+  ],
+  "summary": "Exporting a line to a MAD-X sequence writes the integrated additional multipoles (KNL/KSL) of a thick Bend, Sextupole or Octupole, and every order above the dipole of a thick Quadrupole, as attributes of the thick MAD-X element; MAD-X TWISS and TRACK ignore them, and only PTC applies them. In a 1.400 m quadrupole with k₁ = 0.4000 m⁻² and an integrated sextupole error KNL[2] = 0.02000 m⁻², a 7.000 GeV/c proton launched at (x, y) = (3.000, 2.000) mm should exit with pᵧ changed by 0.1311 μrad, as native tracking and an equivalent split-quadrupole MAD-X sequence give; exported TWISS and TRACK return the clean quadrupole's orbit. Normal and skew orders 0 to 5 behave alike.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`_knl_ksl_to_mad`, mad_writer.py:96–128",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/mad_writer.py#L96-L128"
+   },
+   {
+    "label": "Bend",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/mad_writer.py#L479"
+   },
+   {
+    "label": "Sextupole",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/mad_writer.py#L512"
+   },
+   {
+    "label": "Octupole",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/mad_writer.py#L541"
+   },
+   {
+    "label": "Quadrupole",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/mad_writer.py#L570"
+   },
+   {
+    "label": "`_HasMultipole`, _common.py:400–414",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/_common.py#L400-L414"
+   },
+   {
+    "label": "`Line.to_madx_sequence`, line.py:883–902",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/line.py#L883-L902"
+   },
+   {
+    "label": "reserves thick-element KNL/KSL for PTC, which spreads them over the length, ptc-general.tex:472–516",
+    "url": "https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/3865cb633e66fb4cf53d2f37b00c919dbd6ab495/doc/latexuguide/ptc-general.tex#L472-L516"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "date": "2026-11-07",
+     "code": {
+      "ref": "xtrack 0.118.2",
+      "commit": "ad5e808cdc5b",
+      "build": "installed packages, prebuilt kernels (compilation forbidden), CPU, double, serial; cpymad 1.19.0, MAD-X 5.09.03 ordinary Twiss, TRACK and PTC"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xtrack 0.119.0",
+      "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+      "build": "Xsuite 0.69.0 head set, serial prebuilt kernels (compilation forbidden), CPU, double; cpymad 1.19.0, MAD-X 5.09.03"
+     },
+     "scope": "embedded KNL/KSL orders 0–5 on unsliced Quadrupole, Bend, Sextupole and Octupole in MAD-X TWISS; direct TRACK on Quadrupole and Bend"
+    }
+   ],
+   "verified": {
+    "date": "2026-11-13",
+    "code": {
+     "ref": "xtrack main",
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial; cpymad 1.19.0, MAD-X 5.09.03"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-13",
+   "code": {
+    "ref": "xtrack main",
+    "repository": "xsuite/xtrack",
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6.1-sol"
+  ],
+  "reproducers": [
+   "IO-32.py"
+  ],
+  "requirements": [
+   "cpymad",
+   "numpy",
+   "scipy"
+  ],
+  "page": "xsuite/IO-32/"
+ },
+ {
+  "code": "xsuite",
+  "id": "IO-33",
+  "title": "MAD-X export turns mixed-order thin Multipole steering into reference bending",
+  "area": "Lattices, particles and I/O",
+  "priority": "P2",
+  "severity": "Wrong physics",
+  "level": "Reproduced, independently rechecked",
+  "tags": [
+   "known-limitation"
+  ],
+  "summary": "Exporting a line to a MAD-X sequence writes a straight thin Multipole (hxl = 0) whose strength arrays extend beyond the dipole order as a MAD-X MULTIPOLE with angle = 0, where KNL[0] and KSL[0] act as reference-orbit bending instead of steering. Normal and skew steering then vanish from MAD-X TWISS, TRACK and PTC trajectories. With a 0.2000 m⁻¹ integrated quadrupole term, dipole strengths KNL[0] = 50.00 μrad and KSL[0] = −30.00 μrad followed by a 10.00 m drift give zero exit coordinates instead of x = −0.5000 mm and y = −0.3000 mm, and the exported survey turns by −50.00 μrad. An impulse oracle and an equivalent corrector-plus-multipole export establish the correct result; dipole-only Multipoles export correctly.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`multipole_to_mad_str`, mad_writer.py:317–360",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/mad_writer.py#L317-L360"
+   },
+   {
+    "label": "`Line.to_madx_sequence`, line.py:883–900",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/line.py#L883-L900"
+   },
+   {
+    "label": "TWISS `tmmult`, twiss.f90:5346–5357",
+    "url": "https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/twiss.f90#L5346-L5357"
+   },
+   {
+    "label": "TRACK `ttmult`, trrun.f90:1208–1213",
+    "url": "https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/trrun.f90#L1208-L1213"
+   },
+   {
+    "label": "SURVEY, survey.f90:494–521",
+    "url": "https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/survey.f90#L494-L521"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "date": "2026-11-07",
+     "code": {
+      "ref": "xtrack 0.118.2",
+      "commit": "ad5e808cdc5b",
+      "build": "installed packages, prebuilt kernels (compilation forbidden), CPU, double, serial; cpymad 1.19.0, MAD-X 5.09.03 ordinary Twiss and TRACK"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xtrack 0.119.0",
+      "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+      "build": "Xsuite 0.69.0 head set, serial prebuilt kernels (compilation forbidden), CPU, double; cpymad 1.19.0, MAD-X 5.09.03"
+     },
+     "scope": "thin hxl=0 Multipole steering and reference geometry on MAD-X export"
+    }
+   ],
+   "verified": {
+    "date": "2026-11-13",
+    "code": {
+     "ref": "xtrack main",
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial; cpymad 1.19.0, MAD-X 5.09.03"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-13",
+   "code": {
+    "ref": "xtrack main",
+    "repository": "xsuite/xtrack",
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6.1-sol"
+  ],
+  "reproducers": [
+   "IO-33.py"
+  ],
+  "requirements": [
+   "cpymad",
+   "numpy"
+  ],
+  "page": "xsuite/IO-33/"
+ },
+ {
+  "code": "xsuite",
+  "id": "IO-34",
+  "title": "LineSegmentMap fixed-RF reload silently switches to nonlinear longitudinal tracking",
+  "area": "Lattices, particles and I/O",
+  "priority": "P2",
+  "severity": "Wrong physics",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Saving a LineSegmentMap in `linear_fixed_rf` mode and reloading its dictionary or JSON, alone or within a Line or Environment, returns an element in `nonlinear` mode, so the selected linear synchrotron rotation becomes sinusoidal RF kicks between half slippages. Reloading must preserve the chosen model; the harmonic map obtained from the documented smooth longitudinal equations reproduces the original element's tracking. In a 26.66 km ring at 450.0 GeV/c with 6.000 MV at 400.8 MHz, a proton at longitudinal offset ζ = 15.00 cm receives a 24.43% smaller energy kick, and after 1,000 turns its ζ differs from the original model's by 0.2577 m. In-memory copies and nonlinear-mode reloads preserve tracking.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`BeamElement.to_dict`, base_element.py:856–870",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/base_element.py#L856-L870"
+   },
+   {
+    "label": "`HybridClass` serializer, hybrid_class.py:293–343",
+    "url": "https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/hybrid_class.py#L293-L343"
+   },
+   {
+    "label": "constructor, line_segment_map.py:303–375",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/line_segment_map.py#L303-L375"
+   },
+   {
+    "label": "`_serialize_element` and `_deserialize_element`, line.py:7964–7980",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/line.py#L7964-L7980"
+   },
+   {
+    "label": "`longitudinal_motion`, linesegmentmap.h:197–310",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/elements_src/linesegmentmap.h#L197-L310"
+   },
+   {
+    "label": "constructor contract, line_segment_map.py:151–183",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/line_segment_map.py#L151-L183"
+   },
+   {
+    "label": "save/load documentation, environment.rst:1055–1084",
+    "url": "https://github.com/xsuite/xsuite/blob/b04bac5604e67eaa10d7055514f0c44b26b4ac97/docs/environment.rst#L1055-L1084"
+   },
+   {
+    "label": "smooth longitudinal equations, xtrack.tex:5420–5520",
+    "url": "https://github.com/xsuite/xsuite/blob/b04bac5604e67eaa10d7055514f0c44b26b4ac97/docs/physics_manual/xtrack.tex#L5420-L5520"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xtrack 0.119.0",
+      "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+      "build": "Xsuite 0.69.0 head set; source, Python serialization, CPU, float64, serial; no tracking kernel"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xtrack 0.119.0",
+      "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+      "build": "Xsuite 0.69.0 head set; source, Python serialization, CPU, float64, serial; no tracking kernel"
+     },
+     "scope": "fixed-RF mode change on element reload; not the tracking impact"
+    },
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xtrack 0.119.0",
+      "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+      "build": "Xsuite 0.69.0 head set, serial prebuilt kernels (compilation forbidden), CPU, double"
+     },
+     "scope": "fixed-RF mode and tracking preservation on element, Line and Environment dictionary/JSON reloads"
+    }
+   ],
+   "verified": {
+    "date": "2026-11-13",
+    "code": {
+     "ref": "xtrack main",
+     "commit": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-13",
+   "code": {
+    "ref": "xtrack main",
+    "repository": "xsuite/xtrack",
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "gpt-6-astra",
+   "gpt-6.1-sol"
+  ],
+  "reproducers": [
+   "IO-34.py"
+  ],
+  "requirements": [
+   "numpy",
+   "scipy"
+  ],
+  "page": "xsuite/IO-34/"
+ },
+ {
+  "code": "xsuite",
+  "id": "IO-35",
+  "title": "Tilted collimators serialize mutually exclusive jaw corners and tilt",
+  "area": "Lattices, particles and I/O",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Saving a finite-jaw BlackAbsorber or EverestCollimator whose jaws are tilted writes both the four jaw-corner positions and the tilt, and reloading its dictionary, line or environment raises ValueError because the constructor forbids that combination. Reloading should restore the saved geometry: the corners alone reproduce the rigid rotation of each jaw about its midpoint exactly. A 0.8000 m absorber with jaws at +2.500/−1.750 mm tilted by +0.1500/−0.08000 mrad, shifting the jaw ends by 60.00 µm and 32.00 µm, cannot be reloaded, and its saved line restores zero of one collimators. Untilted and fully open jaws, BlackCrystal and EverestCrystal reload successfully.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`BaseCollimator`'s serialized fields, base.py:270–275",
+    "url": "https://github.com/xsuite/xcoll/blob/cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a/xcoll/beam_elements/base.py#L270-L275"
+   },
+   {
+    "label": "`jaw` getter, base.py:443–452",
+    "url": "https://github.com/xsuite/xcoll/blob/cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a/xcoll/beam_elements/base.py#L443-L452"
+   },
+   {
+    "label": "`HybridClass.to_dict`, hybrid_class.py:294–348",
+    "url": "https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/hybrid_class.py#L294-L348"
+   },
+   {
+    "label": "`BaseCollimator.__init__`, base.py:307–315",
+    "url": "https://github.com/xsuite/xcoll/blob/cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a/xcoll/beam_elements/base.py#L307-L315"
+   },
+   {
+    "label": "`_serialize_element` and `_deserialize_element`, line.py:7964–7980",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/line.py#L7964-L7980"
+   },
+   {
+    "label": "collimation documentation, collimation.rst:47–76",
+    "url": "https://github.com/xsuite/xsuite/blob/b04bac5604e67eaa10d7055514f0c44b26b4ac97/docs/collimation.rst#L47-L76"
+   },
+   {
+    "label": "absorber tests, test_black_absorber.py:49–75",
+    "url": "https://github.com/xsuite/xcoll/blob/cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a/tests/test_black_absorber.py#L49-L75"
+   },
+   {
+    "label": "save/load documentation, environment.rst:1055–1084",
+    "url": "https://github.com/xsuite/xsuite/blob/b04bac5604e67eaa10d7055514f0c44b26b4ac97/docs/environment.rst#L1055-L1084"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xcoll 0.13.1",
+      "commit": "cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a",
+      "build": "Xsuite 0.69.0 head set; Python 3.13.12, CPU, binary64, one numerical thread, no tracking kernels"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xcoll 0.13.1",
+      "commit": "cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a",
+      "build": "Xsuite 0.69.0 head set and installed Xcoll 0.12.5; Python 3.13.12, CPU, binary64, one numerical thread, no tracking kernels"
+     },
+     "scope": "unassigned tilted BlackAbsorber/EverestCollimator dictionaries and BlackAbsorber line/environment reloads"
+    }
+   ],
+   "verified": {
+    "date": "2026-11-13",
+    "code": {
+     "ref": "xcoll main",
+     "commit": "cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), Python serialization, CPU, binary64, serial; no tracking kernel"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-13",
+   "code": {
+    "ref": "xcoll main",
+    "repository": "xsuite/xcoll",
+    "commit": "cbf03dc74ca7",
+    "committed": "2026-11-13",
+    "release": null
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "gpt-6-astra",
+   "gpt-6.1-sol"
+  ],
+  "reproducers": [
+   "IO-35.py"
+  ],
+  "requirements": [
+   "numpy"
+  ],
+  "page": "xsuite/IO-35/"
  },
  {
   "code": "xsuite",
@@ -10841,23 +11955,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xobjects main",
-     "commit": "dfe34ae824bd",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xobjects main",
     "repository": "xsuite/xobjects",
-    "commit": "dfe34ae824bd",
-    "committed": "2026-10-16",
-    "release": "v0.7.2"
+    "commit": "fa6d954aa2ad",
+    "committed": "2026-11-09",
+    "release": "v0.7.3"
    },
    "head": true,
    "head_not_reproduced": null
@@ -10924,23 +12038,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-13",
     "code": {
      "ref": "xobjects main",
-     "commit": "dfe34ae824bd",
-     "build": "HEAD source archives, forced kernel compilation, CPU, serial"
+     "commit": "fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3",
+     "build": "main source worktrees of all seven Xsuite packages (xsuite 0.69.0 b04bac5604e6, xtrack 0.119.0 81c4ad1e396d, xfields 0.28.0 c453e93bce93, xcoll 0.13.1 cbf03dc74ca7, xobjects 0.7.3 fa6d954aa2ad, xdeps 0.11.1 64847952ef3a, xpart 0.23.24 4938a85c97a1), xdeps Cython extension built in place, serial kernels prebuilt from these sources with GCC 15.2.0, run-time compilation forbidden, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-13",
    "code": {
     "ref": "xobjects main",
     "repository": "xsuite/xobjects",
-    "commit": "dfe34ae824bd",
-    "committed": "2026-10-16",
-    "release": "v0.7.2"
+    "commit": "fa6d954aa2ad",
+    "committed": "2026-11-09",
+    "release": "v0.7.3"
    },
    "head": true,
    "head_not_reproduced": null

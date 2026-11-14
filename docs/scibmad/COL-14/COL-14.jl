@@ -1,21 +1,22 @@
 # COL-14: Sagan RF spin impulses omit the superimposed solenoid vector potential
 #
-# A `SaganCavity` with a superimposed solenoid field and zero active RF length (`L_active=0`) uses
-# canonical transverse momenta directly in its RF spin kick instead of first subtracting the
-# solenoid vector potential. By the Thomas–BMT equation, a longitudinal electric field gives no spin
-# rotation for longitudinal mechanical motion, and independent high-precision solenoid transport
-# preserves an initially longitudinal spin. For off-axis protons initially moving and polarized
-# longitudinally, with P₀c (reference momentum times light speed) twice the rest energy, a 0.4300 m
-# element of normalized solenoid strength 1.400 m⁻¹ and RF energy gain 1.877 keV produces a maximum
-# transverse spin of 2.727 × 10⁻⁷ instead of zero. Zero-solenoid and pure-solenoid controls pass.
+# A `SaganCavity` with a superimposed solenoid field evaluates the Thomas–BMT spin rotation of its
+# RF energy and edge kicks with canonical transverse momenta, without subtracting the solenoid
+# vector potential. With zero active RF length, longitudinally moving and polarized off-axis
+# protons with reference momentum P₀ = 2mc (m the proton mass), normalized solenoid strength
+# 1.400 m⁻¹ and energy gain 1.877 keV acquire transverse spin up to 2.727 × 10⁻⁷ instead of zero.
+# In a 0.4000 m, 100.0 MHz cavity with finite active length and strength 0.3000 m⁻¹, the transverse
+# spin's linear response to voltage for a 250.0 MeV/c proton 5.831 mm off axis is wrong by 68.42%
+# to 69.39% for 0 to 256 RF cells, against an analytic solution of the linearized Lorentz and
+# Thomas–BMT equations. Zero-solenoid controls pass.
 #
 # The script tracks 16 off-axis particles whose canonical momenta equal the vector potential, so
-# that they move longitudinally, through Sagan RF cavities with a superimposed solenoid, sweeping
-# species, energy, solenoid strength, RF gain, length and the scalar and SIMD paths, and compares
-# the spin with a 256-bit oracle of the pure solenoid rotation; zero-field and zero-gain cases are
-# controls. A second test translates moving particles in a way that preserves mechanical momentum,
-# which must not change their spin. Local copies of the RF impulse show that halving its spin
-# strength alone leaves the error, while supplying the vector potential removes it.
+# that they move longitudinally, through zero-active-length Sagan RF cavities with a superimposed
+# solenoid, sweeping species, energy, solenoid strength, RF gain, length and the scalar and SIMD
+# paths, and compares the spin with a 256-bit oracle of the pure solenoid rotation; zero-field and
+# zero-gain cases are controls. A second test translates moving particles in a way that preserves
+# mechanical momentum, which must not change their spin. Local copies of the RF impulse show that
+# halving its spin strength alone leaves the error, while supplying the vector potential removes it.
 using SciBmad, BeamTracking, LinearAlgebra, Printf
 BLAS.set_num_threads(1)
 
@@ -129,7 +130,11 @@ end
 # Exact-solenoid control.
 function cavity(sp, pc, K, L, gain)
     if gain == 0
-        return Beamline([Solenoid(L=L, Ksol=K, tracking_method=Exact(fringe_at=Fringe.NoEnd))], species_ref=sp, pc_ref=pc)
+        # Beamlines 0.12 moves `fringe_at` from the tracking method to the element.
+        sol = hasfield(Exact, :fringe_at) ?
+            Solenoid(L=L, Ksol=K, tracking_method=Exact(fringe_at=Fringe.NoEnd)) :
+            Solenoid(L=L, Ksol=K, tracking_method=Exact(), fringe_at=Fringe.NoEnd)
+        return Beamline([sol], species_ref=sp, pc_ref=pc)
     end
     # Accelerating phase adds pi for a negative species, making positive
     # voltage accelerate either sign of charge.

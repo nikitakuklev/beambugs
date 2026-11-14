@@ -188,6 +188,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -210,6 +211,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -381,6 +383,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -512,6 +515,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -631,6 +635,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -1254,6 +1259,7 @@
      "model": "gpt-6-astra",
      "effort": "high",
      "date": "2026-10-25",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "75a2e1a1a58b",
@@ -1364,6 +1370,7 @@
      "model": "gpt-6.1-sol",
      "effort": "high",
      "date": "2026-10-25",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "75a2e1a1a58b",
@@ -2358,6 +2365,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -2621,6 +2629,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-11-03",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "0355dd6aca12",
@@ -2724,6 +2733,7 @@
      "model": "gpt-6.1-sol",
      "effort": "xhigh",
      "date": "2026-11-03",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "0355dd6aca12",
@@ -3395,6 +3405,7 @@
     {
      "model": "gemini-4-argon-medium",
      "date": "2026-11-04",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "7514db36f764",
@@ -4936,6 +4947,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -4958,6 +4970,7 @@
      "model": "gpt-6.1-sol",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -6579,6 +6592,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-11-06",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "0355dd6aca12",
@@ -8011,6 +8025,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-06",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "0355dd6aca12",
@@ -8120,6 +8135,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-06",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "0355dd6aca12",
@@ -9211,6 +9227,7 @@
      "model": "gpt-6.1-sol",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -9473,6 +9490,7 @@
      "model": "gpt-6.1-sol",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -9616,6 +9634,7 @@
      "model": "gpt-6.1-sol",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -10916,6 +10935,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-04",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "7514db36f764",
@@ -11164,6 +11184,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-04",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "7514db36f764",
@@ -11634,6 +11655,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -11644,6 +11666,7 @@
      "model": "gpt-6.1-sol",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -11835,6 +11858,7 @@
      "model": "gpt-6.1-sol",
      "effort": "xhigh",
      "date": "2026-11-04",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "7514db36f764",
@@ -11846,6 +11870,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-04",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "7514db36f764",
@@ -12517,6 +12542,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-06",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "0355dd6aca12",
@@ -12619,6 +12645,7 @@
      "model": "gpt-6-astra",
      "effort": "high",
      "date": "2026-10-25",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "75a2e1a1a58b",
@@ -13261,6 +13288,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -13394,6 +13422,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -13524,6 +13553,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -13535,6 +13565,7 @@
      "model": "gpt-6.1-sol",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -14680,6 +14711,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-10-29",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "75a2e1a1a58b",
@@ -15075,6 +15107,7 @@
      "model": "gpt-6.1-sol",
      "effort": "xhigh",
      "date": "2026-10-29",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "75a2e1a1a58b",
@@ -15219,6 +15252,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-11-03",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "0355dd6aca12",
@@ -15935,6 +15969,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-04",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "0355dd6aca12",
@@ -16037,6 +16072,7 @@
     {
      "model": "gemini-4-argon-medium",
      "date": "2026-11-04",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "7514db36f764",
@@ -16154,6 +16190,7 @@
     {
      "model": "gemini-4-argon-medium",
      "date": "2026-11-04",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "7514db36f764",
@@ -16273,6 +16310,7 @@
     {
      "model": "gemini-4-argon-medium",
      "date": "2026-11-04",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "7514db36f764",
@@ -16402,6 +16440,7 @@
     {
      "model": "gemini-4-argon-medium",
      "date": "2026-11-04",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "7514db36f764",
@@ -16529,6 +16568,7 @@
     {
      "model": "gemini-4-argon-medium",
      "date": "2026-11-04",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "7514db36f764",
@@ -16626,6 +16666,7 @@
     {
      "model": "gemini-4-argon-medium",
      "date": "2026-11-04",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "7514db36f764",
@@ -16737,6 +16778,7 @@
     {
      "model": "gemini-4-argon-medium",
      "date": "2026-11-04",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "7514db36f764",
@@ -16946,6 +16988,7 @@
     {
      "model": "gemini-4-argon-medium",
      "date": "2026-11-04",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "7514db36f764",
@@ -18135,6 +18178,7 @@
      "model": "gpt-6.1-sol",
      "effort": "xhigh",
      "date": "2026-10-29",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "75a2e1a1a58b",
@@ -18440,6 +18484,7 @@
      "model": "gpt-6.1-sol",
      "effort": "high",
      "date": "2026-10-25",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "75a2e1a1a58b",
@@ -18452,6 +18497,7 @@
      "model": "gpt-6-astra",
      "effort": "high",
      "date": "2026-10-25",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "75a2e1a1a58b",
@@ -18462,6 +18508,7 @@
      "model": "gpt-6.1-sol",
      "effort": "high",
      "date": "2026-10-25",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "75a2e1a1a58b",
@@ -18758,6 +18805,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -18888,6 +18936,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -19114,6 +19163,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -19228,6 +19278,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-10-15",
+     "executed": false,
      "code": {
       "ref": "2026.4.0",
       "commit": "d177ff5347c7",
@@ -20334,6 +20385,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-04",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "0355dd6aca12",
@@ -20445,6 +20497,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-04",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "0355dd6aca12",
@@ -21491,6 +21544,7 @@
      "model": "gpt-6-astra",
      "effort": "xhigh",
      "date": "2026-11-03",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "0355dd6aca12",
@@ -22902,6 +22956,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-06",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "0355dd6aca12",
@@ -23000,6 +23055,7 @@
      "model": "gpt-6.1-sol",
      "effort": "xhigh",
      "date": "2026-11-06",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "0355dd6aca12",
@@ -23121,6 +23177,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-06",
+     "executed": false,
      "code": {
       "ref": "master",
       "commit": "0355dd6aca12",

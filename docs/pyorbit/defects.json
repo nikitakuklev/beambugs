@@ -1794,6 +1794,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-07",
+     "executed": false,
      "code": {
       "ref": "main",
       "commit": "28df66018aeb",
@@ -1964,6 +1965,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-07",
+     "executed": false,
      "code": {
       "ref": "main",
       "commit": "28df66018aeb",
@@ -2056,6 +2058,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-07",
+     "executed": false,
      "code": {
       "ref": "main",
       "commit": "28df66018aeb",
@@ -2160,6 +2163,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-07",
+     "executed": false,
      "code": {
       "ref": "main",
       "commit": "28df66018aeb",
@@ -3048,6 +3052,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-07",
+     "executed": false,
      "code": {
       "ref": "main",
       "commit": "28df66018aeb",
@@ -9315,6 +9320,7 @@
      "model": "claude-opus-5-5",
      "effort": "high",
      "date": "2026-11-07",
+     "executed": false,
      "code": {
       "ref": "main",
       "commit": "28df66018aeb",

@@ -15,8 +15,8 @@ Where an entry has been reported upstream, its page links the issue or pull requ
 |---|---|
 | [Bmad](bmad/index.md) | 287 |
 | [ImpactX](impactx/index.md) | 63 |
-| [Xsuite](xsuite/index.md) | 111 |
-| [SciBmad](scibmad/index.md) | 103 |
+| [Xsuite](xsuite/index.md) | 122 |
+| [SciBmad](scibmad/index.md) | 107 |
 | [Elegant](elegant/index.md) | 207 |
 | [PyORBIT](pyorbit/index.md) | 123 |
 
