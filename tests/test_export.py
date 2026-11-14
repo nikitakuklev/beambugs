@@ -145,6 +145,14 @@ def test_shared_helpers(tmp_path, monkeypatch):
     assert snapshot(docs / "beta") == beta_before
 
 
+def test_source_link_labels():
+    """An interval bracket before a permalink stays out of its label, and a label wrapped
+    across ledger lines becomes one line, so the Source table row stays intact."""
+    url = "https://github.com/o/r/blob/abc/a.py#L1-L2"
+    field = f"Selections lie in [0, N). See [`split`,\na.py:1–2]({url})."
+    assert export.source_links("X-01", field) == [{"label": "`split`, a.py:1–2", "url": url}]
+
+
 def test_current_run_gate(tmp_path, monkeypatch):
     """Publication needs a head run or a commit at most CURRENT_DAYS old on the run date."""
     isolate(tmp_path, monkeypatch)

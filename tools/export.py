@@ -53,7 +53,9 @@ ROLES = ("found", "confirmed")
 PROVENANCE_KEYS = {*ROLES, "verified", "upstream", "note", "evidence"}
 GITHUB_REF = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/(issues|pull)/(\d+)")
 BLOB_URL = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/blob/[^)\s]+")
-BLOB_LINK = re.compile(rf"\[((?:`[^`]*`|[^\]`])+)\]\(({BLOB_URL.pattern})\)")
+# A link label holds code spans and text without brackets, so prose such as the
+# interval "[0, N)" before a link is not taken into its label.
+BLOB_LINK = re.compile(rf"\[((?:`[^`]*`|[^\[\]`])+)\]\(({BLOB_URL.pattern})\)")
 ENTRY_HEADING = re.compile(r"^## ([A-Z]+-\d+) — (.+)$", re.MULTILINE)
 FIELD = re.compile(r"^\*\*([A-Z][^*\n]*?)\.\*\*[ \t]*", re.MULTILINE)
 YAML_BLOCK = re.compile(r"```yaml\n(.*?)\n```", re.DOTALL)
@@ -223,7 +225,8 @@ def source_links(entry_id: str, field: str) -> list[dict]:
     missing = [url.group() for url in BLOB_URL.finditer(field) if url.span() not in captured]
     if missing:
         raise LedgerError(f"{entry_id}: unparsed source permalinks: {missing}")
-    return [{"label": link.group(1), "url": link.group(2)} for link in links]
+    # A label wrapped across ledger lines would break the one-line Source table row.
+    return [{"label": " ".join(link.group(1).split()), "url": link.group(2)} for link in links]
 
 
 def parse_provenance(entry_id: str, field: str | None) -> dict:
