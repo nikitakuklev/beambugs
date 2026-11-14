@@ -1,14 +1,14 @@
 # COL-14: Sagan RF spin impulses omit the superimposed solenoid vector potential
 #
-# A `SaganCavity` with a superimposed solenoid field evaluates the Thomas–BMT spin rotation of its
-# RF energy and edge kicks with canonical transverse momenta, without subtracting the solenoid
-# vector potential. With zero active RF length, longitudinally moving and polarized off-axis
-# protons with reference momentum P₀ = 2mc (m the proton mass), normalized solenoid strength
-# 1.400 m⁻¹ and energy gain 1.877 keV acquire transverse spin up to 2.727 × 10⁻⁷ instead of zero.
-# In a 0.4000 m, 100.0 MHz cavity with finite active length and strength 0.3000 m⁻¹, the transverse
-# spin's linear response to voltage for a 250.0 MeV/c proton 5.831 mm off axis is wrong by 68.42%
-# to 69.39% for 0 to 256 RF cells, against an analytic solution of the linearized Lorentz and
-# Thomas–BMT equations. Zero-solenoid controls pass.
+# A `SaganCavity` with a superimposed solenoid computes the Thomas–BMT spin rotation of its RF
+# energy and edge kicks from canonical transverse momenta, omitting the solenoid vector potential.
+# At zero active RF length, longitudinally moving and polarized off-axis protons with reference
+# momentum P₀ = 2mc (m the proton mass), solenoid strength 1.400 m⁻¹ and energy gain 1.877 keV
+# acquire transverse spin up to 2.727 × 10⁻⁷, where the Thomas–BMT equation and exact solenoid
+# transport give zero. For a 250.0 MeV/c proton 5.831 mm off axis in a 0.4000 m, 100.0 MHz cavity
+# with finite active length and strength 0.3000 m⁻¹, the omission adds 31.03% to 31.47% of the
+# correct linear response of transverse spin to voltage, from the linearized Lorentz and Thomas–BMT
+# equations, for 0 to 256 RF cells. The energy kick's doubled spin rotation doubles this term.
 #
 # The script tracks 16 off-axis particles whose canonical momenta equal the vector potential, so
 # that they move longitudinally, through zero-active-length Sagan RF cavities with a superimposed

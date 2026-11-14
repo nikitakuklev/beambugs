@@ -1,10 +1,10 @@
 """COL-28: IBS Coulomb-log widths apply an extra β₀² to momentum dispersion
 
-Analytical intrabeam-scattering (IBS) rates in both the Nagaitsev and Bjorken–Mtingwa formalisms compute the Coulomb logarithm from beam widths whose dispersive part is Dσδβ₀² instead of Dσδ, where D is the momentum dispersion, σδ the rms relative momentum spread and β₀ the reference speed over c. Below the ultrarelativistic limit this shrinks the maximum impact parameter and lowers every growth rate. Tracked closed-orbit derivatives establish the dispersive displacement Dδ, and native MAD-X IBS on matching averaged optics uses the full width. For 3.000×10⁷ protons at β₀ = 0.4200 with D = 2.300 m and σδ = 0.001400, the logarithm is 14.76 instead of 15.90 and every growth rate is 7.127% too small in magnitude.
+Analytical intrabeam-scattering (IBS) rates in the Nagaitsev and Bjorken–Mtingwa formalisms compute the Coulomb logarithm from beam widths whose dispersive part is Dσδβ₀² instead of Dσδ, where D is the momentum dispersion, σδ the rms relative momentum spread and β₀ the reference speed over c. Below the ultrarelativistic limit, whenever a dispersive width enters the cutoff, this shrinks the maximum impact parameter and reduces every growth rate in magnitude. Tracked closed-orbit derivatives establish the dispersive displacement Dδ. For a coasting beam of 3.000×10⁷ antiprotons at β₀ = 0.1060 on ring-averaged ELENA optics with D = 1.242 m, 5.000 µm geometric emittances and σδ = 0.002000, the logarithm falls 0.7997% short of native MAD-X IBS, shrinking every growth rate by 0.7997%.
 
 Setup: Run on Linux so the script can list the loaded prebuilt libraries through /proc/self/maps.
 
-The script builds constant-optics proton rings and takes the dispersion from central differences of tracked closed orbits. Changing dispersion at fixed emittance, beta function, energy and population leaves the temperature and minimum impact parameter unchanged, so the expected logarithm is the zero-dispersion logarithm plus the log ratio of the maximum impact parameters computed from the physical width √(εβ + D²σδ²). Cases cover the beam-width and Debye-length cutoff branches, both planes, bunched and coasting beams; zero dispersion, a non-limiting vertical width and β₀ → 1 are controls. Replacing only the returned logarithm by the expected one shows the growth-rate factor in both formalisms.
+The script builds constant-optics rings, one with ELENA's ring-averaged optics and antiproton reference and the others proton fixtures, and takes the dispersion from central differences of tracked closed orbits. Changing dispersion at fixed emittance, beta function, energy and population leaves the temperature and minimum impact parameter unchanged, so the expected logarithm is the zero-dispersion logarithm plus the log ratio of the maximum impact parameters computed from the physical width √(εβ + D²σδ²). The fixtures cover the beam-width and Debye-length cutoff branches, both planes, bunched and coasting beams; zero dispersion, a non-limiting vertical width and β₀ → 1 are controls. Replacing only the returned logarithm by the expected one shows the growth-rate factor in both formalisms.
 """
 
 import importlib
@@ -30,13 +30,25 @@ from xfields.ibs import BjorkenMtingwaIBS, NagaitsevIBS
 xo.settings.allow_kernel_compilation = False
 CTX = xo.ContextCpu(omp_num_threads=0)
 BEAM = dict(gemitt_x=1.2e-7, gemitt_y=2e-7, sigma_delta=1.4e-3, bunch_length=0.8)
+FIXTURE = dict(length=43.0, betx=7.0, bety=11.0, alfx=0.2, alfy=-0.3)
+FIXTURE_SLOPES = (0.07, -0.04)  # dpx/dx and dpy/dy
+# ELENA with its 0.1000 GeV/c antiproton reference (kinetic energy 5.314 MeV):
+# circumference and length-weighted mean beta functions from MAD-X 5.09.03 TWISS
+# of the ELENA lattice in Xtrack's test data. The mean momentum dispersion is
+# beta0 times MAD-X's energy-convention dx/dpt; the vertical mean is zero.
+# Native MAD-X IBS on this lattice returns the Coulomb logarithm that the
+# expected value below reproduces, so the case needs neither the lattice nor MAD-X.
+ELENA = dict(length=30.405312779755484, betx=3.767083679024573, bety=3.580692141960383)
+ELENA_D = 1.2418449668461478
+ELENA_BEAM = dict(gemitt_x=5e-6, gemitt_y=5e-6, sigma_delta=2e-3, bunch_length=1.0,
+                  total_beam_intensity=30_000_000, bunched=False)
 
 
-def make_line(beta0, dx, dy):
+def make_line(reference, optics, dx, dy, slopes=(0.0, 0.0)):
     line = xt.Line(elements=[xt.LineSegmentMap(
-        length=43.0, qx=0.23, qy=0.31, betx=7.0, bety=11.0, alfx=0.2, alfy=-0.3,
-        dx=dx, dy=dy, dpx=0.07 * dx, dpy=-0.04 * dy, longitudinal_mode="frozen")])
-    line.particle_ref = xt.Particles(mass0=xt.PROTON_MASS_EV, beta0=beta0)
+        qx=0.23, qy=0.31, dx=dx, dy=dy, dpx=slopes[0] * dx, dpy=slopes[1] * dy,
+        longitudinal_mode="frozen", **optics)])
+    line.particle_ref = xt.Particles(**reference)
     line.build_tracker(_context=CTX)
     return line, line.twiss(method="4d")
 
@@ -58,12 +70,49 @@ def max_impact(tw, params, dx, dy):
     sy = np.sqrt(params["gemitt_y"] * tw.bety[0] + (dy * params["sigma_delta"])**2)
     # Documented prescription: b_max = min(sigma_x, Debye length), with the Debye
     # length proportional to sqrt(T/n) and n proportional to 1/(sigma_x*sigma_y).
-    # Only ratios at fixed temperature enter, so the absolute constants cancel.
+    # 7434*sqrt(T*V/N) m is Xfields' 743.4*sqrt(T/n) cm for |q0| = 1. The absolute
+    # value selects the branch; within one branch only ratios enter.
     temperature = (tw.gamma0**2 - 1) * tw.particle_on_co.mass0 * params["gemitt_x"] / tw.betx[0]
     volume = (8 * np.pi**1.5 * sx * sy * params["bunch_length"] if params["bunched"]
               else 4 * np.pi * sx * sy * tw.line_length)
     debye = 7434 * np.sqrt(temperature * volume / params["total_beam_intensity"])
     return float(min(sx, debye)), ("width" if sx < debye else "Debye"), float(sx)
+
+
+def compare_log(label, reference, optics, slopes, dx, dy, params):
+    line, tw = make_line(reference, optics, dx, dy, slopes)
+    disp = tracked_dispersion(line)
+    np.testing.assert_allclose(disp, [[dx, dy], [dx, dy]], rtol=2e-10, atol=2e-10)
+    _, tw0 = make_line(reference, optics, 0.0, 0.0, slopes)
+    base = float(BjorkenMtingwaIBS(tw0).coulomb_log(**params))
+    b0, _, _ = max_impact(tw0, params, 0.0, 0.0)
+    b1, branch, sx = max_impact(tw, params, *disp[-1])
+    expected = base + np.log(b1 / b0)
+    observed = float(BjorkenMtingwaIBS(tw).coulomb_log(**params))
+    assert float(NagaitsevIBS(tw).coulomb_log(**params)) == observed
+    print(f"{label}: observed_log={observed:.10g} expected_log={expected:.10g} "
+          f"difference={observed - expected:.4g} deficit={100 * (1 - observed / expected):.4f}% "
+          f"branch={branch} sigma_x={sx * 1e3:.4f}_mm "
+          f"tracked_D=({disp[-1][0]:.10g},{disp[-1][1]:.10g})_m "
+          "derivation=L(0)+ln[bmax(D)/bmax(0)],bmax=min(sigma,Debye),"
+          "sigma^2=eps*beta+(D*sigma_delta)^2; Nagaitsev log identical")
+    return tw, observed, expected
+
+
+def compare_rates(tw, params, observed, expected):
+    for cls in (NagaitsevIBS, BjorkenMtingwaIBS):
+        model = cls(tw)
+        rates = np.array(model.growth_rates(**params).as_tuple())
+        # Replace only the shared logarithm; all collision coefficients
+        # stay at their implemented values.
+        with patch.object(model, "coulomb_log", return_value=expected):
+            fixed = np.array(model.growth_rates(**params).as_tuple())
+        ratio = rates / fixed
+        np.testing.assert_allclose(ratio, observed / expected, rtol=2e-12)
+        print(f"RATES {cls.__name__} (Kx,Ky,Kz)_per_s: observed={rates.tolist()} "
+              f"expected={fixed.tolist()} ratio={ratio[0]:.6f} "
+              f"deficit={100 * (1 - ratio[0]):.4f}% "
+              "derivation=rates proportional to the Coulomb logarithm")
 
 
 def main():
@@ -73,7 +122,22 @@ def main():
         module = importlib.import_module(name)
         print(f"PACKAGE {name} {module.__version__} {module.__file__}")
 
+    antiproton = dict(mass0=xt.PROTON_MASS_EV, q0=-1, p0c=1e8)
+    ref = xt.Particles(**antiproton)
+    print(f"ELENA_INPUTS: antiproton p0c=0.1000_GeV beta0={ref.beta0[0]:.4f} "
+          f"kinetic_energy={(ref.energy0[0] - ref.mass0) / 1e6:.4f}_MeV "
+          f"circumference={ELENA['length']:.4f}_m betx={ELENA['betx']:.4f}_m "
+          f"bety={ELENA['bety']:.4f}_m D=({ELENA_D:.4f},0)_m "
+          f"gemitt=({ELENA_BEAM['gemitt_x']:.3e},{ELENA_BEAM['gemitt_y']:.3e})_m "
+          f"sigma_delta={ELENA_BEAM['sigma_delta']:.6f} "
+          f"N={ELENA_BEAM['total_beam_intensity']:.3e} coasting "
+          "source=MAD-X TWISS ring averages of the ELENA lattice")
     defects = []
+    tw, observed, expected = compare_log(
+        "ELENA_ring_average_coasting", antiproton, ELENA, (0.0, 0.0), ELENA_D, 0.0, ELENA_BEAM)
+    defects.append(observed < expected - 0.02)
+    compare_rates(tw, ELENA_BEAM, observed, expected)
+
     cases = [
         # label, beta0, Dx, Dy, population, bunched, kind
         ("horizontal_width_branch", 0.42, 2.3, 0.0, 30_000_000, True, "defect"),
@@ -87,42 +151,17 @@ def main():
     ]
     for label, beta0, dx, dy, population, bunched, kind in cases:
         params = dict(BEAM, total_beam_intensity=population, bunched=bunched)
-        line, tw = make_line(beta0, dx, dy)
-        disp = tracked_dispersion(line)
-        np.testing.assert_allclose(disp, [[dx, dy], [dx, dy]], rtol=2e-10, atol=2e-10)
-        _, tw0 = make_line(beta0, 0.0, 0.0)
-        base = float(BjorkenMtingwaIBS(tw0).coulomb_log(**params))
-        b0, _, _ = max_impact(tw0, params, 0.0, 0.0)
-        b1, branch, sx = max_impact(tw, params, *disp[-1])
-        expected = base + np.log(b1 / b0)
-        observed = float(BjorkenMtingwaIBS(tw).coulomb_log(**params))
-        assert float(NagaitsevIBS(tw).coulomb_log(**params)) == observed
-        print(f"{label}: observed_log={observed:.10g} expected_log={expected:.10g} "
-              f"difference={observed - expected:.4g} branch={branch} sigma_x={sx * 1e3:.4f}_mm "
-              f"tracked_D=({disp[-1][0]:.10g},{disp[-1][1]:.10g})_m "
-              "derivation=L(0)+ln[bmax(D)/bmax(0)],bmax=min(sigma,Debye),"
-              "sigma^2=eps*beta+(D*sigma_delta)^2; Nagaitsev log identical")
+        proton = dict(mass0=xt.PROTON_MASS_EV, beta0=beta0)
+        tw, observed, expected = compare_log(
+            label, proton, FIXTURE, FIXTURE_SLOPES, dx, dy, params)
         if kind == "exact":
             assert abs(observed - expected) < 2e-13
         elif kind == "limit":
             assert abs(observed - expected) < 2e-8
         else:
             defects.append(observed < expected - 0.02)
-
         if label == "horizontal_width_branch":
-            for cls in (NagaitsevIBS, BjorkenMtingwaIBS):
-                model = cls(tw)
-                rates = np.array(model.growth_rates(**params).as_tuple())
-                # Replace only the shared logarithm; all collision coefficients
-                # stay at their implemented values.
-                with patch.object(model, "coulomb_log", return_value=expected):
-                    fixed = np.array(model.growth_rates(**params).as_tuple())
-                ratio = rates / fixed
-                np.testing.assert_allclose(ratio, observed / expected, rtol=2e-12)
-                print(f"RATES {cls.__name__} (Kx,Ky,Kz)_per_s: observed={rates.tolist()} "
-                      f"expected={fixed.tolist()} ratio={ratio[0]:.6f} "
-                      f"deficit={100 * (1 - ratio[0]):.4f}% "
-                      "derivation=rates proportional to the Coulomb logarithm")
+            compare_rates(tw, params, observed, expected)
 
     libraries = sorted({row.split()[-1] for row in Path("/proc/self/maps").read_text().splitlines()
                         if "/xsuite/lib/" in row and ".so" in row})

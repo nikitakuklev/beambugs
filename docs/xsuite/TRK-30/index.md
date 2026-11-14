@@ -15,7 +15,7 @@ hide:
 | Last reproduced | 2026-11-13 on xtrack release [v0.119.0](https://github.com/xsuite/xtrack/tree/v0.119.0) (`81c4ad1`) |
 | Source | [`Bend_track_local_particle`, bend.h:31–44](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/elements_src/bend.h#L31-L44)<br>[`magnet_radiation`, track_magnet_radiation.h:246–265](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/elements_src/track_magnet_radiation.h#L246-L265)<br>[when a record exists, synrad_spectrum.h:505](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/headers/synrad_spectrum.h#L505)<br>[Multipole wrapper, multipole.h:36–42](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/elements_src/multipole.h#L36-L42)<br>[`Line.configure_radiation`, line.py:5016–5036](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/line.py#L5016-L5036)<br>[`start_internal_logging_for_elements_of_type`, line.py:5317–5337](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/line.py#L5317-L5337)<br>[`Bend`, bend.py:65–80](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/bend.py#L65-L80) |
 
-With quantum radiation (`model='quantum'`) and internal photon logging started for `Bend`, tracking through an unsliced Bend leaves the photon record empty, although every emission removes energy from the particles. A static magnetic field does no work, so the recorded photon energies must equal the particles' energy loss, as they do for a Multipole carrying the same field. For 4,096 electrons at 3.000 GeV/c in a 1.200 m bend of radius 20.00 m, the particles lose 13.98 MeV in total, matching the classical synchrotron-radiation loss within statistics, yet zero photons are recorded. Logging leaves the tracked coordinates unchanged, and the default and exact-body bend models both fail.
+With quantum radiation (`model='quantum'`) and internal photon logging started for `Bend`, tracking through an unsliced Bend leaves the photon record empty, although every emission removes energy from the particles. A static magnetic field does no work, so the recorded photon energies must equal the particles' energy loss, as they do for a Multipole carrying the same field. For 4,096 electrons at 3.000 GeV/c in a 1.200 m bend of radius 20.00 m, the particles lose 13.98 MeV in total, matching the classical synchrotron-radiation loss within statistics, yet zero photons are recorded. Logging leaves the tracked coordinates unchanged.
 
 Run `python TRK-30.py`.
 
@@ -26,7 +26,7 @@ Run `python TRK-30.py`.
     ```python
     """TRK-30: Unsliced Bend omits all quantum-radiation photon records
 
-    With quantum radiation (`model='quantum'`) and internal photon logging started for `Bend`, tracking through an unsliced Bend leaves the photon record empty, although every emission removes energy from the particles. A static magnetic field does no work, so the recorded photon energies must equal the particles' energy loss, as they do for a Multipole carrying the same field. For 4,096 electrons at 3.000 GeV/c in a 1.200 m bend of radius 20.00 m, the particles lose 13.98 MeV in total, matching the classical synchrotron-radiation loss within statistics, yet zero photons are recorded. Logging leaves the tracked coordinates unchanged, and the default and exact-body bend models both fail.
+    With quantum radiation (`model='quantum'`) and internal photon logging started for `Bend`, tracking through an unsliced Bend leaves the photon record empty, although every emission removes energy from the particles. A static magnetic field does no work, so the recorded photon energies must equal the particles' energy loss, as they do for a Multipole carrying the same field. For 4,096 electrons at 3.000 GeV/c in a 1.200 m bend of radius 20.00 m, the particles lose 13.98 MeV in total, matching the classical synchrotron-radiation loss within statistics, yet zero photons are recorded. Logging leaves the tracked coordinates unchanged.
 
     Setup: Run on Linux so the script can list the loaded prebuilt libraries through /proc/self/maps.
 
@@ -178,7 +178,8 @@ Run `python TRK-30.py`.
         pull = (default["mean"] - classical) / default["sem"]
         print(f"SCALE mean_loss_per_electron: observed={default['mean']:.4f}_eV "
               f"classical={classical:.4f}_eV pull={pull:.4f}_standard_errors "
-              f"field={P0C / (sc.c * RHO):.4f}_T derivation=(2/3)r_e*mc^2*gamma^4*L/rho^2")
+              f"field={P0C / (sc.c * RHO):.4f}_T electrons={N} p0c={P0C / 1e9:.3f}_GeV "
+              f"L={LENGTH:.3f}_m rho={RHO:.2f}_m derivation=(2/3)r_e*mc^2*gamma^4*L/rho^2")
         assert abs(pull) < 5
 
         libraries = sorted({row.split()[-1] for row in Path("/proc/self/maps").read_text().splitlines()

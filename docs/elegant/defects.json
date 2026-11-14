@@ -4732,19 +4732,19 @@
   "justification": null,
   "locations": [
    {
-    "label": "`main` (`run_setup`),\nelegant.c:1014–1019",
+    "label": "`main` (`run_setup`), elegant.c:1014–1019",
     "url": "https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/elegant.c#L1014-L1019"
    },
    {
-    "label": "`process_particle_command`,\nelegant.c:3292–3308",
+    "label": "`process_particle_command`, elegant.c:3292–3308",
     "url": "https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/elegant.c#L3292-L3308"
    },
    {
-    "label": "`change_particle`,\nelegant.tex:1497–1517",
+    "label": "`change_particle`, elegant.tex:1497–1517",
     "url": "https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/doc/elegant.tex#L1497-L1517"
    },
    {
-    "label": "`run_setup`,\nelegant.tex:7259–7262",
+    "label": "`run_setup`, elegant.tex:7259–7262",
     "url": "https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/doc/elegant.tex#L7259-L7262"
    }
   ],
@@ -4816,35 +4816,35 @@
   "justification": null,
   "locations": [
    {
-    "label": "`track_through_csbend`,\ncsbend.c:1151–1166",
+    "label": "`track_through_csbend`, csbend.c:1151–1166",
     "url": "https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/csbend.c#L1151-L1166"
    },
    {
-    "label": "`process_particle_command`,\nelegant.c:3292–3308",
+    "label": "`process_particle_command`, elegant.c:3292–3308",
     "url": "https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/elegant.c#L3292-L3308"
    },
    {
-    "label": "`integrate_csbend_ordn`,\ncsbend.c:1960–1966",
+    "label": "`integrate_csbend_ordn`, csbend.c:1960–1966",
     "url": "https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/csbend.c#L1960-L1966"
    },
    {
-    "label": "`determineRadiationMatrix`,\nanalyze.c:1773–1783",
+    "label": "`determineRadiationMatrix`, analyze.c:1773–1783",
     "url": "https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/analyze.c#L1773-L1783"
    },
    {
-    "label": "`change_particle`,\nelegant.tex:1497–1517",
+    "label": "`change_particle`, elegant.tex:1497–1517",
     "url": "https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/doc/elegant.tex#L1497-L1517"
    },
    {
-    "label": "`CSBEND` parameter table,\ntrack_data.c:2008–2011",
+    "label": "`CSBEND` parameter table, track_data.c:2008–2011",
     "url": "https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/track_data.c#L2008-L2011"
    },
    {
-    "label": "CSBEND radiation description,\ncsbend.tex:107–113",
+    "label": "CSBEND radiation description, csbend.tex:107–113",
     "url": "https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/doc/csbend.tex#L107-L113"
    },
    {
-    "label": "`moments_output.radiation`,\nelegant.tex:5608–5612",
+    "label": "`moments_output.radiation`, elegant.tex:5608–5612",
     "url": "https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/doc/elegant.tex#L5608-L5612"
    }
   ],
@@ -17074,7 +17074,7 @@
   "justification": null,
   "locations": [
    {
-    "label": "lower + ih, lower + (i + 1)h) and states that \"the coordinate of the bin center is\n(iBin+0.5)*(*binSize) + *lower\" ([binParticleCoordinate, csbend.c:4169–4170",
+    "label": "binParticleCoordinate, csbend.c:4169–4170",
     "url": "https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/csbend.c#L4169-L4170"
    },
    {

@@ -1,6 +1,6 @@
 """OPT-27: Explicit scalar-open reverse Twiss negates transverse phase advances
 
-Open Twiss with reverse=True and scalar initial optics returns negative transverse phase advances when the line's reverse default is absent or false. The transverse envelopes propagate correctly, but relative-phase matching receives the wrong sign. An 80.00 m eight-cell focusing channel gives −0.7759 instead of +0.7759 turns in both planes, a −200.0% error established by the analytic cell matrix. Independent envelope integration and native particle backtracking confirm the sign in a finite-length quadrupole channel. Forward and periodic Twiss, table-derived initialization, and scalar reversal selected through the line default give the required phases.
+Open Twiss with reverse=True and scalar initial optics on an uncoupled line returns negative transverse phase advances when the line's reverse default is absent or false. The transverse envelopes propagate correctly, but relative-phase matching receives the wrong sign. An 80.00 m eight-cell focusing channel gives −0.7759 instead of +0.7759 turns in both planes, a −200.0% error established by the analytic cell matrix. Independent envelope integration and native particle backtracking confirm the sign in a finite-length quadrupole channel. Forward and periodic Twiss, table-derived initialization, and scalar reversal selected through the line default give the required phases.
 
 Setup: Run on Linux so the script can verify loaded prebuilt libraries through /proc/self/maps.
 

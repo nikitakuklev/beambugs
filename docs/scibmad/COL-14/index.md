@@ -15,7 +15,7 @@ hide:
 | Last reproduced | 2026-11-13 on BeamTracking release [v0.9.2](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.9.2) (`b4cc40a`) |
 | Source | [`BeamTracking.jl/ext/BeamTrackingBeamlinesExt/sagan_cavity_bl.jl:38-50`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/sagan_cavity_bl.jl#L38-L50)<br>[`:53-67`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/sagan_cavity_bl.jl#L53-L67)<br>[`src/kernels/sagan_cavity.jl:35-57`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L35-L57)<br>[`sagan_cavity_thick!`, `:62-122`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L62-L122)<br>[`sagan_cavity_kick!`, `:179-218`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L179-L218)<br>[`sagan_cavity_fringe!`, `:242-287`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L242-L287)<br>[`:196-216`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L196-L216)<br>[`:269-285`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L269-L285)<br>[`src/kernels/spin.jl:79-80`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/spin.jl#L79-L80)<br>[`SciBmad.jl/docs/src/sagancavity-physics.md:9,32-35`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-physics.md#L9-L35)<br>[`sagancavity-physics.md:69`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-physics.md#L69)<br>[`166-167`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-physics.md#L166-L167)<br>[`sagancavity-physics.md:86-90`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-physics.md#L86-L90)<br>[`sagancavity-physics.md:104-107`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-physics.md#L104-L107) |
 
-A `SaganCavity` with a superimposed solenoid field evaluates the Thomas–BMT spin rotation of its RF energy and edge kicks with canonical transverse momenta, without subtracting the solenoid vector potential. With zero active RF length, longitudinally moving and polarized off-axis protons with reference momentum P₀ = 2mc (m the proton mass), normalized solenoid strength 1.400 m⁻¹ and energy gain 1.877 keV acquire transverse spin up to 2.727 × 10⁻⁷ instead of zero. In a 0.4000 m, 100.0 MHz cavity with finite active length and strength 0.3000 m⁻¹, the transverse spin's linear response to voltage for a 250.0 MeV/c proton 5.831 mm off axis is wrong by 68.42% to 69.39% for 0 to 256 RF cells, against an analytic solution of the linearized Lorentz and Thomas–BMT equations. Zero-solenoid controls pass.
+A `SaganCavity` with a superimposed solenoid computes the Thomas–BMT spin rotation of its RF energy and edge kicks from canonical transverse momenta, omitting the solenoid vector potential. At zero active RF length, longitudinally moving and polarized off-axis protons with reference momentum P₀ = 2mc (m the proton mass), solenoid strength 1.400 m⁻¹ and energy gain 1.877 keV acquire transverse spin up to 2.727 × 10⁻⁷, where the Thomas–BMT equation and exact solenoid transport give zero. For a 250.0 MeV/c proton 5.831 mm off axis in a 0.4000 m, 100.0 MHz cavity with finite active length and strength 0.3000 m⁻¹, the omission adds 31.03% to 31.47% of the correct linear response of transverse spin to voltage, from the linearized Lorentz and Thomas–BMT equations, for 0 to 256 RF cells. The energy kick's doubled spin rotation doubles this term.
 
 Run `julia COL-14.jl`.
 
@@ -26,15 +26,15 @@ Run `julia COL-14.jl`.
     ```julia
     # COL-14: Sagan RF spin impulses omit the superimposed solenoid vector potential
     #
-    # A `SaganCavity` with a superimposed solenoid field evaluates the Thomas–BMT spin rotation of its
-    # RF energy and edge kicks with canonical transverse momenta, without subtracting the solenoid
-    # vector potential. With zero active RF length, longitudinally moving and polarized off-axis
-    # protons with reference momentum P₀ = 2mc (m the proton mass), normalized solenoid strength
-    # 1.400 m⁻¹ and energy gain 1.877 keV acquire transverse spin up to 2.727 × 10⁻⁷ instead of zero.
-    # In a 0.4000 m, 100.0 MHz cavity with finite active length and strength 0.3000 m⁻¹, the transverse
-    # spin's linear response to voltage for a 250.0 MeV/c proton 5.831 mm off axis is wrong by 68.42%
-    # to 69.39% for 0 to 256 RF cells, against an analytic solution of the linearized Lorentz and
-    # Thomas–BMT equations. Zero-solenoid controls pass.
+    # A `SaganCavity` with a superimposed solenoid computes the Thomas–BMT spin rotation of its RF
+    # energy and edge kicks from canonical transverse momenta, omitting the solenoid vector potential.
+    # At zero active RF length, longitudinally moving and polarized off-axis protons with reference
+    # momentum P₀ = 2mc (m the proton mass), solenoid strength 1.400 m⁻¹ and energy gain 1.877 keV
+    # acquire transverse spin up to 2.727 × 10⁻⁷, where the Thomas–BMT equation and exact solenoid
+    # transport give zero. For a 250.0 MeV/c proton 5.831 mm off axis in a 0.4000 m, 100.0 MHz cavity
+    # with finite active length and strength 0.3000 m⁻¹, the omission adds 31.03% to 31.47% of the
+    # correct linear response of transverse spin to voltage, from the linearized Lorentz and Thomas–BMT
+    # equations, for 0 to 256 RF cells. The energy kick's doubled spin rotation doubles this term.
     #
     # The script tracks 16 off-axis particles whose canonical momenta equal the vector potential, so
     # that they move longitudinally, through zero-active-length Sagan RF cavities with a superimposed
@@ -280,8 +280,10 @@ Run `julia COL-14.jl`.
     # (x, y) = (5.000, 3.000) mm, from an analytic solution of the linearized Lorentz and BMT equations,
     # for 0 to 256 RF cells. Particles start with canonical momenta equal to the vector potential, so
     # they move longitudinally. A replay of the same upstream kernels that subtracts the vector
-    # potential only around the RF calls meets both oracles; K = 0 and the on-axis particle are
-    # controls, and scalar and explicit SIMD tracking are compared.
+    # potential only around the RF calls meets the edge oracle; the difference between public tracking
+    # and this replay is the vector-potential term, compared with its analytic value and with the
+    # correct derivative. K = 0, the on-axis particle and a standing-wave cavity are controls, and
+    # scalar and explicit SIMD tracking are compared.
     using SciBmad, BeamTracking, LinearAlgebra, Printf
     using BeamTracking: SA
     import BeamTracking as BT
@@ -296,6 +298,7 @@ Run `julia COL-14.jl`.
     const r = 0.005 + 0.003im       # x + iy, m
     const K0 = 0.3                  # normalized solenoid strength, 1/m
     const gamma0 = sqrt(1 + (P / m)^2)
+    const beta0 = (P / m) / gamma0
     # Spin-impulse coefficient of a transverse momentum kick from an electric field (BMT):
     # C = (P/mc²) [a + 1/(1 + γ)].
     const C = (P / m) * (a + 1 / (1 + gamma0))
@@ -309,9 +312,9 @@ Run `julia COL-14.jl`.
         Bunch(v=v, spin=true, species=sp, p_over_q_ref=P / C_LIGHT)
     end
 
-    function public_run(V, K, n; simd=false, rows=1, radius=r)
+    function public_run(V, K, n; simd=false, rows=1, radius=r, traveling_wave=true)
         rf = RFCavity(L=L, Ksol=K, voltage=V, rf_frequency=omega / 2pi,
-                      zero_phase=PhaseRef.Accelerating, traveling_wave=true,
+                      zero_phase=PhaseRef.Accelerating, traveling_wave=traveling_wave,
                       tracking_method=SaganCavity(n_cells=n, L_active=L))
         br = Branch([Beamline([Marker()], species_ref=sp, pc_ref=P), Beamline([rf], dE_ref=0.0)])
         b = bunch(K; rows, radius)
@@ -356,12 +359,29 @@ Run `julia COL-14.jl`.
     end
 
     # With u = (ux + iuy)/P₀ the mechanical transverse momentum and w = Sx + iSy, first order in voltage
-    # in a uniform solenoid gives u′ = −iKu and w′ = −i(1+a)Kw − i a(γ−1)K u. The entrance edge gives
-    # u₀/V = −r/(2P₀cL) and w₀/V = C u₀/V; the exit edge gives the opposite direct spin impulse; the
-    # longitudinal electric torque vanishes at this order because the unperturbed motion is longitudinal.
-    function physical_derivative(K)
-        u = -r / (2P * L)
-        exp(-im * (1 + a) * K * L) * (C * u - (gamma0 - 1) * u * expm1(im * a * K * L)) - C * u
+    # in a uniform solenoid gives u′ = −iKu and w′ = −i(1+a)Kw − i a(γ−1)K u. On crest the model's field
+    # is a forward wave synchronous with the particle, whose body forces vanish at this order. The
+    # entrance edge field ∫E⊥ds = −(V/L) r/2 acts for the crossing time ds/(βc), so u₀/V = −r/(2βP₀cL);
+    # its spin impulse depends on ∫E⊥ds alone (BMT per unit length: the 1/β of dt/ds cancels the β of
+    # β × E), w₀/V = −r[a + 1/(1+γ)]/(2mc²L) = βC u₀/V. The exit edge gives −w₀. The longitudinal electric
+    # torque vanishes at this order because the unperturbed motion is longitudinal.
+    function oracle(K, u0)
+        w0 = -r * (a + 1 / (1 + gamma0)) / (2m * L)
+        exp(-im * (1 + a) * K * L) * (w0 - (gamma0 - 1) * u0 * expm1(im * a * K * L)) - w0
+    end
+    physical_derivative(K) = oracle(K, -r / (2beta0 * P * L))
+    # The kernels' edge kick is −r V/(2P₀cL), the β = 1 limit of the Lorentz impulse; this oracle is what
+    # they give with mechanical momenta, and the mechanical-momentum replay converges to it.
+    model_derivative(K) = oracle(K, -r / (2P * L))
+    # Canonical momenta equal to A give each energy impulse's spin evaluation a false transverse
+    # direction A/P₀: its two full-strength evaluations add, to first order,
+    # δ = −iCKr/[P₀c√(1 − K²|r|²/4)] Σⱼ κⱼ exp[−i(1+a)K(L − sⱼ)], with impulse positions sⱼ and voltage
+    # weights κⱼ (one central impulse for n = 0, else 1/(2n) at the ends and 1/n inside). One
+    # evaluation at the correct strength adds δ/2. The edge spin evaluations add no first-order term.
+    function potential_term(K, n)
+        s = n == 0 ? [L / 2] : collect(0:n) .* (L / n)
+        k = n == 0 ? [1.0] : [j == 0 || j == n ? 1 / (2n) : 1 / n for j in 0:n]
+        -im * C * K * r / (P * sqrt(1 - K^2 * abs2(r) / 4)) * sum(k .* exp.(-im * (1 + a) * K .* (L .- s)))
     end
     derivative(run, h) = (transverse(run(h)) - transverse(run(-h))) / (2h)
 
@@ -391,15 +411,22 @@ Run `julia COL-14.jl`.
         measured = derivative(v -> public_run(v, K, n), 100.0)
         replayed = derivative(v -> replay(v, K, n; subtract=true), 100.0)
         expected = physical_derivative(K)
-        err = abs(measured - expected)
+        term = measured - replayed
         # The replay's residual is the solenoid spin quadrature of the drift steps; it falls as n grows.
-        n >= 64 && abs(replayed - expected) > 3e-18 && error("mechanical-momentum replay misses the analytic derivative")
-        K == 0 && err > 2e-20 && error("K = 0 control misses the analytic derivative")
-        global defect |= K != 0 && err > 1e-13
-        @printf("derivative K=%+.4g n_cells=%d dS/dV=(%.4g, %.4g)/V expected (%.4g, %.4g)/V error %.4g/V = %.4g%% (replay error %.4g/V)\n",
-                K, n, real(measured), imag(measured), real(expected), imag(expected), err,
-                K == 0 ? 0.0 : 100err / abs(expected), abs(replayed - expected))
+        n >= 64 && abs(replayed - model_derivative(K)) > 3e-18 && error("mechanical-momentum replay misses the model oracle")
+        K == 0 && abs(measured - expected) > 2e-20 && error("K = 0 control misses the analytic derivative")
+        abs(term - potential_term(K, n)) > 1e-21 && error("vector-potential term misses its analytic value")
+        global defect |= K != 0 && abs(term) > 1e-13
+        @printf("derivative K=%+.4g n_cells=%d dS/dV=(%.4g, %.4g)/V expected (%.4g, %.4g)/V; vector-potential term %.4g/V (analytic value differs by %.4g/V) = %.4g%% of expected, %.4g%% at single impulse strength; remainder from the kernels' β = 1 edge kick %.4g/V (replay minus its oracle %.4g/V)\n",
+                K, n, real(measured), imag(measured), real(expected), imag(expected), abs(term),
+                abs(term - potential_term(K, n)), K == 0 ? 0.0 : 100abs(term) / abs(expected),
+                K == 0 ? 0.0 : 50abs(term) / abs(expected), abs(model_derivative(K) - expected),
+                abs(replayed - model_derivative(K)))
     end
+    # The standing-wave cavity adds only the ponderomotive kick, quadratic in voltage.
+    sw = derivative(v -> public_run(v, K0, 4; traveling_wave=false), 100.0)
+    tw = derivative(v -> public_run(v, K0, 4), 100.0)
+    @printf("standing wave K=+0.3 n_cells=4: dS/dV differs from the traveling wave by %.4g/V\n", abs(sw - tw))
 
     # Magnitude at 1 MV, four cells: final transverse spin with and without the vector potential.
     pub = public_run(1e6, K0, 4)

@@ -1,13 +1,13 @@
 # LAT-27: `BMultipoleParams` example contradicts its ratio-preservation rule
 #
-# The `BMultipoleParams` docstring states that changing a multipole's normalization preserves the
-# ratio of its normal and skew strengths, then gives an example that violates that rule. For an
-# element of length 0.4000 m built with `Kn1=0.1, Ks1=0.2`, the example sets `Kn1L = 0.3`, which
-# leaves the integrated skew strength at 0.08000 m⁻¹ and the skew/normal ratio at 0.2667, and then
-# sets `Bn1 = 0.5` T/m. Preserving the ratio requires `Bs1` = 0.1333 T/m, as exact arithmetic and
-# two single-step conversion paths give; the docstring asserts 0.3333 T/m, the value the strength
-# setter produces, which changes the ratio to 0.6667. The asserted expression uses the skew
-# coefficient before integration.
+# The last line of the `BMultipoleParams` docstring example comments that a normalization change
+# preserves the ratio of a multipole's normal and skew strengths, and asserts a value that violates
+# that rule. For an element of length 0.4000 m built with `Kn1=0.1, Ks1=0.2`, the example sets
+# `Kn1L = 0.3`, which leaves the integrated skew strength at 0.08000 m⁻¹ and the skew/normal ratio
+# at 0.2667, and then sets `Bn1 = 0.5` T/m. Preserving the ratio requires `Bs1` = 0.1333 T/m, as
+# exact arithmetic and two assignment sequences that change one convention at a time give; the
+# docstring asserts 0.3333 T/m, the value the strength setter produces, which changes the ratio to
+# 0.6667. The asserted expression uses the skew coefficient before integration.
 #
 # The script extracts the Julia example from the loaded `BMultipoleParams` docstring, evaluates it
 # and reads the final `Bs1` value the example asserts. It compares that value with the

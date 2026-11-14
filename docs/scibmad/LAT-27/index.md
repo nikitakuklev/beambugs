@@ -15,7 +15,7 @@ hide:
 | Last reproduced | 2026-11-13 on Beamlines release [v0.12.1](https://github.com/bmad-sim/Beamlines.jl/tree/v0.12.1) (`9ccd9a3`) |
 | Source | [`Beamlines.jl/src/bmultipole.jl:46-55`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/bmultipole.jl#L46-L55)<br>[Parameter Groups page](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/docs/src/parameters.md#L13-L16)<br>[`Beamlines.jl/src/virtual.jl:140-145`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/virtual.jl#L140-L145)<br>[`bmultipole.jl:22-32`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/bmultipole.jl#L22-L32) |
 
-The `BMultipoleParams` docstring states that changing a multipole's normalization preserves the ratio of its normal and skew strengths, then gives an example that violates that rule. For an element of length 0.4000 m built with `Kn1=0.1, Ks1=0.2`, the example sets `Kn1L = 0.3`, which leaves the integrated skew strength at 0.08000 m⁻¹ and the skew/normal ratio at 0.2667, and then sets `Bn1 = 0.5` T/m. Preserving the ratio requires `Bs1` = 0.1333 T/m, as exact arithmetic and two single-step conversion paths give; the docstring asserts 0.3333 T/m, the value the strength setter produces, which changes the ratio to 0.6667. The asserted expression uses the skew coefficient before integration.
+The last line of the `BMultipoleParams` docstring example comments that a normalization change preserves the ratio of a multipole's normal and skew strengths, and asserts a value that violates that rule. For an element of length 0.4000 m built with `Kn1=0.1, Ks1=0.2`, the example sets `Kn1L = 0.3`, which leaves the integrated skew strength at 0.08000 m⁻¹ and the skew/normal ratio at 0.2667, and then sets `Bn1 = 0.5` T/m. Preserving the ratio requires `Bs1` = 0.1333 T/m, as exact arithmetic and two assignment sequences that change one convention at a time give; the docstring asserts 0.3333 T/m, the value the strength setter produces, which changes the ratio to 0.6667. The asserted expression uses the skew coefficient before integration.
 
 Run `julia LAT-27.jl`.
 
@@ -26,14 +26,14 @@ Run `julia LAT-27.jl`.
     ```julia
     # LAT-27: `BMultipoleParams` example contradicts its ratio-preservation rule
     #
-    # The `BMultipoleParams` docstring states that changing a multipole's normalization preserves the
-    # ratio of its normal and skew strengths, then gives an example that violates that rule. For an
-    # element of length 0.4000 m built with `Kn1=0.1, Ks1=0.2`, the example sets `Kn1L = 0.3`, which
-    # leaves the integrated skew strength at 0.08000 m⁻¹ and the skew/normal ratio at 0.2667, and then
-    # sets `Bn1 = 0.5` T/m. Preserving the ratio requires `Bs1` = 0.1333 T/m, as exact arithmetic and
-    # two single-step conversion paths give; the docstring asserts 0.3333 T/m, the value the strength
-    # setter produces, which changes the ratio to 0.6667. The asserted expression uses the skew
-    # coefficient before integration.
+    # The last line of the `BMultipoleParams` docstring example comments that a normalization change
+    # preserves the ratio of a multipole's normal and skew strengths, and asserts a value that violates
+    # that rule. For an element of length 0.4000 m built with `Kn1=0.1, Ks1=0.2`, the example sets
+    # `Kn1L = 0.3`, which leaves the integrated skew strength at 0.08000 m⁻¹ and the skew/normal ratio
+    # at 0.2667, and then sets `Bn1 = 0.5` T/m. Preserving the ratio requires `Bs1` = 0.1333 T/m, as
+    # exact arithmetic and two assignment sequences that change one convention at a time give; the
+    # docstring asserts 0.3333 T/m, the value the strength setter produces, which changes the ratio to
+    # 0.6667. The asserted expression uses the skew coefficient before integration.
     #
     # The script extracts the Julia example from the loaded `BMultipoleParams` docstring, evaluates it
     # and reads the final `Bs1` value the example asserts. It compares that value with the

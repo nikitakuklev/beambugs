@@ -1,6 +1,6 @@
 """TRK-30: Unsliced Bend omits all quantum-radiation photon records
 
-With quantum radiation (`model='quantum'`) and internal photon logging started for `Bend`, tracking through an unsliced Bend leaves the photon record empty, although every emission removes energy from the particles. A static magnetic field does no work, so the recorded photon energies must equal the particles' energy loss, as they do for a Multipole carrying the same field. For 4,096 electrons at 3.000 GeV/c in a 1.200 m bend of radius 20.00 m, the particles lose 13.98 MeV in total, matching the classical synchrotron-radiation loss within statistics, yet zero photons are recorded. Logging leaves the tracked coordinates unchanged, and the default and exact-body bend models both fail.
+With quantum radiation (`model='quantum'`) and internal photon logging started for `Bend`, tracking through an unsliced Bend leaves the photon record empty, although every emission removes energy from the particles. A static magnetic field does no work, so the recorded photon energies must equal the particles' energy loss, as they do for a Multipole carrying the same field. For 4,096 electrons at 3.000 GeV/c in a 1.200 m bend of radius 20.00 m, the particles lose 13.98 MeV in total, matching the classical synchrotron-radiation loss within statistics, yet zero photons are recorded. Logging leaves the tracked coordinates unchanged.
 
 Setup: Run on Linux so the script can list the loaded prebuilt libraries through /proc/self/maps.
 
@@ -152,7 +152,8 @@ def main():
     pull = (default["mean"] - classical) / default["sem"]
     print(f"SCALE mean_loss_per_electron: observed={default['mean']:.4f}_eV "
           f"classical={classical:.4f}_eV pull={pull:.4f}_standard_errors "
-          f"field={P0C / (sc.c * RHO):.4f}_T derivation=(2/3)r_e*mc^2*gamma^4*L/rho^2")
+          f"field={P0C / (sc.c * RHO):.4f}_T electrons={N} p0c={P0C / 1e9:.3f}_GeV "
+          f"L={LENGTH:.3f}_m rho={RHO:.2f}_m derivation=(2/3)r_e*mc^2*gamma^4*L/rho^2")
     assert abs(pull) < 5
 
     libraries = sorted({row.split()[-1] for row in Path("/proc/self/maps").read_text().splitlines()

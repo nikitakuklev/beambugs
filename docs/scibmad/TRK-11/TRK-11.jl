@@ -9,37 +9,116 @@
 # entrance kick in normalized horizontal momentum is −5.329 × 10⁻⁷ instead of −2.664 × 10⁻⁷, and its
 # edge Hamiltonian implies +5.329 × 10⁻⁷. The kernels agree with Bmad.
 #
-# The script calls the `SaganCavity` edge and ponderomotive kernels directly for a proton with p₀c =
-# 2mc² at horizontal offset 1 mm, with qG = 1 MeV/m on crest, and evaluates both the guide's kick
-# equations and the kicks its Hamiltonians imply through Hamilton's equations. It checks that the
-# guide's entrance kick is twice the kernel's, that its edge Hamiltonian implies the opposite sign,
-# that the kernel's entrance kick focuses, and that the guide's ponderomotive Hamiltonian implies
-# the opposite of its own focusing kick.
+# Setup: `SCIBMAD_SOURCE` set to a SciBmad.jl checkout of the commit under test; the script reads
+# the guide's equations and prose from its `docs/src/sagancavity-physics.md`.
+#
+# The script reads the guide's edge and ponderomotive Hamiltonians, its kick equations and its
+# statement on entrance focusing, and evaluates them for a proton with p₀c = 2mc² at horizontal
+# offset 1 mm with qG = 1 MeV/m on crest, applying Hamilton's equations to each Hamiltonian. It calls
+# the `SaganCavity` edge and ponderomotive kernels directly for the same particle and checks four
+# claims: the guide's edge kick against the kernel's, the sign of the edge Hamiltonian against the
+# guide's own kick, the focusing at the entrance, and the sign of the ponderomotive Hamiltonian
+# against the kernel's focusing kick. It prints `DEFECT REPRODUCED` when any of the four holds.
+using Printf
+haskey(ENV, "SCIBMAD_SOURCE") || error("set SCIBMAD_SOURCE to a SciBmad.jl checkout")
+const GUIDE_PATH = joinpath(ENV["SCIBMAD_SOURCE"], "docs", "src", "sagancavity-physics.md")
+isfile(GUIDE_PATH) || error("guide not found at $GUIDE_PATH")
+const GUIDE = read(GUIDE_PATH, String)
+
+# Displayed equation with MyST label `label`: the lines between ":label: <label>" and the closing fence.
+function equation(label)
+    m = match(Regex(":label: " * label * raw"[ \t]*\n(.*?)\n```", "s"), GUIDE)
+    m === nothing && error("equation $label not found in the guide")
+    return m[1]
+end
+
+# `<lhs> = <sign> \frac{num}{den} …` in an equation: the sign for the upper and the lower choice of
+# ± or ∓, the leading integers' ratio num/den, and the matched line. `num` and `den` are substrings
+# the fraction must contain, so a reworded equation stops the run instead of being misread.
+const BRACES = raw"((?:[^{}]|\{[^{}]*\})*)"   # brace contents with one nesting level (\text{active})
+function term(eq, lhs; num, den)
+    m = match(Regex(lhs * raw"\s*&?=\s*(\\pm|\\mp|-)?\s*\\frac\{" * BRACES * raw"\}\s*\{" * BRACES * raw"\}[^\n]*"), eq)
+    m === nothing && error("no `$lhs = …\\frac{…}{…}` in the guide equation:\n$eq")
+    occursin(num, m[2]) && occursin(den, m[3]) || error("unexpected form of $lhs in the guide: $(m.match)")
+    lead(s) = (k = match(r"^\s*(\d+)", s); k === nothing ? 1 : parse(Int, k[1]))
+    s = m[1]
+    upper, lower = s == "\\pm" ? (1, -1) : s == "\\mp" ? (-1, 1) : s == "-" ? (-1, -1) : (1, 1)
+    return (; upper, lower, factor = lead(m[2]) / lead(m[3]), text = replace(m.match, r"\s+" => " "))
+end
+
+function prose(r)
+    m = match(r, GUIDE)
+    m === nothing && error("statement $r not found in the guide")
+    return m[1]
+end
+
+Hf = term(equation("eq:Hf"), "H_f"; num = "q", den = "P_0 c")
+Kx = term(equation("eq:edgekick"), raw"\\Delta p_x"; num = "q", den = "P_0 c")
+Hp = term(equation("eq:Hp"), "H_p"; num = "q^2 G^2", den = "P_0^2 c^2 (1 + p_z)")
+Px = term(equation("eq:pond"), raw"\\Delta p_x"; num = "q^2 G^2", den = "P_0^2 c^2 (1 + p_z)")
+Hf.upper != Hf.lower || error("the guide's H_f carries no ± that distinguishes the two edges")
+Hp.upper == Hp.lower || error("the guide's H_p carries a ±")
+# The guide names the sign of H_f that applies at the entrance; its kick equations order ± and ∓ the
+# same way, so the kick's entrance sign is the one in the same (upper or lower) position.
+Hf_entrance = prose(r"the\s+(plus|minus)\s+sign\s+applies\s+at\s+the\s+entrance") == "plus" ? 1 : -1
+upper_at_entrance = Hf.upper == Hf_entrance
+Kx_entrance = upper_at_entrance ? Kx.upper : Kx.lower
+entrance_word = prose(r"entrance\s+kick\s+will\s+be\s+(focusing|defocusing)")
+println("guide H_f:           ", Hf.text, "  (", Hf_entrance > 0 ? "plus" : "minus", " sign at the entrance)")
+println("guide edge kick:     ", Kx.text)
+println("guide entrance:      \"entrance kick will be ", entrance_word, "\"")
+println("guide H_p:           ", Hp.text)
+println("guide ponderomotive: ", Px.text)
+
 using SciBmad
 const BT = SciBmad.BeamTracking
 
 sp = Species("proton"); M = massof(sp); P0c = 2M
-qG = 1e6; x = 1e-3; phi = 0.0                 # crest: cos(phi) = 1
+qG = 1e6; x = 1e-3; Lc = 0.1                    # eV/m, m, m
+# The kernel's RF phase is ω(t_phi0 + t_ref − z/(βc)) = 0 for t_phi0 = t_ref = z = 0: crest, cos φ = 1,
+# where the energy kick qκV cos φ/N accelerates.
+cosphi = 1.0
 b = Bunch([x 0.0 0.0 0.0 0.0 0.0], species = sp, p_over_q_ref = P0c / C_LIGHT)
-BT.sagan_cavity_fringe!(1, b.coords, 0.0, qG, 2pi * 1e8, phi, 0.0, M, P0c, +1)
-dpx_code = b.v[1, 2]
-# Guide, entrance: H_f = -(q G cos(phi)/(2 P0c)) (x^2+y^2) and dpx = -(q G cos(phi)/P0c) x. The
-# kernel and Fortran Bmad apply half that kick, focusing at the entrance on an accelerating crest.
-dpx_guide_kick = -qG * cos(phi) / P0c * x          # guide kick equation, entrance (upper sign)
-dpx_guide_H = +2 * qG * cos(phi) / (2P0c) * x      # -dH_f/dx with the guide's entrance H_f
-println("entrance dpx: kernel = ", dpx_code)
-println("              guide kick equation = ", dpx_guide_kick, "  (ratio guide/kernel = ", dpx_guide_kick / dpx_code, ")")
-println("              guide Hamiltonian -dH/dx = ", dpx_guide_H, "  (sign opposite to the guide's own kick)")
-println("              kernel kick on accelerating crest is ", dpx_code * x < 0 ? "focusing" : "defocusing",
-        "; guide prose says entrance is defocusing")
+BT.sagan_cavity_fringe!(1, b.coords, 0.0, qG, 2pi * 1e8, 0.0, 0.0, M, P0c, +1)   # edge = +1: entrance
+dpx_kernel = b.v[1, 2]
+# Guide at the entrance: H_f = s_H f_H qG cos φ (x² + y²)/P0c and Δpx = s_K f_K qG cos φ x/P0c, with s
+# the entrance sign and f the numeric factor read above. Hamilton's equations across the thin edge give
+# Δpx = −∂H_f/∂x = −2 s_H f_H qG cos φ x/P0c.
+dpx_guide = Kx_entrance * Kx.factor * qG * cosphi * x / P0c
+dpx_Hf = -2 * Hf_entrance * Hf.factor * qG * cosphi * x / P0c
 
 b2 = Bunch([x 0.0 0.0 0.0 0.0 0.0], species = sp, p_over_q_ref = P0c / C_LIGHT)
-Lc = 0.1
 BT.rf_pondermotive_kick!(1, b2.coords, qG, 0.0, M, P0c, Lc)
-# Guide: H_p = -A (x^2+y^2) with listed kick dpx = -2A x, but Hamilton's equations give dpx =
-# -dH_p/dx = +2A x.
-A = qG^2 * Lc / (16 * P0c^2)                       # guide's H_p = -A (x^2+y^2) (kappa_n/N_s -> 1, pz = 0)
-println("ponderomotive dpx: kernel = ", b2.v[1, 2], "; guide kick = ", -2A * x, "; -dH_p/dx from guide H_p = ", 2A * x)
-bad = abs(dpx_guide_kick / dpx_code - 2) < 1e-12 && dpx_code * x < 0 && sign(dpx_guide_H) != sign(dpx_guide_kick) &&
-      abs(b2.v[1, 2] + 2A * x) < 1e-20
-println(bad ? "DEFECT REPRODUCED" : "NOT REPRODUCED")
+dpx_pk = b2.v[1, 2]
+# The guide's κ_n·L/N factor is the length the kernel receives (Lc), and p_z = 0. Then H_p =
+# s_P f_P qG² Lc (x² + y²)/P0c², so −∂H_p/∂x = −2 s_P f_P qG² Lc x/P0c², and the guide's listed kick is
+# Δpx = s f qG² Lc x/P0c².
+dpx_Hp = -2 * Hp.upper * Hp.factor * qG^2 * Lc * x / P0c^2
+dpx_pguide = Px.upper * Px.factor * qG^2 * Lc * x / P0c^2
+
+e(v) = @sprintf("%+.3e", v)
+verdict(bad) = bad ? "mismatch" : "consistent"
+rel(a, b) = abs(a - b) <= 1e-12 * abs(b)
+claims = Bool[]
+
+bad = !rel(dpx_guide, dpx_kernel)
+push!(claims, bad)
+println("edge-kick factor: guide entrance Δpx = ", e(dpx_guide), ", kernel Δpx = ", e(dpx_kernel),
+        @sprintf(", ratio %.3f", dpx_guide / dpx_kernel), "; expected ratio 1, the guide describing the kernel: ",
+        verdict(bad))
+bad = sign(dpx_Hf) != sign(dpx_guide)
+push!(claims, bad)
+println("edge Hamiltonian sign: −∂H_f/∂x from the guide's H_f = ", e(dpx_Hf), ", guide kick = ", e(dpx_guide),
+        "; expected the same sign, Hamilton's equations generating the kick from H_f: ", verdict(bad))
+kernel_word = dpx_kernel * x < 0 ? "focusing" : "defocusing"
+bad = entrance_word != kernel_word
+push!(claims, bad)
+println("entrance focusing: kernel Δpx·x ", dpx_kernel * x < 0 ? "< 0" : ">= 0", " (", kernel_word,
+        ") on the accelerating crest; guide says ", entrance_word, "; expected ", kernel_word, ": ", verdict(bad))
+bad = sign(dpx_Hp) != sign(dpx_pk)
+push!(claims, bad)
+println("ponderomotive Hamiltonian sign: −∂H_p/∂x from the guide's H_p = ", e(dpx_Hp), ", kernel Δpx = ",
+        e(dpx_pk), ", guide kick = ", e(dpx_pguide), "; expected the kernel's sign, ",
+        dpx_pk * x < 0 ? "focusing" : "defocusing", ": ", verdict(bad))
+println("mismatches: ", count(claims), " of ", length(claims))
+println(any(claims) ? "DEFECT REPRODUCED" : "NOT REPRODUCED")

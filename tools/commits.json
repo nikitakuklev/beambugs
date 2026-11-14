@@ -135,6 +135,12 @@
    "sha": "ae9423d703b4e612ae66e9deb0546aa79f62a340",
    "superseded": false,
    "tip_seen": null
+  },
+  "c751bca8c966": {
+   "committed": "2026-11-11",
+   "sha": "c751bca8c966d641a971cb3f71c9a9b84eb1285f",
+   "superseded": false,
+   "tip_seen": null
   }
  },
  "bmad-sim/SpaceCharge.jl": {

@@ -2955,7 +2955,7 @@
   "severity": "Silent wrong result",
   "level": "Reproduced, independently rechecked",
   "tags": [],
-  "summary": "With quantum radiation (`model='quantum'`) and internal photon logging started for `Bend`, tracking through an unsliced Bend leaves the photon record empty, although every emission removes energy from the particles. A static magnetic field does no work, so the recorded photon energies must equal the particles' energy loss, as they do for a Multipole carrying the same field. For 4,096 electrons at 3.000 GeV/c in a 1.200 m bend of radius 20.00 m, the particles lose 13.98 MeV in total, matching the classical synchrotron-radiation loss within statistics, yet zero photons are recorded. Logging leaves the tracked coordinates unchanged, and the default and exact-body bend models both fail.",
+  "summary": "With quantum radiation (`model='quantum'`) and internal photon logging started for `Bend`, tracking through an unsliced Bend leaves the photon record empty, although every emission removes energy from the particles. A static magnetic field does no work, so the recorded photon energies must equal the particles' energy loss, as they do for a Multipole carrying the same field. For 4,096 electrons at 3.000 GeV/c in a 1.200 m bend of radius 20.00 m, the particles lose 13.98 MeV in total, matching the classical synchrotron-radiation loss within statistics, yet zero photons are recorded. Logging leaves the tracked coordinates unchanged.",
   "justification": null,
   "locations": [
    {
@@ -5556,7 +5556,7 @@
   "severity": "Silent wrong result",
   "level": "Reproduced, independently rechecked",
   "tags": [],
-  "summary": "Open Twiss with reverse=True and scalar initial optics returns negative transverse phase advances when the line's reverse default is absent or false. The transverse envelopes propagate correctly, but relative-phase matching receives the wrong sign. An 80.00 m eight-cell focusing channel gives −0.7759 instead of +0.7759 turns in both planes, a −200.0% error established by the analytic cell matrix. Independent envelope integration and native particle backtracking confirm the sign in a finite-length quadrupole channel. Forward and periodic Twiss, table-derived initialization, and scalar reversal selected through the line default give the required phases.",
+  "summary": "Open Twiss with reverse=True and scalar initial optics on an uncoupled line returns negative transverse phase advances when the line's reverse default is absent or false. The transverse envelopes propagate correctly, but relative-phase matching receives the wrong sign. An 80.00 m eight-cell focusing channel gives −0.7759 instead of +0.7759 turns in both planes, a −200.0% error established by the analytic cell matrix. Independent envelope integration and native particle backtracking confirm the sign in a finite-length quadrupole channel. Forward and periodic Twiss, table-derived initialization, and scalar reversal selected through the line default give the required phases.",
   "justification": null,
   "locations": [
    {
@@ -5642,7 +5642,7 @@
   "severity": "Crash or API hazard",
   "level": "Reproduced, independently rechecked",
   "tags": [],
-  "summary": "Periodic `twiss(method='4d')` raises a determinant-tolerance error for a stable `LineSegmentMap` in `linear_fixed_qs` mode once its synchrotron tune Qs exceeds 0.01007 at the default tolerance. The 4D calculation suppresses energy changes, which leaves a longitudinal block of determinant cos(2πQs), and the periodic solver checks the determinant of the full 6×6 matrix although it restricts the stability test to the transverse block. The transverse map is symplectic, and its Courant–Snyder solution follows from the prescribed tunes and beta functions. A 240.0 m, 3.000 GeV/c positron ring model with Qs = 0.01200 fails with a 0.2841% determinant deficit against the 0.2000% tolerance. Open 4D and ordinary 6D Twiss return the expected optics.",
+  "summary": "Periodic `twiss(method='4d')` raises a determinant-tolerance error for a ring modelled by one stable `LineSegmentMap` in `linear_fixed_qs` mode once its synchrotron tune Qs exceeds 0.01007 at the default tolerance. The 4D calculation suppresses energy changes, which leaves a longitudinal block of determinant cos(2πQs), and the periodic solver checks the determinant of the full 6×6 matrix although it restricts the stability test to the transverse block. The transverse map is symplectic, and its Courant–Snyder solution follows from the prescribed tunes and beta functions. A 240.0 m, 3.000 GeV/c positron ring model with Qs = 0.01200 fails with a 0.2841% determinant deficit against the 0.2000% tolerance. Open 4D and ordinary 6D Twiss return the expected optics.",
   "justification": null,
   "locations": [
    {
@@ -5650,8 +5650,8 @@
     "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/twiss/twiss_defaults_and_input_preparation.py#L412-L413"
    },
    {
-    "label": "fixed-qs branch of `longitudinal_motion`, linesegmentmap.h:197–229",
-    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/elements_src/linesegmentmap.h#L197-L229"
+    "label": "fixed-qs branch of `longitudinal_motion`, linesegmentmap.h:197–224",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/elements_src/linesegmentmap.h#L197-L224"
    },
    {
     "label": "`get_linear_normal_form`, linear_normal_form.py:97–118",
@@ -8178,7 +8178,7 @@
     "url": "https://github.com/xsuite/xfields/blob/223b4fa134a1435be9b45ef21ae8903f96c5f685/xfields/ibs/_api.py#L88-L110"
    },
    {
-    "label": "convergent positive Carlson integral and its full-equality identity,\nxfields.tex:2520–2544",
+    "label": "convergent positive Carlson integral and its full-equality identity, xfields.tex:2520–2544",
     "url": "https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xfields.tex#L2520-L2544"
    },
    {
@@ -8265,12 +8265,12 @@
   "tags": [
    "partly-source-only"
   ],
-  "summary": "Analytical intrabeam-scattering (IBS) rates in both the Nagaitsev and Bjorken–Mtingwa formalisms compute the Coulomb logarithm from beam widths whose dispersive part is Dσδβ₀² instead of Dσδ, where D is the momentum dispersion, σδ the rms relative momentum spread and β₀ the reference speed over c. Below the ultrarelativistic limit this shrinks the maximum impact parameter and lowers every growth rate. Tracked closed-orbit derivatives establish the dispersive displacement Dδ, and native MAD-X IBS on matching averaged optics uses the full width. For 3.000×10⁷ protons at β₀ = 0.4200 with D = 2.300 m and σδ = 0.001400, the logarithm is 14.76 instead of 15.90 and every growth rate is 7.127% too small in magnitude.",
+  "summary": "Analytical intrabeam-scattering (IBS) rates in the Nagaitsev and Bjorken–Mtingwa formalisms compute the Coulomb logarithm from beam widths whose dispersive part is Dσδβ₀² instead of Dσδ, where D is the momentum dispersion, σδ the rms relative momentum spread and β₀ the reference speed over c. Below the ultrarelativistic limit, whenever a dispersive width enters the cutoff, this shrinks the maximum impact parameter and reduces every growth rate in magnitude. Tracked closed-orbit derivatives establish the dispersive displacement Dδ. For a coasting beam of 3.000×10⁷ antiprotons at β₀ = 0.1060 on ring-averaged ELENA optics with D = 1.242 m, 5.000 µm geometric emittances and σδ = 0.002000, the logarithm falls 0.7997% short of native MAD-X IBS, shrinking every growth rate by 0.7997%.",
   "justification": null,
   "locations": [
    {
-    "label": "`AnalyticalIBS.coulomb_log`, _analytical.py:271–395",
-    "url": "https://github.com/xsuite/xfields/blob/c453e93bce93866a6ae65a8557569b1a128fbdb7/xfields/ibs/_analytical.py#L271-L395"
+    "label": "`AnalyticalIBS.coulomb_log`, _analytical.py:271–388",
+    "url": "https://github.com/xsuite/xfields/blob/c453e93bce93866a6ae65a8557569b1a128fbdb7/xfields/ibs/_analytical.py#L271-L388"
    },
    {
     "label": "Lines 368–369",
@@ -11220,7 +11220,7 @@
    },
    {
     "label": "HybridClass serialization",
-    "url": "https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/hybrid_class.py#L293-L355"
+    "url": "https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/hybrid_class.py#L293-L353"
    },
    {
     "label": "constructor contract",
@@ -11311,7 +11311,7 @@
     "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/_filling_pattern.py#L51-L112"
    },
    {
-    "label": "0, N).\nThe [multibunch generator",
+    "label": "multibunch generator",
     "url": "https://github.com/xsuite/xpart/blob/4938a85c97a1d70784723393d5add99332ce0973/xpart/matched_gaussian.py#L492-L505"
    }
   ],
@@ -11386,7 +11386,7 @@
   "severity": "Crash or API hazard",
   "level": "Reproduced, independently rechecked",
   "tags": [],
-  "summary": "Saving a finite-jaw collimator after assigning reference optics produces both physical jaw positions and gaps in beam-size units. Reloading raises ValueError because the constructor forbids both representations, although the save/load contract requires preservation of the physical geometry. For a 0.6000 m absorber with jaws at ±2.000 mm in a 7.000 TeV/c proton beam, the saved gap is 9.234 beam sizes and neither the element nor its line reloads. BlackAbsorber, BlackCrystal, EverestCollimator and EverestCrystal dictionaries all exhibit the conflict. Unassigned zero-tilt jaw-only absorbers and assigned fully open jaws reload successfully.",
+  "summary": "Saving a finite-jaw collimator after assigning reference optics produces both physical jaw positions and gaps in beam-size units. Reloading raises ValueError because the constructor forbids both representations, although the save/load contract requires preservation of the physical geometry. For a 0.6000 m absorber with jaws at ±2.000 mm, in a 7.000 TeV/c proton beam with 3.500 µm normalized emittance at a 100.0 m horizontal β function, the saved gap is 9.234 beam sizes and neither the element nor its line reloads. BlackAbsorber, BlackCrystal, EverestCollimator and EverestCrystal dictionaries all exhibit the conflict. Unassigned zero-tilt jaw-only absorbers and assigned fully open jaws reload successfully.",
   "justification": null,
   "locations": [
    {
@@ -11403,7 +11403,7 @@
    },
    {
     "label": "HybridClass.to_dict and _static_from_dict",
-    "url": "https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/hybrid_class.py#L294-L343"
+    "url": "https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/hybrid_class.py#L293-L343"
    },
    {
     "label": "save/load contract",
@@ -11483,7 +11483,7 @@
   "tags": [
    "partly-source-only"
   ],
-  "summary": "Exporting a line to a MAD-X sequence writes the integrated additional multipoles (KNL/KSL) of a thick Bend, Sextupole or Octupole, and every order above the dipole of a thick Quadrupole, as attributes of the thick MAD-X element; MAD-X TWISS and TRACK ignore them, and only PTC applies them. In a 1.400 m quadrupole with k₁ = 0.4000 m⁻² and an integrated sextupole error KNL[2] = 0.02000 m⁻², a 7.000 GeV/c proton launched at (x, y) = (3.000, 2.000) mm should exit with pᵧ changed by 0.1311 μrad, as native tracking and an equivalent split-quadrupole MAD-X sequence give; exported TWISS and TRACK return the clean quadrupole's orbit. Normal and skew orders 0 to 5 behave alike.",
+  "summary": "Exporting a line to a MAD-X sequence writes the integrated additional multipoles (KNL/KSL) of a thick Bend, Sextupole or Octupole, and every order above the dipole of a thick Quadrupole, as attributes of the thick MAD-X element; MAD-X TWISS, and direct TRACK of a quadrupole or bend, ignore them, while PTC applies them. In a 1.400 m quadrupole with k₁ = 0.4000 m⁻² and an integrated sextupole error KNL[2] = 0.02000 m⁻², a 7.000 GeV/c proton launched at (x, y) = (3.000, 2.000) mm should exit with pᵧ changed by 0.1311 μrad, as native tracking and an equivalent split-quadrupole MAD-X sequence give; exported TWISS and TRACK return the clean quadrupole's orbit. Normal and skew orders 0 to 5 behave alike.",
   "justification": null,
   "locations": [
    {
@@ -11507,8 +11507,8 @@
     "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/mad_writer.py#L570"
    },
    {
-    "label": "`_HasMultipole`, _common.py:400–414",
-    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/_common.py#L400-L414"
+    "label": "`_HasKnlKsl`, _common.py:398–412",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/_common.py#L398-L412"
    },
    {
     "label": "`Line.to_madx_sequence`, line.py:883–902",
@@ -11593,7 +11593,7 @@
   "tags": [
    "known-limitation"
   ],
-  "summary": "Exporting a line to a MAD-X sequence writes a straight thin Multipole (hxl = 0) whose strength arrays extend beyond the dipole order as a MAD-X MULTIPOLE with angle = 0, where KNL[0] and KSL[0] act as reference-orbit bending instead of steering. Normal and skew steering then vanish from MAD-X TWISS, TRACK and PTC trajectories. With a 0.2000 m⁻¹ integrated quadrupole term, dipole strengths KNL[0] = 50.00 μrad and KSL[0] = −30.00 μrad followed by a 10.00 m drift give zero exit coordinates instead of x = −0.5000 mm and y = −0.3000 mm, and the exported survey turns by −50.00 μrad. An impulse oracle and an equivalent corrector-plus-multipole export establish the correct result; dipole-only Multipoles export correctly.",
+  "summary": "Exporting a line to a MAD-X sequence writes a straight thin Multipole (hxl = 0) whose strength arrays extend beyond the dipole order as a MAD-X MULTIPOLE with angle = 0, where KNL[0] and KSL[0] act as reference-orbit bending instead of steering. Normal and skew steering then vanish from MAD-X TWISS, TRACK and PTC trajectories. With a 0.2000 m⁻¹ integrated quadrupole term, dipole strengths KNL[0] = 50.00 μrad and KSL[0] = −30.00 μrad followed by a 10.00 m drift give zero exit coordinates instead of x = −0.5000 mm and y = −0.3000 mm, and the exported survey turns by −50.00 μrad. An impulse oracle and an equivalent corrector-plus-multipole export establish the correct result; Multipoles with length-one strength arrays export correctly.",
   "justification": null,
   "locations": [
    {
@@ -11605,8 +11605,8 @@
     "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/line.py#L883-L900"
    },
    {
-    "label": "TWISS `tmmult`, twiss.f90:5346–5357",
-    "url": "https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/twiss.f90#L5346-L5357"
+    "label": "TWISS `tmmult`, twiss.f90:5346–5358",
+    "url": "https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/twiss.f90#L5346-L5358"
    },
    {
     "label": "TRACK `ttmult`, trrun.f90:1208–1213",
@@ -11688,7 +11688,7 @@
   "severity": "Wrong physics",
   "level": "Reproduced, independently rechecked",
   "tags": [],
-  "summary": "Saving a LineSegmentMap in `linear_fixed_rf` mode and reloading its dictionary or JSON, alone or within a Line or Environment, returns an element in `nonlinear` mode, so the selected linear synchrotron rotation becomes sinusoidal RF kicks between half slippages. Reloading must preserve the chosen model; the harmonic map obtained from the documented smooth longitudinal equations reproduces the original element's tracking. In a 26.66 km ring at 450.0 GeV/c with 6.000 MV at 400.8 MHz, a proton at longitudinal offset ζ = 15.00 cm receives a 24.43% smaller energy kick, and after 1,000 turns its ζ differs from the original model's by 0.2577 m. In-memory copies and nonlinear-mode reloads preserve tracking.",
+  "summary": "Saving a LineSegmentMap in `linear_fixed_rf` mode and reloading its dictionary or JSON, alone or within a Line or Environment, returns an element in `nonlinear` mode, so the selected linear synchrotron rotation becomes sinusoidal RF kicks between half slippages. Reloading must preserve the chosen model; the harmonic map of the documented smooth longitudinal equations reproduces the original element's tracking. In a 26.66 km ring at 450.0 GeV/c with momentum-compaction factor αₚ = 3.225×10⁻⁴ and 6.000 MV of 400.8 MHz RF at phase π, an on-energy proton at longitudinal offset ζ = 15.00 cm receives a 24.43% smaller energy kick, and after 1,000 turns its ζ differs from the original model's by 0.2577 m. In-memory copies and nonlinear-mode reloads preserve tracking.",
   "justification": null,
   "locations": [
    {
@@ -11704,12 +11704,12 @@
     "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/line_segment_map.py#L303-L375"
    },
    {
-    "label": "`_serialize_element` and `_deserialize_element`, line.py:7964–7980",
-    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/line.py#L7964-L7980"
+    "label": "`_serialize_element` and `_deserialize_element`, line.py:7965–7981",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/line.py#L7965-L7981"
    },
    {
-    "label": "`longitudinal_motion`, linesegmentmap.h:197–310",
-    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/elements_src/linesegmentmap.h#L197-L310"
+    "label": "`longitudinal_motion`, linesegmentmap.h:197–307",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/elements_src/linesegmentmap.h#L197-L307"
    },
    {
     "label": "constructor contract, line_segment_map.py:151–183",
@@ -11806,7 +11806,7 @@
   "severity": "Crash or API hazard",
   "level": "Reproduced, independently rechecked",
   "tags": [],
-  "summary": "Saving a finite-jaw BlackAbsorber or EverestCollimator whose jaws are tilted writes both the four jaw-corner positions and the tilt, and reloading its dictionary, line or environment raises ValueError because the constructor forbids that combination. Reloading should restore the saved geometry: the corners alone reproduce the rigid rotation of each jaw about its midpoint exactly. A 0.8000 m absorber with jaws at +2.500/−1.750 mm tilted by +0.1500/−0.08000 mrad, shifting the jaw ends by 60.00 µm and 32.00 µm, cannot be reloaded, and its saved line restores zero of one collimators. Untilted and fully open jaws, BlackCrystal and EverestCrystal reload successfully.",
+  "summary": "Saving a finite-jaw BlackAbsorber or EverestCollimator whose jaws are tilted, without assigned reference optics, writes both the four jaw-corner positions and the tilt, and reloading its dictionary raises ValueError because the constructor forbids that combination; saved lines and environments containing such a BlackAbsorber fail the same way. Reloading should restore the saved geometry: the corners alone restore every jaw corner and endpoint exactly. A 0.8000 m absorber with jaws at +2.500/−1.750 mm tilted by +0.1500/−0.08000 mrad, shifting the jaw ends by 60.00 µm and 32.00 µm, cannot be reloaded, and its saved line restores zero of one collimators. Without optics, untilted and fully open jaws, BlackCrystal and EverestCrystal reload successfully.",
   "justification": null,
   "locations": [
    {
@@ -11818,16 +11818,16 @@
     "url": "https://github.com/xsuite/xcoll/blob/cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a/xcoll/beam_elements/base.py#L443-L452"
    },
    {
-    "label": "`HybridClass.to_dict`, hybrid_class.py:294–348",
-    "url": "https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/hybrid_class.py#L294-L348"
+    "label": "`HybridClass.to_dict`, hybrid_class.py:293–333",
+    "url": "https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/hybrid_class.py#L293-L333"
    },
    {
     "label": "`BaseCollimator.__init__`, base.py:307–315",
     "url": "https://github.com/xsuite/xcoll/blob/cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a/xcoll/beam_elements/base.py#L307-L315"
    },
    {
-    "label": "`_serialize_element` and `_deserialize_element`, line.py:7964–7980",
-    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/line.py#L7964-L7980"
+    "label": "`_serialize_element` and `_deserialize_element`, line.py:7965–7981",
+    "url": "https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/line.py#L7965-L7981"
    },
    {
     "label": "collimation documentation, collimation.rst:47–76",

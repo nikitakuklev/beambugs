@@ -13,9 +13,9 @@ hide:
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-11-13 on xcoll commit [`cbf03dc`](https://github.com/xsuite/xcoll/commit/cbf03dc74ca7), committed 2026-11-13 |
-| Source | [BaseCollimator serialization and constructor](https://github.com/xsuite/xcoll/blob/cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a/xcoll/beam_elements/base.py#L270-L314)<br>[Gap getters](https://github.com/xsuite/xcoll/blob/cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a/xcoll/beam_elements/base.py#L991-L1016)<br>[BaseCrystal](https://github.com/xsuite/xcoll/blob/cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a/xcoll/beam_elements/base.py#L1225-L1275)<br>[HybridClass.to_dict and _static_from_dict](https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/hybrid_class.py#L294-L343)<br>[save/load contract](https://github.com/xsuite/xsuite/blob/b04bac5604e67eaa10d7055514f0c44b26b4ac97/docs/environment.rst#L1055-L1084) |
+| Source | [BaseCollimator serialization and constructor](https://github.com/xsuite/xcoll/blob/cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a/xcoll/beam_elements/base.py#L270-L314)<br>[Gap getters](https://github.com/xsuite/xcoll/blob/cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a/xcoll/beam_elements/base.py#L991-L1016)<br>[BaseCrystal](https://github.com/xsuite/xcoll/blob/cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a/xcoll/beam_elements/base.py#L1225-L1275)<br>[HybridClass.to_dict and _static_from_dict](https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/hybrid_class.py#L293-L343)<br>[save/load contract](https://github.com/xsuite/xsuite/blob/b04bac5604e67eaa10d7055514f0c44b26b4ac97/docs/environment.rst#L1055-L1084) |
 
-Saving a finite-jaw collimator after assigning reference optics produces both physical jaw positions and gaps in beam-size units. Reloading raises ValueError because the constructor forbids both representations, although the save/load contract requires preservation of the physical geometry. For a 0.6000 m absorber with jaws at ±2.000 mm in a 7.000 TeV/c proton beam, the saved gap is 9.234 beam sizes and neither the element nor its line reloads. BlackAbsorber, BlackCrystal, EverestCollimator and EverestCrystal dictionaries all exhibit the conflict. Unassigned zero-tilt jaw-only absorbers and assigned fully open jaws reload successfully.
+Saving a finite-jaw collimator after assigning reference optics produces both physical jaw positions and gaps in beam-size units. Reloading raises ValueError because the constructor forbids both representations, although the save/load contract requires preservation of the physical geometry. For a 0.6000 m absorber with jaws at ±2.000 mm, in a 7.000 TeV/c proton beam with 3.500 µm normalized emittance at a 100.0 m horizontal β function, the saved gap is 9.234 beam sizes and neither the element nor its line reloads. BlackAbsorber, BlackCrystal, EverestCollimator and EverestCrystal dictionaries all exhibit the conflict. Unassigned zero-tilt jaw-only absorbers and assigned fully open jaws reload successfully.
 
 Run `python IO-31.py`.
 
@@ -26,7 +26,7 @@ Run `python IO-31.py`.
     ```python
     """IO-31: Optics-assigned collimators serialize mutually exclusive jaw and gap fields
 
-    Saving a finite-jaw collimator after assigning reference optics produces both physical jaw positions and gaps in beam-size units. Reloading raises ValueError because the constructor forbids both representations, although the save/load contract requires preservation of the physical geometry. For a 0.6000 m absorber with jaws at ±2.000 mm in a 7.000 TeV/c proton beam, the saved gap is 9.234 beam sizes and neither the element nor its line reloads. BlackAbsorber, BlackCrystal, EverestCollimator and EverestCrystal dictionaries all exhibit the conflict. Unassigned zero-tilt jaw-only absorbers and assigned fully open jaws reload successfully.
+    Saving a finite-jaw collimator after assigning reference optics produces both physical jaw positions and gaps in beam-size units. Reloading raises ValueError because the constructor forbids both representations, although the save/load contract requires preservation of the physical geometry. For a 0.6000 m absorber with jaws at ±2.000 mm, in a 7.000 TeV/c proton beam with 3.500 µm normalized emittance at a 100.0 m horizontal β function, the saved gap is 9.234 beam sizes and neither the element nor its line reloads. BlackAbsorber, BlackCrystal, EverestCollimator and EverestCrystal dictionaries all exhibit the conflict. Unassigned zero-tilt jaw-only absorbers and assigned fully open jaws reload successfully.
 
     The script assigns analytic drift optics to an absorber and checks element dictionaries and line JSON reloads against physical-geometry preservation. Controls cover unassigned zero-tilt jaws, pending gaps, open jaws, copying and removal of the derived gap. Additional cases exercise a gap-origin setting, one-sided jaws, inactive elements and transverse rotation.
     """
@@ -163,6 +163,8 @@ Run `python IO-31.py`.
               f"{data['jaw'][1]*1e3:.3f}],gap_sigma={data['gap']:.4g} "
               f"expected_jaw_mm=[2.000,-2.000],gap_sigma={expected_gap:.4g},"
               f"sigma_mm={sigma*1e3:.4g} "
+              f"inputs=length_m={LENGTH:.4f},p0c_TeV={P0C/1e12:.3f},beta_x_m={BETX:.1f},"
+              f"nemitt_um={NEMITT*1e6:.3f} "
               "derivation=sigma=sqrt(beta_x*epsilon_n/(p0c/mass0));gap=jaw/sigma")
         defects = [roundtrip("ASSIGNED_element_JSON", assigned)]
         defects.append(roundtrip("ASSIGNED_element_direct_dict", assigned, mediated=False))

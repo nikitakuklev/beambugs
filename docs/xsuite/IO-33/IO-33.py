@@ -1,6 +1,6 @@
 """IO-33: MAD-X export turns mixed-order thin Multipole steering into reference bending
 
-Exporting a line to a MAD-X sequence writes a straight thin Multipole (hxl = 0) whose strength arrays extend beyond the dipole order as a MAD-X MULTIPOLE with angle = 0, where KNL[0] and KSL[0] act as reference-orbit bending instead of steering. Normal and skew steering then vanish from MAD-X TWISS, TRACK and PTC trajectories. With a 0.2000 m⁻¹ integrated quadrupole term, dipole strengths KNL[0] = 50.00 μrad and KSL[0] = −30.00 μrad followed by a 10.00 m drift give zero exit coordinates instead of x = −0.5000 mm and y = −0.3000 mm, and the exported survey turns by −50.00 μrad. An impulse oracle and an equivalent corrector-plus-multipole export establish the correct result; dipole-only Multipoles export correctly.
+Exporting a line to a MAD-X sequence writes a straight thin Multipole (hxl = 0) whose strength arrays extend beyond the dipole order as a MAD-X MULTIPOLE with angle = 0, where KNL[0] and KSL[0] act as reference-orbit bending instead of steering. Normal and skew steering then vanish from MAD-X TWISS, TRACK and PTC trajectories. With a 0.2000 m⁻¹ integrated quadrupole term, dipole strengths KNL[0] = 50.00 μrad and KSL[0] = −30.00 μrad followed by a 10.00 m drift give zero exit coordinates instead of x = −0.5000 mm and y = −0.3000 mm, and the exported survey turns by −50.00 μrad. An impulse oracle and an equivalent corrector-plus-multipole export establish the correct result; Multipoles with length-one strength arrays export correctly.
 
 Setup: Needs cpymad (MAD-X), and runs on Linux so the script can list the loaded prebuilt libraries through /proc/self/maps.
 
@@ -110,7 +110,7 @@ def case(label, knl, ksl, initial=ZERO, split=False, extra=False, must_pass=Fals
             expected = analytic(knl, ksl, initial, exact_drift=engine == "TRACK")
             ok = np.max(np.abs(observed - expected)) <= 2e-18
             print(f"{label} {engine} (x,px,y,py): observed={fmt(observed)} expected={fmt(expected)} "
-                  "derivation=multipole impulse then drift")
+                  f"derivation=multipole impulse then {DRIFT:.2f}_m drift")
         if must_pass or engine == "native":
             assert ok, (label, engine)
         values[engine] = (observed, ok)

@@ -2,12 +2,12 @@
 #
 # The docstring of BatchSolve's `newton!`, which `newton` calls, says an iteration has converged
 # when the residual norm is below `abstol` or the step is small relative to the iterate, for single
-# and batched problems. Each iteration first computes the Newton step, and when the default CPU
-# linear solver meets a singular Jacobian it returns NaN and the solve reports failure, even at an
-# exact root. For F(x, y) = (x² + y² − 1, x − c) started at (1, 0), an exact root for c = 1 where
-# the Jacobian has rank one, `newton` reports failure after zero iterations with residual 0 and
-# `abstol` = 10⁻¹²; c = 1 − 2⁻⁴⁸ gives residual 3.553 × 10⁻¹⁵ and the same failure. BatchSolve's
-# own tests require this failure, so the documentation needs the qualification.
+# and batched problems. Each iteration first computes the Newton step; at a singular Jacobian the
+# default CPU linear solver returns NaN and the solve reports failure, even at an exact root. For
+# F(x, y) = (x² + y² − 1, x − c) from (1, 0), an exact root for c = 1 with a rank-one Jacobian,
+# `newton` with `abstol` = 10⁻¹² fails after zero iterations at residual 0; c = 1 − 2⁻⁴⁸ gives
+# residual 3.553 × 10⁻¹⁵ and the same failure. BatchSolve's own tests require this failure, which
+# the documentation omits.
 #
 # The script reads the convergence section of the loaded `newton!` docstrings and checks whether it
 # qualifies the residual criterion. It then solves the circle-line system with an analytic Jacobian

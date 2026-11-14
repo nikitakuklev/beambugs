@@ -14,9 +14,9 @@ hide:
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-11-13 on xtrack release [v0.119.0](https://github.com/xsuite/xtrack/tree/v0.119.0) (`81c4ad1`) |
 | Tags | <span class="bb-tag">known-limitation</span> [?](../../methodology.md#tags) |
-| Source | [`multipole_to_mad_str`, mad_writer.py:317–360](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/mad_writer.py#L317-L360)<br>[`Line.to_madx_sequence`, line.py:883–900](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/line.py#L883-L900)<br>[TWISS `tmmult`, twiss.f90:5346–5357](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/twiss.f90#L5346-L5357)<br>[TRACK `ttmult`, trrun.f90:1208–1213](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/trrun.f90#L1208-L1213)<br>[SURVEY, survey.f90:494–521](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/survey.f90#L494-L521) |
+| Source | [`multipole_to_mad_str`, mad_writer.py:317–360](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/mad_writer.py#L317-L360)<br>[`Line.to_madx_sequence`, line.py:883–900](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/line.py#L883-L900)<br>[TWISS `tmmult`, twiss.f90:5346–5358](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/twiss.f90#L5346-L5358)<br>[TRACK `ttmult`, trrun.f90:1208–1213](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/trrun.f90#L1208-L1213)<br>[SURVEY, survey.f90:494–521](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/survey.f90#L494-L521) |
 
-Exporting a line to a MAD-X sequence writes a straight thin Multipole (hxl = 0) whose strength arrays extend beyond the dipole order as a MAD-X MULTIPOLE with angle = 0, where KNL[0] and KSL[0] act as reference-orbit bending instead of steering. Normal and skew steering then vanish from MAD-X TWISS, TRACK and PTC trajectories. With a 0.2000 m⁻¹ integrated quadrupole term, dipole strengths KNL[0] = 50.00 μrad and KSL[0] = −30.00 μrad followed by a 10.00 m drift give zero exit coordinates instead of x = −0.5000 mm and y = −0.3000 mm, and the exported survey turns by −50.00 μrad. An impulse oracle and an equivalent corrector-plus-multipole export establish the correct result; dipole-only Multipoles export correctly.
+Exporting a line to a MAD-X sequence writes a straight thin Multipole (hxl = 0) whose strength arrays extend beyond the dipole order as a MAD-X MULTIPOLE with angle = 0, where KNL[0] and KSL[0] act as reference-orbit bending instead of steering. Normal and skew steering then vanish from MAD-X TWISS, TRACK and PTC trajectories. With a 0.2000 m⁻¹ integrated quadrupole term, dipole strengths KNL[0] = 50.00 μrad and KSL[0] = −30.00 μrad followed by a 10.00 m drift give zero exit coordinates instead of x = −0.5000 mm and y = −0.3000 mm, and the exported survey turns by −50.00 μrad. An impulse oracle and an equivalent corrector-plus-multipole export establish the correct result; Multipoles with length-one strength arrays export correctly.
 
 Run `python IO-33.py`.
 
@@ -27,7 +27,7 @@ Run `python IO-33.py`.
     ```python
     """IO-33: MAD-X export turns mixed-order thin Multipole steering into reference bending
 
-    Exporting a line to a MAD-X sequence writes a straight thin Multipole (hxl = 0) whose strength arrays extend beyond the dipole order as a MAD-X MULTIPOLE with angle = 0, where KNL[0] and KSL[0] act as reference-orbit bending instead of steering. Normal and skew steering then vanish from MAD-X TWISS, TRACK and PTC trajectories. With a 0.2000 m⁻¹ integrated quadrupole term, dipole strengths KNL[0] = 50.00 μrad and KSL[0] = −30.00 μrad followed by a 10.00 m drift give zero exit coordinates instead of x = −0.5000 mm and y = −0.3000 mm, and the exported survey turns by −50.00 μrad. An impulse oracle and an equivalent corrector-plus-multipole export establish the correct result; dipole-only Multipoles export correctly.
+    Exporting a line to a MAD-X sequence writes a straight thin Multipole (hxl = 0) whose strength arrays extend beyond the dipole order as a MAD-X MULTIPOLE with angle = 0, where KNL[0] and KSL[0] act as reference-orbit bending instead of steering. Normal and skew steering then vanish from MAD-X TWISS, TRACK and PTC trajectories. With a 0.2000 m⁻¹ integrated quadrupole term, dipole strengths KNL[0] = 50.00 μrad and KSL[0] = −30.00 μrad followed by a 10.00 m drift give zero exit coordinates instead of x = −0.5000 mm and y = −0.3000 mm, and the exported survey turns by −50.00 μrad. An impulse oracle and an equivalent corrector-plus-multipole export establish the correct result; Multipoles with length-one strength arrays export correctly.
 
     Setup: Needs cpymad (MAD-X), and runs on Linux so the script can list the loaded prebuilt libraries through /proc/self/maps.
 
@@ -137,7 +137,7 @@ Run `python IO-33.py`.
                 expected = analytic(knl, ksl, initial, exact_drift=engine == "TRACK")
                 ok = np.max(np.abs(observed - expected)) <= 2e-18
                 print(f"{label} {engine} (x,px,y,py): observed={fmt(observed)} expected={fmt(expected)} "
-                      "derivation=multipole impulse then drift")
+                      f"derivation=multipole impulse then {DRIFT:.2f}_m drift")
             if must_pass or engine == "native":
                 assert ok, (label, engine)
             values[engine] = (observed, ok)

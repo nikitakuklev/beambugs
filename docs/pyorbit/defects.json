@@ -2037,7 +2037,7 @@
     "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/matrix_lattice/MATRIX_Lattice.py#L270-L288"
    },
    {
-    "label": "0, 2π). For a positive-length element this is correct: its advance is positive, and\nthe modulo repairs the negative atan2 value of an advance between π and 2π. A negative-length\ndrift has M₀₁ < 0 and a small negative advance −ε, which the modulo turns into 2π − ε. The TEAPOT\ndrift kernel documents negative lengths as allowed\n([`teapotbase.cc#L143-L158`",
+    "label": "`teapotbase.cc#L143-L158`",
     "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/teapot/teapotbase.cc#L143-L158"
    }
   ],

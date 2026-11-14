@@ -13,8 +13,7 @@ hide:
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-11-13 on xpart release [v0.23.24](https://github.com/xsuite/xpart/tree/v0.23.24) (`4938a85`) |
-| Source | [split_filling_pattern](https://github.com/xsuite/xpart/blob/4938a85c97a1d70784723393d5add99332ce0973/xpart/matched_gaussian.py#L239-L273)<br>[shared filling and selection contract](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/_filling_pattern.py#L51-L112)<br>[0, N).
-The [multibunch generator](https://github.com/xsuite/xpart/blob/4938a85c97a1d70784723393d5add99332ce0973/xpart/matched_gaussian.py#L492-L505) |
+| Source | [split_filling_pattern](https://github.com/xsuite/xpart/blob/4938a85c97a1d70784723393d5add99332ce0973/xpart/matched_gaussian.py#L239-L273)<br>[shared filling and selection contract](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/_filling_pattern.py#L51-L112)<br>[multibunch generator](https://github.com/xsuite/xpart/blob/4938a85c97a1d70784723393d5add99332ce0973/xpart/matched_gaussian.py#L492-L505) |
 
 Splitting a nonempty binary filling pattern that starts with an empty slot among multiple processes returns −1 and omits the final nonnegative bunch ordinal. A valid partition contains every ordinal from zero through the number of bunches minus one exactly once, as established by direct enumeration and integer conservation. A 72-bunch train split four ways returns 71 valid ordinals and one negative index, an invalid fraction of 1.389%; the multibunch generator rejects that selection. Patterns with slot zero occupied and single-chunk splits return valid selections.
 

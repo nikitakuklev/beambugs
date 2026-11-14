@@ -1,13 +1,14 @@
 # LAT-28: Bmad SciBmad writer emits an undefined tracking method and element constructors
 #
 # Bmad's `bmad_to_scibmad` writes SciBmad lattice files that name a tracking method and element
-# constructors SciBmad does not define, and reports a complete translation. Periodic planar
-# wigglers and undulators are emitted as `LineElement` with `tracking_method = Yoshida(...)`, and
-# electron-gun, field-map, floor-shift, fiducial, converter, thick-multipole and fixer elements as
-# `EGun`, `EMField`, `FloorShift`, `Fiducial`, `Converter`, `ThickMultipole` and `Fixer`. Loading
-# such a file stops with `UndefVarError`, although the writer must flag what it cannot translate. A
-# 2.000 m, ten-period, 1.000 T wiggler for 3.000 GeV/c electrons loads once `Yoshida` is replaced by
-# SciBmad's `Implicit` integrator and `LineElement` by `LatElement`. Null elements and rampers are
+# constructors SciBmad does not define, and reports a complete translation. Periodic planar wigglers
+# and undulators are emitted as `LineElement` with `tracking_method = Yoshida(...)`, and
+# electron-gun, electromagnetic-field (`em_field`), floor-shift, fiducial, converter,
+# thick-multipole and fixer elements as `EGun`, `EMField`, `FloorShift`, `Fiducial`, `Converter`,
+# `ThickMultipole` and `Fixer`. Loading such a file stops with `UndefVarError`, although the writer
+# must flag what it cannot translate. A 2.000 m, ten-period, 1.000 T wiggler for 3.000 GeV/c
+# electrons loads once `Yoshida` is replaced by SciBmad's `Implicit` integrator, with its step count
+# moved to the element's `n_steps`, and `LineElement` by `LatElement`. Null elements and rampers are
 # skipped and load.
 #
 # Setup: `BMAD_SOURCE` set to the root of a bmad-ecosystem build (the directory containing

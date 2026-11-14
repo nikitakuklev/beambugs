@@ -1,6 +1,6 @@
 """IO-34: LineSegmentMap fixed-RF reload silently switches to nonlinear longitudinal tracking
 
-Saving a LineSegmentMap in `linear_fixed_rf` mode and reloading its dictionary or JSON, alone or within a Line or Environment, returns an element in `nonlinear` mode, so the selected linear synchrotron rotation becomes sinusoidal RF kicks between half slippages. Reloading must preserve the chosen model; the harmonic map obtained from the documented smooth longitudinal equations reproduces the original element's tracking. In a 26.66 km ring at 450.0 GeV/c with 6.000 MV at 400.8 MHz, a proton at longitudinal offset ζ = 15.00 cm receives a 24.43% smaller energy kick, and after 1,000 turns its ζ differs from the original model's by 0.2577 m. In-memory copies and nonlinear-mode reloads preserve tracking.
+Saving a LineSegmentMap in `linear_fixed_rf` mode and reloading its dictionary or JSON, alone or within a Line or Environment, returns an element in `nonlinear` mode, so the selected linear synchrotron rotation becomes sinusoidal RF kicks between half slippages. Reloading must preserve the chosen model; the harmonic map of the documented smooth longitudinal equations reproduces the original element's tracking. In a 26.66 km ring at 450.0 GeV/c with momentum-compaction factor αₚ = 3.225×10⁻⁴ and 6.000 MV of 400.8 MHz RF at phase π, an on-energy proton at longitudinal offset ζ = 15.00 cm receives a 24.43% smaller energy kick, and after 1,000 turns its ζ differs from the original model's by 0.2577 m. In-memory copies and nonlinear-mode reloads preserve tracking.
 
 Setup: Run on Linux so the script can list the loaded prebuilt libraries through /proc/self/maps.
 
@@ -58,6 +58,9 @@ def run_case(label, p0c, length, alpha, voltage, frequency, amplitude, turns):
     beta0, gamma0, energy0 = float(ref.beta0[0]), float(ref.gamma0[0]), float(ref.energy0[0])
     eta = alpha - gamma0**-2
     assert eta > 0 and amplitude < beta0 * C_LIGHT / frequency / 2  # inside the bucket
+    print(f"CASE {label}: proton p0c={p0c / 1e9:.4g}_GeV C={length / 1e3:.4g}_km "
+          f"alpha_p={alpha:.4g} eta={eta:.4g} V={voltage / 1e6:.4g}_MV f_rf={frequency / 1e6:.4g}_MHz "
+          f"phase_rf=pi amplitude=(zeta={amplitude * 100:.4g}_cm,pzeta=0)")
     args = dict(length=length, qx=0.31, qy=0.32, betx=20.0, bety=30.0,
                 longitudinal_mode="linear_fixed_rf", momentum_compaction_factor=alpha,
                 voltage_rf=voltage, frequency_rf=frequency, phase_rf=np.pi)

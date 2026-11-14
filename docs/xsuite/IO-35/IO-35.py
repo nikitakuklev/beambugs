@@ -1,6 +1,6 @@
 """IO-35: Tilted collimators serialize mutually exclusive jaw corners and tilt
 
-Saving a finite-jaw BlackAbsorber or EverestCollimator whose jaws are tilted writes both the four jaw-corner positions and the tilt, and reloading its dictionary, line or environment raises ValueError because the constructor forbids that combination. Reloading should restore the saved geometry: the corners alone reproduce the rigid rotation of each jaw about its midpoint exactly. A 0.8000 m absorber with jaws at +2.500/−1.750 mm tilted by +0.1500/−0.08000 mrad, shifting the jaw ends by 60.00 µm and 32.00 µm, cannot be reloaded, and its saved line restores zero of one collimators. Untilted and fully open jaws, BlackCrystal and EverestCrystal reload successfully.
+Saving a finite-jaw BlackAbsorber or EverestCollimator whose jaws are tilted, without assigned reference optics, writes both the four jaw-corner positions and the tilt, and reloading its dictionary raises ValueError because the constructor forbids that combination; saved lines and environments containing such a BlackAbsorber fail the same way. Reloading should restore the saved geometry: the corners alone restore every jaw corner and endpoint exactly. A 0.8000 m absorber with jaws at +2.500/−1.750 mm tilted by +0.1500/−0.08000 mrad, shifting the jaw ends by 60.00 µm and 32.00 µm, cannot be reloaded, and its saved line restores zero of one collimators. Without optics, untilted and fully open jaws, BlackCrystal and EverestCrystal reload successfully.
 
 The script builds tilted collimators without reference optics and checks their corners against a rigid rotation of each jaw about its midpoint. It reloads each emitted dictionary, and a line and environment containing the absorber, expecting the saved geometry back. Controls delete only the tilt from the payload, replace the corners by centers, copy the element, and reload untilted, fully open and crystal elements; a deliberately conflicting direct input must still be rejected.
 """
@@ -117,7 +117,13 @@ def main():
         module = importlib.import_module(name)
         print(f"PACKAGE {name} {module.__version__} {module.__file__}")
 
-    absorber = check_case("asymmetric_rotated")
+    tilts = (150e-6, -80e-6)
+    shifts = [abs(c[1, 0] - c[0, 0]) / 2 for c in rotated_corners(CENTERS, tilts)]
+    print(f"CASE asymmetric_rotated: length={LENGTH:.4f}_m "
+          f"jaw_centers=({CENTERS[0] * 1e3:+.3f},{CENTERS[1] * 1e3:+.3f})_mm "
+          f"tilts=({tilts[0] * 1e3:+.4f},{tilts[1] * 1e3:+.5f})_mrad "
+          f"end_shifts=({shifts[0] * 1e6:.2f},{shifts[1] * 1e6:.2f})_um derivation=(L/2)*sin(tilt)")
+    absorber = check_case("asymmetric_rotated", tilts=tilts)
     check_case("equal_tilts", tilts=(1e-4, 1e-4), angle=0.0)
     check_case("left_only", side="left")
     check_case("right_only", side="right")

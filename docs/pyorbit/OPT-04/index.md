@@ -13,11 +13,7 @@ hide:
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [`MATRIX_Lattice.py#L270-L288`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/matrix_lattice/MATRIX_Lattice.py#L270-L288)<br>[0, 2π). For a positive-length element this is correct: its advance is positive, and
-the modulo repairs the negative atan2 value of an advance between π and 2π. A negative-length
-drift has M₀₁ < 0 and a small negative advance −ε, which the modulo turns into 2π − ε. The TEAPOT
-drift kernel documents negative lengths as allowed
-([`teapotbase.cc#L143-L158`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/teapot/teapotbase.cc#L143-L158) |
+| Source | [`MATRIX_Lattice.py#L270-L288`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/matrix_lattice/MATRIX_Lattice.py#L270-L288)<br>[`teapotbase.cc#L143-L158`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/teapot/teapotbase.cc#L143-L158) |
 
 `MATRIX_Lattice.trackTwissData`, which `TEAPOT_MATRIX_Lattice.getTunes` and the ring phase-advance tables use, wraps each element's phase advance into [0, 2π) so that advances between π and 2π stay positive. This also turns the small negative phase advance of a negative-length element into almost 2π, so the integrated tune grows by one for every slice of such an element. Inserting a −0.3 m drift followed by a +0.3 m drift, whose product is the identity, into a six-cell FODO ring with tune 1.4753 raises `getTunes` to 2.4753, while the one-turn matrix and its fractional tune 0.4753 are unchanged. Lattices of positive-length elements are unaffected.
 
