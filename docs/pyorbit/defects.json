@@ -3772,13 +3772,13 @@
  {
   "code": "pyorbit",
   "id": "PAR-14",
-  "title": "`readMADX` imports a thin MULTIPOLE's dipole strength KNL[0] as an orbit kick on a straight reference",
+  "title": "`readMADX` and `readMAD` import a thin MULTIPOLE's dipole strength K0L as an orbit kick on a straight reference",
   "area": "Lattice import",
   "priority": "P2",
-  "severity": "Silent wrong result",
+  "severity": "Wrong physics",
   "level": "Reproduced, independently rechecked",
   "tags": [],
-  "summary": "In MAD-X a MULTIPOLE's dipole strength K0L = KNL[0] bends the reference trajectory like a thin bend of angle K0L: the design orbit is unchanged, and a particle with relative momentum deviation δ gets the dispersive kick K0L·δ. `readMADX` builds a TEAPOT multipole whose dipole term kicks every particle by Δx′ = −K0L on a straight reference, deflecting the design particle and omitting the dispersive term. Behind a 1 mrad thin multipole and 1 m of drift, a proton on the design orbit is at x = −1.000 mm, where MAD-X gives 0. In a thin-lens ring whose bends are such multipoles, as MAD-X MAKETHIN writes them, the design particle is 14.73 m off axis after one turn.",
+  "summary": "In MAD-X and MAD-8 a MULTIPOLE's dipole strength K0L (KNL[0] in MAD-X) bends the reference trajectory like a thin bend of angle K0L: the design orbit is unchanged, and a particle with relative momentum deviation δ gets the dispersive kick K0L·δ. `readMADX` and `readMAD` build a TEAPOT multipole whose dipole term kicks every particle by Δx′ = −K0L on a straight reference, deflecting the design particle and omitting the dispersive term. Behind a 1 mrad thin multipole and 1 m of drift, a proton on the design orbit is at x = −1.000 mm, where MAD-X gives 0. In a thin-lens ring whose bends are such multipoles, as MAD-X MAKETHIN writes them, the design particle is 14.73 m off axis after one turn.",
   "justification": null,
   "locations": [
    {
@@ -3798,6 +3798,14 @@
     "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L386-L390"
    },
    {
+    "label": "`teapot.py#L200-L205`",
+    "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L200-L205"
+   },
+   {
+    "label": "`teapot.py#L391-L409`",
+    "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L391-L409"
+   },
+   {
     "label": "`teapotbase.cc#L317-L374`",
     "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/teapot/teapotbase.cc#L317-L374"
    }
@@ -3814,6 +3822,17 @@
       "commit": "28df66018aeb",
       "build": "source, serial, CPU, double"
      }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "date": "2026-11-07",
+     "code": {
+      "ref": "main",
+      "commit": "28df66018aeb",
+      "build": "source, serial, CPU, double"
+     },
+     "scope": "readMAD K0L"
     }
    ],
    "confirmed": [
@@ -3826,6 +3845,17 @@
       "commit": "28df66018aeb",
       "build": "source, serial, CPU, double"
      }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "main",
+      "commit": "1f7fce37f08f",
+      "build": "source, serial, CPU, double"
+     },
+     "scope": "readMAD K0L"
     }
    ],
    "verified": {
@@ -3852,7 +3882,8 @@
   },
   "models": [
    "claude-opus-5-5",
-   "claude-sonnet-5-5"
+   "claude-sonnet-5-5",
+   "gpt-6.2-sol"
   ],
   "reproducers": [
    "PAR-14.py",
@@ -8986,7 +9017,7 @@
  {
   "code": "pyorbit",
   "id": "ELE-02",
-  "title": "Yaw and pitch error transforms change the particle energy",
+  "title": "Yaw, pitch and bend rotation error transforms change the particle energy",
   "area": "Elements and apertures",
   "priority": "P3",
   "severity": "Wrong physics",
@@ -8994,7 +9025,7 @@
   "tags": [
    "partly-source-only"
   ],
-  "summary": "The yaw and pitch error transforms (`XSRot`, `YSRot`) of the TEAPOT errors package, also used by the linac rotation-error nodes, rotate (p_x, 1 + δ), with δ = dE/(p₀β₀), as a momentum vector and keep its rotated second component as the new 1 + δ. A frame rotation by an angle a preserves |p| and the energy; here δ changes by sin(a)·p_x + cos(a) − 1 at the entrance, and the exit undoes this only if the element left p_x unchanged. A 1 m quadrupole with k = 2 m⁻², yawed by 1 mrad, changes the energy of a 1 GeV kinetic-energy proton entering at x = 5 mm by 10.15 keV; a yawed 1 m drift shifts a particle with p_x = 2 mrad by Δz = 3.515×10⁻⁷ m. Straight-element rolls and displacements conserve dE.",
+  "summary": "The yaw and pitch error transforms of the TEAPOT errors package (`XSRot`, `YSRot` for straight elements, also used by the linac rotation-error nodes, and `XS`, `YS` for bends) and its bend roll `XY` rotate 1 + δ, δ = dE/(p₀β₀), as the longitudinal momentum and write the rotated value back into dE. A frame rotation preserves the energy; the exit undoes the entrance change only if the element left the transverse momentum unchanged. At 1 mrad, a yawed 1 m quadrupole with k = 2 m⁻² changes the energy of a 1 GeV proton entering at x = 5 mm by 10.15 keV, and a 1.5 m, 0.5 rad sector bend that of an offset proton by +1.550 keV yawed and −1.285 keV rolled. Straight-element rolls and displacements conserve dE.",
   "justification": null,
   "locations": [
    {
@@ -9016,6 +9047,22 @@
    {
     "label": "`ErrorNodesAndControllersLib.py#L188-L257`",
     "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/py_linac/errors/ErrorNodesAndControllersLib.py#L188-L257"
+   },
+   {
+    "label": "`errorbase.cc#L557-L773`",
+    "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/Errors/errorbase.cc#L557-L773"
+   },
+   {
+    "label": "`errorbase.cc#L621-L641`",
+    "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/Errors/errorbase.cc#L621-L641"
+   },
+   {
+    "label": "`errorbase.cc#L739-L759`",
+    "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/Errors/errorbase.cc#L739-L759"
+   },
+   {
+    "label": "`ErrorNode.py#L1106-L1169`",
+    "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/errors/ErrorNode.py#L1106-L1169"
    }
   ],
   "upstream": [],
@@ -9042,6 +9089,17 @@
       "commit": "28df66018aeb",
       "build": "source, serial, CPU, double"
      }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "main",
+      "commit": "1f7fce37f08f",
+      "build": "source, serial, CPU, double"
+     },
+     "scope": "bend XS, YS and XY rotation transforms"
     }
    ],
    "verified": {
@@ -9068,7 +9126,8 @@
   },
   "models": [
    "claude-opus-5-5",
-   "claude-sonnet-5-5"
+   "claude-sonnet-5-5",
+   "gpt-6.2-sol"
   ],
   "reproducers": [
    "ELE-02.py"

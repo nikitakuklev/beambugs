@@ -28946,7 +28946,7 @@
  {
   "code": "impactx",
   "id": "TRK-16",
-  "title": "Rolled `ThinDipole`, `Sbend`, `ExactSbend` and pure-dipole `ExactCFbend` omit vertical steering",
+  "title": "Rolled `ThinDipole`, `Sbend`, `ExactSbend`, `CFbend` and `ExactCFbend` omit vertical steering",
   "area": "Tracking",
   "priority": "P1",
   "severity": "Wrong physics",
@@ -28954,7 +28954,7 @@
   "tags": [
    "contract-unsettled"
   ],
-  "summary": "Setting `rotation`, a roll α about the beam axis, on `ThinDipole`, `Sbend`, `ExactSbend`, or pure-dipole `ExactCFbend` omits vertical steering. Under the documented rotation-error contract, a bend of angle θ should give normalized vertical momentum py ≈ −θ sin α; a 3.000 mrad bend rolled by 20.00 mrad gives zero instead of −6.000e−5. An independent Lorentz integration confirms this leading effect. Under the design-roll interpretation used by examples, the reference should bend vertically, yet its vertical position and momentum stay zero.",
+  "summary": "Setting `rotation`, a roll α about the beam axis, on `ThinDipole`, `Sbend`, `ExactSbend`, `CFbend` with a nonzero gradient, or `ExactCFbend` with or without a normal quadrupole omits vertical steering. Under the documented rotation-error contract, a bend of angle θ should give normalized vertical momentum py ≈ −θ sin α; a 3.000 mrad bend rolled by 20.00 mrad gives zero instead of −6.000e−5. An independent Lorentz integration, including the quadrupole field of the combined-function bends, confirms this leading effect. Under the design-roll interpretation used by examples, the reference should bend vertically, yet its vertical position and momentum stay zero.",
   "justification": null,
   "locations": [
    {
@@ -28986,8 +28986,32 @@
     "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/ExactCFbend.H#L718-L775"
    },
    {
+    "label": "multipole submap",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ExactCFbend.H#L339-L369"
+   },
+   {
+    "label": "linear focusing",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ExactCFbend.H#L804-L817"
+   },
+   {
+    "label": "particle push",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/CFbend.H#L225-L239"
+   },
+   {
+    "label": "reference push",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/CFbend.H#L264-L286"
+   },
+   {
+    "label": "matrix",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/CFbend.H#L392-L412"
+   },
+   {
     "label": "alignment wrapper",
     "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/mixin/beamoptic.H#L440-L507"
+   },
+   {
+    "label": "`alignment.H#L85-L161`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/mixin/alignment.H#L85-L161"
    },
    {
     "label": "`Sbend`",
@@ -29000,6 +29024,10 @@
    {
     "label": "`ThinDipole`",
     "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/parameters.rst#L2325-L2329"
+   },
+   {
+    "label": "`CFbend` API",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L1937-L1952"
    },
    {
     "label": "reference-trajectory contract",
@@ -29046,6 +29074,17 @@
       "build": "impactx-noacc wheel, CPU NOACC, double, serial, SIMD 4"
      },
      "scope": "pure-dipole ExactCFbend roll extension"
+    },
+    {
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "date": "2026-11-07",
+     "code": {
+      "ref": "26.10",
+      "commit": "615921c6867c",
+      "build": "impactx-noacc wheel, CPU NOACC, double, serial, SIMD 4"
+     },
+     "scope": "rolled CFbend (k ≠ 0) and combined-function ExactCFbend"
     }
    ],
    "confirmed": [
@@ -29090,6 +29129,17 @@
       "commit": "f9c2a82e24b700be2fbe9196a8c7404eaab09dfc",
       "build": "source, CPU NOACC, double, serial, FFT, no openPMD or SIMD; also the impactx-noacc 26.10 wheel"
      }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     },
+     "scope": "rolled CFbend (k ≠ 0) and combined-function ExactCFbend"
     }
    ],
    "verified": {
@@ -29117,7 +29167,8 @@
   "models": [
    "claude-opus-5-5",
    "gpt-6-astra",
-   "gpt-6.1-sol"
+   "gpt-6.1-sol",
+   "gpt-6.2-sol"
   ],
   "reproducers": [
    "TRK-16.py"
@@ -30606,7 +30657,7 @@
   "severity": "Wrong physics",
   "level": "Reproduced, independently rechecked",
   "tags": [],
-  "summary": "`Gauss2p5D` space charge computes its transverse forces with a quadrature that treats the initial interval [0, δ], δ = `gauss_taylor_delta`, separately, and divides that interval's contribution by three a second time when it completes the Simpson sum. The forces therefore carry a bias that does not vanish as the number of quadrature points grows. Direct integration of the Gaussian Coulomb convolution, checked against Gauss's law for a round beam, gives the correct forces. With δ = 0.01, 4001 points and a test particle at (x, y) = (σx, 0.6σy), aspect ratio σy/σx = 0.25 gives relative errors of −5.736×10⁻⁵ in px and −1.648×10⁻⁵ in py; aspect ratio 4 gives −2.312×10⁻⁴ and −8.103×10⁻⁴. At the default 101 points, ordinary Simpson discretization error adds to this bias.",
+  "summary": "`Gauss2p5D` space charge evaluates its transverse forces and longitudinal kick with a quadrature that treats the initial interval [0, δ], δ = `gauss_taylor_delta`, separately, then divides that interval's contribution by three a second time when completing the Simpson sum. The resulting bias does not vanish as the number of quadrature points grows. Direct integration of the Gaussian Coulomb convolution and its potential gives the correct values. With δ = 0.01, 4001 points and aspect ratio σy/σx = 4, a particle at (x, y) = (σx, 0.6σy) has relative errors of −2.312×10⁻⁴ in px and −8.103×10⁻⁴ in py, and the transverse-position-dependent part of the longitudinal kick at (0, σy) has −7.684×10⁻⁴. At the default 101 points, ordinary Simpson discretization error adds to this bias.",
   "justification": null,
   "locations": [
    {
@@ -30620,6 +30671,26 @@
    {
     "label": "manual",
     "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/parameters.rst#L2462-L2480"
+   },
+   {
+    "label": "`Gauss2p5dPush.cpp#L146`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/Gauss2p5dPush.cpp#L146"
+   },
+   {
+    "label": "initial-interval estimate",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/Gauss2p5dPush.cpp#L63-L70"
+   },
+   {
+    "label": "`pz −= (eintz + pz_push_const)·Fz·push_consts`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/Gauss2p5dPush.cpp#L303-L309"
+   },
+   {
+    "label": "lines 242–246",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/Gauss2p5dPush.cpp#L242-L246"
+   },
+   {
+    "label": "`HandleSpacecharge.cpp`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/HandleSpacecharge.cpp#L48-L63"
    }
   ],
   "upstream": [],
@@ -30646,6 +30717,17 @@
       "commit": "615921c6867c",
       "build": "impactx-noacc wheel, CPU, double, serial"
      }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     },
+     "scope": "potential/longitudinal quadrature extension"
     }
    ],
    "verified": {
@@ -30671,6 +30753,7 @@
    "head_not_reproduced": null
   },
   "models": [
+   "claude-opus-5-5",
    "gpt-6-astra",
    "gpt-6.1-sol"
   ],
@@ -30694,7 +30777,7 @@
   "tags": [
    "extreme-regime"
   ],
-  "summary": "For 3D FFT particle-in-cell space charge, ImpactX passes only the rounded velocity β = √(1 − 1/γ²) to the WarpX/ABLASTR Poisson solver, which reconstructs the Lorentz factor γ from it, while ImpactX's own coordinate transforms keep the original γ. Lorentz similarity requires the transverse kick scaled by (βγ)² to stay unchanged for a fixed rest-frame source and mesh. At γ = 6.000×10⁷ (30.66 TeV electrons) the solver uses γ = 4.745×10⁷, and for a uniform sphere on a 64³ mesh the rescaled transverse kick is 9.642% low, on a normalized kick of only 1.735×10⁻²⁰. The error shrinks at lower energy, to 2.716×10⁻⁹ at γ = 10⁴.",
+  "summary": "For 3D particle-in-cell space charge, ImpactX passes only the rounded velocity β = √(1 − 1/γ²) to the WarpX/ABLASTR Poisson solver, whose FFT and multigrid solvers reconstruct the Lorentz factor γ from it, while ImpactX's own coordinate transforms keep the original γ. Lorentz similarity requires the transverse kick scaled by (βγ)² to stay unchanged for a fixed rest-frame source and mesh. At γ = 6.000×10⁷ (30.66 TeV electrons) the solvers use γ = 4.745×10⁷. For a uniform sphere on a 64³ mesh the FFT solver's rescaled transverse kick is 9.642% low, on a normalized kick of only 1.735×10⁻²⁰; the multigrid solver's is 11.91% low with grounded walls at twice the sphere's radius. The error shrinks at lower energy, to 2.716×10⁻⁹ at γ = 10⁴.",
   "justification": null,
   "locations": [
    {
@@ -30712,6 +30795,26 @@
    {
     "label": "kick normalization",
     "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/spacecharge/GatherAndPush.cpp#L98-L119"
+   },
+   {
+    "label": "`PoissonSolve.cpp#L62-L67`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/PoissonSolve.cpp#L62-L67"
+   },
+   {
+    "label": "`PoissonSolver.H#L384-L391`",
+    "url": "https://github.com/BLAST-WarpX/warpx/blob/93aa1ad4e58f1d2a6e0d3685aa51ca127a394962/Source/ablastr/fields/PoissonSolver.H#L384-L391"
+   },
+   {
+    "label": "`MLNodeTensorLaplacian::setBeta`",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/LinearSolvers/MLMG/AMReX_MLNodeTensorLaplacian.cpp#L24-L41"
+   },
+   {
+    "label": "`scaledSigma`",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/LinearSolvers/MLMG/AMReX_MLNodeTensorLaplacian.cpp#L44-L60"
+   },
+   {
+    "label": "manual",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/parameters.rst#L2673-L2677"
    },
    {
     "label": "3D model contract",
@@ -30763,6 +30866,17 @@
       "commit": "615921c6867c",
       "build": "impactx-noacc wheel, CPU, double, serial"
      }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     },
+     "scope": "multigrid extension"
     }
    ],
    "verified": {
@@ -30788,6 +30902,7 @@
    "head_not_reproduced": null
   },
   "models": [
+   "claude-opus-5-5",
    "gpt-6-astra",
    "gpt-6.1-sol"
   ],
@@ -34884,6 +34999,364 @@
   "page": "impactx/API-30/"
  },
  {
+  "code": "impactx",
+  "id": "API-33",
+  "title": "`Empty` serializes as `\"None\"`, breaking lattice round trips and adding a survey glyph",
+  "area": "Python API",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [
+   "known-limitation"
+  ],
+  "summary": "`Empty().to_dict()` returns the type tag `\"None\"` instead of the class name `Empty`. For a lattice containing an `Empty` element, `KnownElementsList().from_dicts(lattice.to_dicts())` and `lattice.to_py()` raise `AttributeError: module 'impactx.impactx_pybind.elements' has no attribute 'None'`, and `plot_survey()` draws the zero-length element as a vertical line with the legend entry `None`, which it omits for `Marker` and `Drift`. Each of the other 37 element classes reports its class name and survives both round trips.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`Empty.H#L27-L38`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Empty.H#L27-L38"
+   },
+   {
+    "label": "bound",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/elements.cpp#L439-L455"
+   },
+   {
+    "label": "shared dictionary helper",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/elements.cpp#L509-L513"
+   },
+   {
+    "label": "`_filter_kwargs()`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/extensions/KnownElementsList.py#L829-L855"
+   },
+   {
+    "label": "`from_dicts`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/extensions/KnownElementsList.py#L863-L879"
+   },
+   {
+    "label": "`to_py`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/extensions/KnownElementsList.py#L976-L1026"
+   },
+   {
+    "label": "reconstruction contract",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/extensions/KnownElementsList.py#L1029-L1049"
+   },
+   {
+    "label": "skip list",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/plot/Survey.py#L62-L83"
+   },
+   {
+    "label": "legend",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/plot/Survey.py#L109-L126"
+   },
+   {
+    "label": "`Empty`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L2232-L2234"
+   },
+   {
+    "label": "serialization test",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/tests/python/test_element_serialization.py#L122-L126"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-fable-5-2",
+     "effort": "high",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     },
+     "scope": "survey glyph"
+    },
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     },
+     "scope": "lattice round trips and survey glyph"
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ]
+  },
+  "last_reproduced": {
+   "date": "2026-11-28",
+   "code": {
+    "ref": "ImpactX 26.11",
+    "repository": "BLAST-ImpactX/impactx",
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
+   },
+   "head": false,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-fable-5-2",
+   "claude-opus-5-5",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "API-33.py"
+  ],
+  "requirements": [
+   "matplotlib",
+   "numpy"
+  ],
+  "page": "impactx/API-33/"
+ },
+ {
+  "code": "impactx",
+  "id": "API-34",
+  "title": "`load_inputs_file()` segfaults before AMReX initialization",
+  "area": "Python API",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Calling `load_inputs_file()` on a new `ImpactX` simulation object before AMReX is initialized terminates the Python process with a segmentation fault (signal 11) instead of loading the inputs file or raising an exception. The binding passes the file directly to AMReX's parameter parser, whose serial path looks up the process rank in a parallel context that exists only after initialization. Called after `init_grids()` or `amrex.initialize()`, the same file loads, and its 0.375 m drift lattice carries the reference particle through 0.375 m.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`src/python/ImpactX.cpp#L77-L83`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/ImpactX.cpp#L77-L83"
+   },
+   {
+    "label": "type stub",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/impactx_pybind/__init__.pyi#L655-L662"
+   },
+   {
+    "label": "`test_impactx_fodo_file`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/tests/python/test_impactx.py#L70-L88"
+   },
+   {
+    "label": "fixture",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/tests/python/conftest.py#L27-L59"
+   },
+   {
+    "label": "`ParmParse::addfile`",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParmParse.cpp#L1680-L1707"
+   },
+   {
+    "label": "`IOProcessor()`",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParallelDescriptor.H#L278-L292"
+   },
+   {
+    "label": "`MyProc()`",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParallelDescriptor.H#L125-L131"
+   },
+   {
+    "label": "parallel context",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParallelContext.H#L52-L65"
+   },
+   {
+    "label": "`StartParallel`",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParallelDescriptor.cpp#L1166-L1174"
+   }
+  ],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1699,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1699",
+    "relation": "discussion",
+    "from_beambugs": false
+   }
+  ],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-fable-5-2",
+     "effort": "high",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ]
+  },
+  "last_reproduced": {
+   "date": "2026-11-28",
+   "code": {
+    "ref": "ImpactX 26.11",
+    "repository": "BLAST-ImpactX/impactx",
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
+   },
+   "head": false,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-fable-5-2",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "API-34.py"
+  ],
+  "requirements": [],
+  "page": "impactx/API-34/"
+ },
+ {
+  "code": "impactx",
+  "id": "API-35",
+  "title": "`abort_on_unused_inputs` segfaults before startup, fails to change enforcement after startup, and cannot read the default",
+  "area": "Python API",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "The documented `abort_on_unused_inputs` property of an `ImpactX` simulation, set to 1, should make a run fail at completion when an input parameter was never read. Set on a new simulation object before `init_grids()`, it terminates the Python process with a segmentation fault (signal 11). Set after `init_grids()`, it reads back as 1, yet finalization succeeds with an unused parameter, because AMReX reads the flag only at startup; setting 0 after startup likewise leaves an abort requested at startup in force. Reading the property after a default startup raises `RuntimeError: ParmParse: failed to parse false due to unknown symbol false`. Passing `amrex.abort_on_unused_inputs=1` to `amrex.initialize()` enforces the check.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`src/python/ImpactX.cpp#L653-L665`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/ImpactX.cpp#L653-L665"
+   },
+   {
+    "label": "`init_warning_logger()`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/initialization/Warnings.cpp#L25-L38"
+   },
+   {
+    "label": "warning manager",
+    "url": "https://github.com/BLAST-WarpX/warpx/blob/93aa1ad4e58f1d2a6e0d3685aa51ca127a394962/Source/ablastr/warn_manager/WarnManager.cpp#L47-L55"
+   },
+   {
+    "label": "startup",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX.cpp#L582-L594"
+   },
+   {
+    "label": "`init_grids()`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/ImpactX.cpp#L139-L148"
+   },
+   {
+    "label": "`InitAmrCore`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/initialization/InitAmrCore.cpp#L67-L74"
+   },
+   {
+    "label": "`ParmParse::Finalize`",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParmParse.cpp#L1810-L1824"
+   },
+   {
+    "label": "`get_or_throw<int>`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/ImpactX.cpp#L50-L66"
+   },
+   {
+    "label": "integer query",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParmParse.cpp#L2929-L2934"
+   },
+   {
+    "label": "initializes as `false`",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX.cpp#L123-L125"
+   },
+   {
+    "label": "stores as Boolean text",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParmParse.cpp#L1417-L1433"
+   },
+   {
+    "label": "property",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L459-L462"
+   }
+  ],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1699,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1699",
+    "relation": "discussion",
+    "from_beambugs": false
+   },
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 120,
+    "kind": "issue",
+    "url": "https://github.com/BLAST-ImpactX/impactx/issues/120",
+    "relation": "discussion",
+    "from_beambugs": false
+   }
+  ],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-fable-5-2",
+     "effort": "high",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ]
+  },
+  "last_reproduced": {
+   "date": "2026-11-28",
+   "code": {
+    "ref": "ImpactX 26.11",
+    "repository": "BLAST-ImpactX/impactx",
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
+   },
+   "head": false,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-fable-5-2",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "API-35.py"
+  ],
+  "requirements": [],
+  "page": "impactx/API-35/"
+ },
+ {
   "code": "xsuite",
   "id": "TRK-01",
   "title": "Solenoid body ignores per-particle charge-to-mass scaling",
@@ -38083,6 +38556,116 @@
    "scipy"
   ],
   "page": "xsuite/TRK-30/"
+ },
+ {
+  "code": "xsuite",
+  "id": "TRK-31",
+  "title": "Standalone MagnetEdge without kn or ks leaves its face rotation uncompensated",
+  "area": "Tracking",
+  "priority": "P4",
+  "severity": "Wrong physics",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "A standalone `MagnetEdge` built without the distributed strength arrays `kn` and `ks`, for example with its strength given only in `knl` or with no strengths at all, stores `k_order` = −1. Its `full` and `dipole-only` models then rotate particles into the pole-face frame but skip the wedge that rotates them back, so the edge applies a bare frame rotation by the face angle e. Straight-line geometry requires a zero-length edge without field to be the identity, and a particle on axis with zero transverse momentum to keep pₓ = 0 at any field; at e = 0.1200 rad it leaves either face with pₓ = sin e = 0.1197. Supplying `kn=[0]` or using the `linear` model gives the correct map, and `Bend` and `Magnet` faces are unaffected.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`track_magnet_edge_particles`, track_magnet_edge.h:121–123",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_magnet_edge.h#L121-L123"
+   },
+   {
+    "label": "`MAGNET_WEDGE` and `MAGNET_QUAD_WEDGE`, track_magnet_edge.h:147–151",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_magnet_edge.h#L147-L151"
+   },
+   {
+    "label": "entrance and exit orderings, track_magnet_edge.h:153–174",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_magnet_edge.h#L153-L174"
+   },
+   {
+    "label": "`Wedge_single_particle`, track_wedge.h:20–29",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_wedge.h#L20-L29"
+   },
+   {
+    "label": "`MagnetEdge_track_local_particle`, magnet_edge.h:12–61",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/magnet_edge.h#L12-L61"
+   },
+   {
+    "label": "`MagnetEdge.__init__`, magnet_edge.py:105–108",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/magnet_edge.py#L105-L108"
+   },
+   {
+    "label": "`_prepare_multipolar_params`, _common.py:577–596",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/_common.py#L577-L596"
+   },
+   {
+    "label": "track_magnet.h:432",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_magnet.h#L422-L432"
+   },
+   {
+    "label": "track_magnet.h:575",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_magnet.h#L567-L575"
+   },
+   {
+    "label": "`MagnetEdge` docstring, magnet_edge.py:21–49",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/magnet_edge.py#L21-L49"
+   },
+   {
+    "label": "`test_magnet_edge_zero_strengths_to_dict`, test_magnet.py:10–31",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/tests/test_magnet.py#L10-L31"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xtrack 0.119.0",
+      "commit": "81c4ad1e396d",
+      "build": "source, CPU, double, serial, prebuilt kernels"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "xtrack 0.119.3",
+      "commit": "c311462c6cf2",
+      "build": "source, CPU, double, serial, prebuilt kernels"
+     }
+    }
+   ]
+  },
+  "last_reproduced": {
+   "date": "2026-11-13",
+   "code": {
+    "ref": "xtrack 0.119.0",
+    "repository": "xsuite/xtrack",
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
+   },
+   "head": false,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6-astra"
+  ],
+  "reproducers": [
+   "TRK-31.py",
+   "../helpers/_prebuilt.py",
+   "../helpers/_common.py"
+  ],
+  "requirements": [
+   "numpy"
+  ],
+  "page": "xsuite/TRK-31/"
  },
  {
   "code": "xsuite",
@@ -46971,6 +47554,139 @@
    "numpy"
   ],
   "page": "xsuite/IO-35/"
+ },
+ {
+  "code": "xsuite",
+  "id": "IO-36",
+  "title": "Saved inactive collimators reload as active",
+  "area": "Lattices, particles and I/O",
+  "priority": "P2",
+  "severity": "Wrong physics",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Saving an Xcoll collimator, crystal or `EverestBlock` that was built or installed with `active=False` drops the flag, and reloading its dictionary, or a saved Line or Environment through `xt.load`, returns an active element. Its jaws then absorb or scatter particles that the saved element let through. Reloading must restore the saved state, an exact drift of the element's length; inserting only `active: 0` into the saved payload does so. In a 0.6000 m BlackAbsorber with jaws at ±2.000 mm, all seven test protons between −3.000 and +3.000 mm pass the saved element, and the four at |x| ≥ 2.500 mm are lost in the reloaded one. In-memory copies stay inactive.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`BaseBlock._xofields`, base.py:60–67",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/beam_elements/base.py#L60-L67"
+   },
+   {
+    "label": "`BaseBlock.__init__`, base.py:99–105",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/beam_elements/base.py#L99-L105"
+   },
+   {
+    "label": "`BaseCrystal.__init__`, base.py:1306–1308",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/beam_elements/base.py#L1306-L1308"
+   },
+   {
+    "label": "`BaseBlock.to_dict`, base.py:136–145",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/beam_elements/base.py#L136-L145"
+   },
+   {
+    "label": "`HybridClass.to_dict`, hybrid_class.py:293–333",
+    "url": "https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/hybrid_class.py#L293-L333"
+   },
+   {
+    "label": "`edge_entry_active`, magnet.py:179",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/magnet.py#L179"
+   },
+   {
+    "label": "`_serialize_element` and `_deserialize_element`, line.py:8059–8075",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/line.py#L8059-L8075"
+   },
+   {
+    "label": "`BlackAbsorber_track_local_particle`, black_absorber.h:92–108",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/beam_elements/elements_src/black_absorber.h#L92-L108"
+   },
+   {
+    "label": "`_initialise_None`, colldb.py:20–23",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/colldb.py#L20-L23"
+   },
+   {
+    "label": "`_create_collimator`, colldb.py:462–470",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/colldb.py#L462-L470"
+   },
+   {
+    "label": "database format, lhc_run3.yaml:8–12",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/examples/colldbs/lhc_run3.yaml#L8-L12"
+   },
+   {
+    "label": "three beam-1 TCSGs, lhc_run3.yaml:100–108",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/examples/colldbs/lhc_run3.yaml#L100-L108"
+   },
+   {
+    "label": "three beam-2 TCSGs and a TCSPM prototype, lhc_run3.yaml:140–149",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/examples/colldbs/lhc_run3.yaml#L140-L149"
+   },
+   {
+    "label": "save/load documentation, environment.rst:1055–1084",
+    "url": "https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/environment.rst#L1055-L1084"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xcoll 0.13.1",
+      "commit": "cbf03dc74ca7",
+      "build": "source, CPU, double, serial, no tracking kernel"
+     },
+     "scope": "inactive tilted BlackAbsorber dictionary"
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "xcoll main",
+      "commit": "e1b41d333142",
+      "build": "source, CPU, double, serial, prebuilt kernels"
+     },
+     "scope": "untilted element, line, environment and database reloads of seven classes and Geant4Collimator; tracking consequence"
+    }
+   ],
+   "verified": {
+    "date": "2026-12-03",
+    "code": {
+     "ref": "xcoll main",
+     "commit": "e1b41d333142",
+     "build": "source, CPU, double, serial, prebuilt kernels"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-12-03",
+   "code": {
+    "ref": "xcoll main",
+    "repository": "xsuite/xcoll",
+    "commit": "e1b41d333142",
+    "committed": "2026-11-18",
+    "release": null
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6-astra"
+  ],
+  "reproducers": [
+   "IO-36.py",
+   "../helpers/_prebuilt.py",
+   "../helpers/_common.py"
+  ],
+  "requirements": [
+   "numpy"
+  ],
+  "page": "xsuite/IO-36/"
  },
  {
   "code": "xsuite",
@@ -67872,6 +68588,105 @@
  },
  {
   "code": "elegant",
+  "id": "TRK-77",
+  "title": "MATR silently zero-fills missing coefficients in partially written second- and third-order maps",
+  "area": "Tracking",
+  "priority": "P3",
+  "severity": "Silent wrong result",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "A `MATR` element with ORDER=2 or 3 accepts a matrix file that ends inside its second- or third-order block, even in the middle of a coefficient row, and runs with exit status 0 and no message. Elegant tracks with the coefficients read before the cut and zeros for the rest, while a file cut in its constant or first-order part is refused. The complete map, here a thin transverse kick written independently as polynomial equations, gives the expected slopes, and the tracked slopes follow the same equations without the unread terms. For four particles at 200.0 mₑc, a third-order file cut after two of the three values of a second-order row changes a slope by up to 14.40 mrad.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "second-order block, src/matrix.c:511–525",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matrix.c#L511-L525"
+   },
+   {
+    "label": "third-order block, src/matrix.c:527–546",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matrix.c#L527-L546"
+   },
+   {
+    "label": "src/mad_parse.c:311–318",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/mad_parse.c#L311-L318"
+   },
+   {
+    "label": "src/compute_matrices.c:1586–1596",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L1586-L1596"
+   },
+   {
+    "label": "doc/matr.tex:1–26",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/matr.tex#L1-L26"
+   },
+   {
+    "label": "src/track_data.c:723–728",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L723-L728"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial and 3-rank Pelegant"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-12-03",
+    "code": {
+     "ref": "master",
+     "commit": "5643c5b1344e",
+     "build": "source with SDDS b756d7609e19, CPU, serial and 3-rank Pelegant"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-12-03",
+   "code": {
+    "ref": "Elegant master",
+    "repository": "rtsoliday/elegant",
+    "commit": "5643c5b1344e",
+    "committed": "2026-11-16",
+    "release": null
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "TRK-77.py",
+   "../helpers/_elegant.py"
+  ],
+  "requirements": [
+   "numpy",
+   "pysdds"
+  ],
+  "page": "elegant/TRK-77/"
+ },
+ {
+  "code": "elegant",
   "id": "OPT-01",
   "title": "Unmatched alpha derivatives report phase derivatives",
   "area": "Optics",
@@ -72546,6 +73361,114 @@
  },
  {
   "code": "elegant",
+  "id": "OPT-40",
+  "title": "quantumLifetime segfaults without -scanAperture and uses uninitialized memory without -emittanceRatio",
+  "area": "Optics",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "`quantumLifetime` documents -scanAperture and -emittanceRatio as required but checks neither. Without -scanAperture it compares the element names of the Twiss file with a null scan location and dies with a segmentation fault instead of a usage error. Without -emittanceRatio it partitions the natural emittance between the planes with an uninitialized variable, exits normally without a message and writes whatever that memory held as the emittance ratio, 1.387×10⁻²⁸⁴ in a 3.000 GeV/c ring; Memcheck reports the uninitialized value where the beam size is computed. The same runs with both options complete normally, also under Memcheck.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "elegantTools/quantumLifetime.c:74",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/elegantTools/quantumLifetime.c#L74"
+   },
+   {
+    "label": ":78",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/elegantTools/quantumLifetime.c#L78"
+   },
+   {
+    "label": "-emittanceRatio, :94–99",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/elegantTools/quantumLifetime.c#L94-L99"
+   },
+   {
+    "label": "-scanAperture, :132–146",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/elegantTools/quantumLifetime.c#L132-L146"
+   },
+   {
+    "label": ":178–181",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/elegantTools/quantumLifetime.c#L178-L181"
+   },
+   {
+    "label": ":216–223",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/elegantTools/quantumLifetime.c#L216-L223"
+   },
+   {
+    "label": ":29–31",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/elegantTools/quantumLifetime.c#L29-L31"
+   },
+   {
+    "label": "doc/elegant.tex:9740–9744",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L9740-L9744"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "executed": false,
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source inspection"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial and under Valgrind 3.27.1"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-12-03",
+    "code": {
+     "ref": "master",
+     "commit": "5643c5b1344e",
+     "build": "source with SDDS b756d7609e19, CPU, serial and under Valgrind 3.27.1"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-12-03",
+   "code": {
+    "ref": "Elegant master",
+    "repository": "rtsoliday/elegant",
+    "commit": "5643c5b1344e",
+    "committed": "2026-11-16",
+    "release": null
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "OPT-40.py",
+   "../helpers/_elegant.py"
+  ],
+  "requirements": [
+   "numpy",
+   "pysdds"
+  ],
+  "page": "elegant/OPT-40/"
+ },
+ {
+  "code": "elegant",
   "id": "COL-02",
   "title": "Pelegant falsely warns that fast-orbit-feedback BPM readings are not reduced across ranks",
   "area": "Collective effects",
@@ -75124,7 +76047,7 @@
  {
   "code": "elegant",
   "id": "COL-26",
-  "title": "MPI TRWAKE combines different bunches when ranks skip locally empty bunches",
+  "title": "MPI WAKE, TRWAKE and CWAKE combine different bunches when ranks skip locally empty bunches",
   "area": "Collective effects",
   "priority": "P2",
   "severity": "Wrong physics",
@@ -75132,28 +76055,64 @@
   "tags": [
    "partly-source-only"
   ],
-  "summary": "With automatic bins and bunch mode, TRWAKE tracking under MPI (Pelegant) combines different bunches when each of two tracking ranks holds one whole bunch. Skipping locally empty bunches pairs reductions for different bunches; the correct same-bunch causal sum is recovered by serial tracking and by distributing both bunches across both ranks. For two 16.00 pC bunches 80.00 ps apart, the second bunch's last particle receives a horizontal slope kick of 1.364×10⁻⁶ instead of 1.670×10⁻⁷. At 800.0 ps separation, the grouped MPI run aborts even though each bunch individually fits within the 512.0 ps wake table.",
+  "summary": "With automatic bins and bunch mode, WAKE, TRWAKE and CWAKE tracking under MPI (Pelegant) combine different bunches when each of two tracking ranks holds one whole bunch. Skipping locally empty bunches pairs reductions for different bunches; the correct same-bunch causal sum is recovered by serial tracking and by distributing both bunches across both ranks. For two 16.00 pC bunches 80.00 ps apart, the second bunch's last particle loses 1472 eV instead of 96.00 eV in a WAKE and receives a horizontal slope kick of 1.364×10⁻⁶ instead of 1.670×10⁻⁷ in a TRWAKE; a CWAKE with both wakes gives both errors. At 800.0 ps separation, the grouped MPI runs abort even though each bunch individually fits within the 512.0 ps wake table.",
   "justification": null,
   "locations": [
    {
-    "label": "local-empty skip, trwake.c:86–88",
+    "label": "WAKE skip, wake.c:116–117",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L116-L117"
+   },
+   {
+    "label": "TRWAKE skip, trwake.c:86–88",
     "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trwake.c#L86-L88"
    },
    {
-    "label": "global extrema, trwake.c:118–121",
+    "label": "CWAKE skip, cwake.c:272–273",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/cwake.c#L272-L273"
+   },
+   {
+    "label": "WAKE, wake.c:145–147",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L145-L147"
+   },
+   {
+    "label": "TRWAKE, trwake.c:118–121",
     "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trwake.c#L118-L121"
    },
    {
-    "label": "length check, trwake.c:122–128",
+    "label": "CWAKE, cwake.c:295–297",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/cwake.c#L295-L297"
+   },
+   {
+    "label": "WAKE, wake.c:153–159",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L153-L159"
+   },
+   {
+    "label": "TRWAKE, trwake.c:122–128",
     "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trwake.c#L122-L128"
    },
    {
-    "label": "binned check, trwake.c:171–176",
+    "label": "CWAKE, cwake.c:300–306",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/cwake.c#L300-L306"
+   },
+   {
+    "label": "WAKE, wake.c:239–242",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L239-L242"
+   },
+   {
+    "label": "TRWAKE, trwake.c:171–176",
     "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trwake.c#L171-L176"
    },
    {
-    "label": "histogram sum, trwake.c:206–213",
+    "label": "WAKE, wake.c:252–259",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L252-L259"
+   },
+   {
+    "label": "TRWAKE, trwake.c:206–213",
     "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trwake.c#L206-L213"
+   },
+   {
+    "label": "CWAKE, cwake.c:363–374",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/cwake.c#L363-L374"
    },
    {
     "label": "global bunch range, lrwake.c:77–87",
@@ -75168,16 +76127,36 @@
     "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L481-L506"
    },
    {
-    "label": "bunched mode, trwake.tex:59–62",
+    "label": "WAKE, wake.tex:53–56",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/wake.tex#L53-L56"
+   },
+   {
+    "label": "TRWAKE, trwake.tex:59–62",
     "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/trwake.tex#L59-L62"
    },
    {
-    "label": "BUNCHED_BEAM_MODE, track_data.c:2612",
+    "label": "CWAKE, cwake.tex:72–73",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/cwake.tex#L72-L73"
+   },
+   {
+    "label": "CWAKE, track_data.c:2504",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2504"
+   },
+   {
+    "label": "WAKE, track_data.c:2542",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2542"
+   },
+   {
+    "label": "TRWAKE, track_data.c:2612",
     "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2612"
    },
    {
-    "label": "TRWAKE caller, do_tracking.c:2758–2761",
-    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L2758-L2761"
+    "label": "CWAKE, do_tracking.c:2671–2675",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L2671-L2675"
+   },
+   {
+    "label": "WAKE and TRWAKE, do_tracking.c:2754–2761",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L2754-L2761"
    },
    {
     "label": "CHARGE, do_tracking.c:1478–1494",
@@ -75201,6 +76180,18 @@
       "commit": "0355dd6aca12",
       "build": "source reading, not executed for this claim"
      }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "executed": false,
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source inspection"
+     },
+     "scope": "WAKE extension"
     }
    ],
    "confirmed": [
@@ -75213,10 +76204,21 @@
       "commit": "0355dd6aca12",
       "build": "source with SDDS a3f730a14c49, CPU, serial control and 3-rank Pelegant"
      }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial and 3-rank Pelegant"
+     },
+     "scope": "WAKE and CWAKE bunched-mode cross-bunch pairing"
     }
    ],
    "verified": {
-    "date": "2026-11-28",
+    "date": "2026-12-03",
     "code": {
      "ref": "master",
      "commit": "5643c5b1344e",
@@ -75226,7 +76228,7 @@
    }
   },
   "last_reproduced": {
-   "date": "2026-11-28",
+   "date": "2026-12-03",
    "code": {
     "ref": "Elegant master",
     "repository": "rtsoliday/elegant",
@@ -75238,8 +76240,10 @@
    "head_not_reproduced": null
   },
   "models": [
+   "claude-opus-5-5",
    "gpt-6-astra",
-   "gpt-6.1-sol"
+   "gpt-6.1-sol",
+   "gpt-6.2-sol"
   ],
   "reproducers": [
    "COL-26.py",
@@ -78554,6 +79558,323 @@
  },
  {
   "code": "elegant",
+  "id": "COL-56",
+  "title": "Pelegant makes the RFCW and CSRDRIFT LSC kick-spacing limit depend on the worker partition",
+  "area": "Collective effects",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Elegant refuses an RFCW or CSRDRIFT with longitudinal space charge (LSC) whose kick spacing exceeds a limit set by the bunch's peak current. Pelegant takes that peak from each worker's own share of the current histogram, so the same bunch is accepted or refused depending on how its particles are divided among the workers. For a 100.0 pC, 208-particle bunch at βγ = 40.00 whose limit is 45.27 mm, serial Elegant refuses a 54.32 mm spacing in both elements. Three-rank Pelegant accepts it and applies the LSC kicks when each worker holds half of every time slice, which raises each worker's limit to 64.02 mm, and refuses it in RFCW when the peak slice sits mostly on one worker.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "local peak and histogram sum, src/lsc.c:507–525",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lsc.c#L507-L525"
+   },
+   {
+    "label": "guard and refusal, src/lsc.c:540–579",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lsc.c#L540-L579"
+   },
+   {
+    "label": "src/lsc.c:580–582",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lsc.c#L580-L582"
+   },
+   {
+    "label": "src/simple_rfca.c:431–441",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L431-L441"
+   },
+   {
+    "label": "src/csbend.c:5554",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L5554"
+   },
+   {
+    "label": "5578",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L5578"
+   },
+   {
+    "label": "src/lsc.c:214–241",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lsc.c#L214-L241"
+   },
+   {
+    "label": "SDDS_MPI_binary.c:2228–2252",
+    "url": "https://github.com/rtsoliday/SDDS/blob/b756d7609e191b4fa2a649e5f9d6bc1e9c5b0100/SDDSlib/SDDS_MPI_binary.c#L2228-L2252"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "executed": false,
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source inspection"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial and 3-rank Pelegant"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-12-03",
+    "code": {
+     "ref": "master",
+     "commit": "5643c5b1344e",
+     "build": "source with SDDS b756d7609e19, CPU, serial control and 3-rank Pelegant"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-12-03",
+   "code": {
+    "ref": "Elegant master",
+    "repository": "rtsoliday/elegant",
+    "commit": "5643c5b1344e",
+    "committed": "2026-11-16",
+    "release": null
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "COL-56.py",
+   "../helpers/_elegant.py"
+  ],
+  "requirements": [
+   "numpy",
+   "pysdds"
+  ],
+  "page": "elegant/COL-56/"
+ },
+ {
+  "code": "elegant",
+  "id": "COL-57",
+  "title": "One RF-stopped macroparticle corrupts RFCW longitudinal collective kicks",
+  "area": "Collective effects",
+  "priority": "P3",
+  "severity": "Wrong physics",
+  "level": "Reproduced, independently rechecked",
+  "tags": [
+   "extreme-regime"
+  ],
+  "summary": "When an RFCW decelerates a macroparticle to rest, Elegant marks it lost but keeps it in the particle array until the cavity ends, and the LSC and longitudinal-wake calls between the RF kicks compute an infinite arrival time for it. The collective kicks of the whole bunch then fail: with LSC every other particle leaves with NaN momentum and is lost, with exit status 0; with a wake the run stops on an infinite beam length. Without the stopped particle, at the same charge per particle, the cavity transmits the bunch with finite kicks that a causal pair sum reproduces. In a two-kick cavity at βγ = 20.00, one particle at βγ = 0.8000 removes all 64 others.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "src/simple_rfca.c:785–805",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L785-L805"
+   },
+   {
+    "label": "960–980",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L960-L980"
+   },
+   {
+    "label": "1090–1129",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L1090-L1129"
+   },
+   {
+    "label": "src/simple_rfca.c:1141",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L1141"
+   },
+   {
+    "label": "src/lsc.c:460–520",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lsc.c#L460-L520"
+   },
+   {
+    "label": "src/lsc.c:22–28",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lsc.c#L22-L28"
+   },
+   {
+    "label": "src/wake.c:120–210",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L120-L210"
+   },
+   {
+    "label": "doc/rfcw.tex:1–19",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/rfcw.tex#L1-L19"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "executed": false,
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source inspection"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-12-03",
+    "code": {
+     "ref": "master",
+     "commit": "5643c5b1344e",
+     "build": "source with SDDS b756d7609e19, CPU, serial"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-12-03",
+   "code": {
+    "ref": "Elegant master",
+    "repository": "rtsoliday/elegant",
+    "commit": "5643c5b1344e",
+    "committed": "2026-11-16",
+    "release": null
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "COL-57.py",
+   "../helpers/_elegant.py"
+  ],
+  "requirements": [
+   "numpy",
+   "pysdds"
+  ],
+  "page": "elegant/COL-57/"
+ },
+ {
+  "code": "elegant",
+  "id": "COL-58",
+  "title": "CORGPLATES ignores valid positive DT when sampling and binning its wake",
+  "area": "Collective effects",
+  "priority": "P3",
+  "severity": "Silent wrong result",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "CORGPLATES checks that a positive `DT` is no larger than its default interval 0.1/(kc), with k the wavenumber of the plates' wake, but never uses it: the wake is sampled and the beam binned at the default interval whatever finer `DT` is given, so the resolution setting has no effect. CORGPIPE applies its `DT`. For a 180.0 pC, 8.393 ps electron bunch in 1.650 m of plates with a 0.9000 mm half-gap, the energy loss stays 178.1 keV rms from a causal pair sum at the actual arrival times with `DT` omitted, a quarter and a tenth of the default; honoring `DT` reduces that binning error to 78.45 and 33.90 keV.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "src/wake.c:753–757",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L753-L757"
+   },
+   {
+    "label": "src/wake.c:759–834",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L759-L834"
+   },
+   {
+    "label": "184–225",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L184-L225"
+   },
+   {
+    "label": "src/wake.c:608–614",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L608-L614"
+   },
+   {
+    "label": "doc/corgplates.tex:7–10",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/corgplates.tex#L7-L10"
+   },
+   {
+    "label": "src/track_data.c:4070–4071",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L4070-L4071"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-12-03",
+    "code": {
+     "ref": "master",
+     "commit": "5643c5b1344e",
+     "build": "source with SDDS b756d7609e19, CPU, serial"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-12-03",
+   "code": {
+    "ref": "Elegant master",
+    "repository": "rtsoliday/elegant",
+    "commit": "5643c5b1344e",
+    "committed": "2026-11-16",
+    "release": null
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "COL-58.py",
+   "../helpers/_elegant.py"
+  ],
+  "requirements": [
+   "numpy",
+   "pysdds"
+  ],
+  "page": "elegant/COL-58/"
+ },
+ {
+  "code": "elegant",
   "id": "DOC-04",
   "title": "SCMULT manual prints the averaging filter with the current turn in its history term",
   "area": "Collective effects",
@@ -78849,6 +80170,106 @@
    "pysdds"
   ],
   "page": "elegant/DOC-07/"
+ },
+ {
+  "code": "elegant",
+  "id": "DOC-15",
+  "title": "The fast_orbit_feedback manual misdescribes include_rf_phase as a separate scalar loop",
+  "area": "Collective effects",
+  "priority": "P4",
+  "severity": "Documentation or example mismatch",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "The `fast_orbit_feedback` manual's parameter list says that `include_rf_phase` runs a fast scalar loop on the momentum offset projected from the orbit onto the dispersion, δ_est = Σxᵢηᵢ/Σηᵢ², and is not a response-matrix column. Elegant, as the manual's own RF-phase section says, adds a phase column to the fast horizontal response matrix, solves it jointly with the steering correctors and only reports δ_est. In a 22.40 m ring with one corrector and two monitors, the first phase command is −2.466°, as the joint solve predicts, while the parameter's scalar loop gives −0.2222°, 11.10 times less; enabling the phase also raises the first steering command from 3.359 to 119.0 µrad.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "doc/elegant.tex:3672–3678",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L3672-L3678"
+   },
+   {
+    "label": "doc/elegant.tex:3420–3429",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L3420-L3429"
+   },
+   {
+    "label": "doc/elegant.tex:3779–3785",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L3779-L3785"
+   },
+   {
+    "label": "src/fast_orbit_feedback.c:1442–1448",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/fast_orbit_feedback.c#L1442-L1448"
+   },
+   {
+    "label": "src/fast_orbit_feedback.c:2078–2179",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/fast_orbit_feedback.c#L2078-L2179"
+   },
+   {
+    "label": "src/fast_orbit_feedback.c:122–128",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/fast_orbit_feedback.c#L122-L128"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "executed": false,
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source inspection"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial and 3-rank Pelegant"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-12-03",
+    "code": {
+     "ref": "master",
+     "commit": "5643c5b1344e",
+     "build": "source with SDDS b756d7609e19, CPU, serial and 3-rank Pelegant"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-12-03",
+   "code": {
+    "ref": "Elegant master",
+    "repository": "rtsoliday/elegant",
+    "commit": "5643c5b1344e",
+    "committed": "2026-11-16",
+    "release": null
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "DOC-15.py",
+   "../helpers/_elegant.py"
+  ],
+  "requirements": [
+   "numpy",
+   "pysdds"
+  ],
+  "page": "elegant/DOC-15/"
  },
  {
   "code": "elegant",
@@ -87573,13 +88994,13 @@
  {
   "code": "pyorbit",
   "id": "PAR-14",
-  "title": "`readMADX` imports a thin MULTIPOLE's dipole strength KNL[0] as an orbit kick on a straight reference",
+  "title": "`readMADX` and `readMAD` import a thin MULTIPOLE's dipole strength K0L as an orbit kick on a straight reference",
   "area": "Lattice import",
   "priority": "P2",
-  "severity": "Silent wrong result",
+  "severity": "Wrong physics",
   "level": "Reproduced, independently rechecked",
   "tags": [],
-  "summary": "In MAD-X a MULTIPOLE's dipole strength K0L = KNL[0] bends the reference trajectory like a thin bend of angle K0L: the design orbit is unchanged, and a particle with relative momentum deviation δ gets the dispersive kick K0L·δ. `readMADX` builds a TEAPOT multipole whose dipole term kicks every particle by Δx′ = −K0L on a straight reference, deflecting the design particle and omitting the dispersive term. Behind a 1 mrad thin multipole and 1 m of drift, a proton on the design orbit is at x = −1.000 mm, where MAD-X gives 0. In a thin-lens ring whose bends are such multipoles, as MAD-X MAKETHIN writes them, the design particle is 14.73 m off axis after one turn.",
+  "summary": "In MAD-X and MAD-8 a MULTIPOLE's dipole strength K0L (KNL[0] in MAD-X) bends the reference trajectory like a thin bend of angle K0L: the design orbit is unchanged, and a particle with relative momentum deviation δ gets the dispersive kick K0L·δ. `readMADX` and `readMAD` build a TEAPOT multipole whose dipole term kicks every particle by Δx′ = −K0L on a straight reference, deflecting the design particle and omitting the dispersive term. Behind a 1 mrad thin multipole and 1 m of drift, a proton on the design orbit is at x = −1.000 mm, where MAD-X gives 0. In a thin-lens ring whose bends are such multipoles, as MAD-X MAKETHIN writes them, the design particle is 14.73 m off axis after one turn.",
   "justification": null,
   "locations": [
    {
@@ -87599,6 +89020,14 @@
     "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L386-L390"
    },
    {
+    "label": "`teapot.py#L200-L205`",
+    "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L200-L205"
+   },
+   {
+    "label": "`teapot.py#L391-L409`",
+    "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L391-L409"
+   },
+   {
     "label": "`teapotbase.cc#L317-L374`",
     "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/teapot/teapotbase.cc#L317-L374"
    }
@@ -87615,6 +89044,17 @@
       "commit": "28df66018aeb",
       "build": "source, serial, CPU, double"
      }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "date": "2026-11-07",
+     "code": {
+      "ref": "main",
+      "commit": "28df66018aeb",
+      "build": "source, serial, CPU, double"
+     },
+     "scope": "readMAD K0L"
     }
    ],
    "confirmed": [
@@ -87627,6 +89067,17 @@
       "commit": "28df66018aeb",
       "build": "source, serial, CPU, double"
      }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "main",
+      "commit": "1f7fce37f08f",
+      "build": "source, serial, CPU, double"
+     },
+     "scope": "readMAD K0L"
     }
    ],
    "verified": {
@@ -87653,7 +89104,8 @@
   },
   "models": [
    "claude-opus-5-5",
-   "claude-sonnet-5-5"
+   "claude-sonnet-5-5",
+   "gpt-6.2-sol"
   ],
   "reproducers": [
    "PAR-14.py",
@@ -92787,7 +94239,7 @@
  {
   "code": "pyorbit",
   "id": "ELE-02",
-  "title": "Yaw and pitch error transforms change the particle energy",
+  "title": "Yaw, pitch and bend rotation error transforms change the particle energy",
   "area": "Elements and apertures",
   "priority": "P3",
   "severity": "Wrong physics",
@@ -92795,7 +94247,7 @@
   "tags": [
    "partly-source-only"
   ],
-  "summary": "The yaw and pitch error transforms (`XSRot`, `YSRot`) of the TEAPOT errors package, also used by the linac rotation-error nodes, rotate (p_x, 1 + δ), with δ = dE/(p₀β₀), as a momentum vector and keep its rotated second component as the new 1 + δ. A frame rotation by an angle a preserves |p| and the energy; here δ changes by sin(a)·p_x + cos(a) − 1 at the entrance, and the exit undoes this only if the element left p_x unchanged. A 1 m quadrupole with k = 2 m⁻², yawed by 1 mrad, changes the energy of a 1 GeV kinetic-energy proton entering at x = 5 mm by 10.15 keV; a yawed 1 m drift shifts a particle with p_x = 2 mrad by Δz = 3.515×10⁻⁷ m. Straight-element rolls and displacements conserve dE.",
+  "summary": "The yaw and pitch error transforms of the TEAPOT errors package (`XSRot`, `YSRot` for straight elements, also used by the linac rotation-error nodes, and `XS`, `YS` for bends) and its bend roll `XY` rotate 1 + δ, δ = dE/(p₀β₀), as the longitudinal momentum and write the rotated value back into dE. A frame rotation preserves the energy; the exit undoes the entrance change only if the element left the transverse momentum unchanged. At 1 mrad, a yawed 1 m quadrupole with k = 2 m⁻² changes the energy of a 1 GeV proton entering at x = 5 mm by 10.15 keV, and a 1.5 m, 0.5 rad sector bend that of an offset proton by +1.550 keV yawed and −1.285 keV rolled. Straight-element rolls and displacements conserve dE.",
   "justification": null,
   "locations": [
    {
@@ -92817,6 +94269,22 @@
    {
     "label": "`ErrorNodesAndControllersLib.py#L188-L257`",
     "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/py_linac/errors/ErrorNodesAndControllersLib.py#L188-L257"
+   },
+   {
+    "label": "`errorbase.cc#L557-L773`",
+    "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/Errors/errorbase.cc#L557-L773"
+   },
+   {
+    "label": "`errorbase.cc#L621-L641`",
+    "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/Errors/errorbase.cc#L621-L641"
+   },
+   {
+    "label": "`errorbase.cc#L739-L759`",
+    "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/Errors/errorbase.cc#L739-L759"
+   },
+   {
+    "label": "`ErrorNode.py#L1106-L1169`",
+    "url": "https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/errors/ErrorNode.py#L1106-L1169"
    }
   ],
   "upstream": [],
@@ -92843,6 +94311,17 @@
       "commit": "28df66018aeb",
       "build": "source, serial, CPU, double"
      }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "main",
+      "commit": "1f7fce37f08f",
+      "build": "source, serial, CPU, double"
+     },
+     "scope": "bend XS, YS and XY rotation transforms"
     }
    ],
    "verified": {
@@ -92869,7 +94348,8 @@
   },
   "models": [
    "claude-opus-5-5",
-   "claude-sonnet-5-5"
+   "claude-sonnet-5-5",
+   "gpt-6.2-sol"
   ],
   "reproducers": [
    "ELE-02.py"

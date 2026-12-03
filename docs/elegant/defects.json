@@ -8963,6 +8963,105 @@
  },
  {
   "code": "elegant",
+  "id": "TRK-77",
+  "title": "MATR silently zero-fills missing coefficients in partially written second- and third-order maps",
+  "area": "Tracking",
+  "priority": "P3",
+  "severity": "Silent wrong result",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "A `MATR` element with ORDER=2 or 3 accepts a matrix file that ends inside its second- or third-order block, even in the middle of a coefficient row, and runs with exit status 0 and no message. Elegant tracks with the coefficients read before the cut and zeros for the rest, while a file cut in its constant or first-order part is refused. The complete map, here a thin transverse kick written independently as polynomial equations, gives the expected slopes, and the tracked slopes follow the same equations without the unread terms. For four particles at 200.0 mₑc, a third-order file cut after two of the three values of a second-order row changes a slope by up to 14.40 mrad.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "second-order block, src/matrix.c:511–525",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matrix.c#L511-L525"
+   },
+   {
+    "label": "third-order block, src/matrix.c:527–546",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matrix.c#L527-L546"
+   },
+   {
+    "label": "src/mad_parse.c:311–318",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/mad_parse.c#L311-L318"
+   },
+   {
+    "label": "src/compute_matrices.c:1586–1596",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L1586-L1596"
+   },
+   {
+    "label": "doc/matr.tex:1–26",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/matr.tex#L1-L26"
+   },
+   {
+    "label": "src/track_data.c:723–728",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L723-L728"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial and 3-rank Pelegant"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-12-03",
+    "code": {
+     "ref": "master",
+     "commit": "5643c5b1344e",
+     "build": "source with SDDS b756d7609e19, CPU, serial and 3-rank Pelegant"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-12-03",
+   "code": {
+    "ref": "Elegant master",
+    "repository": "rtsoliday/elegant",
+    "commit": "5643c5b1344e",
+    "committed": "2026-11-16",
+    "release": null
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "TRK-77.py",
+   "../helpers/_elegant.py"
+  ],
+  "requirements": [
+   "numpy",
+   "pysdds"
+  ],
+  "page": "elegant/TRK-77/"
+ },
+ {
+  "code": "elegant",
   "id": "OPT-01",
   "title": "Unmatched alpha derivatives report phase derivatives",
   "area": "Optics",
@@ -13637,6 +13736,114 @@
  },
  {
   "code": "elegant",
+  "id": "OPT-40",
+  "title": "quantumLifetime segfaults without -scanAperture and uses uninitialized memory without -emittanceRatio",
+  "area": "Optics",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "`quantumLifetime` documents -scanAperture and -emittanceRatio as required but checks neither. Without -scanAperture it compares the element names of the Twiss file with a null scan location and dies with a segmentation fault instead of a usage error. Without -emittanceRatio it partitions the natural emittance between the planes with an uninitialized variable, exits normally without a message and writes whatever that memory held as the emittance ratio, 1.387×10⁻²⁸⁴ in a 3.000 GeV/c ring; Memcheck reports the uninitialized value where the beam size is computed. The same runs with both options complete normally, also under Memcheck.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "elegantTools/quantumLifetime.c:74",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/elegantTools/quantumLifetime.c#L74"
+   },
+   {
+    "label": ":78",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/elegantTools/quantumLifetime.c#L78"
+   },
+   {
+    "label": "-emittanceRatio, :94–99",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/elegantTools/quantumLifetime.c#L94-L99"
+   },
+   {
+    "label": "-scanAperture, :132–146",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/elegantTools/quantumLifetime.c#L132-L146"
+   },
+   {
+    "label": ":178–181",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/elegantTools/quantumLifetime.c#L178-L181"
+   },
+   {
+    "label": ":216–223",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/elegantTools/quantumLifetime.c#L216-L223"
+   },
+   {
+    "label": ":29–31",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/elegantTools/quantumLifetime.c#L29-L31"
+   },
+   {
+    "label": "doc/elegant.tex:9740–9744",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L9740-L9744"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "executed": false,
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source inspection"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial and under Valgrind 3.27.1"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-12-03",
+    "code": {
+     "ref": "master",
+     "commit": "5643c5b1344e",
+     "build": "source with SDDS b756d7609e19, CPU, serial and under Valgrind 3.27.1"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-12-03",
+   "code": {
+    "ref": "Elegant master",
+    "repository": "rtsoliday/elegant",
+    "commit": "5643c5b1344e",
+    "committed": "2026-11-16",
+    "release": null
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "OPT-40.py",
+   "../helpers/_elegant.py"
+  ],
+  "requirements": [
+   "numpy",
+   "pysdds"
+  ],
+  "page": "elegant/OPT-40/"
+ },
+ {
+  "code": "elegant",
   "id": "COL-02",
   "title": "Pelegant falsely warns that fast-orbit-feedback BPM readings are not reduced across ranks",
   "area": "Collective effects",
@@ -16215,7 +16422,7 @@
  {
   "code": "elegant",
   "id": "COL-26",
-  "title": "MPI TRWAKE combines different bunches when ranks skip locally empty bunches",
+  "title": "MPI WAKE, TRWAKE and CWAKE combine different bunches when ranks skip locally empty bunches",
   "area": "Collective effects",
   "priority": "P2",
   "severity": "Wrong physics",
@@ -16223,28 +16430,64 @@
   "tags": [
    "partly-source-only"
   ],
-  "summary": "With automatic bins and bunch mode, TRWAKE tracking under MPI (Pelegant) combines different bunches when each of two tracking ranks holds one whole bunch. Skipping locally empty bunches pairs reductions for different bunches; the correct same-bunch causal sum is recovered by serial tracking and by distributing both bunches across both ranks. For two 16.00 pC bunches 80.00 ps apart, the second bunch's last particle receives a horizontal slope kick of 1.364×10⁻⁶ instead of 1.670×10⁻⁷. At 800.0 ps separation, the grouped MPI run aborts even though each bunch individually fits within the 512.0 ps wake table.",
+  "summary": "With automatic bins and bunch mode, WAKE, TRWAKE and CWAKE tracking under MPI (Pelegant) combine different bunches when each of two tracking ranks holds one whole bunch. Skipping locally empty bunches pairs reductions for different bunches; the correct same-bunch causal sum is recovered by serial tracking and by distributing both bunches across both ranks. For two 16.00 pC bunches 80.00 ps apart, the second bunch's last particle loses 1472 eV instead of 96.00 eV in a WAKE and receives a horizontal slope kick of 1.364×10⁻⁶ instead of 1.670×10⁻⁷ in a TRWAKE; a CWAKE with both wakes gives both errors. At 800.0 ps separation, the grouped MPI runs abort even though each bunch individually fits within the 512.0 ps wake table.",
   "justification": null,
   "locations": [
    {
-    "label": "local-empty skip, trwake.c:86–88",
+    "label": "WAKE skip, wake.c:116–117",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L116-L117"
+   },
+   {
+    "label": "TRWAKE skip, trwake.c:86–88",
     "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trwake.c#L86-L88"
    },
    {
-    "label": "global extrema, trwake.c:118–121",
+    "label": "CWAKE skip, cwake.c:272–273",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/cwake.c#L272-L273"
+   },
+   {
+    "label": "WAKE, wake.c:145–147",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L145-L147"
+   },
+   {
+    "label": "TRWAKE, trwake.c:118–121",
     "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trwake.c#L118-L121"
    },
    {
-    "label": "length check, trwake.c:122–128",
+    "label": "CWAKE, cwake.c:295–297",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/cwake.c#L295-L297"
+   },
+   {
+    "label": "WAKE, wake.c:153–159",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L153-L159"
+   },
+   {
+    "label": "TRWAKE, trwake.c:122–128",
     "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trwake.c#L122-L128"
    },
    {
-    "label": "binned check, trwake.c:171–176",
+    "label": "CWAKE, cwake.c:300–306",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/cwake.c#L300-L306"
+   },
+   {
+    "label": "WAKE, wake.c:239–242",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L239-L242"
+   },
+   {
+    "label": "TRWAKE, trwake.c:171–176",
     "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trwake.c#L171-L176"
    },
    {
-    "label": "histogram sum, trwake.c:206–213",
+    "label": "WAKE, wake.c:252–259",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L252-L259"
+   },
+   {
+    "label": "TRWAKE, trwake.c:206–213",
     "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trwake.c#L206-L213"
+   },
+   {
+    "label": "CWAKE, cwake.c:363–374",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/cwake.c#L363-L374"
    },
    {
     "label": "global bunch range, lrwake.c:77–87",
@@ -16259,16 +16502,36 @@
     "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L481-L506"
    },
    {
-    "label": "bunched mode, trwake.tex:59–62",
+    "label": "WAKE, wake.tex:53–56",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/wake.tex#L53-L56"
+   },
+   {
+    "label": "TRWAKE, trwake.tex:59–62",
     "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/trwake.tex#L59-L62"
    },
    {
-    "label": "BUNCHED_BEAM_MODE, track_data.c:2612",
+    "label": "CWAKE, cwake.tex:72–73",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/cwake.tex#L72-L73"
+   },
+   {
+    "label": "CWAKE, track_data.c:2504",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2504"
+   },
+   {
+    "label": "WAKE, track_data.c:2542",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2542"
+   },
+   {
+    "label": "TRWAKE, track_data.c:2612",
     "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2612"
    },
    {
-    "label": "TRWAKE caller, do_tracking.c:2758–2761",
-    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L2758-L2761"
+    "label": "CWAKE, do_tracking.c:2671–2675",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L2671-L2675"
+   },
+   {
+    "label": "WAKE and TRWAKE, do_tracking.c:2754–2761",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L2754-L2761"
    },
    {
     "label": "CHARGE, do_tracking.c:1478–1494",
@@ -16292,6 +16555,18 @@
       "commit": "0355dd6aca12",
       "build": "source reading, not executed for this claim"
      }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "executed": false,
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source inspection"
+     },
+     "scope": "WAKE extension"
     }
    ],
    "confirmed": [
@@ -16304,10 +16579,21 @@
       "commit": "0355dd6aca12",
       "build": "source with SDDS a3f730a14c49, CPU, serial control and 3-rank Pelegant"
      }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial and 3-rank Pelegant"
+     },
+     "scope": "WAKE and CWAKE bunched-mode cross-bunch pairing"
     }
    ],
    "verified": {
-    "date": "2026-11-28",
+    "date": "2026-12-03",
     "code": {
      "ref": "master",
      "commit": "5643c5b1344e",
@@ -16317,7 +16603,7 @@
    }
   },
   "last_reproduced": {
-   "date": "2026-11-28",
+   "date": "2026-12-03",
    "code": {
     "ref": "Elegant master",
     "repository": "rtsoliday/elegant",
@@ -16329,8 +16615,10 @@
    "head_not_reproduced": null
   },
   "models": [
+   "claude-opus-5-5",
    "gpt-6-astra",
-   "gpt-6.1-sol"
+   "gpt-6.1-sol",
+   "gpt-6.2-sol"
   ],
   "reproducers": [
    "COL-26.py",
@@ -19645,6 +19933,323 @@
  },
  {
   "code": "elegant",
+  "id": "COL-56",
+  "title": "Pelegant makes the RFCW and CSRDRIFT LSC kick-spacing limit depend on the worker partition",
+  "area": "Collective effects",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Elegant refuses an RFCW or CSRDRIFT with longitudinal space charge (LSC) whose kick spacing exceeds a limit set by the bunch's peak current. Pelegant takes that peak from each worker's own share of the current histogram, so the same bunch is accepted or refused depending on how its particles are divided among the workers. For a 100.0 pC, 208-particle bunch at βγ = 40.00 whose limit is 45.27 mm, serial Elegant refuses a 54.32 mm spacing in both elements. Three-rank Pelegant accepts it and applies the LSC kicks when each worker holds half of every time slice, which raises each worker's limit to 64.02 mm, and refuses it in RFCW when the peak slice sits mostly on one worker.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "local peak and histogram sum, src/lsc.c:507–525",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lsc.c#L507-L525"
+   },
+   {
+    "label": "guard and refusal, src/lsc.c:540–579",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lsc.c#L540-L579"
+   },
+   {
+    "label": "src/lsc.c:580–582",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lsc.c#L580-L582"
+   },
+   {
+    "label": "src/simple_rfca.c:431–441",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L431-L441"
+   },
+   {
+    "label": "src/csbend.c:5554",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L5554"
+   },
+   {
+    "label": "5578",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L5578"
+   },
+   {
+    "label": "src/lsc.c:214–241",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lsc.c#L214-L241"
+   },
+   {
+    "label": "SDDS_MPI_binary.c:2228–2252",
+    "url": "https://github.com/rtsoliday/SDDS/blob/b756d7609e191b4fa2a649e5f9d6bc1e9c5b0100/SDDSlib/SDDS_MPI_binary.c#L2228-L2252"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "executed": false,
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source inspection"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial and 3-rank Pelegant"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-12-03",
+    "code": {
+     "ref": "master",
+     "commit": "5643c5b1344e",
+     "build": "source with SDDS b756d7609e19, CPU, serial control and 3-rank Pelegant"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-12-03",
+   "code": {
+    "ref": "Elegant master",
+    "repository": "rtsoliday/elegant",
+    "commit": "5643c5b1344e",
+    "committed": "2026-11-16",
+    "release": null
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "COL-56.py",
+   "../helpers/_elegant.py"
+  ],
+  "requirements": [
+   "numpy",
+   "pysdds"
+  ],
+  "page": "elegant/COL-56/"
+ },
+ {
+  "code": "elegant",
+  "id": "COL-57",
+  "title": "One RF-stopped macroparticle corrupts RFCW longitudinal collective kicks",
+  "area": "Collective effects",
+  "priority": "P3",
+  "severity": "Wrong physics",
+  "level": "Reproduced, independently rechecked",
+  "tags": [
+   "extreme-regime"
+  ],
+  "summary": "When an RFCW decelerates a macroparticle to rest, Elegant marks it lost but keeps it in the particle array until the cavity ends, and the LSC and longitudinal-wake calls between the RF kicks compute an infinite arrival time for it. The collective kicks of the whole bunch then fail: with LSC every other particle leaves with NaN momentum and is lost, with exit status 0; with a wake the run stops on an infinite beam length. Without the stopped particle, at the same charge per particle, the cavity transmits the bunch with finite kicks that a causal pair sum reproduces. In a two-kick cavity at βγ = 20.00, one particle at βγ = 0.8000 removes all 64 others.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "src/simple_rfca.c:785–805",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L785-L805"
+   },
+   {
+    "label": "960–980",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L960-L980"
+   },
+   {
+    "label": "1090–1129",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L1090-L1129"
+   },
+   {
+    "label": "src/simple_rfca.c:1141",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L1141"
+   },
+   {
+    "label": "src/lsc.c:460–520",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lsc.c#L460-L520"
+   },
+   {
+    "label": "src/lsc.c:22–28",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lsc.c#L22-L28"
+   },
+   {
+    "label": "src/wake.c:120–210",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L120-L210"
+   },
+   {
+    "label": "doc/rfcw.tex:1–19",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/rfcw.tex#L1-L19"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "executed": false,
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source inspection"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-12-03",
+    "code": {
+     "ref": "master",
+     "commit": "5643c5b1344e",
+     "build": "source with SDDS b756d7609e19, CPU, serial"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-12-03",
+   "code": {
+    "ref": "Elegant master",
+    "repository": "rtsoliday/elegant",
+    "commit": "5643c5b1344e",
+    "committed": "2026-11-16",
+    "release": null
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "COL-57.py",
+   "../helpers/_elegant.py"
+  ],
+  "requirements": [
+   "numpy",
+   "pysdds"
+  ],
+  "page": "elegant/COL-57/"
+ },
+ {
+  "code": "elegant",
+  "id": "COL-58",
+  "title": "CORGPLATES ignores valid positive DT when sampling and binning its wake",
+  "area": "Collective effects",
+  "priority": "P3",
+  "severity": "Silent wrong result",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "CORGPLATES checks that a positive `DT` is no larger than its default interval 0.1/(kc), with k the wavenumber of the plates' wake, but never uses it: the wake is sampled and the beam binned at the default interval whatever finer `DT` is given, so the resolution setting has no effect. CORGPIPE applies its `DT`. For a 180.0 pC, 8.393 ps electron bunch in 1.650 m of plates with a 0.9000 mm half-gap, the energy loss stays 178.1 keV rms from a causal pair sum at the actual arrival times with `DT` omitted, a quarter and a tenth of the default; honoring `DT` reduces that binning error to 78.45 and 33.90 keV.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "src/wake.c:753–757",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L753-L757"
+   },
+   {
+    "label": "src/wake.c:759–834",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L759-L834"
+   },
+   {
+    "label": "184–225",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L184-L225"
+   },
+   {
+    "label": "src/wake.c:608–614",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L608-L614"
+   },
+   {
+    "label": "doc/corgplates.tex:7–10",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/corgplates.tex#L7-L10"
+   },
+   {
+    "label": "src/track_data.c:4070–4071",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L4070-L4071"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-12-03",
+    "code": {
+     "ref": "master",
+     "commit": "5643c5b1344e",
+     "build": "source with SDDS b756d7609e19, CPU, serial"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-12-03",
+   "code": {
+    "ref": "Elegant master",
+    "repository": "rtsoliday/elegant",
+    "commit": "5643c5b1344e",
+    "committed": "2026-11-16",
+    "release": null
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "COL-58.py",
+   "../helpers/_elegant.py"
+  ],
+  "requirements": [
+   "numpy",
+   "pysdds"
+  ],
+  "page": "elegant/COL-58/"
+ },
+ {
+  "code": "elegant",
   "id": "DOC-04",
   "title": "SCMULT manual prints the averaging filter with the current turn in its history term",
   "area": "Collective effects",
@@ -19940,6 +20545,106 @@
    "pysdds"
   ],
   "page": "elegant/DOC-07/"
+ },
+ {
+  "code": "elegant",
+  "id": "DOC-15",
+  "title": "The fast_orbit_feedback manual misdescribes include_rf_phase as a separate scalar loop",
+  "area": "Collective effects",
+  "priority": "P4",
+  "severity": "Documentation or example mismatch",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "The `fast_orbit_feedback` manual's parameter list says that `include_rf_phase` runs a fast scalar loop on the momentum offset projected from the orbit onto the dispersion, δ_est = Σxᵢηᵢ/Σηᵢ², and is not a response-matrix column. Elegant, as the manual's own RF-phase section says, adds a phase column to the fast horizontal response matrix, solves it jointly with the steering correctors and only reports δ_est. In a 22.40 m ring with one corrector and two monitors, the first phase command is −2.466°, as the joint solve predicts, while the parameter's scalar loop gives −0.2222°, 11.10 times less; enabling the phase also raises the first steering command from 3.359 to 119.0 µrad.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "doc/elegant.tex:3672–3678",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L3672-L3678"
+   },
+   {
+    "label": "doc/elegant.tex:3420–3429",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L3420-L3429"
+   },
+   {
+    "label": "doc/elegant.tex:3779–3785",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L3779-L3785"
+   },
+   {
+    "label": "src/fast_orbit_feedback.c:1442–1448",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/fast_orbit_feedback.c#L1442-L1448"
+   },
+   {
+    "label": "src/fast_orbit_feedback.c:2078–2179",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/fast_orbit_feedback.c#L2078-L2179"
+   },
+   {
+    "label": "src/fast_orbit_feedback.c:122–128",
+    "url": "https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/fast_orbit_feedback.c#L122-L128"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "executed": false,
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source inspection"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "master",
+      "commit": "5643c5b1344e",
+      "build": "source with SDDS b756d7609e19, CPU, serial and 3-rank Pelegant"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-12-03",
+    "code": {
+     "ref": "master",
+     "commit": "5643c5b1344e",
+     "build": "source with SDDS b756d7609e19, CPU, serial and 3-rank Pelegant"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-12-03",
+   "code": {
+    "ref": "Elegant master",
+    "repository": "rtsoliday/elegant",
+    "commit": "5643c5b1344e",
+    "committed": "2026-11-16",
+    "release": null
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "DOC-15.py",
+   "../helpers/_elegant.py"
+  ],
+  "requirements": [
+   "numpy",
+   "pysdds"
+  ],
+  "page": "elegant/DOC-15/"
  },
  {
   "code": "elegant",

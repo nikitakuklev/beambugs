@@ -3202,6 +3202,116 @@
  },
  {
   "code": "xsuite",
+  "id": "TRK-31",
+  "title": "Standalone MagnetEdge without kn or ks leaves its face rotation uncompensated",
+  "area": "Tracking",
+  "priority": "P4",
+  "severity": "Wrong physics",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "A standalone `MagnetEdge` built without the distributed strength arrays `kn` and `ks`, for example with its strength given only in `knl` or with no strengths at all, stores `k_order` = −1. Its `full` and `dipole-only` models then rotate particles into the pole-face frame but skip the wedge that rotates them back, so the edge applies a bare frame rotation by the face angle e. Straight-line geometry requires a zero-length edge without field to be the identity, and a particle on axis with zero transverse momentum to keep pₓ = 0 at any field; at e = 0.1200 rad it leaves either face with pₓ = sin e = 0.1197. Supplying `kn=[0]` or using the `linear` model gives the correct map, and `Bend` and `Magnet` faces are unaffected.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`track_magnet_edge_particles`, track_magnet_edge.h:121–123",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_magnet_edge.h#L121-L123"
+   },
+   {
+    "label": "`MAGNET_WEDGE` and `MAGNET_QUAD_WEDGE`, track_magnet_edge.h:147–151",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_magnet_edge.h#L147-L151"
+   },
+   {
+    "label": "entrance and exit orderings, track_magnet_edge.h:153–174",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_magnet_edge.h#L153-L174"
+   },
+   {
+    "label": "`Wedge_single_particle`, track_wedge.h:20–29",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_wedge.h#L20-L29"
+   },
+   {
+    "label": "`MagnetEdge_track_local_particle`, magnet_edge.h:12–61",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/magnet_edge.h#L12-L61"
+   },
+   {
+    "label": "`MagnetEdge.__init__`, magnet_edge.py:105–108",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/magnet_edge.py#L105-L108"
+   },
+   {
+    "label": "`_prepare_multipolar_params`, _common.py:577–596",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/_common.py#L577-L596"
+   },
+   {
+    "label": "track_magnet.h:432",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_magnet.h#L422-L432"
+   },
+   {
+    "label": "track_magnet.h:575",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_magnet.h#L567-L575"
+   },
+   {
+    "label": "`MagnetEdge` docstring, magnet_edge.py:21–49",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/magnet_edge.py#L21-L49"
+   },
+   {
+    "label": "`test_magnet_edge_zero_strengths_to_dict`, test_magnet.py:10–31",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/tests/test_magnet.py#L10-L31"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xtrack 0.119.0",
+      "commit": "81c4ad1e396d",
+      "build": "source, CPU, double, serial, prebuilt kernels"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "xtrack 0.119.3",
+      "commit": "c311462c6cf2",
+      "build": "source, CPU, double, serial, prebuilt kernels"
+     }
+    }
+   ]
+  },
+  "last_reproduced": {
+   "date": "2026-11-13",
+   "code": {
+    "ref": "xtrack 0.119.0",
+    "repository": "xsuite/xtrack",
+    "commit": "81c4ad1e396d",
+    "committed": "2026-11-13",
+    "release": "v0.119.0"
+   },
+   "head": false,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6-astra"
+  ],
+  "reproducers": [
+   "TRK-31.py",
+   "../helpers/_prebuilt.py",
+   "../helpers/_common.py"
+  ],
+  "requirements": [
+   "numpy"
+  ],
+  "page": "xsuite/TRK-31/"
+ },
+ {
+  "code": "xsuite",
   "id": "OPT-01",
   "title": "Native Taylor maps silently omit RFMultipole and CrabCavity kicks",
   "area": "Optics and matching",
@@ -12087,6 +12197,139 @@
    "numpy"
   ],
   "page": "xsuite/IO-35/"
+ },
+ {
+  "code": "xsuite",
+  "id": "IO-36",
+  "title": "Saved inactive collimators reload as active",
+  "area": "Lattices, particles and I/O",
+  "priority": "P2",
+  "severity": "Wrong physics",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Saving an Xcoll collimator, crystal or `EverestBlock` that was built or installed with `active=False` drops the flag, and reloading its dictionary, or a saved Line or Environment through `xt.load`, returns an active element. Its jaws then absorb or scatter particles that the saved element let through. Reloading must restore the saved state, an exact drift of the element's length; inserting only `active: 0` into the saved payload does so. In a 0.6000 m BlackAbsorber with jaws at ±2.000 mm, all seven test protons between −3.000 and +3.000 mm pass the saved element, and the four at |x| ≥ 2.500 mm are lost in the reloaded one. In-memory copies stay inactive.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`BaseBlock._xofields`, base.py:60–67",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/beam_elements/base.py#L60-L67"
+   },
+   {
+    "label": "`BaseBlock.__init__`, base.py:99–105",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/beam_elements/base.py#L99-L105"
+   },
+   {
+    "label": "`BaseCrystal.__init__`, base.py:1306–1308",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/beam_elements/base.py#L1306-L1308"
+   },
+   {
+    "label": "`BaseBlock.to_dict`, base.py:136–145",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/beam_elements/base.py#L136-L145"
+   },
+   {
+    "label": "`HybridClass.to_dict`, hybrid_class.py:293–333",
+    "url": "https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/hybrid_class.py#L293-L333"
+   },
+   {
+    "label": "`edge_entry_active`, magnet.py:179",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/magnet.py#L179"
+   },
+   {
+    "label": "`_serialize_element` and `_deserialize_element`, line.py:8059–8075",
+    "url": "https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/line.py#L8059-L8075"
+   },
+   {
+    "label": "`BlackAbsorber_track_local_particle`, black_absorber.h:92–108",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/beam_elements/elements_src/black_absorber.h#L92-L108"
+   },
+   {
+    "label": "`_initialise_None`, colldb.py:20–23",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/colldb.py#L20-L23"
+   },
+   {
+    "label": "`_create_collimator`, colldb.py:462–470",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/colldb.py#L462-L470"
+   },
+   {
+    "label": "database format, lhc_run3.yaml:8–12",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/examples/colldbs/lhc_run3.yaml#L8-L12"
+   },
+   {
+    "label": "three beam-1 TCSGs, lhc_run3.yaml:100–108",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/examples/colldbs/lhc_run3.yaml#L100-L108"
+   },
+   {
+    "label": "three beam-2 TCSGs and a TCSPM prototype, lhc_run3.yaml:140–149",
+    "url": "https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/examples/colldbs/lhc_run3.yaml#L140-L149"
+   },
+   {
+    "label": "save/load documentation, environment.rst:1055–1084",
+    "url": "https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/environment.rst#L1055-L1084"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "gpt-6-astra",
+     "effort": "xhigh",
+     "date": "2026-11-13",
+     "code": {
+      "ref": "xcoll 0.13.1",
+      "commit": "cbf03dc74ca7",
+      "build": "source, CPU, double, serial, no tracking kernel"
+     },
+     "scope": "inactive tilted BlackAbsorber dictionary"
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "xcoll main",
+      "commit": "e1b41d333142",
+      "build": "source, CPU, double, serial, prebuilt kernels"
+     },
+     "scope": "untilted element, line, environment and database reloads of seven classes and Geant4Collimator; tracking consequence"
+    }
+   ],
+   "verified": {
+    "date": "2026-12-03",
+    "code": {
+     "ref": "xcoll main",
+     "commit": "e1b41d333142",
+     "build": "source, CPU, double, serial, prebuilt kernels"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-12-03",
+   "code": {
+    "ref": "xcoll main",
+    "repository": "xsuite/xcoll",
+    "commit": "e1b41d333142",
+    "committed": "2026-11-18",
+    "release": null
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-opus-5-5",
+   "gpt-6-astra"
+  ],
+  "reproducers": [
+   "IO-36.py",
+   "../helpers/_prebuilt.py",
+   "../helpers/_common.py"
+  ],
+  "requirements": [
+   "numpy"
+  ],
+  "page": "xsuite/IO-36/"
  },
  {
   "code": "xsuite",

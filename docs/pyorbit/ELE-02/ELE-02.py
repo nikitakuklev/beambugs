@@ -1,19 +1,14 @@
-"""ELE-02: Yaw and pitch error transforms change the particle energy
+"""ELE-02: Yaw, pitch and bend rotation error transforms change the particle energy
 
-The yaw and pitch error transforms (`XSRot`, `YSRot`) of the TEAPOT errors package, also used by the linac
-rotation-error nodes, rotate (p_x, 1 + δ), with δ = dE/(p₀β₀), as a momentum vector and keep its rotated second
-component as the new 1 + δ. A frame rotation by an angle a preserves |p| and the energy; here δ changes by
-sin(a)·p_x + cos(a) − 1 at the entrance, and the exit undoes this only if the element left p_x unchanged. A 1 m
-quadrupole with k = 2 m⁻², yawed by 1 mrad, changes the energy of a 1 GeV kinetic-energy proton entering at x = 5 mm by
-10.15 keV; a yawed 1 m drift shifts a particle with p_x = 2 mrad by Δz = 3.515×10⁻⁷ m. Straight-element rolls and
-displacements conserve dE.
+The yaw and pitch error transforms of the TEAPOT errors package (`XSRot`, `YSRot` for straight elements, also used by the linac rotation-error nodes, and `XS`, `YS` for bends) and its bend roll `XY` rotate 1 + δ, δ = dE/(p₀β₀), as the longitudinal momentum and write the rotated value back into dE. A frame rotation preserves the energy; the exit undoes the entrance change only if the element left the transverse momentum unchanged. At 1 mrad, a yawed 1 m quadrupole with k = 2 m⁻² changes the energy of a 1 GeV proton entering at x = 5 mm by 10.15 keV, and a 1.5 m, 0.5 rad sector bend that of an offset proton by +1.550 keV yawed and −1.285 keV rolled. Straight-element rolls and displacements conserve dE.
 
 The script adds 1 mrad yaw and pitch errors with the public `AddErrorNode` (StraightError, subtypes XSRot and YSRot) to
-a TEAPOT quadrupole and a drift, and calls the entrance transform alone on particles with several p_x. The expected
-energy change is zero, because a frame rotation keeps |p|; for the yawed drift the expected output is the unrotated
-drift, since free flight does not depend on the frame. Controls: a particle on the yawed magnetic axis leaves on it,
-and XYRot and TransDisp errors keep dE.
-"""
+a TEAPOT quadrupole and a drift, calls the entrance transform alone on particles with several p_x, and adds 1 mrad yaw,
+pitch and roll errors (RotationError, subtypes XS, YS and XY) to a 1.5 m, 0.5 rad sector bend, reading dE after its
+entrance transform and after the bend. The expected energy change is zero, because a frame rotation keeps |p| and a
+static magnetic field does no work; for the yawed drift the expected output is the unrotated drift, since free flight
+does not depend on the frame. Controls: a particle on the yawed magnetic axis leaves on it, XYRot and TransDisp errors
+keep dE, and so does the bend without errors."""
 
 import math
 import os
@@ -24,7 +19,8 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 from orbit.core.bunch import Bunch  # ty: ignore[unresolved-import]
 from orbit.core.error_base import StraightRotationXSI  # ty: ignore[unresolved-import]
 from orbit.errors import AddErrorNode
-from orbit.teapot import DriftTEAPOT, QuadTEAPOT, TEAPOT_Lattice
+from orbit.lattice import AccActionsContainer
+from orbit.teapot import BendTEAPOT, DriftTEAPOT, QuadTEAPOT, TEAPOT_Lattice
 
 MASS, EK = 0.93827208816, 1.0  # proton, GeV
 A, L = 1.0e-3, 1.0  # error angle (rad), element length (m)
@@ -101,6 +97,55 @@ print(
     f"difference {yaw[4] - plain[4]:.6e} m, source model L*delta_body/gamma0^2 = {offset:.6e} m"
 )
 reproduced &= abs(yaw[4] - plain[4]) > 1e-7
+
+
+# Rotated sector bend (L = 1.5 m, theta = 0.5 rad, default hard-edge fringes): a static magnetic field and a rigid
+# rotation both keep |p|, so dE must stay at its input value inside the bend and after it. The source rotates
+# (px, py, 1 + delta) at the entrance and exit faces and keeps the third component as 1 + delta.
+def bend(error, part):
+    b = bunch([part])
+    e = BendTEAPOT("b", length=1.5, theta=0.5, nparts=21)
+    lat = TEAPOT_Lattice("bend")
+    lat.addNode(e)
+    lat.initialize()
+    if error is not None:
+        AddErrorNode(
+            lat,
+            0.5,
+            1.0,
+            {
+                "errtype": "RotationError",
+                "elementtype": "sbend",
+                "sample": "Fixed",
+                "subtype": error,
+                "angle": A,
+            },
+        )
+    inside = []
+    actions = AccActionsContainer()
+    entrance = e.getChildNodes(e.ENTRANCE)[0] if error is not None else None
+    actions.addAction(
+        lambda p: inside.append(p["bunch"].dE(0)) if p["node"] is entrance else None,
+        AccActionsContainer.EXIT,
+    )
+    lat.trackBunch(b, actionContainer=actions)
+    return (inside[0] if inside else 0.0), b.dE(0)
+
+
+ray = (5e-3, 2e-3, 3e-3, -1.5e-3, 0.0, 0.0)
+for sub, name in (("XS", "yaw"), ("YS", "pitch"), ("XY", "roll")):
+    de_in, de_out = bend(sub, ray)
+    print(
+        f"[sector bend L = 1.5 m, theta = 0.5 rad, {sub} ({name}) 1 mrad, ray (5 mm, 2 mrad, 3 mm, -1.5 mrad)] dE after the entrance transform "
+        f"{de_in * 1e9:+.3f} eV, after the bend {de_out * 1e9:+.3f} eV; expected 0 at both"
+    )
+    reproduced &= abs(de_in) > 1e-7
+reproduced &= bend("XS", ray)[1] > 1e-6 and bend("XY", ray)[1] < -1e-6
+de_plain = bend(None, (5e-3, 2e-3, 3e-3, -1.5e-3, 0.0, 1e-4))[1]
+print(
+    f"[control, sector bend without error, input dE 100 keV] dE after the bend {de_plain:.6e} GeV, expected 1.000000e-04 GeV (input dE)"
+)
+reproduced &= abs(de_plain - 1e-4) < 1e-15
 
 # Control: the error range is centred at L/2, so a particle on the yawed axis x(s) = (s - L/2) tan(a) leaves on it.
 ax = track(

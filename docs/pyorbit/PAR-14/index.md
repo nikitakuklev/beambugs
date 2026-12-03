@@ -1,21 +1,21 @@
 ---
-title: "PAR-14: readMADX imports a thin MULTIPOLE's dipole strength KNL[0] as an orbit kick on a straight reference"
+title: "PAR-14: readMADX and readMAD import a thin MULTIPOLE's dipole strength K0L as an orbit kick on a straight reference"
 hide:
   - toc
 ---
 
-# PAR-14 — `readMADX` imports a thin MULTIPOLE's dipole strength KNL[0] as an orbit kick on a straight reference
+# PAR-14 — `readMADX` and `readMAD` import a thin MULTIPOLE's dipole strength K0L as an orbit kick on a straight reference
 
 | | |
 |---|---|
 | Code | [PyORBIT](../index.md) · Lattice import |
 | Priority | P2 |
-| Failure | Silent wrong result |
+| Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
-| Source | [`madx_parser.py#L719-L724`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/parsers/madx_parser.py#L719-L724)<br>[`madx_parser.py#L787-L809`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/parsers/madx_parser.py#L787-L809)<br>[`teapot.py#L299-L301`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L299-L301)<br>[`teapot.py#L386-L390`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L386-L390)<br>[`teapotbase.cc#L317-L374`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/teapot/teapotbase.cc#L317-L374) |
+| Source | [`madx_parser.py#L719-L724`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/parsers/madx_parser.py#L719-L724)<br>[`madx_parser.py#L787-L809`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/parsers/madx_parser.py#L787-L809)<br>[`teapot.py#L299-L301`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L299-L301)<br>[`teapot.py#L386-L390`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L386-L390)<br>[`teapot.py#L200-L205`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L200-L205)<br>[`teapot.py#L391-L409`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L391-L409)<br>[`teapotbase.cc#L317-L374`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/teapot/teapotbase.cc#L317-L374) |
 
-In MAD-X a MULTIPOLE's dipole strength K0L = KNL[0] bends the reference trajectory like a thin bend of angle K0L: the design orbit is unchanged, and a particle with relative momentum deviation δ gets the dispersive kick K0L·δ. `readMADX` builds a TEAPOT multipole whose dipole term kicks every particle by Δx′ = −K0L on a straight reference, deflecting the design particle and omitting the dispersive term. Behind a 1 mrad thin multipole and 1 m of drift, a proton on the design orbit is at x = −1.000 mm, where MAD-X gives 0. In a thin-lens ring whose bends are such multipoles, as MAD-X MAKETHIN writes them, the design particle is 14.73 m off axis after one turn.
+In MAD-X and MAD-8 a MULTIPOLE's dipole strength K0L (KNL[0] in MAD-X) bends the reference trajectory like a thin bend of angle K0L: the design orbit is unchanged, and a particle with relative momentum deviation δ gets the dispersive kick K0L·δ. `readMADX` and `readMAD` build a TEAPOT multipole whose dipole term kicks every particle by Δx′ = −K0L on a straight reference, deflecting the design particle and omitting the dispersive term. Behind a 1 mrad thin multipole and 1 m of drift, a proton on the design orbit is at x = −1.000 mm, where MAD-X gives 0. In a thin-lens ring whose bends are such multipoles, as MAD-X MAKETHIN writes them, the design particle is 14.73 m off axis after one turn.
 
 Run `python PAR-14.py`.
 
@@ -24,11 +24,11 @@ Run `python PAR-14.py`.
     [Download PAR-14.py](PAR-14.py)
 
     ```python
-    """PAR-14: `readMADX` imports a thin MULTIPOLE's dipole strength KNL[0] as an orbit kick on a straight reference
+    """PAR-14: `readMADX` and `readMAD` import a thin MULTIPOLE's dipole strength K0L as an orbit kick on a straight reference
 
-    In MAD-X a MULTIPOLE's dipole strength K0L = KNL[0] bends the reference trajectory like a thin bend of angle K0L: the design orbit is unchanged, and a particle with relative momentum deviation δ gets the dispersive kick K0L·δ. `readMADX` builds a TEAPOT multipole whose dipole term kicks every particle by Δx′ = −K0L on a straight reference, deflecting the design particle and omitting the dispersive term. Behind a 1 mrad thin multipole and 1 m of drift, a proton on the design orbit is at x = −1.000 mm, where MAD-X gives 0. In a thin-lens ring whose bends are such multipoles, as MAD-X MAKETHIN writes them, the design particle is 14.73 m off axis after one turn.
+    In MAD-X and MAD-8 a MULTIPOLE's dipole strength K0L (KNL[0] in MAD-X) bends the reference trajectory like a thin bend of angle K0L: the design orbit is unchanged, and a particle with relative momentum deviation δ gets the dispersive kick K0L·δ. `readMADX` and `readMAD` build a TEAPOT multipole whose dipole term kicks every particle by Δx′ = −K0L on a straight reference, deflecting the design particle and omitting the dispersive term. Behind a 1 mrad thin multipole and 1 m of drift, a proton on the design orbit is at x = −1.000 mm, where MAD-X gives 0. In a thin-lens ring whose bends are such multipoles, as MAD-X MAKETHIN writes them, the design particle is 14.73 m off axis after one turn.
 
-    The script reads MAD-X sequences with `readMADX` and tracks protons through them: a 1 m drift, a thin multipole with KNL = {0.001} and another 1 m drift, at the design momentum and with dE = 1 MeV, and an 80 m ring of eight thin-lens FODO cells of 60° phase advance whose sixteen dipoles are multipoles with KNL[0] = 2π/16. The expected values are those of a thin reference bend, derived beside the code. Controls are a KICKER, which both codes treat as an orbit kick, and a thin quadrupole term, which PyORBIT imports correctly.
+    The script reads MAD-X sequences with `readMADX`, and the same line in MAD-8 syntax with `readMAD`, and tracks protons through them: a 1 m drift, a thin multipole with KNL = {0.001} (MAD-8: K0L = 0.001) and another 1 m drift, at the design momentum and with dE = 1 MeV, and an 80 m ring of eight thin-lens FODO cells of 60° phase advance whose sixteen dipoles are multipoles with KNL[0] = 2π/16. The expected values are those of a thin reference bend, derived beside the code. Controls are a KICKER, which both codes treat as an orbit kick, and a thin quadrupole term, which PyORBIT imports correctly.
     """
 
     import math
@@ -50,13 +50,13 @@ Run `python PAR-14.py`.
     LINE = "d: drift, l=1.0;\nseq: sequence, l=2.0, refer=entry;\nel, at=1.0;\nendsequence;\n"
 
 
-    def read(text, seq):
+    def read(text, seq, mad8=False):
         with tempfile.TemporaryDirectory() as d:
-            path = os.path.join(d, "deck.madx")
+            path = os.path.join(d, "deck.mad" if mad8 else "deck.madx")
             with open(path, "w") as f:
                 f.write(text)
             lat = TEAPOT_Lattice()
-            lat.readMADX(path, seq)
+            (lat.readMAD if mad8 else lat.readMADX)(path, seq)
         return lat
 
 
@@ -74,16 +74,25 @@ Run `python PAR-14.py`.
     # A thin reference bend of angle K0L leaves the design particle on the (bent) reference: x = 0.
     # A particle with deviation delta is bent by K0L/(1 + delta), K0L*delta/(1 + delta) less than the
     # reference, i.e. px = K0L*delta in momentum units of p0; after 1 m, x = px/(1 + delta) * 1 m.
-    lat = read(f"el: multipole, knl={{{K0L}}};\n" + LINE, "seq")
-    for label, dE, expected in (
-        ("multipole knl={0.001}, design momentum", 0.0, 0.0),
-        ("multipole knl={0.001}, dE = 1 MeV", DE, K0L * DELTA / (1.0 + DELTA)),
+    for reader, lat in (
+        ("readMADX", read(f"el: multipole, knl={{{K0L}}};\n" + LINE, "seq")),
+        (
+            "readMAD",
+            read(
+                f"d: drift, l=1.0\nmp: multipole, k0l={K0L}\ncell: line=(d, mp, d)\n", "cell", mad8=True
+            ),
+        ),
     ):
-        x = track(lat, 0.0, dE)
-        print(
-            f"[{label}] x at 2 m observed {x:+.6e} m, expected {expected:+.6e} m (thin reference bend, delta = {DELTA if dE else 0.0:.6e})"
-        )
-        bad &= abs(x - expected) > 1e-6
+        strength = "knl={0.001}" if reader == "readMADX" else "k0l=0.001"
+        for label, dE, expected in (
+            (f"{reader}, multipole {strength}, design momentum", 0.0, 0.0),
+            (f"{reader}, multipole {strength}, dE = 1 MeV", DE, K0L * DELTA / (1.0 + DELTA)),
+        ):
+            x = track(lat, 0.0, dE)
+            print(
+                f"[{label}] x at 2 m observed {x:+.6e} m, expected {expected:+.6e} m (thin reference bend, delta = {DELTA if dE else 0.0:.6e})"
+            )
+            bad &= abs(x - expected) > 1e-6
 
     # Thin-lens ring, 8 cells of 10 m: QF at 0, dipole at 2.5, QD at 5, dipole at 7.5 (refer=entry);
     # thin quadrupoles of focal length 5 m give 60 degrees of phase advance per cell.
@@ -203,5 +212,7 @@ Run `python PAR-14.py`.
 | Role | Model | Effort | Date | Code examined |
 |---|---|---|---|---|
 | Found | <span class="bb-nowrap">`claude-opus-5-5`</span> | high | <span class="bb-nowrap">2026-11-07</span> | main (`28df66018aeb`), source, serial, CPU, double |
+| Found<br><small class="bb-scope">readMAD K0L</small> | <span class="bb-nowrap">`claude-opus-5-5`</span> | high | <span class="bb-nowrap">2026-11-07</span> | main (`28df66018aeb`), source, serial, CPU, double |
 | Confirmed | <span class="bb-nowrap">`claude-sonnet-5-5`</span> | high | <span class="bb-nowrap">2026-11-07</span> | main (`28df66018aeb`), source, serial, CPU, double |
+| Confirmed<br><small class="bb-scope">readMAD K0L</small> | <span class="bb-nowrap">`gpt-6.2-sol`</span> | xhigh | <span class="bb-nowrap">2026-12-03</span> | main (`1f7fce37f08f`), source, serial, CPU, double |
 

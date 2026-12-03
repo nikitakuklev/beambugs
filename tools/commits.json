@@ -21,7 +21,7 @@
   "f2d3bf8f8a6f": {
    "committed": "2026-11-25",
    "sha": "f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef",
-   "superseded": false,
+   "superseded": true,
    "tip_seen": null
   },
   "f9c2a82e24b7": {
@@ -41,13 +41,13 @@
   "1f7fce37f08f": {
    "committed": "2026-11-19",
    "sha": "1f7fce37f08f302f819af113fc92d25696620f6a",
-   "superseded": false,
+   "superseded": true,
    "tip_seen": null
   },
   "28df66018aeb": {
    "committed": "2026-10-14",
    "sha": "28df66018aebe4e2b780b9747f4a2d7b8430a5c0",
-   "superseded": false,
+   "superseded": true,
    "tip_seen": null
   }
  },
@@ -397,7 +397,7 @@
   "81c4ad1e396d": {
    "committed": "2026-11-13",
    "sha": "81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f",
-   "superseded": false,
+   "superseded": true,
    "tip_seen": null
   },
   "ad5e808cdc5b": {
@@ -409,7 +409,7 @@
   "c311462c6cf2": {
    "committed": "2026-11-23",
    "sha": "c311462c6cf2332232b94a57a5a1edd47fe7ae49",
-   "superseded": false,
+   "superseded": true,
    "tip_seen": null
   },
   "f09e0fbda37b": {

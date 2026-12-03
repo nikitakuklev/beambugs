@@ -1487,7 +1487,7 @@
  {
   "code": "impactx",
   "id": "TRK-16",
-  "title": "Rolled `ThinDipole`, `Sbend`, `ExactSbend` and pure-dipole `ExactCFbend` omit vertical steering",
+  "title": "Rolled `ThinDipole`, `Sbend`, `ExactSbend`, `CFbend` and `ExactCFbend` omit vertical steering",
   "area": "Tracking",
   "priority": "P1",
   "severity": "Wrong physics",
@@ -1495,7 +1495,7 @@
   "tags": [
    "contract-unsettled"
   ],
-  "summary": "Setting `rotation`, a roll α about the beam axis, on `ThinDipole`, `Sbend`, `ExactSbend`, or pure-dipole `ExactCFbend` omits vertical steering. Under the documented rotation-error contract, a bend of angle θ should give normalized vertical momentum py ≈ −θ sin α; a 3.000 mrad bend rolled by 20.00 mrad gives zero instead of −6.000e−5. An independent Lorentz integration confirms this leading effect. Under the design-roll interpretation used by examples, the reference should bend vertically, yet its vertical position and momentum stay zero.",
+  "summary": "Setting `rotation`, a roll α about the beam axis, on `ThinDipole`, `Sbend`, `ExactSbend`, `CFbend` with a nonzero gradient, or `ExactCFbend` with or without a normal quadrupole omits vertical steering. Under the documented rotation-error contract, a bend of angle θ should give normalized vertical momentum py ≈ −θ sin α; a 3.000 mrad bend rolled by 20.00 mrad gives zero instead of −6.000e−5. An independent Lorentz integration, including the quadrupole field of the combined-function bends, confirms this leading effect. Under the design-roll interpretation used by examples, the reference should bend vertically, yet its vertical position and momentum stay zero.",
   "justification": null,
   "locations": [
    {
@@ -1527,8 +1527,32 @@
     "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/ExactCFbend.H#L718-L775"
    },
    {
+    "label": "multipole submap",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ExactCFbend.H#L339-L369"
+   },
+   {
+    "label": "linear focusing",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ExactCFbend.H#L804-L817"
+   },
+   {
+    "label": "particle push",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/CFbend.H#L225-L239"
+   },
+   {
+    "label": "reference push",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/CFbend.H#L264-L286"
+   },
+   {
+    "label": "matrix",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/CFbend.H#L392-L412"
+   },
+   {
     "label": "alignment wrapper",
     "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/mixin/beamoptic.H#L440-L507"
+   },
+   {
+    "label": "`alignment.H#L85-L161`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/mixin/alignment.H#L85-L161"
    },
    {
     "label": "`Sbend`",
@@ -1541,6 +1565,10 @@
    {
     "label": "`ThinDipole`",
     "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/parameters.rst#L2325-L2329"
+   },
+   {
+    "label": "`CFbend` API",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L1937-L1952"
    },
    {
     "label": "reference-trajectory contract",
@@ -1587,6 +1615,17 @@
       "build": "impactx-noacc wheel, CPU NOACC, double, serial, SIMD 4"
      },
      "scope": "pure-dipole ExactCFbend roll extension"
+    },
+    {
+     "model": "claude-opus-5-5",
+     "effort": "high",
+     "date": "2026-11-07",
+     "code": {
+      "ref": "26.10",
+      "commit": "615921c6867c",
+      "build": "impactx-noacc wheel, CPU NOACC, double, serial, SIMD 4"
+     },
+     "scope": "rolled CFbend (k ≠ 0) and combined-function ExactCFbend"
     }
    ],
    "confirmed": [
@@ -1631,6 +1670,17 @@
       "commit": "f9c2a82e24b700be2fbe9196a8c7404eaab09dfc",
       "build": "source, CPU NOACC, double, serial, FFT, no openPMD or SIMD; also the impactx-noacc 26.10 wheel"
      }
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     },
+     "scope": "rolled CFbend (k ≠ 0) and combined-function ExactCFbend"
     }
    ],
    "verified": {
@@ -1658,7 +1708,8 @@
   "models": [
    "claude-opus-5-5",
    "gpt-6-astra",
-   "gpt-6.1-sol"
+   "gpt-6.1-sol",
+   "gpt-6.2-sol"
   ],
   "reproducers": [
    "TRK-16.py"
@@ -3147,7 +3198,7 @@
   "severity": "Wrong physics",
   "level": "Reproduced, independently rechecked",
   "tags": [],
-  "summary": "`Gauss2p5D` space charge computes its transverse forces with a quadrature that treats the initial interval [0, δ], δ = `gauss_taylor_delta`, separately, and divides that interval's contribution by three a second time when it completes the Simpson sum. The forces therefore carry a bias that does not vanish as the number of quadrature points grows. Direct integration of the Gaussian Coulomb convolution, checked against Gauss's law for a round beam, gives the correct forces. With δ = 0.01, 4001 points and a test particle at (x, y) = (σx, 0.6σy), aspect ratio σy/σx = 0.25 gives relative errors of −5.736×10⁻⁵ in px and −1.648×10⁻⁵ in py; aspect ratio 4 gives −2.312×10⁻⁴ and −8.103×10⁻⁴. At the default 101 points, ordinary Simpson discretization error adds to this bias.",
+  "summary": "`Gauss2p5D` space charge evaluates its transverse forces and longitudinal kick with a quadrature that treats the initial interval [0, δ], δ = `gauss_taylor_delta`, separately, then divides that interval's contribution by three a second time when completing the Simpson sum. The resulting bias does not vanish as the number of quadrature points grows. Direct integration of the Gaussian Coulomb convolution and its potential gives the correct values. With δ = 0.01, 4001 points and aspect ratio σy/σx = 4, a particle at (x, y) = (σx, 0.6σy) has relative errors of −2.312×10⁻⁴ in px and −8.103×10⁻⁴ in py, and the transverse-position-dependent part of the longitudinal kick at (0, σy) has −7.684×10⁻⁴. At the default 101 points, ordinary Simpson discretization error adds to this bias.",
   "justification": null,
   "locations": [
    {
@@ -3161,6 +3212,26 @@
    {
     "label": "manual",
     "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/parameters.rst#L2462-L2480"
+   },
+   {
+    "label": "`Gauss2p5dPush.cpp#L146`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/Gauss2p5dPush.cpp#L146"
+   },
+   {
+    "label": "initial-interval estimate",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/Gauss2p5dPush.cpp#L63-L70"
+   },
+   {
+    "label": "`pz −= (eintz + pz_push_const)·Fz·push_consts`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/Gauss2p5dPush.cpp#L303-L309"
+   },
+   {
+    "label": "lines 242–246",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/Gauss2p5dPush.cpp#L242-L246"
+   },
+   {
+    "label": "`HandleSpacecharge.cpp`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/HandleSpacecharge.cpp#L48-L63"
    }
   ],
   "upstream": [],
@@ -3187,6 +3258,17 @@
       "commit": "615921c6867c",
       "build": "impactx-noacc wheel, CPU, double, serial"
      }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     },
+     "scope": "potential/longitudinal quadrature extension"
     }
    ],
    "verified": {
@@ -3212,6 +3294,7 @@
    "head_not_reproduced": null
   },
   "models": [
+   "claude-opus-5-5",
    "gpt-6-astra",
    "gpt-6.1-sol"
   ],
@@ -3235,7 +3318,7 @@
   "tags": [
    "extreme-regime"
   ],
-  "summary": "For 3D FFT particle-in-cell space charge, ImpactX passes only the rounded velocity β = √(1 − 1/γ²) to the WarpX/ABLASTR Poisson solver, which reconstructs the Lorentz factor γ from it, while ImpactX's own coordinate transforms keep the original γ. Lorentz similarity requires the transverse kick scaled by (βγ)² to stay unchanged for a fixed rest-frame source and mesh. At γ = 6.000×10⁷ (30.66 TeV electrons) the solver uses γ = 4.745×10⁷, and for a uniform sphere on a 64³ mesh the rescaled transverse kick is 9.642% low, on a normalized kick of only 1.735×10⁻²⁰. The error shrinks at lower energy, to 2.716×10⁻⁹ at γ = 10⁴.",
+  "summary": "For 3D particle-in-cell space charge, ImpactX passes only the rounded velocity β = √(1 − 1/γ²) to the WarpX/ABLASTR Poisson solver, whose FFT and multigrid solvers reconstruct the Lorentz factor γ from it, while ImpactX's own coordinate transforms keep the original γ. Lorentz similarity requires the transverse kick scaled by (βγ)² to stay unchanged for a fixed rest-frame source and mesh. At γ = 6.000×10⁷ (30.66 TeV electrons) the solvers use γ = 4.745×10⁷. For a uniform sphere on a 64³ mesh the FFT solver's rescaled transverse kick is 9.642% low, on a normalized kick of only 1.735×10⁻²⁰; the multigrid solver's is 11.91% low with grounded walls at twice the sphere's radius. The error shrinks at lower energy, to 2.716×10⁻⁹ at γ = 10⁴.",
   "justification": null,
   "locations": [
    {
@@ -3253,6 +3336,26 @@
    {
     "label": "kick normalization",
     "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/spacecharge/GatherAndPush.cpp#L98-L119"
+   },
+   {
+    "label": "`PoissonSolve.cpp#L62-L67`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/PoissonSolve.cpp#L62-L67"
+   },
+   {
+    "label": "`PoissonSolver.H#L384-L391`",
+    "url": "https://github.com/BLAST-WarpX/warpx/blob/93aa1ad4e58f1d2a6e0d3685aa51ca127a394962/Source/ablastr/fields/PoissonSolver.H#L384-L391"
+   },
+   {
+    "label": "`MLNodeTensorLaplacian::setBeta`",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/LinearSolvers/MLMG/AMReX_MLNodeTensorLaplacian.cpp#L24-L41"
+   },
+   {
+    "label": "`scaledSigma`",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/LinearSolvers/MLMG/AMReX_MLNodeTensorLaplacian.cpp#L44-L60"
+   },
+   {
+    "label": "manual",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/parameters.rst#L2673-L2677"
    },
    {
     "label": "3D model contract",
@@ -3304,6 +3407,17 @@
       "commit": "615921c6867c",
       "build": "impactx-noacc wheel, CPU, double, serial"
      }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     },
+     "scope": "multigrid extension"
     }
    ],
    "verified": {
@@ -3329,6 +3443,7 @@
    "head_not_reproduced": null
   },
   "models": [
+   "claude-opus-5-5",
    "gpt-6-astra",
    "gpt-6.1-sol"
   ],
@@ -7423,5 +7538,363 @@
    "numpy"
   ],
   "page": "impactx/API-30/"
+ },
+ {
+  "code": "impactx",
+  "id": "API-33",
+  "title": "`Empty` serializes as `\"None\"`, breaking lattice round trips and adding a survey glyph",
+  "area": "Python API",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [
+   "known-limitation"
+  ],
+  "summary": "`Empty().to_dict()` returns the type tag `\"None\"` instead of the class name `Empty`. For a lattice containing an `Empty` element, `KnownElementsList().from_dicts(lattice.to_dicts())` and `lattice.to_py()` raise `AttributeError: module 'impactx.impactx_pybind.elements' has no attribute 'None'`, and `plot_survey()` draws the zero-length element as a vertical line with the legend entry `None`, which it omits for `Marker` and `Drift`. Each of the other 37 element classes reports its class name and survives both round trips.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`Empty.H#L27-L38`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Empty.H#L27-L38"
+   },
+   {
+    "label": "bound",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/elements.cpp#L439-L455"
+   },
+   {
+    "label": "shared dictionary helper",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/elements.cpp#L509-L513"
+   },
+   {
+    "label": "`_filter_kwargs()`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/extensions/KnownElementsList.py#L829-L855"
+   },
+   {
+    "label": "`from_dicts`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/extensions/KnownElementsList.py#L863-L879"
+   },
+   {
+    "label": "`to_py`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/extensions/KnownElementsList.py#L976-L1026"
+   },
+   {
+    "label": "reconstruction contract",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/extensions/KnownElementsList.py#L1029-L1049"
+   },
+   {
+    "label": "skip list",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/plot/Survey.py#L62-L83"
+   },
+   {
+    "label": "legend",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/plot/Survey.py#L109-L126"
+   },
+   {
+    "label": "`Empty`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L2232-L2234"
+   },
+   {
+    "label": "serialization test",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/tests/python/test_element_serialization.py#L122-L126"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-fable-5-2",
+     "effort": "high",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     },
+     "scope": "survey glyph"
+    },
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     },
+     "scope": "lattice round trips and survey glyph"
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ]
+  },
+  "last_reproduced": {
+   "date": "2026-11-28",
+   "code": {
+    "ref": "ImpactX 26.11",
+    "repository": "BLAST-ImpactX/impactx",
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
+   },
+   "head": false,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-fable-5-2",
+   "claude-opus-5-5",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "API-33.py"
+  ],
+  "requirements": [
+   "matplotlib",
+   "numpy"
+  ],
+  "page": "impactx/API-33/"
+ },
+ {
+  "code": "impactx",
+  "id": "API-34",
+  "title": "`load_inputs_file()` segfaults before AMReX initialization",
+  "area": "Python API",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Calling `load_inputs_file()` on a new `ImpactX` simulation object before AMReX is initialized terminates the Python process with a segmentation fault (signal 11) instead of loading the inputs file or raising an exception. The binding passes the file directly to AMReX's parameter parser, whose serial path looks up the process rank in a parallel context that exists only after initialization. Called after `init_grids()` or `amrex.initialize()`, the same file loads, and its 0.375 m drift lattice carries the reference particle through 0.375 m.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`src/python/ImpactX.cpp#L77-L83`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/ImpactX.cpp#L77-L83"
+   },
+   {
+    "label": "type stub",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/impactx_pybind/__init__.pyi#L655-L662"
+   },
+   {
+    "label": "`test_impactx_fodo_file`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/tests/python/test_impactx.py#L70-L88"
+   },
+   {
+    "label": "fixture",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/tests/python/conftest.py#L27-L59"
+   },
+   {
+    "label": "`ParmParse::addfile`",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParmParse.cpp#L1680-L1707"
+   },
+   {
+    "label": "`IOProcessor()`",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParallelDescriptor.H#L278-L292"
+   },
+   {
+    "label": "`MyProc()`",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParallelDescriptor.H#L125-L131"
+   },
+   {
+    "label": "parallel context",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParallelContext.H#L52-L65"
+   },
+   {
+    "label": "`StartParallel`",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParallelDescriptor.cpp#L1166-L1174"
+   }
+  ],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1699,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1699",
+    "relation": "discussion",
+    "from_beambugs": false
+   }
+  ],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-fable-5-2",
+     "effort": "high",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ]
+  },
+  "last_reproduced": {
+   "date": "2026-11-28",
+   "code": {
+    "ref": "ImpactX 26.11",
+    "repository": "BLAST-ImpactX/impactx",
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
+   },
+   "head": false,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-fable-5-2",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "API-34.py"
+  ],
+  "requirements": [],
+  "page": "impactx/API-34/"
+ },
+ {
+  "code": "impactx",
+  "id": "API-35",
+  "title": "`abort_on_unused_inputs` segfaults before startup, fails to change enforcement after startup, and cannot read the default",
+  "area": "Python API",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "The documented `abort_on_unused_inputs` property of an `ImpactX` simulation, set to 1, should make a run fail at completion when an input parameter was never read. Set on a new simulation object before `init_grids()`, it terminates the Python process with a segmentation fault (signal 11). Set after `init_grids()`, it reads back as 1, yet finalization succeeds with an unused parameter, because AMReX reads the flag only at startup; setting 0 after startup likewise leaves an abort requested at startup in force. Reading the property after a default startup raises `RuntimeError: ParmParse: failed to parse false due to unknown symbol false`. Passing `amrex.abort_on_unused_inputs=1` to `amrex.initialize()` enforces the check.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`src/python/ImpactX.cpp#L653-L665`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/ImpactX.cpp#L653-L665"
+   },
+   {
+    "label": "`init_warning_logger()`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/initialization/Warnings.cpp#L25-L38"
+   },
+   {
+    "label": "warning manager",
+    "url": "https://github.com/BLAST-WarpX/warpx/blob/93aa1ad4e58f1d2a6e0d3685aa51ca127a394962/Source/ablastr/warn_manager/WarnManager.cpp#L47-L55"
+   },
+   {
+    "label": "startup",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX.cpp#L582-L594"
+   },
+   {
+    "label": "`init_grids()`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/ImpactX.cpp#L139-L148"
+   },
+   {
+    "label": "`InitAmrCore`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/initialization/InitAmrCore.cpp#L67-L74"
+   },
+   {
+    "label": "`ParmParse::Finalize`",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParmParse.cpp#L1810-L1824"
+   },
+   {
+    "label": "`get_or_throw<int>`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/ImpactX.cpp#L50-L66"
+   },
+   {
+    "label": "integer query",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParmParse.cpp#L2929-L2934"
+   },
+   {
+    "label": "initializes as `false`",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX.cpp#L123-L125"
+   },
+   {
+    "label": "stores as Boolean text",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParmParse.cpp#L1417-L1433"
+   },
+   {
+    "label": "property",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L459-L462"
+   }
+  ],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1699,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1699",
+    "relation": "discussion",
+    "from_beambugs": false
+   },
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 120,
+    "kind": "issue",
+    "url": "https://github.com/BLAST-ImpactX/impactx/issues/120",
+    "relation": "discussion",
+    "from_beambugs": false
+   }
+  ],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-fable-5-2",
+     "effort": "high",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "gpt-6.2-sol",
+     "effort": "xhigh",
+     "date": "2026-12-03",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ]
+  },
+  "last_reproduced": {
+   "date": "2026-11-28",
+   "code": {
+    "ref": "ImpactX 26.11",
+    "repository": "BLAST-ImpactX/impactx",
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
+   },
+   "head": false,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-fable-5-2",
+   "gpt-6.2-sol"
+  ],
+  "reproducers": [
+   "API-35.py"
+  ],
+  "requirements": [],
+  "page": "impactx/API-35/"
  }
 ]

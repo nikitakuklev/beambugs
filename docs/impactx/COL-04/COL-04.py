@@ -1,21 +1,27 @@
 """COL-04: `Gauss2p5D` underweights the initial quadrature interval
 
-`Gauss2p5D` space charge computes its transverse forces with a quadrature that treats the initial
-interval [0, δ], δ = `gauss_taylor_delta`, separately, and divides that interval's contribution by
-three a second time when it completes the Simpson sum. The forces therefore carry a bias that does
-not vanish as the number of quadrature points grows. Direct integration of the Gaussian Coulomb
-convolution, checked against Gauss's law for a round beam, gives the correct forces. With δ = 0.01,
-4001 points and a test particle at (x, y) = (σx, 0.6σy), aspect ratio σy/σx = 0.25 gives relative
-errors of −5.736×10⁻⁵ in px and −1.648×10⁻⁵ in py; aspect ratio 4 gives −2.312×10⁻⁴ and −8.103×10⁻⁴.
-At the default 101 points, ordinary Simpson discretization error adds to this bias.
+`Gauss2p5D` space charge evaluates its transverse forces and longitudinal kick with a quadrature
+that treats the initial interval [0, δ], δ = `gauss_taylor_delta`, separately, then divides that
+interval's contribution by three a second time when completing the Simpson sum. The resulting bias
+does not vanish as the number of quadrature points grows. Direct integration of the Gaussian Coulomb
+convolution and its potential gives the correct values. With δ = 0.01, 4001 points and aspect ratio
+σy/σx = 4, a particle at (x, y) = (σx, 0.6σy) has relative errors of −2.312×10⁻⁴ in px and
+−8.103×10⁻⁴ in py, and the transverse-position-dependent part of the longitudinal kick at (0, σy)
+has −7.684×10⁻⁴. At the default 101 points, ordinary Simpson discretization error adds to this bias.
 
-The script builds deterministic sources from eight-point elliptical rings in equal-charge
-longitudinal bins, so that the model's measured widths are exact, and records the transverse kicks
-of one `Gauss2p5D` kick on zero-weight test particles. It compares them with adaptive quadrature of
-the Coulomb convolution (checked by Gauss's law for the round beam) and with a prediction that
-applies the extra factor of one third to the initial interval, for a round beam and aspect ratios
-0.25 and 4 over a scan of δ and quadrature points. A case with δ = 2×10⁻⁶, where the bias is
-negligible, and a proton case with every length tripled serve as controls.
+The script builds deterministic sources from eight-point elliptical rings in longitudinal bins,
+so that the model's measured widths are exact, and records one `Gauss2p5D` kick on zero-weight
+test particles for a round beam and aspect ratios 0.25 and 4, with δ = 2×10⁻⁶, where the bias is
+negligible, as a control. It compares the transverse kicks over a scan of δ and quadrature points
+with adaptive quadrature of the Coulomb convolution (checked by Gauss's law for the round beam)
+and with a prediction that applies the extra factor of one third to the initial interval; a
+proton case with every length tripled is a second control. For the longitudinal kick, a linear
+charge ramp gives the line density a slope; runs at `gauss_long_scale` = 1 m and 10 m and a test
+particle on the axis separate the slope factor and the constant that carries this reference
+length from the position-dependent part. That part is compared with adaptive quadrature of the Gaussian
+potential's convolution integral (checked against the round-beam closed form), with the predicted
+bias δ²(x² + y²)/(3σx²) and with a transcription of the quadrature that restores the initial
+interval's weight.
 """
 
 import os
@@ -34,7 +40,9 @@ os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
 import importlib.metadata
 import json
 import math
+import subprocess
 import sys
+from pathlib import Path
 
 import amrex.space3d as amr
 import impactx
@@ -42,9 +50,10 @@ import numpy as np
 from impactx import Config, ImpactX, RefPart, elements
 from scipy.constants import c
 from scipy.integrate import quad
+from scipy.special import exp1
 
 
-def simulation(**options):
+def environment():
     print(
         f"Python {sys.version.split()[0]} numpy={np.__version__} scipy={importlib.metadata.version('scipy')}"
     )
@@ -62,6 +71,9 @@ def simulation(**options):
             }
         )
     )
+
+
+def simulation(**options):
     sim = ImpactX()
     settings = dict(
         particle_shape=1,
@@ -254,7 +266,7 @@ def case(sim, aspect, scale=1.0, species="positron", gamma=7.0):
     return result
 
 
-def main():
+def transverse():
     sim = simulation(
         space_charge="Gauss2p5D",
         space_charge_gauss_charge_z_bins=25,
@@ -269,13 +281,208 @@ def main():
         )
         assert scaling_error < 2e-14
         print(f"length_mass_energy_control_relative_difference={scaling_error:.12g}")
-        reproduced = all(abs(run["cases"][3]["relative"][2][0]) > 3e-5 for run in runs)
-        print("DEFECT REPRODUCED" if reproduced else "NOT REPRODUCED")
-        if not reproduced:
-            raise AssertionError("Expected the initial-interval quadrature bias")
+        present = all(abs(run["cases"][3]["relative"][2][0]) > 3e-5 for run in runs)
+        print("RESULT " + json.dumps({"transverse_bias_present": present}))
     finally:
         sim.finalize()
 
 
+def potential(x, y, aspect):
+    """Position-dependent 2D potential of a transverse Gaussian line charge, Iz(x, y).
+
+    phi(x, y) - phi(0, 0) = lambda/(4 pi eps0) Iz is the Gaussian convolution of the 2D log
+    kernel. With x, y in units of sigma_x, aspect = sigma_y/sigma_x and the transverse oracle's
+    variable u = s/sigma_x^2 (physical denominators D_i = sigma_i^2 + s),
+        Iz = int_0^inf [exp(-x^2/(2(1 + u)) - y^2/(2(aspect^2 + u))) - 1]
+             / sqrt((1 + u)(aspect^2 + u)) du;
+    -dIz/dx and -dIz/dy are x and y times the transverse oracle's integrals. Gauss2p5D's push
+    pt -= (eintz + C(r0)) Fz K multiplies the line-density slope Fz by its model of
+    4 pi eps0 phi/lambda = 2 ln r0 - E[ln |r - r'|^2] (r' Gaussian), in which eintz is Iz and
+    C(r0) is the value on the axis.
+    """
+
+    def integrand(u):
+        ax, ay = 1 + u, aspect**2 + u
+        return math.expm1(-0.5 * (x * x / ax + y * y / ay)) / math.sqrt(ax * ay)
+
+    value, error = quad(integrand, 0, np.inf, epsabs=2e-13, epsrel=2e-13)
+    assert error < 1e-12
+    return value
+
+
+def ez_quadrature(delta, nint, xp, yp, asp, initial_weight):
+    """Transcription of the eintz branch of potInt() in Gauss2p5dPush.cpp.
+
+    xp = x/sigma_x, yp = y/sigma_y, asp = sigma_x/sigma_y. With q = 2s, the substitution
+    v^2 = 2 sigma_x^2/(2 sigma_x^2 + q) turns Iz into
+        2 asp int_0^1 [exp(v^2 exparg) - 1]/(v sqrt(t2)) dv,
+        t2 = asp^2 + (1 - asp^2) v^2, exparg = -(xp^2 + yp^2/t2)/2.
+    The code adds the trapezoid estimate of [0, delta] for the far-field integrand
+    v exparg/sqrt(t2) to the Simpson numerator h (f_0 + 4 f_1 + 2 f_2 + ... + f_n) on [delta, 1]
+    and divides the sum by three. initial_weight=1 is the shipped code; initial_weight=3 keeps
+    [0, delta] at full weight.
+    """
+    nint += 1 - nint % 2
+    h = (1 - delta) / (nint - 1)
+    v = delta + np.arange(nint) * h
+    t2 = asp * asp + (1 - asp * asp) * v * v
+    fz = (np.exp(-v * v * (xp * xp + yp * yp / t2) / 2) - 1) / (v * np.sqrt(t2))
+    weights = np.where(np.arange(nint) % 2 == 0, 2.0, 4.0)
+    weights[[0, -1]] = 1.0
+    exparg = -(xp * xp + yp * yp / t2[0]) / 2
+    initial = delta * (delta * exparg) / math.sqrt(t2[0]) / 2
+    return 2 * asp * (initial_weight * initial + math.fsum(weights * fz * h)) / 3
+
+
+def longitudinal():
+    sim = simulation(
+        space_charge="Gauss2p5D",
+        space_charge_gauss_charge_z_bins=25,
+        space_charge_apply_longitudinal_kick=True,
+    )
+    try:
+        # Round-beam closed form: with w = r^2/(2(1 + u)), Iz = -Ein(r^2/2), and
+        # Ein(a) = int_0^a (1 - e^-w)/w dw = gamma_E + ln a + E1(a).
+        closed_error = max(
+            abs(potential(r, 0, 1) / -(np.euler_gamma + math.log(r * r / 2) + exp1(r * r / 2)) - 1)
+            for r in (1, 3, 5)
+        )
+        assert closed_error < 1e-14
+        print(f"round_potential_closed_form_oracle_residual={closed_error:.12g}")
+        sx, extent, bins, length, charge, t0 = 0.0007, 0.48, 25, 0.027, 3e-11, 0.05
+        # The transverse cases' positron bunch at gamma = 7, with a charge ramp added below.
+        ref = RefPart().set_species("positron")
+        ref.set_kin_energy_MeV((7.0 - 1) * ref.mass_MeV)
+        sim.lattice.clear()
+        sim.lattice.append(elements.Drift(ds=length))
+        angles = 2 * np.pi * np.arange(8) / 8
+        slices = -extent / 2 + (np.arange(bins - 1) + 0.5) * extent / (bins - 1)
+        # Slice charges rising 1:2:...:24 give the line density a nonzero slope at t0.
+        ramp = np.repeat(np.arange(1.0, bins), 8)
+        weights_source = ramp / ramp.sum() * charge / abs(ref.charge)
+        # (sigma_y/sigma_x, delta, nint, test particles in units of (sigma_x, sigma_y))
+        cases = [
+            (1.0, 0.01, 4001, [(1, 0), (5, 0)]),
+            (0.25, 0.01, 4001, [(1, 0)]),
+            (4.0, 0.01, 4001, [(0, 1)]),
+            (4.0, 0.05, 4001, [(0, 1)]),
+            (1.0, 0.01, 101, [(1, 0)]),
+            (1.0, 2e-6, 4001, [(1, 0)]),
+            (4.0, 2e-6, 4001, [(0, 1)]),
+        ]
+        constant_error = r0_change = 0.0
+        present = absent = True
+        for aspect, delta, nint, units in cases:
+            sy = sx * aspect
+            ring = np.c_[math.sqrt(2) * sx * np.cos(angles), math.sqrt(2) * sy * np.sin(angles)]
+            source = np.array([[x, y, t] for t in slices for x, y in ring])
+            # The first test particle sits on the axis, where eintz is exactly zero.
+            tracers = np.array([(0, 0), *units]) * [sx, sy]
+            positions = np.vstack(
+                [
+                    source,
+                    [0, 0, -extent / 2],
+                    [0, 0, extent / 2],
+                    np.c_[tracers, np.full(len(tracers), t0)],
+                ]
+            )
+            weights = np.r_[weights_source, np.zeros(2 + len(tracers))]
+            pt = {}
+            for r0 in (1.0, 10.0):
+                sim.space_charge_gauss_taylor_delta = delta
+                sim.space_charge_gauss_nint = nint
+                sim.space_charge_gauss_long_scale = r0
+                sim.beam.clear_particles()
+                insert(sim, ref, positions, weights)
+                moments = sim.beam.beam_moments()
+                assert abs(moments["sig_x"] / sx - 1) < 2e-14
+                assert abs(moments["sig_y"] / sy - 1) < 2e-14
+                sim.track_particles()
+                pt[r0] = momenta(sim, len(tracers))[:, 2]
+            # Test particles share t0, so the push pt = -(eintz + C(r0)) S has one slope factor
+            # S = Fz K, and C(r0) = -ln 2 + 0.577216 - 2 ln((sigma_x + sigma_y)/(2 r0)) changes
+            # by 2 ln 10 between the runs. With eintz = 0 on the axis,
+            # S = -(pt_axis(10 m) - pt_axis(1 m))/(2 ln 10) and eintz = -(pt - pt_axis)/S.
+            slope = -(pt[10.0][0] - pt[1.0][0]) / (2 * math.log(10))
+            constant = -pt[1.0][0] / slope
+            constant_source = -math.log(2) + 0.577216 - 2 * math.log((sx + sy) / 2)
+            constant_error = max(constant_error, abs(constant - constant_source))
+            eintz = {r0: -(values - values[0]) / slope for r0, values in pt.items()}
+            r0_change = max(r0_change, float(np.max(np.abs(eintz[10.0] - eintz[1.0]))))
+            for i, (a, b) in enumerate(units, start=1):
+                x, y = tracers[i]
+                observed = eintz[1.0][i]
+                exact = potential(x / sx, y / sx, aspect)
+                shipped = ez_quadrature(delta, nint, x / sx, y / sy, 1 / aspect, 1)
+                restored = ez_quadrature(delta, nint, x / sx, y / sy, 1 / aspect, 3)
+                source_residual = abs(observed - shipped) / abs(exact)
+                assert source_residual < 1e-13
+                # Near v = 0 (q -> inf) the integrand is v exparg/sqrt(t2) with
+                # exparg/sqrt(t2) -> -(x^2 + y^2)/(2 sigma_x^2 asp), so [0, delta] contributes
+                # 2 asp int_0^delta ... dv = -delta^2 (x^2 + y^2)/(2 sigma_x^2). The extra division
+                # by three keeps one third of it: bias = +delta^2 (x^2 + y^2)/(3 sigma_x^2).
+                predicted = delta**2 * (x * x + y * y) / (3 * sx * sx)
+                bias = observed - exact
+                relative = observed / exact - 1
+                if delta == 2e-6:
+                    absent &= bool(abs(relative) < 1e-9)
+                else:
+                    present &= bool(abs(bias / predicted - 1) < 0.1)
+                print(
+                    f"longitudinal aspect={aspect:g} delta={delta:g} nint={nint} "
+                    f"x/sx={a:g} y/sy={b:g} eintz={observed:.16g} oracle={exact:.16g} "
+                    f"rel={relative:.12g} bias={bias:.12g} predicted_bias={predicted:.12g} "
+                    f"source_residual={source_residual:.12g} "
+                    f"restored_weight_rel={restored / exact - 1:.12g} "
+                    f"kick_rel_r0_1m={bias / (exact + constant):.12g}"
+                )
+        assert constant_error < 1e-13
+        assert r0_change < 1e-13
+        print(
+            f"r0_separation constant_vs_source={constant_error:.12g} "
+            f"eintz_r0_10m_vs_1m={r0_change:.12g}"
+        )
+        print(
+            "RESULT "
+            + json.dumps(
+                {"longitudinal_bias_present": present, "longitudinal_control_bias_absent": absent}
+            )
+        )
+    finally:
+        sim.finalize()
+
+
+def main():
+    environment()
+    flags = {}
+    # One simulation per process: each part runs in its own child process.
+    for part in ("transverse", "longitudinal"):
+        child = subprocess.run(
+            [sys.executable, str(Path(__file__).resolve()), part],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            timeout=280,
+            check=False,
+        )
+        for line in child.stdout.splitlines():
+            if line.startswith("RESULT "):
+                flags.update(json.loads(line[len("RESULT ") :]))
+            else:
+                print(line)
+        if child.returncode != 0:
+            raise RuntimeError(f"{part} child failed with exit status {child.returncode}")
+    assert len(flags) == 3
+    print(" ".join(f"{key}={value}" for key, value in flags.items()))
+    print("DEFECT REPRODUCED" if all(flags.values()) else "NOT REPRODUCED")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) == 1:
+        main()
+    elif sys.argv[1:] == ["transverse"]:
+        transverse()
+    elif sys.argv[1:] == ["longitudinal"]:
+        longitudinal()
+    else:
+        raise ValueError("Run without arguments; 'transverse' and 'longitudinal' run one part")

@@ -1,20 +1,27 @@
 """COL-05: The 3D PIC beta interface loses the supplied Lorentz factor
 
-For 3D FFT particle-in-cell space charge, ImpactX passes only the rounded velocity β = √(1 − 1/γ²)
-to the WarpX/ABLASTR Poisson solver, which reconstructs the Lorentz factor γ from it, while
-ImpactX's own coordinate transforms keep the original γ. Lorentz similarity requires the transverse
-kick scaled by (βγ)² to stay unchanged for a fixed rest-frame source and mesh. At γ = 6.000×10⁷
-(30.66 TeV electrons) the solver uses γ = 4.745×10⁷, and for a uniform sphere on a 64³ mesh the
-rescaled transverse kick is 9.642% low, on a normalized kick of only 1.735×10⁻²⁰. The error shrinks
-at lower energy, to 2.716×10⁻⁹ at γ = 10⁴.
+For 3D particle-in-cell space charge, ImpactX passes only the rounded velocity β = √(1 − 1/γ²) to
+the WarpX/ABLASTR Poisson solver, whose FFT and multigrid solvers reconstruct the Lorentz factor γ
+from it, while ImpactX's own coordinate transforms keep the original γ. Lorentz similarity requires
+the transverse kick scaled by (βγ)² to stay unchanged for a fixed rest-frame source and mesh. At
+γ = 6.000×10⁷ (30.66 TeV electrons) the solvers use γ = 4.745×10⁷. For a uniform sphere on a 64³
+mesh the FFT solver's rescaled transverse kick is 9.642% low, on a normalized kick of only
+1.735×10⁻²⁰; the multigrid solver's is 11.91% low with grounded walls at twice the sphere's radius.
+The error shrinks at lower energy, to 2.716×10⁻⁹ at γ = 10⁴.
 
-The script gives a cold uniform electron sphere (radius 1.3 mm, 0.7 pC) one 19 mm 3D FFT
-space-charge kick at γ = 7 and at high γ, with identical rest-frame sources and meshes, and compares
-the (βγ)²-scaled kicks on zero-weight tracers, which must be equal. It reproduces the high-γ result
-with a γ = 7 source squeezed longitudinally and scaled in charge by the ratio of reconstructed to
-true γ, and compares the deficit with the exact interior field of the corresponding ellipsoid; the
-sphere's exact field checks the baseline. A γ = 10⁴ control measures whether the build uses fused or separately rounded reconstruction, with the same surrogate tolerance for either choice; Python 3.13 supplies `math.fma`. Each native case
-runs in a fresh child process.
+Setup: Python 3.13 or later; the γ = 10⁴ control evaluates the fused reconstruction with
+`math.fma`.
+
+The script gives a cold uniform electron sphere (radius 1.3 mm, 0.7 pC) one 19 mm 3D space-charge
+kick at γ = 7 and at high γ, with identical rest-frame sources, meshes and boxes, using the FFT
+solver and the multigrid solver with grounded walls at ±2R and ±4R, and compares the (βγ)²-scaled
+kicks on zero-weight tracers, which must be equal. For each solver it reproduces the high-γ result
+with a γ = 7 source and box squeezed longitudinally and scaled in charge by the ratio of
+reconstructed to true γ; the FFT deficit is compared with the exact interior field of the
+corresponding ellipsoid, the sphere's exact field checks the FFT baseline, and a multigrid rerun at
+relative tolerance 10⁻¹² shows that the deficit is not solver tolerance. A γ = 10⁴ control measures
+whether the build uses fused or separately rounded reconstruction, with the same surrogate tolerance
+for either choice. Each native case runs in a fresh child process.
 """
 
 import os
@@ -33,6 +40,7 @@ os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
 import importlib.metadata
 import json
 import math
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -43,6 +51,14 @@ import numpy as np
 from impactx import Config, ImpactX, RefPart, elements
 from scipy.constants import c, epsilon_0
 from scipy.integrate import quad
+
+# Zero-weight tracers in the transverse central plane, in units of the sphere radius. The
+# longitudinal kick there is zero by reflection symmetry; COMPONENTS lists the (tracer, axis)
+# transverse kicks that the source's symmetry leaves nonzero.
+PROBES = np.array(
+    [[0.25, 0, 0], [0.5, 0, 0], [1.25, 0, 0], [-0.5, 0, 0], [0, 0.5, 0], [0.3, 0.4, 0]]
+)
+COMPONENTS = ((0, 0), (1, 0), (2, 0), (3, 0), (4, 1), (5, 0), (5, 1))
 
 
 def simulation(**options):
@@ -99,7 +115,7 @@ def momenta(sim, count):
     return frame[["momentum_x", "momentum_y", "momentum_t"]].to_numpy()[-count:]
 
 
-def case(cells, gamma, squeeze=1.0, charge_factor=1.0):
+def case(cells, gamma, squeeze=1.0, charge_factor=1.0, solver="fft", pad=2, mlmg_rtol=None):
     ref = RefPart().set_species("electron")
     ref.set_kin_energy_MeV((gamma - 1) * ref.mass_MeV)
     gamma, bg = ref.gamma, ref.beta_gamma
@@ -107,18 +123,24 @@ def case(cells, gamma, squeeze=1.0, charge_factor=1.0):
     axis = (np.arange(cells) + 0.5) * 2 / cells - 1
     xyz = np.stack(np.meshgrid(axis, axis, axis, indexing="ij"), axis=-1).reshape(-1, 3)
     xyz = xyz[(xyz**2).sum(axis=1) < 1] * radius
-    # All tracers are in the transverse central plane; the longitudinal kick is zero
-    # by reflection symmetry. The uniform sphere has an exact linear interior field.
-    probes = radius * np.array(
-        [[0.25, 0, 0], [0.5, 0, 0], [1.25, 0, 0], [-0.5, 0, 0], [0, 0.5, 0], [0.3, 0.4, 0]]
-    )
+    # The uniform sphere has an exact linear interior field.
+    probes = radius * PROBES
     positions = np.vstack([xyz, probes])
     positions[:, 2] *= -squeeze / bg
     weights = np.r_[np.full(len(xyz), charge / abs(ref.charge) / len(xyz)), np.zeros(len(probes))]
-    sim = simulation(space_charge="3D", poisson_solver="fft", n_cell=[cells] * 3, max_level=0)
+    options = dict(space_charge="3D", poisson_solver=solver, n_cell=[cells] * 3, max_level=0)
+    settings = dict(cells=cells, gamma=gamma, squeeze=squeeze, charge_factor=charge_factor)
+    if solver == "multigrid":
+        # Verbosity 1 prints the final MLMG iteration count and residual; the parent reads them.
+        options["mlmg_verbosity"] = 1
+        if mlmg_rtol is not None:
+            options["mlmg_relative_tolerance"] = mlmg_rtol
+        settings.update(solver=solver, pad=pad, mlmg_rtol=mlmg_rtol)
+    sim = simulation(**options)
     try:
         insert(sim, ref, positions, weights)
-        half = 2 * radius
+        # Box +-pad*R in the rest frame, contracted by gamma (and the squeeze) in lab z.
+        half = pad * radius
         sim.domain = amr.RealBox(
             [-half, -half, -half * squeeze / gamma], [half, half, half * squeeze / gamma]
         )
@@ -140,7 +162,7 @@ def case(cells, gamma, squeeze=1.0, charge_factor=1.0):
         # The supplied-gamma model also permits a solver that preserves the input.
         reconstructed = 1 / math.sqrt(math.fma(-beta_solver, beta_solver, 1.0))
         result = dict(
-            settings=dict(cells=cells, gamma=gamma, squeeze=squeeze, charge_factor=charge_factor),
+            settings=settings,
             gamma=gamma,
             bg=bg,
             beta_solver=beta_solver,
@@ -157,8 +179,8 @@ def case(cells, gamma, squeeze=1.0, charge_factor=1.0):
         sim.finalize()
 
 
-def run(cells, gamma, squeeze=1.0, charge_factor=1.0):
-    spec = dict(cells=cells, gamma=gamma, squeeze=squeeze, charge_factor=charge_factor)
+def run(cells, gamma, squeeze=1.0, charge_factor=1.0, **multigrid):
+    spec = dict(cells=cells, gamma=gamma, squeeze=squeeze, charge_factor=charge_factor, **multigrid)
     completed = subprocess.run(
         [sys.executable, str(Path(__file__).resolve()), "--case", json.dumps(spec)],
         env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
@@ -168,7 +190,10 @@ def run(cells, gamma, squeeze=1.0, charge_factor=1.0):
         timeout=290,
         check=False,
     )
-    print(completed.stdout, end="", flush=True)
+    # MLMG also prints wall-clock timers at verbosity 1; drop them to keep the output deterministic.
+    output = completed.stdout.splitlines(keepends=True)
+    print("".join(line for line in output if not line.startswith("MLMG: Timers")), end="")
+    sys.stdout.flush()
     completed.check_returncode()
     rows = [
         line.removeprefix("RESULT ")
@@ -176,7 +201,57 @@ def run(cells, gamma, squeeze=1.0, charge_factor=1.0):
         if line.startswith("RESULT ")
     ]
     assert len(rows) == 1
-    return json.loads(rows[0])
+    result = json.loads(rows[0])
+    if multigrid:
+        # One drift slice gives exactly one Poisson solve per child.
+        pattern = r"^MLMG: Final Iter\. (\d+) resid, resid/\w+ = \S+, (\S+)$"
+        final = re.findall(pattern, completed.stdout, re.MULTILINE)
+        assert len(final) == 1, final
+        result["mlmg_iterations"], result["mlmg_residual"] = int(final[0][0]), float(final[0][1])
+    return result
+
+
+def matched(cells, gamma, model, **multigrid):
+    """Baseline at gamma=7, the high-gamma case and the gamma=7 surrogate of its solver problem."""
+    low, high = run(cells, 7.0, **multigrid), run(cells, gamma, **multigrid)
+    # Match both the effective stretched geometry and source charge. Include
+    # the low-energy reconstruction error when constructing the surrogate.
+    squeeze = (high[model] / high["gamma"]) / (low[model] / low["gamma"])
+    surrogate = run(cells, 7.0, squeeze, squeeze, **multigrid)
+    base, elevated, mimicked = (np.asarray(r["scaled"]) for r in (low, high, surrogate))
+    valid = np.abs(base) > np.max(np.abs(base)) * 1e-10
+    residual = float(np.max(np.abs((elevated[valid] - mimicked[valid]) / base[valid])))
+    assert residual < 5e-13
+    return low, high, base, elevated, residual
+
+
+def ellipsoid_ratio(a):
+    # Lorentz similarity requires (beta*gamma)^2*delta_px to stay constant.
+    # A sphere squeezed to aR with charge aQ gives an ellipsoid whose
+    # interior transverse field ratio is 3*Ax, Ax=a/2*integral below.
+    integral, error = quad(
+        lambda u: 1 / ((1 + u) ** 2 * math.sqrt(a * a + u)),
+        0,
+        np.inf,
+        epsabs=2e-13,
+        epsrel=2e-13,
+    )
+    assert error < 1e-12
+    return 1.5 * a * integral
+
+
+def tracer_ratios(base, elevated):
+    return np.array([elevated[i, k] / base[i, k] for i, k in COMPONENTS])
+
+
+def labelled(ratios):
+    def where(value):
+        return f"{value:g}R" if value else "0"
+
+    return ",".join(
+        f"{'xy'[k]}({where(PROBES[i, 0])},{where(PROBES[i, 1])}):{ratio:.10f}"
+        for (i, k), ratio in zip(COMPONENTS, ratios, strict=True)
+    )
 
 
 def main():
@@ -206,28 +281,9 @@ def main():
     print(f"gamma10000_arithmetic_control model={model} residuals={residuals}", flush=True)
     reproduced = True
     for cells, gamma in ((32, 6e7), (48, 6e7), (64, 6e7), (32, 2e7), (32, 4e7), (32, 1e4)):
-        low, high = run(cells, 7.0), run(cells, gamma)
-        # Match both the effective stretched geometry and source charge. Include
-        # the low-energy reconstruction error when constructing the surrogate.
-        squeeze = (high[model] / high["gamma"]) / (low[model] / low["gamma"])
-        surrogate = run(cells, 7.0, squeeze, squeeze)
-        base, elevated, mimicked = (np.asarray(r["scaled"]) for r in (low, high, surrogate))
-        valid = np.abs(base) > np.max(np.abs(base)) * 1e-10
-        residual = float(np.max(np.abs((elevated[valid] - mimicked[valid]) / base[valid])))
-        assert residual < 5e-13
-        # Lorentz similarity requires (beta*gamma)^2*delta_px to stay constant.
-        # A sphere squeezed to aR with charge aQ gives an ellipsoid whose
-        # interior transverse field ratio is 3*Ax, Ax=a/2*integral below.
+        low, high, base, elevated, residual = matched(cells, gamma, model)
         a = high[model] / high["gamma"]
-        integral, error = quad(
-            lambda u, a=a: 1 / ((1 + u) ** 2 * math.sqrt(a * a + u)),
-            0,
-            np.inf,
-            epsabs=2e-13,
-            epsrel=2e-13,
-        )
-        assert error < 1e-12
-        wrong_limit = 1.5 * a * integral
+        wrong_limit = ellipsoid_ratio(a)
         ratio = elevated[1, 0] / base[1, 0]
         oracle = np.asarray(low["sphere_oracle"])
         print(
@@ -244,6 +300,51 @@ def main():
         if gamma == 6e7:
             reproduced &= abs(ratio - 1) > 0.08
             assert abs(ratio - wrong_limit) < 4e-4
+    # Multigrid holds phi = 0 on the domain boundary, and the walls contract with the source.
+    # MLNodeTensorLaplacian divides sigma_zz by dz^2, so sigma_zz = 1/gamma^2 would give the
+    # rest-frame operator at every gamma, for any box, and equal scaled kicks. AMReX's setBeta
+    # instead sets sigma_zz = 1 - beta*beta = 1/gamma_solver^2, so the solve squeezes source and
+    # walls together by a = gamma_solver/gamma. The deficit therefore depends on the padding and
+    # approaches the free-space ellipsoid limit only as the walls recede; (32, 2) and (64, 4)
+    # share dx = R/8.
+    # The fused and separate models differ by at most 2.2e-16 at gamma = 7 and 6e7, far below
+    # the surrogate tolerance, so the FFT arithmetic control also serves the multigrid surrogate.
+    multigrid_ratios = {}
+    for cells, pad in ((32, 2), (64, 2), (64, 4)):
+        low, high, base, elevated, residual = matched(
+            cells, 6e7, model, solver="multigrid", pad=pad
+        )
+        a = high[model] / high["gamma"]
+        ratio = elevated[1, 0] / base[1, 0]
+        multigrid_ratios[cells, pad] = tracer_ratios(base, elevated)
+        print(
+            f"multigrid cells={cells} pad={pad} gamma=6e+07 sources={low['particles'] - 6} "
+            f"gamma_solver={high[model]:.16g} stretch_ratio={a:.16g} "
+            f"low_scaled={base[1, 0]:.16g} high_scaled={elevated[1, 0]:.16g} "
+            f"ratio={ratio:.16g} required_ratio=1 "
+            f"tracer_ratios={labelled(multigrid_ratios[cells, pad])} "
+            f"surrogate_residual={residual:.12g} "
+            f"free_space_ellipsoid_limit={ellipsoid_ratio(a):.16g} "
+            f"mlmg_iterations={low['mlmg_iterations']}/{high['mlmg_iterations']} "
+            f"mlmg_residual={low['mlmg_residual']:.3g}/{high['mlmg_residual']:.3g}",
+            flush=True,
+        )
+        reproduced &= abs(ratio - 1) > 0.08
+    # MLMG stops at relative residual 1e-7 by default. A deficit from solver tolerance would
+    # move when the solve is converged to 1e-12; the residual check shows the option took effect.
+    tight = dict(solver="multigrid", pad=2, mlmg_rtol=1e-12)
+    tight_low, tight_high = run(64, 7.0, **tight), run(64, 6e7, **tight)
+    assert max(tight_low["mlmg_residual"], tight_high["mlmg_residual"]) < 1e-12
+    tight_ratios = tracer_ratios(*(np.asarray(r["scaled"]) for r in (tight_low, tight_high)))
+    change = float(np.max(np.abs(tight_ratios - multigrid_ratios[64, 2])))
+    assert change < 1e-6
+    print(
+        f"multigrid_tolerance_control cells=64 pad=2 mlmg_rtol=1e-12 "
+        f"mlmg_iterations={tight_low['mlmg_iterations']}/{tight_high['mlmg_iterations']} "
+        f"mlmg_residual={tight_low['mlmg_residual']:.3g}/{tight_high['mlmg_residual']:.3g} "
+        f"tracer_ratios={labelled(tight_ratios)} max_change_from_default_tolerance={change:.3g}",
+        flush=True,
+    )
     print("DEFECT REPRODUCED" if reproduced else "NOT REPRODUCED")
 
 

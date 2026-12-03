@@ -14,10 +14,10 @@ Where an entry has been reported or fixed upstream, its page links the issue, pu
 | Code | Entries |
 |---|---|
 | [Bmad](bmad/index.md) | 287 |
-| [ImpactX](impactx/index.md) | 71 |
-| [Xsuite](xsuite/index.md) | 122 |
+| [ImpactX](impactx/index.md) | 74 |
+| [Xsuite](xsuite/index.md) | 124 |
 | [SciBmad](scibmad/index.md) | 107 |
-| [Elegant](elegant/index.md) | 215 |
+| [Elegant](elegant/index.md) | 221 |
 | [PyORBIT](pyorbit/index.md) | 124 |
 
 All entries as JSON: [defects.json](defects.json).
