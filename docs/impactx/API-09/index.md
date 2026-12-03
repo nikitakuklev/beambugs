@@ -12,9 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-10-29 on ImpactX commit [`fa0a43b`](https://github.com/BLAST-ImpactX/impactx/commit/fa0a43b9bb07), committed 2026-10-28 |
+| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`helper.py#L122-L162`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/dashboard/Toolbar/file_imports/python/helper.py#L122-L162) |
+| Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1787]], fix, opened by others from this evidence |
+| Source | [`helper.py#L122-L162`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Toolbar/file_imports/python/helper.py#L122-L162) |
 
 The ImpactX dashboard's import of Python input files reads Twiss parameters with a pattern that keeps only the mantissa of numbers in scientific notation and skips negative values. Re-importing the dashboard's own export must restore the same beam, whose covariance follows from the Courant–Snyder parameters β, α and the emittance ε. A Gaussian beam exported with `beta_x=1`, `emitt_x=1e-6` and `alpha_x=-0.5` re-imports with `emitt_x=1` and no `alpha_x`, so the initial x variance is 1 m² instead of 1.000×10⁻⁶ m². The omitted `alpha_x` keeps the interface's previous value; at the default of zero this also removes the 5.000×10⁻⁷ m x–pₓ correlation. The y and t emittances lose their exponents as well; an emittance written in fixed-decimal form imports correctly.
 

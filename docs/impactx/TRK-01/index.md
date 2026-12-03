@@ -12,7 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-10-29 on ImpactX commit [`fa0a43b`](https://github.com/BLAST-ImpactX/impactx/commit/fa0a43b9bb07), committed 2026-10-28 |
+| Last reproduced | 2026-10-27 on ImpactX release [26.10](https://github.com/BLAST-ImpactX/impactx/tree/26.10) (`615921c`) |
+| Status | **Fixed upstream**: not reproduced on 2026-11-28 with ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) (head build) |
 | Issue | [[gh:https://github.com/BLAST-ImpactX/impactx/issues/1733]], filed from this evidence |
 | Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1734]], filed from this evidence |
 | Discussed in | [[gh:https://github.com/BLAST-ImpactX/impactx/issues/1761]] |

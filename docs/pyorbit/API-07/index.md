@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [wrap_orbit_mpi_group_functions.hh#L126-L129](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/mpi/wrap_orbit_mpi_group_functions.hh#L126-L129) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [wrap_orbit_mpi_group_functions.hh#L126-L129](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/wrap_orbit_mpi_group_functions.hh#L126-L129) |
 
 `orbit_mpi.MPI_Group_translate_ranks(group_a, ranks, group_b)` creates a list of length n with `PyList_New(n)` and then appends the n translated ranks, so it returns 2n entries whose first n slots are `NULL`. Translating `[0]` within one group prints as `[<NULL>, 0]` instead of `[0]`, and indexing, `list()` or `sorted()` on the result crash the interpreter with a segmentation fault. The wrapper logic is the same with and without MPI.
 

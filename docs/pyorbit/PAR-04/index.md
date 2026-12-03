@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [`madx_parser.py#L787-L809`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/parsers/madx_parser.py#L787-L809) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [`madx_parser.py#L787-L809`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/parsers/madx_parser.py#L787-L809) |
 
 When a MAD-X MULTIPOLE gives both normal (KNL) and skew (KSL) integrated strengths, `readMADX` keeps only the array written last, with that array's normal or skew type, and drops the other with no message. MAD-X applies both: at y = 0 the quadrupole terms give a particle at x the kicks Δpx = −knl₁·x and Δpy = ksl₁·x. For `mp: multipole, knl={0, 0.1}, ksl={0, 0.05}` a particle at x = 1 mm leaves with Δpx = 0 instead of −1.000×10⁻⁴ and Δpy = 5.000×10⁻⁵; with KSL written first the skew kick is lost instead. Multipoles with a single array import correctly.
 

@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [Bunch.cc#L1154-L1196](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/Bunch.cc#L1154-L1196)<br>[Bunch.cc#L952-L971](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/Bunch.cc#L952-L971)<br>[wrap_bunch.cc#L1100-L1132](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/wrap_bunch.cc#L1100-L1132) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [Bunch.cc#L1154-L1196](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/Bunch.cc#L1154-L1196)<br>[Bunch.cc#L952-L971](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/Bunch.cc#L952-L971)<br>[wrap_bunch.cc#L1100-L1132](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/wrap_bunch.cc#L1100-L1132) |
 
 `Bunch.readBunch(path)` parses a coordinate line only while the stream has not reached
 end-of-file, but reading a final line that lacks a terminating newline already sets that flag. The

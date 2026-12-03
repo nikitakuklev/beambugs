@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
 | Issue | [[gh:https://github.com/PyORBIT-Collaboration/PyORBIT3/issues/121]] |
-| Pull request | [[gh:https://github.com/PyORBIT-Collaboration/PyORBIT3/pull/132]], fix |
+| Pull request | [[gh:https://github.com/PyORBIT-Collaboration/PyORBIT3/pull/132]], fix<br>[[gh:https://github.com/PyORBIT-Collaboration/PyORBIT3/pull/174]], fix |
 | Source | [`BunchTwissAnalysis.cc#L250-L260`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/BunchDiagnostics/BunchTwissAnalysis.cc#L250-L260)<br>[`#L326-L330`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/BunchDiagnostics/BunchTwissAnalysis.cc#L326-L330)<br>[`#L332-L334`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/BunchDiagnostics/BunchTwissAnalysis.cc#L332-L334)<br>[`#L286-L288`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/BunchDiagnostics/BunchTwissAnalysis.cc#L286-L288) |
 
 With a per-particle `macrosize` attribute, `BunchTwissAnalysis.computeBunchMoments` multiplies the weight w into every power of a particle's offsets, so a moment of order i + j carries wⁱ⁺ʲ, and it adds both the √β-normalized and the unnormalized product before dividing by the total weight once. The weighted central moment Σw(x−⟨x⟩)ⁱ(y−⟨y⟩)ʲ/Σw, divided by βx^(i/2)βy^(j/2), does not change when every weight is scaled, but these values grow with the weight and mix two units. For 32 particles with ⟨x²⟩ = 1 mm² and βx = 10 m, the order-2 moment (2, 0) is 1.000e-7 m without the attribute, 1.100e-6 with weight 1 and 3.300e-6 with weight 3; with weight 1, (4, 0) is 1.010e-12 instead of 1.000e-14 m².

@@ -13,10 +13,10 @@ hide:
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-11-06 on xtrack release [v0.118.2](https://github.com/xsuite/xtrack/tree/v0.118.2) (`ad5e808`) |
-| Status | **Fixed upstream**: not reproduced on 2026-11-13 with xtrack release [v0.119.0](https://github.com/xsuite/xtrack/tree/v0.119.0) (`81c4ad1`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2026-11-28 with xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) (head build) |
 | Pull request | [[gh:https://github.com/xsuite/xtrack/pull/923]], fix |
 | Discussed in | [[gh:https://github.com/xsuite/xtrack/pull/922]] |
-| Source | [_add_spin_polarization, spin.py:135–172](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/spin.py#L135-L172)<br>[twiss_defaults_and_input_preparation.py:173–178](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/twiss_defaults_and_input_preparation.py#L173-L178)<br>[twiss_postprocess_and_complem_results.py:257–261](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/twiss_postprocess_and_complem_results.py#L257-L261)<br>[Line.twiss4d, line.py:2702–2712](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/line.py#L2702-L2712)<br>[twiss.py:188–192](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/twiss.py#L188-L192)<br>[387–405](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/twiss.py#L387-L405)<br>[public spin guide:4–6](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/spin_polarization.rst#L4-L6)<br>[manual, xtrack.tex:6731–6755](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xtrack.tex#L6731-L6755) |
+| Source | [_add_spin_polarization, spin.py:135–172](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/spin.py#L135-L172)<br>[twiss_defaults_and_input_preparation.py:173–178](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/twiss_defaults_and_input_preparation.py#L173-L178)<br>[twiss_postprocess_and_complem_results.py:257–261](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/twiss_postprocess_and_complem_results.py#L257-L261)<br>[Line.twiss4d, line.py:2702–2712](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/line.py#L2702-L2712)<br>[twiss.py:188–192](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/twiss.py#L188-L192)<br>[387–405](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/twiss.py#L387-L405)<br>[public spin guide:4–6](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/spin_polarization.rst#L4-L6)<br>[manual, xtrack.tex:6731–6755](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xtrack.tex#L6731-L6755) |
 
 Four-dimensional polarization Twiss can raise a singular-matrix exception in a regular flat electron ring with a vertical invariant spin axis. Its response calculation inverts the full spin matrix at the orbital dispersion eigenvalue one before removing the invariant-axis direction. The physical response perpendicular to that axis is finite: a ring with spin tune 0.2319 has zero transverse dispersion response and a projected matrix condition number of one. The failure also occurs with automatic closed-orbit search. Requesting only `spin=True` succeeds, and finite-RF 6D polarization avoids this energy-mode singularity.
 
@@ -125,8 +125,10 @@ Run `python OPT-24.py` with [_spin_ring.py](../helpers/_spin_ring.py), [_common.
                         result.spin_dn_ddelta_x, result.spin_dn_ddelta_y, result.spin_dn_ddelta_z,
                     ])
                     np.testing.assert_allclose(derivative, 0, rtol=0, atol=2e-14)
+                    # A planar ring saturates the Sokolov–Ternov magnitude. The
+                    # reported sign also depends on the charge prefactor in Xtrack.
                     np.testing.assert_allclose(
-                        result.spin_polarization_eq, -8 / (5 * np.sqrt(3)), rtol=0, atol=3e-13,
+                        abs(result.spin_polarization_eq), 8 / (5 * np.sqrt(3)), rtol=0, atol=3e-13,
                     )
                 print(
                     f"{label}: observed=finite polarization tune={tune:.17g} "

@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [`teapotbase.cc#L1545-L1566`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/teapot/teapotbase.cc#L1545-L1566)<br>[`Harmonic_Cav.cc#L108-L110`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/RFCavities/Harmonic_Cav.cc#L108-L110) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [`teapotbase.cc#L1545-L1566`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/teapot/teapotbase.cc#L1545-L1566)<br>[`Harmonic_Cav.cc#L108-L110`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/RFCavities/Harmonic_Cav.cc#L108-L110) |
 
 `RingRFTEAPOT`, with voltage V, synchronous phase φs and harmonic number h in a ring of length C, raises the reference kinetic energy by q·V·sin φs and adds q·V·sin(2πhz/C + φs) to each particle's dE, but dE is measured from the reference, so the synchronous gain is counted twice. A particle on the synchronous orbit (z = dE = 0) must keep dE = 0; it instead gains q·V·sin φs on every pass and slides away from the bucket centre. With V = 10⁻³ GV and φs = 0.3 rad in a 10 m ring, it has dE = 2.955×10⁻⁴ GeV after one pass and 6.284×10⁻³ GeV with z = 9.029×10⁻² m after twenty. Stationary buckets (φs = 0) are unaffected.
 

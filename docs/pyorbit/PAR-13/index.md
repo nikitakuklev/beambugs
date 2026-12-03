@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [`teapot.py#L270-L278`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/teapot/teapot.py#L270-L278)<br>[`teapot.py#L280-L298`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/teapot/teapot.py#L280-L298) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [`teapot.py#L270-L278`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L270-L278)<br>[`teapot.py#L280-L298`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L280-L298) |
 
 `TEAPOT_Lattice.readMADX` builds a QUADRUPOLE from K1 alone, a SEXTUPOLE from K2 alone and an OCTUPOLE from K3 alone, and discards their skew strengths K1S, K2S and K3S without a message. A skew quadrupole defined as `quadrupole, l=1, k1s=0.5` becomes a 1 m drift: from x = 1 mm, y = 2 mm a 3 m line ends at x = 1.000 mm instead of MAD-X's 2.555 mm, and a magnet with both K1 = 0.5 m⁻² and K1S = 0.2 m⁻² loses its coupling. A sextupole with L = 0.5 m and K2S = 6 m⁻³ gives no kick where MAD-X gives Δpx = 6.000 μrad. The same skew fields written as MULTIPOLE KSL arrays, and the normal strengths, agree with MAD-X.
 

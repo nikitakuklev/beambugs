@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-13 on xcoll commit [`cbf03dc`](https://github.com/xsuite/xcoll/commit/cbf03dc74ca7), committed 2026-11-13 |
-| Source | [`LossMap.lossmap`, lossmap.py:161–172](https://github.com/xsuite/xcoll/blob/64e13f596c879cb28edded913e3c97261a3401f2/xcoll/lossmap.py#L161-L172) |
+| Last reproduced | 2026-11-28 on xcoll commit [`e1b41d3`](https://github.com/xsuite/xcoll/commit/e1b41d333142), committed 2026-11-18 |
+| Source | [`LossMap.lossmap`, lossmap.py:161–172](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/lossmap.py#L161-L172) |
 
 `LossMap` exports a collimator row only when particles were absorbed in it (`summary.n` > 0), so energy deposited by particles that leave the collimator is lost through `to_json` and `from_json`. The summary holds that energy before export, and a round trip must preserve it. For 20 protons at 400 GeV/c through 0.6 mm of carbon-fibre composite with no absorption, the collimator's 2.865 × 10⁶ eV becomes 0 after export and reload. The restored map still compares equal to the original, because equality compares the same filtered export. Saved loss maps miss the deposits of every collimator in which no particle was absorbed.
 

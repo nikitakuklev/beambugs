@@ -12,9 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-10-29 on ImpactX commit [`fa0a43b`](https://github.com/BLAST-ImpactX/impactx/commit/fa0a43b9bb07), committed 2026-10-28 |
+| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`helper.py#L35-L63`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/dashboard/Toolbar/file_imports/python/helper.py#L35-L63)<br>[`simulation.py#L172-L213`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/dashboard/Run/simulation.py#L172-L213) |
+| Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1787]], fix, opened by others from this evidence |
+| Source | [`helper.py#L35-L63`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Toolbar/file_imports/python/helper.py#L35-L63)<br>[`simulation.py#L172-L213`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Run/simulation.py#L172-L213) |
 
 A simulation exported from the ImpactX dashboard in envelope or reference tracking mode re-imports as particle tracking: the export writes only the tracking call (`track_envelope()` or `track_reference(ref)`), and the import does not read it and keeps its particle-tracking default. The import is meant to restore the configuration the file describes, and that call identifies the tracking model directly. An envelope export, `sim.init_envelope(ref, distr)` followed by `sim.track_envelope()`, regenerates as `sim.add_particles(bunch_charge_C, distr, npart)` and `sim.track_particles()`, and the two bundled envelope examples the dashboard offers also import as particle tracking. The changed mode is visible in the interface; particle-mode exports and scripts with an explicit `tracking_mode` assignment keep their mode.
 

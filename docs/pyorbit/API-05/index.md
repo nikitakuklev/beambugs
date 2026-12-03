@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [wrap_orbit_mpi_send_receive_functions.hh#L212-L223](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/mpi/wrap_orbit_mpi_send_receive_functions.hh#L212-L223) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [wrap_orbit_mpi_send_receive_functions.hh#L212-L223](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/wrap_orbit_mpi_send_receive_functions.hh#L212-L223) |
 
 Broadcasting a list of integers with `orbit_mpi.MPI_Bcast(..., MPI_INT, ...)` ends the whole process with exit status 1 if any element is negative, printing that the data "is not good". Negative values are valid `MPI_INT` data: a negative scalar broadcasts correctly, as do negative `MPI_DOUBLE` lists and an `MPI_Allreduce` of `[1, -2]`, so broadcasting `[1, -2]` must return `(1, -2)`. The `< 0` test rejects every negative value; a failed conversion, whose error value is −1, is caught only as a side effect.
 

@@ -12,8 +12,8 @@ hide:
 | Priority | P5 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [`distribution_generators.py#L182-L229`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/bunch_generators/distribution_generators.py#L182-L229)<br>[`distribution_generators.py#L236-L257`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/bunch_generators/distribution_generators.py#L236-L257) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [`distribution_generators.py#L182-L229`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/bunch_generators/distribution_generators.py#L182-L229)<br>[`distribution_generators.py#L236-L257`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/bunch_generators/distribution_generators.py#L236-L257) |
 
 The `KVDist3D` docstring says "100% emittance is 8 times bigger for 3D KV distribution", but the constructor scales each plane's Twiss container by 6 and samples the unit 5-sphere, so the normalized amplitudes satisfy Hx + Hy + Hz = 6 exactly, with H = (u² + (αu + βu′)²)/(βε) and ε the RMS emittance, and no single-plane amplitude exceeds 6. The factor eight belongs to the 3D waterbag, whose docstring states it correctly. A full emittance taken from the docstring overestimates that of the generated KV beam by 33%. For 200000 particles the sum is 6.000000 for every particle and the largest single-plane H is 5.997.
 

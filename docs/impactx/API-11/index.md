@@ -12,9 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-10-29 on ImpactX commit [`fa0a43b`](https://github.com/BLAST-ImpactX/impactx/commit/fa0a43b9bb07), committed 2026-10-28 |
+| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`lattice_helper.py#L217-L219`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/dashboard/Toolbar/file_imports/python/lattice_helper.py#L217-L219)<br>[`parse()` and `parse_cleaned_lattice()`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/dashboard/Toolbar/file_imports/python/lattice_helper.py#L30-L80)<br>[`sim.lattice.extend(cell * 3)`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/docs/source/usage/howto/lattice_manipulation.rst#L51-L65) |
+| Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1787]], fix, opened by others from this evidence |
+| Source | [`lattice_helper.py#L217-L219`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Toolbar/file_imports/python/lattice_helper.py#L217-L219)<br>[`parse()` and `parse_cleaned_lattice()`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Toolbar/file_imports/python/lattice_helper.py#L30-L80)<br>[`sim.lattice.extend(cell * 3)`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/howto/lattice_manipulation.rst#L51-L65) |
 
 When the ImpactX dashboard imports a Python input file whose lattice includes a repeated cell, such as `sim.lattice.extend(cell * 3)`, it drops the repetition without a message and accepts the preceding elements as the complete lattice. The ImpactX manual documents this form, and an importer that cannot evaluate it must report an incomplete import. A 0.4 m drift followed by three cells of a 0.2 m drift and a 0.1 m quadrupole (k = 2 m⁻²), 1.3 m in total, imports as the single 0.4 m drift, so for a 10 MeV proton the transfer-matrix focusing term R₂₁ is 0 instead of the analytic −0.5510 m⁻¹. The same lattice written out element by element imports all seven elements, and a single unrepeated cell imports correctly.
 

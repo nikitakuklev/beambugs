@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
 | Tags | <span class="bb-tag">contract-unsettled</span> [?](../../methodology.md#tags) |
-| Source | [`madx_parser.py#L459-L467`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/parsers/madx_parser.py#L459-L467)<br>[`madx_parser.py#L404-L408`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/parsers/madx_parser.py#L404-L408)<br>[`test_madx_parser.py#L9-L22`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/tests/py/orbit/parsers/test_madx_parser.py#L9-L22) |
+| Source | [`madx_parser.py#L459-L467`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/parsers/madx_parser.py#L459-L467)<br>[`madx_parser.py#L404-L408`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/parsers/madx_parser.py#L404-L408)<br>[`test_madx_parser.py#L9-L22`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/tests/py/orbit/parsers/test_madx_parser.py#L9-L22) |
 
 In a MAD-X sequence, `AT=a, FROM=name` places an element at the distance a from the centre of the element `name`. `readMADX` adds a to the stored placement position of `name`, which is its entry or its exit when the sequence uses REFER=ENTRY or REFER=EXIT, so an element placed with FROM lands half the named element's length too early or too late. A marker at `AT=3, FROM=qa` after a 2 m quadrupole lands at 4 m instead of 5 m with REFER=ENTRY and at 6 m with REFER=EXIT. With the default REFER=CENTRE the position is right. For a name placed several times the reader measures from the latest earlier placement, where MAD-X uses the first.
 

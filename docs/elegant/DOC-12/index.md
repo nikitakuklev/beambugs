@@ -12,9 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-06 on Elegant commit [`0355dd6`](https://github.com/rtsoliday/elegant/commit/0355dd6aca12), committed 2026-11-03 |
+| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [doc/shrfdf.tex:1–31](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/doc/shrfdf.tex#L1-L31)<br>[src/shrfdf.c:65–90](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/shrfdf.c#L65-L90) |
+| Source | [doc/shrfdf.tex:1–31](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/shrfdf.tex#L1-L31)<br>[src/shrfdf.c:65–90](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/shrfdf.c#L65-L90) |
 
 SHRFDF's manual combines a positive cubic radial expansion with the equation αₙ² = k₀² − kₙ², giving the opposite radial curvature from the vacuum field equation. The consistent relation for that expansion is αₙ² = kₙ² − k₀². For a 30.00 mm period, phase advance π/2 and first higher harmonic, the normalized transverse kick at x = 1.200 mm is 1.036 instead of the printed model's 0.9645. Independent modified-Bessel analysis and native transverse kicks establish the sign. The fundamental is unaffected, and the longitudinal-kick sign is a separate defect.
 

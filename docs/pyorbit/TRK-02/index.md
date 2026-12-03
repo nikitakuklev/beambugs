@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [`teapot.py#L335-L351`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/teapot/teapot.py#L335-L351)<br>[`teapotbase.cc#L1527-L1567`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/teapot/teapotbase.cc#L1527-L1567) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [`teapot.py#L335-L351`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L335-L351)<br>[`teapotbase.cc#L1527-L1567`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/teapot/teapotbase.cc#L1527-L1567) |
 
 The TEAPOT factory behind `readMAD` turns an RFCAVITY into `RingRFTEAPOT` with the voltage unchanged and the phase φs = −2π·LAG; the node adds q·V·sin(2πhz/C + φs) GeV to dE, with h the harmonic number, C the ring length and z the distance ahead of the reference. VOLT is in MV, so it acts 1000 times too strong, and MAD's kick is VOLT·10⁻³·sin(2π·LAG − 2πhz/C) GeV, so the imported kick also has the wrong sign; the correct conversion is V = VOLT/1000 and φs = π − 2π·LAG. In a 10 m line, VOLT = 0.01 and LAG = 0.25 change the reference energy by −1.000×10⁻² GeV instead of +1.000×10⁻⁵ GeV. Below transition the sign alone makes a stable bucket unstable.
 

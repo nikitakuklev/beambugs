@@ -12,9 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-10-29 on ImpactX commit [`fa0a43b`](https://github.com/BLAST-ImpactX/impactx/commit/fa0a43b9bb07), committed 2026-10-28 |
+| Last reproduced | 2026-10-28 on ImpactX release [26.10](https://github.com/BLAST-ImpactX/impactx/tree/26.10) (`615921c`) |
+| Status | **Fixed upstream**: not reproduced on 2026-11-28 with ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) (head build) |
 | Tags | <span class="bb-tag">experimental</span> [?](../../methodology.md#tags) |
-| Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1760]], fix |
+| Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1760]], fix, opened by others from this evidence |
 | Source | [`ReferenceParticle.H#L123-L126`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/particles/ReferenceParticle.H#L123-L126) |
 
 With spin tracking enabled (experimental in ImpactX), the built-in `Hminus` species uses the proton's magnetic anomaly a = 1.793 together with its negative charge, which reverses the ion's magnetic moment and its spin precession. Ground-state H⁻ has a closed electron shell and keeps the positive, slightly shielded proton moment; since the moment is (1 + a)qS/m for charge q, mass m and spin S, the negative charge requires 1 + a < 0, giving a ≈ −3.796. In a 0.1 T longitudinal field over 0.1 m at γ = 2, the built-in species precesses by +0.005146 rad instead of the Thomas–BMT value −0.005152 rad. Mass and charge are not affected, and an explicitly supplied anomaly gives the correct precession.
@@ -38,7 +39,7 @@ Run `python TRK-13.py`.
     correct precession.
 
     The script first computes the magnetic moment implied by the built-in `Hminus` anomaly and charge,
-    which must have the proton moment's sign. It then tracks an on-axis particle at γ = 2 with spin (1,
+    which must have the proton moment's sign; a reversed moment is the defect. It then tracks an on-axis particle at γ = 2 with spin (1,
     0, 0) through a 0.1 m `ChrAcc` with zero electric field and a 0.1 T longitudinal magnetic field, and
     compares the spin rotation with the Thomas–BMT angle −(1 + a)qBL/(mcβγ) for a proton, the built-in
     `Hminus`, and `Hminus` with the anomaly set to the values derived from the proton moment and the H⁻
@@ -126,7 +127,10 @@ Run `python TRK-13.py`.
         / ((1 + proton.gyromagnetic_anomaly) * proton.qm_ratio_SI)
     )
     print(f"implied_mu_Hminus_over_mu_proton={implied_mu_ratio:.15g}; expected={1 - shield:.15g}")
-    assert implied_mu_ratio < 0
+    bad = implied_mu_ratio < 0
+    if not bad:
+        # The stored anomaly carries eleven significant digits.
+        assert abs(implied_mu_ratio - (1 - shield)) < 1e-10, implied_mu_ratio
     try:
         for label, species, anomaly in (
             ("proton", "proton", None),
@@ -141,9 +145,9 @@ Run `python TRK-13.py`.
             angle = np.arctan2(df.spin_y.iloc[0], df.spin_x.iloc[0])
             np.testing.assert_allclose(angle, expected, rtol=2e-14, atol=1e-16)
             print(f"{label}: spin_angle={angle:.15g} BMT={expected:.15g}", flush=True)
-        print("DEFECT REPRODUCED")
     finally:
         o.close()
+    print("DEFECT REPRODUCED" if bad else "NOT REPRODUCED")
 
     ```
 

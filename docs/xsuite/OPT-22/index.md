@@ -12,11 +12,11 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-13 on xtrack release [v0.119.0](https://github.com/xsuite/xtrack/tree/v0.119.0) (`81c4ad1`) |
+| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
 | Tags | <span class="bb-tag">experimental</span> [?](../../methodology.md#tags) |
 | Pull request | [[gh:https://github.com/xsuite/xtrack/pull/879#issuecomment-6659447765]] |
-| Discussed in | [[gh:https://github.com/xsuite/xtrack/pull/879#issuecomment-6659483842]] |
-| Source | [ParticlesTpsa.to_particles and current reference getters, particles.py:189–205](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/tpsa/particles.py#L189-L205)<br>[element_types.py:127–148](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/prebuilt_kernel_definitions/element_types.py#L127-L148)<br>[public API:1090–1101](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/apireference.rst#L1090-L1101) |
+| Discussed in | [[gh:https://github.com/xsuite/xtrack/pull/879#issuecomment-6894042128]]<br>[[gh:https://github.com/xsuite/xtrack/pull/879#issuecomment-6659483842]] |
+| Source | [ParticlesTpsa.to_particles and current reference getters, particles.py:189–205](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/tpsa/particles.py#L189-L205)<br>[element_types.py:127–148](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/prebuilt_kernel_definitions/element_types.py#L127-L148)<br>[public API:1090–1101](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/apireference.rst#L1090-L1101) |
 
 Converting a tracked native Taylor map to an ordinary particle after a reference-momentum change combines exit coordinates with the launch reference. The conversion must retain the current reference to preserve physical energy and momentum. A proton with physical momentum 1.080 GeV/c, rebased from 900.0 MeV/c to 1.440 GeV/c, is extracted with 675.0 MeV/c instead. An independent relativistic energy calculation and ordinary particle tracking agree with the native map before extraction. A real cavity energy gain does not remove the error; unchanged-reference extraction passes.
 

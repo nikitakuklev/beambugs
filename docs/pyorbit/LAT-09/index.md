@@ -12,7 +12,7 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
 | Source | [LinacAccNodes.py#L392-L415](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/py_linac/lattice/LinacAccNodes.py#L392-L415) |
 
 `Quad.initialize` states that a linac quadrupole needs an even number of parts, at least two, so that correctors can sit at its center. Its guard `nParts < 2 and nParts % 2 != 0` rejects only a single part: three, five or any other odd count is accepted, a negative count is accepted with an empty part list, and zero parts raise `ZeroDivisionError` instead of the intended message. The rejection message also loses its first sentence because a later assignment overwrites it.

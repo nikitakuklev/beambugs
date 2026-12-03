@@ -12,9 +12,11 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-13 on xtrack release [v0.119.0](https://github.com/xsuite/xtrack/tree/v0.119.0) (`81c4ad1`) |
+| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`LimitPolygon_track_local_particle`, limitpolygon.h:24–89](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/beam_elements/elements_src/limitpolygon.h#L24-L89)<br>[vertex contract and constructor](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/beam_elements/limit_polygon.py#L12-L128)<br>[centroid tests](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/tests/test_apertures.py#L397-L416) |
+| Issue | [[gh:https://github.com/xsuite/xsuite/issues/1012]] |
+| Pull request | [[gh:https://github.com/xsuite/xtrack/pull/965]], fix |
+| Source | [`LimitPolygon_track_local_particle`, limitpolygon.h:24–89](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/limitpolygon.h#L24-L89)<br>[vertex contract and constructor](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/beam_elements/limit_polygon.py#L12-L128)<br>[centroid tests](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/tests/test_apertures.py#L397-L416) |
 
 On serial CPU, `LimitPolygon` also accepts a disk around its local origin when the polygon lies away from that origin, so particles outside the aperture survive. Independent convex half-plane tests give the correct acceptance, and writing the same geometry as centered vertices plus an element translation restores it. For a rectangle spanning 4–8 mm horizontally and ±1.5 mm vertically before rotation, 358 of 2114 sampled particles survive instead of 56, and all 302 false survivors lie in the spurious 4 mm-radius disk. The error occurs for both vertex orderings and in line tracking. Source inspection also finds that on GPU a particle exactly at the local origin bypasses the test.
 

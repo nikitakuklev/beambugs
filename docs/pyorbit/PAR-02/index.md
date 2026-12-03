@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
 | Tags | <span class="bb-tag">known-limitation</span> [?](../../methodology.md#tags) |
-| Source | [`madx_parser.py#L760-L775`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/parsers/madx_parser.py#L760-L775)<br>[`teapot.py#L335-L351`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/teapot/teapot.py#L335-L351) |
+| Source | [`madx_parser.py#L760-L775`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/parsers/madx_parser.py#L760-L775)<br>[`teapot.py#L335-L351`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L335-L351) |
 
 `TEAPOT_Lattice.readMADX` changes the type of every RFCAVITY to a drift before the TEAPOT element factory sees it, so the imported lattice has no RF node: VOLT, LAG and HARMON are dropped with no message, and the ring has no longitudinal focusing or acceleration. MAD-X gives a particle crossing an RFCAVITY at the reference time the energy kick VOLT·sin(2π·LAG), with VOLT in MV. For `rf: rfcavity, l=1, volt=0.01, lag=0.25, harmon=1` an on-axis proton gains 0 instead of 1.000×10⁻⁵ GeV, and the cavity is a plain 1 m drift.
 

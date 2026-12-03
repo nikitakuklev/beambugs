@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-13 on xtrack release [v0.119.0](https://github.com/xsuite/xtrack/tree/v0.119.0) (`81c4ad1`) |
-| Source | [`track_splineboris.h:69–85`](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/beam_elements/elements_src/track_splineboris.h#L69-L85) |
+| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Source | [`track_splineboris.h:69–85`](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_splineboris.h#L69-L85) |
 
 `SplineBoris` omits the particle's charge and mass ratios when converting normalized coordinates to physical charge and momentum, so non-reference species get wrong deflections and flight times. The Lorentz impulse in a uniform field scales with the charge-to-mass ratio relative to the reference species, χ, and relativistic kinematics gives field-free particles of equal normalized velocity equal arrival times. Over 0.5 m in a 0.1 T vertical field at reference momentum 1 GeV/c, a particle with twice the reference charge and the same mass (χ = 2) gets normalized horizontal momentum −0.01499 instead of −0.02998. Field-free, doubling both mass and charge gives a longitudinal displacement of −0.5000 m instead of zero. Reference-species particles are tracked correctly, and finer integration removes neither error.
 

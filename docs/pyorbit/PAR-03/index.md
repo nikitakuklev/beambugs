@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [`teapot.py#L310-L333`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/teapot/teapot.py#L310-L333)<br>[`madx_parser.py#L766-L767`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/parsers/madx_parser.py#L766-L767) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [`teapot.py#L310-L333`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L310-L333)<br>[`madx_parser.py#L766-L767`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/parsers/madx_parser.py#L766-L767) |
 
 In MAD-X and MAD-8 the strength of an HKICKER or VKICKER is its KICK attribute, the change of px or py; only the two-plane KICKER uses HKICK and VKICK. The TEAPOT element factory reads only `hkick` and `vkick`, so through `readMADX` and `readMAD` every single-plane corrector defined with KICK is built with zero kick and no message. For `hk: hkicker, kick=0.001` and `vk: vkicker, kick=0.002` an on-axis particle leaves with px = py = 0 instead of 1.000×10⁻³ and 2.000×10⁻³. Correctors written with `hkick=` or `vkick=` import correctly.
 

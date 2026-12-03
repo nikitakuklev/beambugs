@@ -12,8 +12,8 @@ hide:
 | Priority | P5 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [py/orbit/__init__.py#L12-L22](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/__init__.py#L12-L22)<br>[doc/source/conf.py#L18](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/doc/source/conf.py#L18) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [py/orbit/__init__.py#L12-L22](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/__init__.py#L12-L22)<br>[doc/source/conf.py#L18](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/doc/source/conf.py#L18) |
 
 `orbit/__init__.py` sets `__version__` from the installed metadata of `ess-python-tools`, an unrelated distribution, instead of `PyORBIT`. Without that package `orbit.__version__` is unset and code that reads it raises `AttributeError`; with it installed, PyORBIT reports that package's version. On an installed source build, `importlib.metadata.version("PyORBIT")` returns the development version while the attribute is unset, and with a synthetic `ess-python-tools` 9.9.9 metadata entry on the path, `orbit.__version__` is "9.9.9". The Sphinx configuration also labels the documentation with an older release, v3.0.1.
 

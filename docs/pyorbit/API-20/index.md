@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [orbit_mpi.cc#L662-L671](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/mpi/orbit_mpi.cc#L662-L671)<br>[#L648-L659](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/mpi/orbit_mpi.cc#L648-L659)<br>[wrap_orbit_mpi_send_receive_functions.hh#L340-L430](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/mpi/wrap_orbit_mpi_send_receive_functions.hh#L340-L430) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [orbit_mpi.cc#L662-L671](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/orbit_mpi.cc#L662-L671)<br>[#L648-L659](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/orbit_mpi.cc#L648-L659)<br>[wrap_orbit_mpi_send_receive_functions.hh#L340-L430](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/wrap_orbit_mpi_send_receive_functions.hh#L340-L430) |
 
 In builds without MPI, `orbit_mpi.MPI_Recv(type, source, tag, comm)` sizes its result from the serial `MPI_Get_count` stub, which sets the status count but never writes the count it returns, so the wrapper branches on an uninitialized `int`. A serial receive has no sender, and the wrapper's check for a size below 1 makes the intended result a fatal-error stop. Instead the call stops, returns a scalar, returns a tuple of up to hundreds of millions of elements that no one sent, or ends with a segmentation fault, varying from run to run; the tuple holds leftover memory for small sizes and zeros for large ones. Valgrind reports the uninitialized read on every run.
 

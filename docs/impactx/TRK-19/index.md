@@ -12,8 +12,11 @@ hide:
 | Priority | P3 (spin P4) |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on ImpactX commit [`f9c2a82`](https://github.com/BLAST-ImpactX/impactx/commit/f9c2a82e24b7), committed 2026-11-05 |
+| Last reproduced | 2026-10-29 on ImpactX release [26.10](https://github.com/BLAST-ImpactX/impactx/tree/26.10) (`615921c`) |
+| Status | **Fixed upstream**: not reproduced on 2026-11-28 with ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) (head build) |
 | Tags | <span class="bb-tag">experimental</span> [?](../../methodology.md#tags) |
+| Issue | [[gh:https://github.com/BLAST-ImpactX/impactx/issues/1772]], opened by others from this evidence |
+| Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1773]], fix, opened by others from this evidence |
 | Source | [`ExactCFbend.H#L379-L389`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/ExactCFbend.H#L379-L389)<br>[manual](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/python.rst#L2073-L2099)<br>[`ExactCFbend.H#L506-L538`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/ExactCFbend.H#L506-L538)<br>[spin contract](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/parameters.rst#L2792-L2800) |
 
 `ExactCFbend` applies the skew-decapole (`k_skew[4]`) horizontal kick with the wrong sign: it is the negative of the derivative of the documented vector potential (Zolkin 2017, Table XI), while the vertical kick is correct. The map is therefore not symplectic, and an independent integration of the curvilinear Hamiltonian reproduces ImpactX to 1.3e-14 only with the sign reversed. For a proton at γ = 3.25 in a 0.15 m bend with curvature 2 m⁻¹ and skew strength 160 m⁻⁵, a particle at x = 0.08 m, y = −0.05 m exits with `px` off by 1.321e-4, and the Jacobian M violates MᵀJM = J by 6.795e-4. Spin tracking (experimental) uses the same wrong field, with spin errors up to 7.899e-4.
@@ -39,9 +42,11 @@ Run `python TRK-19.py`.
     through the bend with integrator orders 2, 4 and 6, and measures the full-element Jacobian M. It
     checks MᵀJM = J and compares the centre exit with a DOP853 integration of the curvilinear
     Hamiltonian, with the correct and with the reversed horizontal kick; it also verifies symbolically
-    that the code's kicks are the negative radial and the positive vertical derivative of the documented
-    potential. Pure-bend, normal-decapole, skew-octupole and skew-sextupole cases are controls and must
-    be symplectic.
+    that the kicks of the cited source, transcribed inline and labelled `source`, are the negative
+    radial and the positive vertical derivative of the documented potential. The defect is reproduced
+    when the map violates MᵀJM = J and follows the reversed kick, and not reproduced when it is
+    symplectic and follows the correct one. Pure-bend, normal-decapole, skew-octupole and skew-sextupole
+    cases are controls and must be symplectic.
     """
 
     import os
@@ -345,15 +350,24 @@ Run `python TRK-19.py`.
             beam.close()
         refined = [row for row in records if row["case"] == "skew6_fine"]
         for row in refined:
-            assert 6.7e-4 < row["symplectic_error"] < 6.9e-4
-            assert 1.32e-4 < row["oracle_px_error"] < 1.33e-4
-            assert row["source_ode_error"] < 5e-13
             assert row["oracle_refinement"] < 5e-13
-        assert np.ptp([row["symplectic_error"] for row in refined]) < 2e-10
         for row in records[-4:]:
             assert row["symplectic_error"] < 1e-9
         assert records[-4]["oracle_error"] < 5e-13
-        print("DEFECT REPRODUCED", flush=True)
+        reversed_kick = all(
+            6.7e-4 < row["symplectic_error"] < 6.9e-4
+            and 1.32e-4 < row["oracle_px_error"] < 1.33e-4
+            and row["source_ode_error"] < 5e-13
+            for row in refined
+        )
+        correct_kick = all(
+            row["symplectic_error"] < 1e-9 and row["oracle_error"] < 5e-13 for row in refined
+        )
+        # The map follows exactly one of the two integrations.
+        assert reversed_kick != correct_kick
+        if reversed_kick:
+            assert np.ptp([row["symplectic_error"] for row in refined]) < 2e-10
+        print("DEFECT REPRODUCED" if reversed_kick else "NOT REPRODUCED", flush=True)
 
 
     if __name__ == "__main__":
@@ -375,9 +389,11 @@ Run `python TRK-19.py`.
     and species are varied, plus a pure dipole, an on-axis particle and spin tracking disabled. It
     compares the exit spins with a Cartesian Lorentz and Thomas–BMT integration to the exit plane in
     three field models: the physical field reconstructed from Maxwell's equations, the physical field
-    along the implemented orbit, and the implemented field, which must reproduce ImpactX. A moving-frame
-    integration of the documented potential cross-checks the physical result, and the pure-dipole and
-    on-axis cases must agree with it.
+    along the orbit of the reversed horizontal kick, and the field of the cited source with its reversed
+    vertical skew-decapole component, labelled `implemented`. ImpactX follows the `implemented` model
+    when the defect is present and the physical model when it is not; any other outcome stops the
+    script. A moving-frame integration of the documented potential cross-checks the physical result, and
+    the pure-dipole and on-axis cases must agree with it.
     """
 
     import argparse
@@ -736,7 +752,7 @@ Run `python TRK-19.py`.
         return solution.y[:, -1].reshape((-1, 9))
 
 
-    def cross_case_controls(records, results, evaluate):
+    def cross_case_controls(records, results, evaluate, reversed_field):
         """Check units, slicing, disabled spin and the local BMT field difference."""
         rows = {row["name"]: row for row in results}
 
@@ -792,7 +808,12 @@ Run `python TRK-19.py`.
         extrapolated = (4 * deltas[1] - deltas[0]) / case["length"]
         print("initial_delta_omega_per_m", delta_omega.tolist())
         print("extrapolated_generator_error_per_m", float(np.max(np.abs(extrapolated - generator))))
-        assert np.max(np.abs(extrapolated - generator)) < 2e-7
+        # With the reversed field the per-metre spin error is the BMT generator of the
+        # field difference; with the physical field it vanishes.
+        if reversed_field:
+            assert np.max(np.abs(extrapolated - generator)) < 2e-7
+        else:
+            assert np.max(np.abs(extrapolated)) < 2e-7
 
         domain = [
             row["oracles"][model]
@@ -820,6 +841,7 @@ Run `python TRK-19.py`.
         print("Dimensionless implemented divergence:", div_bad, flush=True)
         results = []
         records = {}
+        follows = set()
         for name in CASES:
             process = subprocess.run(
                 [sys.executable, str(Path(__file__).resolve()), "--case", name],
@@ -877,12 +899,20 @@ Run `python TRK-19.py`.
             )
             assert item["spin_norm_error"] < 2e-12
             assert item["replicate_spin_error"] < 1e-13
-            if case["spin"] and case["order"] == 6:
+            if name in {"dipole", "axis"}:
+                # Without a skew decapole, or on the axis, the models coincide.
+                assert oracles["physical"]["spin_error"] < 2e-12
                 assert oracles["implemented"]["spin_error"] < 2e-11
                 assert oracles["implemented"]["orbit_error"] < 2e-12
-            if name in {"dipole", "axis"}:
-                assert oracles["physical"]["spin_error"] < 2e-12
-            if name == "anchor":
+            elif case["spin"] and case["order"] == 6:
+                matches = {
+                    model
+                    for model in ("physical", "implemented")
+                    if oracles[model]["spin_error"] < 2e-11 and oracles[model]["orbit_error"] < 2e-12
+                }
+                assert len(matches) == 1, (name, oracles)
+                follows |= matches
+            if name == "anchor" and follows == {"implemented"}:
                 assert oracles["physical"]["spin_error"] > 7e-4
                 assert oracles["corrected_spin"]["spin_error"] > 8e-4
             if not case["spin"]:
@@ -914,10 +944,13 @@ Run `python TRK-19.py`.
                     f"{name}: spin_preservation={item['spin_preservation_error']} implemented_orbit={i['orbit_error']:.15g}",
                     flush=True,
                 )
-        cross_case_controls(records, results, evaluate)
+        # Every sixth-order spin case follows the same model.
+        assert len(follows) == 1, follows
+        reversed_field = follows == {"implemented"}
+        cross_case_controls(records, results, evaluate, reversed_field)
         print("SERIAL CASES COMPLETE", len(results), flush=True)
         print("Spin tracking is experimental and unsupported.")
-        print("DEFECT REPRODUCED", flush=True)
+        print("DEFECT REPRODUCED" if reversed_field else "NOT REPRODUCED", flush=True)
 
 
     if __name__ == "__main__":

@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [`Collimator.cc#L714-L734`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/MaterialInteractions/Collimator.cc#L714-L734)<br>[`Collimator.cc#L344-L365`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/MaterialInteractions/Collimator.cc#L344-L365)<br>[`Collimator.cc#L218-L222`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/MaterialInteractions/Collimator.cc#L218-L222) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [`Collimator.cc#L714-L734`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/MaterialInteractions/Collimator.cc#L714-L734)<br>[`Collimator.cc#L344-L365`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/MaterialInteractions/Collimator.cc#L344-L365)<br>[`Collimator.cc#L218-L222`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/MaterialInteractions/Collimator.cc#L218-L222) |
 
 A particle travelling through the material of a `TeapotCollimatorNode` keeps its z, although the synchronous time advances by L/(β₀c) over the collimator length L, with β₀c the reference speed. It arrives without the extra path of its slope and without the lower speed after its energy loss, both of which particles in the aperture get. A 1 GeV proton crossing 0.1 m of carbon at 1% density with x′ = 50 mrad leaves with z = 0 instead of −1.287×10⁻⁴ m. At full density with x′ = 0 the expected mean shift is −3.781×10⁻⁴ m.
 

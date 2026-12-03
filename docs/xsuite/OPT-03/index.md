@@ -12,9 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-13 on xtrack release [v0.119.0](https://github.com/xsuite/xtrack/tree/v0.119.0) (`81c4ad1`) |
+| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
 | Tags | <span class="bb-tag">experimental</span> [?](../../methodology.md#tags) |
-| Source | [`track_magnet_drift.h:475–482`](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/beam_elements/elements_src/track_magnet_drift.h#L475-L482) |
+| Source | [`track_magnet_drift.h:475–482`](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_magnet_drift.h#L475-L482) |
 
 Expanding a `UniformSolenoid` about zero field, with its normalized strength `ks` as a parameter of the experimental `ParticlesTpsa` API for native truncated-power-series (Taylor) maps, returns zero orbit sensitivity to that strength. Differentiating the exact solenoid map gives a nonzero response, confirmed by central differences of ordinary particle tracking. For a 0.7 m solenoid and a 1 GeV/c proton starting at x = 3 mm with all other coordinates zero, the derivative of vertical position y with respect to `ks` is 0 instead of −1.050 × 10⁻³ m². A calculation using this derivative, such as an optimizer starting from a switched-off solenoid, sees no response; tested expansions about nonzero field agree with numerical differentiation.
 

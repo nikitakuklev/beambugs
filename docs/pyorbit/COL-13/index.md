@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [scLatticeModifications.py#L27-L62](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/space_charge/sc1d/scLatticeModifications.py#L27-L62)<br>[ImpedanceLatticeModifications.py#L31-L66](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/impedances/ImpedanceLatticeModifications.py#L31-L66) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [scLatticeModifications.py#L27-L62](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/space_charge/sc1d/scLatticeModifications.py#L27-L62)<br>[ImpedanceLatticeModifications.py#L31-L66](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/impedances/ImpedanceLatticeModifications.py#L31-L66) |
 
 `addLongitudinalSpaceChargeNode(lattice, position, node)` and `addImpedanceNode(lattice, position, node)` search for the drift that contains `position` and, when none does, splice the node and a filler drift in front of the last node instead of raising an error. A position beyond the lattice end or below zero therefore lengthens the lattice silently. Inserting a zero-length node at 5 m into a lattice of three 1 m drifts gives a 6 m lattice (drifts of 1, 1 and 3 m, the node and the original last drift); at −0.5 m the lattice becomes 6.5 m long with the node at 2 m.
 

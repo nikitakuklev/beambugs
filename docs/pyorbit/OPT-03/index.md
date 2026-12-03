@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [`MATRIX_Lattice.py#L130-L159`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/matrix_lattice/MATRIX_Lattice.py#L130-L159) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [`MATRIX_Lattice.py#L130-L159`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/matrix_lattice/MATRIX_Lattice.py#L130-L159) |
 
 `MATRIX_Lattice.getRingParametersDict` judges stability from the two uncoupled 2×2 diagonal blocks of the transverse one-turn matrix and, when either has |cos μ| ≥ 1 (μ the phase advance), returns None for every tune, Twiss and dispersion entry, the coupled eigentunes included. With transverse coupling a diagonal block can have |cos μ| > 1 while all four eigenvalues of the 4×4 one-turn matrix lie on the unit circle, so the motion is stable and its eigentunes are defined. A four-cell FODO ring with a 1 m solenoid of strength kₛ = Bₛ/(Bρ) = 0.5 m⁻¹, Bρ the magnetic rigidity, has eigentunes 0.1530 and 0.4368 and x-block cos μ = −1.073; the method returns None for both, and `getTunes` raises TypeError.
 

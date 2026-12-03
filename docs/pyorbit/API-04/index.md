@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [orbit_mpi.cc#L140-L149](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/mpi/orbit_mpi.cc#L140-L149) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [orbit_mpi.cc#L140-L149](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/orbit_mpi.cc#L140-L149) |
 
 In builds without MPI, `orbit_mpi.MPI_Wtime()` returns `clock()/CLOCKS_PER_SEC`, the processor time used by the process, whereas MPI defines `MPI_Wtime` as elapsed wall-clock time. Time spent sleeping, waiting or in I/O is missing: across a 0.5 s `time.sleep`, `MPI_Wtime` advances by less than 10⁻⁴ s. Serial timings made with it understate elapsed time by the waiting time, and the same script measures a different quantity on an MPI build. Its intervals track the process CPU time, so they match elapsed time only while the process computes without being descheduled.
 

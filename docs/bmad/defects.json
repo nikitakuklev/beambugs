@@ -214,7 +214,8 @@
     "number": 2239,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/bmad-ecosystem/issues/2239",
-    "relation": "report"
+    "relation": "report",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -1205,14 +1206,16 @@
     "number": 2222,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/bmad-ecosystem/issues/2222",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "bmad-sim/bmad-ecosystem",
     "number": 2223,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/bmad-ecosystem/pull/2223",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -9595,7 +9598,8 @@
     "number": 2108,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/bmad-ecosystem/pull/2108",
-    "relation": "report"
+    "relation": "report",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -9786,7 +9790,8 @@
     "number": 2108,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/bmad-ecosystem/pull/2108",
-    "relation": "report"
+    "relation": "report",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -10545,7 +10550,8 @@
     "number": 325,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/bmad-ecosystem/issues/325",
-    "relation": "discussion"
+    "relation": "discussion",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -11660,14 +11666,16 @@
     "number": 2214,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/bmad-ecosystem/issues/2214",
-    "relation": "report"
+    "relation": "report",
+    "from_beambugs": false
    },
    {
     "repository": "bmad-sim/bmad-ecosystem",
     "number": 2215,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/bmad-ecosystem/pull/2215",
-    "relation": "fix"
+    "relation": "fix",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -13131,14 +13139,16 @@
     "number": 2230,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/bmad-ecosystem/issues/2230",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "bmad-sim/bmad-ecosystem",
     "number": 2231,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/bmad-ecosystem/pull/2231",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -16231,7 +16241,8 @@
     "number": 2225,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/bmad-ecosystem/pull/2225",
-    "relation": "fix"
+    "relation": "fix",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -21469,7 +21480,8 @@
     "number": 1081,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/bmad-ecosystem/issues/1081",
-    "relation": "discussion"
+    "relation": "discussion",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -22655,14 +22667,16 @@
     "number": 2228,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/bmad-ecosystem/issues/2228",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "bmad-sim/bmad-ecosystem",
     "number": 2229,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/bmad-ecosystem/pull/2229",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -26602,7 +26616,8 @@
     "number": 1996,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/bmad-ecosystem/issues/1996",
-    "relation": "report"
+    "relation": "report",
+    "from_beambugs": false
    }
   ],
   "provenance": {

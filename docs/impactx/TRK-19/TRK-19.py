@@ -12,9 +12,11 @@ The script tracks 25 protons, a centre point and a fourth-order finite-differenc
 through the bend with integrator orders 2, 4 and 6, and measures the full-element Jacobian M. It
 checks MᵀJM = J and compares the centre exit with a DOP853 integration of the curvilinear
 Hamiltonian, with the correct and with the reversed horizontal kick; it also verifies symbolically
-that the code's kicks are the negative radial and the positive vertical derivative of the documented
-potential. Pure-bend, normal-decapole, skew-octupole and skew-sextupole cases are controls and must
-be symplectic.
+that the kicks of the cited source, transcribed inline and labelled `source`, are the negative
+radial and the positive vertical derivative of the documented potential. The defect is reproduced
+when the map violates MᵀJM = J and follows the reversed kick, and not reproduced when it is
+symplectic and follows the correct one. Pure-bend, normal-decapole, skew-octupole and skew-sextupole
+cases are controls and must be symplectic.
 """
 
 import os
@@ -318,15 +320,24 @@ def main():
         beam.close()
     refined = [row for row in records if row["case"] == "skew6_fine"]
     for row in refined:
-        assert 6.7e-4 < row["symplectic_error"] < 6.9e-4
-        assert 1.32e-4 < row["oracle_px_error"] < 1.33e-4
-        assert row["source_ode_error"] < 5e-13
         assert row["oracle_refinement"] < 5e-13
-    assert np.ptp([row["symplectic_error"] for row in refined]) < 2e-10
     for row in records[-4:]:
         assert row["symplectic_error"] < 1e-9
     assert records[-4]["oracle_error"] < 5e-13
-    print("DEFECT REPRODUCED", flush=True)
+    reversed_kick = all(
+        6.7e-4 < row["symplectic_error"] < 6.9e-4
+        and 1.32e-4 < row["oracle_px_error"] < 1.33e-4
+        and row["source_ode_error"] < 5e-13
+        for row in refined
+    )
+    correct_kick = all(
+        row["symplectic_error"] < 1e-9 and row["oracle_error"] < 5e-13 for row in refined
+    )
+    # The map follows exactly one of the two integrations.
+    assert reversed_kick != correct_kick
+    if reversed_kick:
+        assert np.ptp([row["symplectic_error"] for row in refined]) < 2e-10
+    print("DEFECT REPRODUCED" if reversed_kick else "NOT REPRODUCED", flush=True)
 
 
 if __name__ == "__main__":

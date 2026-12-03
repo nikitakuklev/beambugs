@@ -12,9 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-10-29 on ImpactX commit [`fa0a43b`](https://github.com/BLAST-ImpactX/impactx/commit/fa0a43b9bb07), committed 2026-10-28 |
+| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`src/python/impactx/dashboard/Input/lattice/variable_handler.py#L128-L147`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/impactx/dashboard/Input/lattice/variable_handler.py#L128-L147)<br>[`src/python/impactx/dashboard/Input/lattice/ui.py#L137-L178`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/impactx/dashboard/Input/lattice/ui.py#L137-L178) |
+| Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1787]], fix, opened by others from this evidence |
+| Source | [`src/python/impactx/dashboard/Input/lattice/variable_handler.py#L128-L147`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Input/lattice/variable_handler.py#L128-L147)<br>[`src/python/impactx/dashboard/Input/lattice/ui.py#L137-L178`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Input/lattice/ui.py#L137-L178) |
 
 In the ImpactX dashboard, when several equal elements, such as identical drifts, have their lengths bound to one lattice variable, changing the variable can leave some at the old length, because the update finds elements by value equality instead of identity. N drifts bound to a length L must total N·L. For eight equal drifts bound in reverse order and changed from 0.125 m to 0.375 m, the exported lattice is 2.5 m long instead of 3 m, and a test particle at γ = 3.5 exits at x = −1.600 mm instead of −1.700 mm, with no error shown. Binding in index order or giving the drifts distinct names avoids it.
 

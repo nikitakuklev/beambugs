@@ -12,8 +12,8 @@ hide:
 | Priority | P1 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [`madx_parser.py#L312-L356`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/parsers/madx_parser.py#L312-L356)<br>[`madx_parser.py#L431-L482`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/parsers/madx_parser.py#L431-L482) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [`madx_parser.py#L312-L356`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/parsers/madx_parser.py#L312-L356)<br>[`madx_parser.py#L431-L482`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/parsers/madx_parser.py#L431-L482) |
 
 `TEAPOT_Lattice.readMADX` keeps the text of the last line that ended a statement and adds it again for every following line without a ';': blank lines, comments indented by a space and the first line of a statement that continues on the next line. A blank line or an indented comment after a sequence placement therefore places that element twice. A thin multipole with knl₁ = 0.01 followed by a blank line kicks a particle at x = 1 mm by Δpx = −2.000×10⁻⁵ instead of −1.000×10⁻⁵, with no message; a 1 m quadrupole followed by an indented comment appears twice and a 10 m sequence becomes 11 m long. A blank first line or a statement split over two lines stops the read with an exception.
 

@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [`FieldTracker.cc#L171-L182`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/FieldTracker/FieldTracker.cc#L171-L182)<br>[`FieldTracker.cc#L646-L651`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/FieldTracker/FieldTracker.cc#L646-L651)<br>[`OrbitConst.cc#L34`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/OrbitConst.cc#L34-L34) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [`FieldTracker.cc#L171-L182`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/FieldTracker/FieldTracker.cc#L171-L182)<br>[`FieldTracker.cc#L646-L651`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/FieldTracker/FieldTracker.cc#L646-L651)<br>[`OrbitConst.cc#L34`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/OrbitConst.cc#L34-L34) |
 
 `FieldTracker` converts the field map's magnetic field to a momentum change with the fixed constant `OrbitConst::charge_electron` = −1 instead of the bunch charge number q, so protons and ions follow the trajectory of a charge −1 particle of the same momentum. In a field with a 0.1 T/m quadrupole gradient over 1 m, a proton of 1 GeV kinetic energy starting 1 mm off axis is defocused to x = 1.009 mm where it should be focused to 0.9912 mm. A q = +2 ion also gives 1.009 mm instead of 0.9824 mm. Reversing the field reverses the kick, so only the charge is ignored.
 

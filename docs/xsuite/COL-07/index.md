@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-13 on xcoll commit [`cbf03dc`](https://github.com/xsuite/xcoll/commit/cbf03dc74ca7), committed 2026-11-13 |
-| Source | [`LossMap._create_aperture_pos_dict`, lossmap.py:863–888](https://github.com/xsuite/xcoll/blob/64e13f596c879cb28edded913e3c97261a3401f2/xcoll/lossmap.py#L863-L888)<br>[loss-density normalization](https://github.com/xsuite/xcoll/blob/64e13f596c879cb28edded913e3c97261a3401f2/xcoll/plot.py#L215-L230) |
+| Last reproduced | 2026-11-28 on xcoll commit [`e1b41d3`](https://github.com/xsuite/xcoll/commit/e1b41d333142), committed 2026-11-18 |
+| Source | [`LossMap._create_aperture_pos_dict`, lossmap.py:863–888](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/lossmap.py#L863-L888)<br>[loss-density normalization](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/plot.py#L215-L230) |
 
 For a non-interpolated loss map (`interpolation=False`), `LossMap` bounds each aperture cell by the midpoints to its neighbours without wrapping the first and last neighbours around the ring. Those two cells get negative lengths and displaced centres, whereas periodic midpoint cells must have positive lengths summing to the circumference. For apertures at 1, 4 and 9 m in a 12 m ring, the lengths are −2.5, 4 and −1.5 m instead of 3.5, 4 and 4.5 m, summing to 0 instead of 12 m, and the end-cell centres are 3.75 and 5.75 m instead of 0.75 and 8.75 m. Non-interpolated ring loss maps report wrong loss densities and positions in the boundary cells; interior cells are correct.
 

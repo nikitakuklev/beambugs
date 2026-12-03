@@ -9,15 +9,15 @@ Each entry was found and independently confirmed by sessions of at least two dif
 See [Methodology](methodology.md) for the criteria.
 
 This is not an issue tracker.
-Where an entry has been reported upstream, its page links the issue or pull request.
+Where an entry has been reported or fixed upstream, its page links the issue, pull request or commit.
 
 | Code | Entries |
 |---|---|
 | [Bmad](bmad/index.md) | 287 |
-| [ImpactX](impactx/index.md) | 63 |
+| [ImpactX](impactx/index.md) | 71 |
 | [Xsuite](xsuite/index.md) | 122 |
 | [SciBmad](scibmad/index.md) | 107 |
-| [Elegant](elegant/index.md) | 207 |
-| [PyORBIT](pyorbit/index.md) | 123 |
+| [Elegant](elegant/index.md) | 215 |
+| [PyORBIT](pyorbit/index.md) | 124 |
 
 All entries as JSON: [defects.json](defects.json).

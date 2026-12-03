@@ -22,21 +22,24 @@
     "number": 1733,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1733",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "BLAST-ImpactX/impactx",
     "number": 1734,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1734",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "BLAST-ImpactX/impactx",
     "number": 1761,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1761",
-    "relation": "discussion"
+    "relation": "discussion",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -65,26 +68,36 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
-    "result": "reproduced"
+    "result": "not reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-10-27",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.10",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "615921c6867c",
+    "committed": "2026-10-05",
+    "release": "26.10"
    },
-   "head": true,
-   "head_not_reproduced": null
+   "head": false,
+   "head_not_reproduced": {
+    "date": "2026-11-28",
+    "code": {
+     "ref": "ImpactX 26.11",
+     "repository": "BLAST-ImpactX/impactx",
+     "commit": "f2d3bf8f8a6f",
+     "committed": "2026-11-25",
+     "release": "26.11"
+    },
+    "head": true
+   }
   },
   "models": [
    "claude-opus-5-5",
@@ -117,7 +130,16 @@
     "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/RFCavity.H#L383-L386"
    }
   ],
-  "upstream": [],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1779,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1779",
+    "relation": "fix",
+    "from_beambugs": true
+   }
+  ],
   "provenance": {
    "found": [
     {
@@ -144,26 +166,36 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
-    "result": "reproduced"
+    "result": "not reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-10-27",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.10",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "615921c6867c",
+    "committed": "2026-10-05",
+    "release": "26.10"
    },
-   "head": true,
-   "head_not_reproduced": null
+   "head": false,
+   "head_not_reproduced": {
+    "date": "2026-11-28",
+    "code": {
+     "ref": "ImpactX 26.11",
+     "repository": "BLAST-ImpactX/impactx",
+     "commit": "f2d3bf8f8a6f",
+     "committed": "2026-11-25",
+     "release": "26.11"
+    },
+    "head": true
+   }
   },
   "models": [
    "claude-opus-5-5",
@@ -200,14 +232,16 @@
     "number": 1729,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1729",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "BLAST-ImpactX/impactx",
     "number": 1730,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1730",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -236,11 +270,11 @@
     }
    ],
    "verified": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b7",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "not reproduced"
    }
@@ -256,13 +290,13 @@
    },
    "head": false,
    "head_not_reproduced": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "ImpactX development",
+     "ref": "ImpactX 26.11",
      "repository": "BLAST-ImpactX/impactx",
-     "commit": "f9c2a82e24b7",
-     "committed": "2026-11-05",
-     "release": null
+     "commit": "f2d3bf8f8a6f",
+     "committed": "2026-11-25",
+     "release": "26.11"
     },
     "head": true
    }
@@ -293,11 +327,11 @@
   "locations": [
    {
     "label": "`SoftQuad.H#L548-L555`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/SoftQuad.H#L548-L555"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/SoftQuad.H#L548-L555"
    },
    {
     "label": "`SoftSol.H#L648-L655`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/SoftSol.H#L648-L655"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/SoftSol.H#L648-L655"
    },
    {
     "label": "`RFCavity.H#L604-L611`",
@@ -305,7 +339,7 @@
    },
    {
     "label": "`tracking/common.H#L168-L170`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/tracking/common.H#L168-L170"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/tracking/common.H#L168-L170"
    }
   ],
   "upstream": [
@@ -314,14 +348,16 @@
     "number": 1731,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1731",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "BLAST-ImpactX/impactx",
     "number": 1732,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1732",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -350,23 +386,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -406,14 +442,16 @@
     "number": 1740,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1740",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "BLAST-ImpactX/impactx",
     "number": 1741,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1741",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -442,26 +480,36 @@
     }
    ],
    "verified": {
-    "date": "2026-10-30",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "dfd49f22c34f",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
-    "result": "reproduced"
+    "result": "not reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-30",
+   "date": "2026-10-27",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.10",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "dfd49f22c34f",
-    "committed": "2026-10-30",
-    "release": null
+    "commit": "615921c6867c",
+    "committed": "2026-10-05",
+    "release": "26.10"
    },
-   "head": true,
-   "head_not_reproduced": null
+   "head": false,
+   "head_not_reproduced": {
+    "date": "2026-11-28",
+    "code": {
+     "ref": "ImpactX 26.11",
+     "repository": "BLAST-ImpactX/impactx",
+     "commit": "f2d3bf8f8a6f",
+     "committed": "2026-11-25",
+     "release": "26.11"
+    },
+    "head": true
+   }
   },
   "models": [
    "claude-opus-5-5",
@@ -489,7 +537,7 @@
   "locations": [
    {
     "label": "`CFbend.H#L133-L140`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/CFbend.H#L133-L140"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/CFbend.H#L133-L140"
    }
   ],
   "upstream": [
@@ -498,7 +546,8 @@
     "number": 1664,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1664#issuecomment-5706911843",
-    "relation": "discussion"
+    "relation": "discussion",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -538,23 +587,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -588,7 +637,24 @@
     "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/ExactCFbend.H#L340-L342"
    }
   ],
-  "upstream": [],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1771,
+    "kind": "issue",
+    "url": "https://github.com/BLAST-ImpactX/impactx/issues/1771",
+    "relation": "report",
+    "from_beambugs": true
+   },
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1774,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1774",
+    "relation": "fix",
+    "from_beambugs": true
+   }
+  ],
   "provenance": {
    "found": [
     {
@@ -615,23 +681,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -662,7 +728,7 @@
   "locations": [
    {
     "label": "`Sol.H#L112`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/Sol.H#L112"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Sol.H#L112"
    }
   ],
   "upstream": [],
@@ -702,23 +768,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -758,7 +824,24 @@
     "number": 1050,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1050",
-    "relation": "report"
+    "relation": "report",
+    "from_beambugs": false
+   },
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1771,
+    "kind": "issue",
+    "url": "https://github.com/BLAST-ImpactX/impactx/issues/1771",
+    "relation": "report",
+    "from_beambugs": true
+   },
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1774,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1774",
+    "relation": "fix",
+    "from_beambugs": true
    }
   ],
   "provenance": {
@@ -787,23 +870,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -843,14 +926,16 @@
     "number": 1742,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1742",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "BLAST-ImpactX/impactx",
     "number": 1743,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1743",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -879,11 +964,11 @@
     }
    ],
    "verified": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b7",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "not reproduced"
    }
@@ -899,13 +984,13 @@
    },
    "head": false,
    "head_not_reproduced": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "ImpactX development",
+     "ref": "ImpactX 26.11",
      "repository": "BLAST-ImpactX/impactx",
-     "commit": "f9c2a82e24b7",
-     "committed": "2026-11-05",
-     "release": null
+     "commit": "f2d3bf8f8a6f",
+     "committed": "2026-11-25",
+     "release": "26.11"
     },
     "head": true
    }
@@ -954,7 +1039,8 @@
     "number": 1759,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1759",
-    "relation": "fix"
+    "relation": "fix",
+    "from_beambugs": true
    }
   ],
   "provenance": {
@@ -983,11 +1069,11 @@
     }
    ],
    "verified": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b7",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "not reproduced"
    }
@@ -1003,13 +1089,13 @@
    },
    "head": false,
    "head_not_reproduced": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "ImpactX development",
+     "ref": "ImpactX 26.11",
      "repository": "BLAST-ImpactX/impactx",
-     "commit": "f9c2a82e24b7",
-     "committed": "2026-11-05",
-     "release": null
+     "commit": "f2d3bf8f8a6f",
+     "committed": "2026-11-25",
+     "release": "26.11"
     },
     "head": true
    }
@@ -1042,7 +1128,7 @@
   "locations": [
    {
     "label": "`Buncher.H#L197-L204`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/Buncher.H#L197-L204"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Buncher.H#L197-L204"
    }
   ],
   "upstream": [],
@@ -1072,23 +1158,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -1131,7 +1217,8 @@
     "number": 1760,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1760",
-    "relation": "fix"
+    "relation": "fix",
+    "from_beambugs": true
    }
   ],
   "provenance": {
@@ -1160,26 +1247,36 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
-    "result": "reproduced"
+    "result": "not reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-10-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.10",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "615921c6867c",
+    "committed": "2026-10-05",
+    "release": "26.10"
    },
-   "head": true,
-   "head_not_reproduced": null
+   "head": false,
+   "head_not_reproduced": {
+    "date": "2026-11-28",
+    "code": {
+     "ref": "ImpactX 26.11",
+     "repository": "BLAST-ImpactX/impactx",
+     "commit": "f2d3bf8f8a6f",
+     "committed": "2026-11-25",
+     "release": "26.11"
+    },
+    "head": true
+   }
   },
   "models": [
    "gpt-6-astra",
@@ -1209,15 +1306,15 @@
   "locations": [
    {
     "label": "`ChrUniformAcc.H#L172-L174`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/ChrUniformAcc.H#L172-L174"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ChrUniformAcc.H#L172-L174"
    },
    {
     "label": "`L204-L206`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/ChrUniformAcc.H#L204-L206"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ChrUniformAcc.H#L204-L206"
    },
    {
     "label": "`L273`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/ChrUniformAcc.H#L273"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ChrUniformAcc.H#L273"
    }
   ],
   "upstream": [
@@ -1226,7 +1323,8 @@
     "number": 1573,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1573",
-    "relation": "report"
+    "relation": "report",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -1255,23 +1353,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -1305,10 +1403,27 @@
   "locations": [
    {
     "label": "`ExactSbend.H#L230-L235`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/ExactSbend.H#L230-L235"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ExactSbend.H#L230-L235"
    }
   ],
-  "upstream": [],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1776,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1776",
+    "relation": "fix",
+    "from_beambugs": true
+   },
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1765,
+    "kind": "issue",
+    "url": "https://github.com/BLAST-ImpactX/impactx/issues/1765",
+    "relation": "discussion",
+    "from_beambugs": false
+   }
+  ],
   "provenance": {
    "found": [
     {
@@ -1335,23 +1450,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -1385,15 +1500,15 @@
   "locations": [
    {
     "label": "`ThinDipole.H#L154-L193`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/ThinDipole.H#L154-L193"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ThinDipole.H#L154-L193"
    },
    {
     "label": "`Sbend.H#L178-L284`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/Sbend.H#L178-L284"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Sbend.H#L178-L284"
    },
    {
     "label": "`ExactSbend.H#L166-L305`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/ExactSbend.H#L166-L305"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ExactSbend.H#L166-L305"
    },
    {
     "label": "orbital dispatcher",
@@ -1429,7 +1544,7 @@
    },
    {
     "label": "reference-trajectory contract",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/theory/concepts.rst#L9-L20"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/theory/concepts.rst#L9-L20"
    },
    {
     "label": "`ExactCFbend` API contract",
@@ -1437,7 +1552,7 @@
    },
    {
     "label": "coordinate contract",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/theory/coordinates_units.rst#L6-L17"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/theory/coordinates_units.rst#L6-L17"
    }
   ],
   "upstream": [
@@ -1446,7 +1561,8 @@
     "number": 1725,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1725",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -1518,25 +1634,25 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
-   "head": false,
+   "head": true,
    "head_not_reproduced": null
   },
   "models": [
@@ -1569,19 +1685,19 @@
   "locations": [
    {
     "label": "`SoftSol.H#L418-L462`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/SoftSol.H#L418-L462"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/SoftSol.H#L418-L462"
    },
    {
     "label": "`map3()`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/SoftSol.H#L477-L544"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/SoftSol.H#L477-L544"
    },
    {
     "label": "spin push",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/SoftSol.H#L243-L295"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/SoftSol.H#L243-L295"
    },
    {
     "label": "soft-element contract",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/theory/softedge_elements.rst#L17-L29"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/theory/softedge_elements.rst#L17-L29"
    },
    {
     "label": "spin contract",
@@ -1615,23 +1731,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -1662,11 +1778,11 @@
   "locations": [
    {
     "label": "`ExactDrift.H#L95-L96`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/ExactDrift.H#L95-L96"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ExactDrift.H#L95-L96"
    },
    {
     "label": "particle map",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/ExactDrift.H#L140-L153"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ExactDrift.H#L140-L153"
    },
    {
     "label": "`ReferenceParticle.H#L169-L185`",
@@ -1678,7 +1794,7 @@
    },
    {
     "label": "coordinate contract",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/docs/source/theory/coordinates_units.rst#L5-L13"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/theory/coordinates_units.rst#L5-L13"
    }
   ],
   "upstream": [
@@ -1687,7 +1803,16 @@
     "number": 1576,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1576",
-    "relation": "report"
+    "relation": "report",
+    "from_beambugs": false
+   },
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1764,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1764",
+    "relation": "fix",
+    "from_beambugs": true
    }
   ],
   "provenance": {
@@ -1716,23 +1841,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -1780,7 +1905,24 @@
     "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/parameters.rst#L2792-L2800"
    }
   ],
-  "upstream": [],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1772,
+    "kind": "issue",
+    "url": "https://github.com/BLAST-ImpactX/impactx/issues/1772",
+    "relation": "report",
+    "from_beambugs": true
+   },
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1773,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1773",
+    "relation": "fix",
+    "from_beambugs": true
+   }
+  ],
   "provenance": {
    "found": [
     {
@@ -1840,26 +1982,36 @@
     }
    ],
    "verified": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b7",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
-    "result": "reproduced"
+    "result": "not reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-05",
+   "date": "2026-10-29",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.10",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "615921c6867c",
+    "committed": "2026-10-05",
+    "release": "26.10"
    },
-   "head": true,
-   "head_not_reproduced": null
+   "head": false,
+   "head_not_reproduced": {
+    "date": "2026-11-28",
+    "code": {
+     "ref": "ImpactX 26.11",
+     "repository": "BLAST-ImpactX/impactx",
+     "commit": "f2d3bf8f8a6f",
+     "committed": "2026-11-25",
+     "release": "26.11"
+    },
+    "head": true
+   }
   },
   "models": [
    "gpt-6-astra",
@@ -1892,11 +2044,11 @@
   "locations": [
    {
     "label": "`CFbend.H#L171-L184`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/CFbend.H#L171-L184"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/CFbend.H#L171-L184"
    },
    {
     "label": "spin push",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/CFbend.H#L327-L345"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/CFbend.H#L327-L345"
    },
    {
     "label": "manual",
@@ -1930,23 +2082,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -1980,11 +2132,11 @@
   "locations": [
    {
     "label": "`RFCavity.H:414–428`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/RFCavity.H#L414-L428"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/RFCavity.H#L414-L428"
    },
    {
     "label": "`464–481`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/RFCavity.H#L464-L481"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/RFCavity.H#L464-L481"
    },
    {
     "label": "`193–204`",
@@ -2008,7 +2160,7 @@
    },
    {
     "label": "`lineartransport.H:59–77`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/mixin/lineartransport.H#L59-L77"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/mixin/lineartransport.H#L59-L77"
    }
   ],
   "upstream": [],
@@ -2038,23 +2190,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-06",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b7",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-06",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -2088,11 +2240,11 @@
   "locations": [
    {
     "label": "coordinate contract",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/theory/coordinates_units.rst#L6-L17"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/theory/coordinates_units.rst#L6-L17"
    },
    {
     "label": "`ReferenceParticle.H:34–42`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/ReferenceParticle.H#L34-L42"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/ReferenceParticle.H#L34-L42"
    },
    {
     "label": "`RFCavity.H:347–353`",
@@ -2100,11 +2252,11 @@
    },
    {
     "label": "`464–481`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/RFCavity.H#L464-L481"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/RFCavity.H#L464-L481"
    },
    {
     "label": "`414–428`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/RFCavity.H#L414-L428"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/RFCavity.H#L414-L428"
    },
    {
     "label": "`193–204`",
@@ -2112,11 +2264,11 @@
    },
    {
     "label": "`Sbend.H:262–277`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/Sbend.H#L262-L277"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Sbend.H#L262-L277"
    },
    {
     "label": "`Drift.H:175–185`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/Drift.H#L175-L185"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Drift.H#L175-L185"
    },
    {
     "label": "thick-cavity contract",
@@ -2124,7 +2276,7 @@
    },
    {
     "label": "Fourier representation",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/theory/softedge_elements.rst#L13-L27"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/theory/softedge_elements.rst#L13-L27"
    },
    {
     "label": "`RF_Efield`, 304–317",
@@ -2140,7 +2292,7 @@
    },
    {
     "label": "second-order split",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/integrators/Integrators.H#L93-L112"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/integrators/Integrators.H#L93-L112"
    },
    {
     "label": "`RFCavity.H:601–612`",
@@ -2148,7 +2300,7 @@
    },
    {
     "label": "reference RF example",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/examples/rfcavity/run_rfcavity_ref_part.py#L44-L54"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/examples/rfcavity/run_rfcavity_ref_part.py#L44-L54"
    },
    {
     "label": "Repeated lattice periods",
@@ -2164,7 +2316,7 @@
    },
    {
     "label": "`ShortRF.H:199–220`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/ShortRF.H#L199-L220"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ShortRF.H#L199-L220"
    }
   ],
   "upstream": [
@@ -2173,14 +2325,16 @@
     "number": 1391,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1391",
-    "relation": "report"
+    "relation": "report",
+    "from_beambugs": false
    },
    {
     "repository": "BLAST-ImpactX/impactx",
     "number": 1195,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1195",
-    "relation": "discussion"
+    "relation": "discussion",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -2209,23 +2363,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b700be2fbe9196a8c7404eaab09dfc",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD or SIMD, ABLASTR from WarpX 26.10; head 6eb30ee17675 changes only docs/source/conf.py"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -2258,11 +2412,11 @@
   "locations": [
    {
     "label": "`EmittanceInvariants.cpp#L119-L134`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/diagnostics/EmittanceInvariants.cpp#L119-L134"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/diagnostics/EmittanceInvariants.cpp#L119-L134"
    },
    {
     "label": "`CovarianceMatrixMath.H#L59-L90`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/diagnostics/CovarianceMatrixMath.H#L59-L90"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/diagnostics/CovarianceMatrixMath.H#L59-L90"
    }
   ],
   "upstream": [
@@ -2271,14 +2425,16 @@
     "number": 1757,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1757",
-    "relation": "discussion"
+    "relation": "discussion",
+    "from_beambugs": false
    },
    {
     "repository": "BLAST-ImpactX/impactx",
     "number": 1481,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1481",
-    "relation": "report"
+    "relation": "report",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -2307,23 +2463,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -2360,7 +2516,7 @@
    },
    {
     "label": "`DipEdge.H#L210-L287`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/DipEdge.H#L210-L287"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/DipEdge.H#L210-L287"
    }
   ],
   "upstream": [],
@@ -2390,23 +2546,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -2446,7 +2602,8 @@
     "number": 1762,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1762",
-    "relation": "fix"
+    "relation": "fix",
+    "from_beambugs": true
    }
   ],
   "provenance": {
@@ -2475,11 +2632,11 @@
     }
    ],
    "verified": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b7",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "not reproduced"
    }
@@ -2495,13 +2652,13 @@
    },
    "head": false,
    "head_not_reproduced": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "ImpactX development",
+     "ref": "ImpactX 26.11",
      "repository": "BLAST-ImpactX/impactx",
-     "commit": "f9c2a82e24b7",
-     "committed": "2026-11-05",
-     "release": null
+     "commit": "f2d3bf8f8a6f",
+     "committed": "2026-11-25",
+     "release": "26.11"
     },
     "head": true
    }
@@ -2522,6 +2679,160 @@
  },
  {
   "code": "impactx",
+  "id": "ENV-04",
+  "title": "`ExactCFbend` and `CFbend` linear maps lose dispersion at cancelled horizontal focusing",
+  "area": "Envelope",
+  "priority": "P3",
+  "severity": "Silent wrong result",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "The linear maps of `ExactCFbend` and `CFbend`, used by `transfer_map()` and envelope tracking, have zero dispersion and a wrong path-length term when the gradient k₁ cancels the curvature focusing h² (h the curvature) up to rounding, as for k₁ = −h². The correct map is the finite zero-focusing limit, which the `ExactCFbend` particle push reproduces. For a 2 GeV kinetic-energy proton in a 1 m bend with h = 0.3 m⁻¹ and k₁ = −0.09 m⁻², the dispersion R₁₆ = ∂x/∂pₜ (pₜ the energy deviation) is 0 instead of −0.1583 m and the path-length term R₅₆ is 0.1135 m instead of 0.09685 m. The maps also return NaN: `ExactCFbend` at zero curvature, `CFbend` at exact cancellation and, in R₃₄ = ∂y/∂p_y, at zero gradient.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`ExactCFbend.H#L805-L859`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ExactCFbend.H#L805-L859"
+   },
+   {
+    "label": "`CFbend.H#L373-L409`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/CFbend.H#L373-L409"
+   },
+   {
+    "label": "`lineartransport.H#L75-L76`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/mixin/lineartransport.H#L75-L76"
+   }
+  ],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1771,
+    "kind": "issue",
+    "url": "https://github.com/BLAST-ImpactX/impactx/issues/1771",
+    "relation": "report",
+    "from_beambugs": false
+   },
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1776,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1776",
+    "relation": "fix",
+    "from_beambugs": false
+   },
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1664,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1664#issuecomment-5706911843",
+    "relation": "discussion",
+    "from_beambugs": false
+   }
+  ],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    },
+    {
+     "model": "claude-fable-5-2",
+     "effort": "high",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     },
+     "scope": "linear CFbend map"
+    },
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     },
+     "scope": "zero-gradient CFbend R34"
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "claude-fable-5-2",
+     "effort": "high",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    },
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     },
+     "scope": "linear CFbend map"
+    },
+    {
+     "model": "claude-fable-5-2",
+     "effort": "high",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     },
+     "scope": "zero-gradient CFbend R34"
+    }
+   ],
+   "verified": {
+    "date": "2026-11-28",
+    "code": {
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-28",
+   "code": {
+    "ref": "ImpactX 26.11",
+    "repository": "BLAST-ImpactX/impactx",
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-fable-5-2",
+   "claude-opus-5-5"
+  ],
+  "reproducers": [
+   "ENV-04.py"
+  ],
+  "requirements": [
+   "numpy"
+  ],
+  "page": "impactx/ENV-04/"
+ },
+ {
+  "code": "impactx",
   "id": "COL-01",
   "title": "PIC `2p5D` longitudinal kick uses a fixed 1 m reference length `r0`, which `Gauss2p5D` exposes",
   "area": "Collective effects",
@@ -2534,7 +2845,7 @@
   "locations": [
    {
     "label": "`GatherAndPush.cpp#L222-L229`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/particles/spacecharge/GatherAndPush.cpp#L222-L229"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/GatherAndPush.cpp#L222-L229"
    }
   ],
   "upstream": [
@@ -2543,7 +2854,8 @@
     "number": 1718,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1718",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -2615,23 +2927,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-28",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "b701a6e9d1f9",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-28",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "b701a6e9d1f9",
-    "committed": "2026-10-23",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -2664,7 +2976,7 @@
   "locations": [
    {
     "label": "`ISRPush.cpp#L36-L47`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/particles/wakefields/ISRPush.cpp#L36-L47"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/wakefields/ISRPush.cpp#L36-L47"
    }
   ],
   "upstream": [
@@ -2673,7 +2985,16 @@
     "number": 1708,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1708",
-    "relation": "report"
+    "relation": "report",
+    "from_beambugs": false
+   },
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1797,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1797",
+    "relation": "fix",
+    "from_beambugs": true
    }
   ],
   "provenance": {
@@ -2702,23 +3023,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -2750,7 +3071,7 @@
   "locations": [
    {
     "label": "`WakeConvolution.cpp#L36-L49`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/particles/wakefields/WakeConvolution.cpp#L36-L49"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/wakefields/WakeConvolution.cpp#L36-L49"
    },
    {
     "label": "`WakeConvolution.H#L56-L66`",
@@ -2784,23 +3105,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -2869,23 +3190,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b7",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-05",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -2927,7 +3248,7 @@
    },
    {
     "label": "integrated Green function",
-    "url": "https://github.com/BLAST-WarpX/warpx/blob/ec1660d961696c865c87c26728b7e248b5454082/Source/ablastr/fields/IntegratedGreenFunctionSolver.H#L83-L96"
+    "url": "https://github.com/BLAST-WarpX/warpx/blob/93aa1ad4e58f1d2a6e0d3685aa51ca127a394962/Source/ablastr/fields/IntegratedGreenFunctionSolver.H#L83-L96"
    },
    {
     "label": "kick normalization",
@@ -2948,14 +3269,16 @@
     "number": 7178,
     "kind": "pull",
     "url": "https://github.com/BLAST-WarpX/warpx/pull/7178",
-    "relation": "discussion"
+    "relation": "discussion",
+    "from_beambugs": false
    },
    {
     "repository": "BLAST-ImpactX/impactx",
     "number": 1621,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1621",
-    "relation": "discussion"
+    "relation": "discussion",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -2984,23 +3307,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b7",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-05",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -3034,23 +3357,23 @@
   "locations": [
    {
     "label": "`IntegratedPotential3D`, IntegratedGreenFunctionSolver.H:38–47",
-    "url": "https://github.com/BLAST-WarpX/warpx/blob/ec1660d961696c865c87c26728b7e248b5454082/Source/ablastr/fields/IntegratedGreenFunctionSolver.H#L38-L47"
+    "url": "https://github.com/BLAST-WarpX/warpx/blob/93aa1ad4e58f1d2a6e0d3685aa51ca127a394962/Source/ablastr/fields/IntegratedGreenFunctionSolver.H#L38-L47"
    },
    {
     "label": "`SumOfIntegratedPotential3D`, 83–94",
-    "url": "https://github.com/BLAST-WarpX/warpx/blob/ec1660d961696c865c87c26728b7e248b5454082/Source/ablastr/fields/IntegratedGreenFunctionSolver.H#L83-L94"
+    "url": "https://github.com/BLAST-WarpX/warpx/blob/93aa1ad4e58f1d2a6e0d3685aa51ca127a394962/Source/ablastr/fields/IntegratedGreenFunctionSolver.H#L83-L94"
    },
    {
     "label": "`IntegratedGreenFunctionSolver.cpp:74–85`",
-    "url": "https://github.com/BLAST-WarpX/warpx/blob/ec1660d961696c865c87c26728b7e248b5454082/Source/ablastr/fields/IntegratedGreenFunctionSolver.cpp#L74-L85"
+    "url": "https://github.com/BLAST-WarpX/warpx/blob/93aa1ad4e58f1d2a6e0d3685aa51ca127a394962/Source/ablastr/fields/IntegratedGreenFunctionSolver.cpp#L74-L85"
    },
    {
-    "label": "`PoissonSolver.H:270–273`",
-    "url": "https://github.com/BLAST-WarpX/warpx/blob/ec1660d961696c865c87c26728b7e248b5454082/Source/ablastr/fields/PoissonSolver.H#L270-L273"
+    "label": "`PoissonSolver.H:275–278`",
+    "url": "https://github.com/BLAST-WarpX/warpx/blob/93aa1ad4e58f1d2a6e0d3685aa51ca127a394962/Source/ablastr/fields/PoissonSolver.H#L275-L278"
    },
    {
     "label": "`ForceFromSelfFields.cpp:70–72`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/spacecharge/ForceFromSelfFields.cpp#L70-L72"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/ForceFromSelfFields.cpp#L70-L72"
    },
    {
     "label": "rectangular-domain contract",
@@ -3067,7 +3390,8 @@
     "number": 1442,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1442",
-    "relation": "discussion"
+    "relation": "discussion",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -3096,23 +3420,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b700be2fbe9196a8c7404eaab09dfc",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD or SIMD, ABLASTR from WarpX 26.10; head 6eb30ee17675 changes only docs/source/conf.py"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -3146,19 +3470,19 @@
   "locations": [
    {
     "label": "ISRPush",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/wakefields/ISRPush.cpp#L24-L120"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/wakefields/ISRPush.cpp#L24-L120"
    },
    {
     "label": "HandleISR",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/wakefields/HandleISR.H#L30-L66"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/wakefields/HandleISR.H#L30-L66"
    },
    {
     "label": "bend_radius",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/wakefields/BendRadius.H#L35-L55"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/wakefields/BendRadius.H#L35-L55"
    },
    {
     "label": "DipEdge",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/DipEdge.H#L29-L44"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/DipEdge.H#L29-L44"
    },
    {
     "label": "ISR parameter contract",
@@ -3170,7 +3494,7 @@
    },
    {
     "label": "conservative Hamiltonian approximations",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/theory/assumptions.rst#L22-L44"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/theory/assumptions.rst#L22-L44"
    }
   ],
   "upstream": [],
@@ -3200,23 +3524,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-06",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b700be2fbe9196a8c7404eaab09dfc",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD or SIMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-06",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -3252,11 +3576,11 @@
   "locations": [
    {
     "label": "InitMeshRefinement.cpp:51–63",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/initialization/InitMeshRefinement.cpp#L51-L63"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/initialization/InitMeshRefinement.cpp#L51-L63"
    },
    {
     "label": "InitMeshRefinement.cpp:99–133",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/initialization/InitMeshRefinement.cpp#L99-L133"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/initialization/InitMeshRefinement.cpp#L99-L133"
    },
    {
     "label": "dynamic-domain contract",
@@ -3264,11 +3588,11 @@
    },
    {
     "label": "InitDistribution.cpp:424–433",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/initialization/InitDistribution.cpp#L424-L433"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/initialization/InitDistribution.cpp#L424-L433"
    },
    {
     "label": "HandleSpacecharge.cpp:65–82",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/spacecharge/HandleSpacecharge.cpp#L65-L82"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/HandleSpacecharge.cpp#L65-L82"
    },
    {
     "label": "deposit_charge",
@@ -3276,19 +3600,19 @@
    },
    {
     "label": "AMReX_Geometry.cpp:566–569",
-    "url": "https://github.com/AMReX-Codes/amrex/blob/015c14b65715b277fbc54706ebe7455b196d2254/Src/Base/AMReX_Geometry.cpp#L566-L569"
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_Geometry.cpp#L566-L569"
    },
    {
-    "label": "AMReX_Geometry.H:507–522",
-    "url": "https://github.com/AMReX-Codes/amrex/blob/015c14b65715b277fbc54706ebe7455b196d2254/Src/Base/AMReX_Geometry.H#L507-L522"
+    "label": "AMReX_Geometry.H:509–524",
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_Geometry.H#L509-L524"
    },
    {
     "label": "AMReX_Geometry.cpp:708–716",
-    "url": "https://github.com/AMReX-Codes/amrex/blob/015c14b65715b277fbc54706ebe7455b196d2254/Src/Base/AMReX_Geometry.cpp#L708-L716"
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_Geometry.cpp#L708-L716"
    },
    {
     "label": "AMReX_ParticleContainerI.H:451–459",
-    "url": "https://github.com/AMReX-Codes/amrex/blob/015c14b65715b277fbc54706ebe7455b196d2254/Src/Particle/AMReX_ParticleContainerI.H#L451-L459"
+    "url": "https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Particle/AMReX_ParticleContainerI.H#L451-L459"
    }
   ],
   "upstream": [],
@@ -3328,23 +3652,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b700be2fbe9196a8c7404eaab09dfc",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD or SIMD, ABLASTR from WarpX 26.10; head 6eb30ee17675 changes only docs/source/conf.py"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -3377,11 +3701,11 @@
   "locations": [
    {
     "label": "InitDistribution.cpp:303–320",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/initialization/InitDistribution.cpp#L303-L320"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/initialization/InitDistribution.cpp#L303-L320"
    },
    {
     "label": "zero-weight diagnostic contract",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/dataanalysis/dataanalysis.rst#L138-L142"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/dataanalysis/dataanalysis.rst#L138-L142"
    },
    {
     "label": "Gaussian-model contract",
@@ -3389,11 +3713,11 @@
    },
    {
     "label": "ReducedBeamCharacteristics.cpp:297–298",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/diagnostics/ReducedBeamCharacteristics.cpp#L297-L298"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/diagnostics/ReducedBeamCharacteristics.cpp#L297-L298"
    },
    {
     "label": "ReducedBeamCharacteristics.cpp:545–567",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/diagnostics/ReducedBeamCharacteristics.cpp#L545-L567"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/diagnostics/ReducedBeamCharacteristics.cpp#L545-L567"
    },
    {
     "label": "Gauss2p5dPush.cpp:161–166",
@@ -3417,7 +3741,7 @@
    },
    {
     "label": "HandleSpacecharge.cpp:36–46",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/spacecharge/HandleSpacecharge.cpp#L36-L46"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/HandleSpacecharge.cpp#L36-L46"
    }
   ],
   "upstream": [],
@@ -3447,23 +3771,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b700be2fbe9196a8c7404eaab09dfc",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD or SIMD, ABLASTR from WarpX 26.10; head 6eb30ee17675 changes only docs/source/conf.py"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -3495,11 +3819,11 @@
   "locations": [
    {
     "label": "`ReducedBeamCharacteristics.cpp#L197-L203`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/diagnostics/ReducedBeamCharacteristics.cpp#L197-L203"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/diagnostics/ReducedBeamCharacteristics.cpp#L197-L203"
    },
    {
     "label": "`L335`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/diagnostics/ReducedBeamCharacteristics.cpp#L335"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/diagnostics/ReducedBeamCharacteristics.cpp#L335"
    }
   ],
   "upstream": [
@@ -3508,7 +3832,8 @@
     "number": 1757,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1757",
-    "relation": "discussion"
+    "relation": "discussion",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -3537,23 +3862,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -3597,7 +3922,8 @@
     "number": 1762,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1762",
-    "relation": "fix"
+    "relation": "fix",
+    "from_beambugs": true
    }
   ],
   "provenance": {
@@ -3626,11 +3952,11 @@
     }
    ],
    "verified": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b7",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "not reproduced"
    }
@@ -3646,13 +3972,13 @@
    },
    "head": false,
    "head_not_reproduced": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "ImpactX development",
+     "ref": "ImpactX 26.11",
      "repository": "BLAST-ImpactX/impactx",
-     "commit": "f9c2a82e24b7",
-     "committed": "2026-11-05",
-     "release": null
+     "commit": "f2d3bf8f8a6f",
+     "committed": "2026-11-25",
+     "release": "26.11"
     },
     "head": true
    }
@@ -3701,7 +4027,8 @@
     "number": 1762,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1762",
-    "relation": "fix"
+    "relation": "fix",
+    "from_beambugs": true
    }
   ],
   "provenance": {
@@ -3730,11 +4057,11 @@
     }
    ],
    "verified": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b7",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "not reproduced"
    }
@@ -3750,13 +4077,13 @@
    },
    "head": false,
    "head_not_reproduced": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "ImpactX development",
+     "ref": "ImpactX 26.11",
      "repository": "BLAST-ImpactX/impactx",
-     "commit": "f9c2a82e24b7",
-     "committed": "2026-11-05",
-     "release": null
+     "commit": "f2d3bf8f8a6f",
+     "committed": "2026-11-25",
+     "release": "26.11"
     },
     "head": true
    }
@@ -3796,11 +4123,11 @@
    },
    {
     "label": "caller",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/initialization/InitDistribution.cpp#L310-L312"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/initialization/InitDistribution.cpp#L310-L312"
    },
    {
     "label": "L354-L356",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/initialization/InitDistribution.cpp#L354-L356"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/initialization/InitDistribution.cpp#L354-L356"
    },
    {
     "label": "sampler contract",
@@ -3813,7 +4140,8 @@
     "number": 1738,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1738",
-    "relation": "fix"
+    "relation": "fix",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -3842,11 +4170,11 @@
     }
    ],
    "verified": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b7",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "not reproduced"
    }
@@ -3862,13 +4190,13 @@
    },
    "head": false,
    "head_not_reproduced": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "ImpactX development",
+     "ref": "ImpactX 26.11",
      "repository": "BLAST-ImpactX/impactx",
-     "commit": "f9c2a82e24b7",
-     "committed": "2026-11-05",
-     "release": null
+     "commit": "f2d3bf8f8a6f",
+     "committed": "2026-11-25",
+     "release": "26.11"
     },
     "head": true
    }
@@ -3903,11 +4231,11 @@
   "locations": [
    {
     "label": "`BeamMonitor.cpp:257–269`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/diagnostics/BeamMonitor.cpp#L257-L269"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/diagnostics/BeamMonitor.cpp#L257-L269"
    },
    {
     "label": "`304–312`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/diagnostics/BeamMonitor.cpp#L304-L312"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/diagnostics/BeamMonitor.cpp#L304-L312"
    },
    {
     "label": "`397–402`",
@@ -3923,11 +4251,11 @@
    },
    {
     "label": "monitor contract",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/dataanalysis/dataanalysis.rst#L11-L43"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/dataanalysis/dataanalysis.rst#L11-L43"
    },
    {
     "label": "coordinate definitions",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/theory/coordinates_units.rst#L6-L17"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/theory/coordinates_units.rst#L6-L17"
    },
    {
     "label": "openPMD 1.1.0 standard",
@@ -3940,7 +4268,8 @@
     "number": 1694,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1694",
-    "relation": "discussion"
+    "relation": "discussion",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -3969,23 +4298,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b700be2fbe9196a8c7404eaab09dfc",
-     "build": "source, CPU NOACC, double, serial, FFT, openPMD 0.17.1 with HDF5 2.1.0, JSON and TOML, no SIMD, ABLASTR from WarpX 26.10; head 6eb30ee17675 changes only docs/source/conf.py"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4020,11 +4349,11 @@
   "locations": [
    {
     "label": "`src/elements/Source.cpp:133–160`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/Source.cpp#L133-L160"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Source.cpp#L133-L160"
    },
    {
     "label": "`src/elements/Source.cpp:182–208`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/Source.cpp#L182-L208"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Source.cpp#L182-L208"
    },
    {
     "label": "Source contract",
@@ -4041,7 +4370,8 @@
     "number": 1694,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1694",
-    "relation": "fix"
+    "relation": "fix",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -4070,23 +4400,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b700be2fbe9196a8c7404eaab09dfc",
-     "build": "source, CPU NOACC, double, serial, FFT, openPMD 0.17.1 with HDF5 2.1.0, JSON and TOML, no SIMD, ABLASTR from WarpX 26.10; head 6eb30ee17675 changes only docs/source/conf.py"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4131,14 +4461,16 @@
     "number": 1726,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1726",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "BLAST-ImpactX/impactx",
     "number": 1727,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1727",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -4167,11 +4499,11 @@
     }
    ],
    "verified": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b7",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "not reproduced"
    }
@@ -4187,13 +4519,13 @@
    },
    "head": false,
    "head_not_reproduced": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "ImpactX development",
+     "ref": "ImpactX 26.11",
      "repository": "BLAST-ImpactX/impactx",
-     "commit": "f9c2a82e24b7",
-     "committed": "2026-11-05",
-     "release": null
+     "commit": "f2d3bf8f8a6f",
+     "committed": "2026-11-25",
+     "release": "26.11"
     },
     "head": true
    }
@@ -4231,7 +4563,8 @@
     "number": 1727,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1727",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -4260,11 +4593,11 @@
     }
    ],
    "verified": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b7",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "not reproduced"
    }
@@ -4280,13 +4613,13 @@
    },
    "head": false,
    "head_not_reproduced": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "ImpactX development",
+     "ref": "ImpactX 26.11",
      "repository": "BLAST-ImpactX/impactx",
-     "commit": "f9c2a82e24b7",
-     "committed": "2026-11-05",
-     "release": null
+     "commit": "f2d3bf8f8a6f",
+     "committed": "2026-11-25",
+     "release": "26.11"
     },
     "head": true
    }
@@ -4315,7 +4648,7 @@
   "locations": [
    {
     "label": "`Insert.cpp#L64-L74`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/transformation/Insert.cpp#L64-L74"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/transformation/Insert.cpp#L64-L74"
    }
   ],
   "upstream": [
@@ -4324,14 +4657,16 @@
     "number": 1723,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1723",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "BLAST-ImpactX/impactx",
     "number": 1724,
     "kind": "pull",
     "url": "https://github.com/BLAST-ImpactX/impactx/pull/1724",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -4360,23 +4695,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4409,7 +4744,7 @@
   "locations": [
    {
     "label": "`common.H#L187-L231`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/tracking/common.H#L187-L231"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/tracking/common.H#L187-L231"
    }
   ],
   "upstream": [],
@@ -4439,23 +4774,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4516,23 +4851,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4564,7 +4899,7 @@
   "locations": [
    {
     "label": "`pals_to_impactx.py#L112-L130`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/pals_to_impactx.py#L112-L130"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/pals_to_impactx.py#L112-L130"
    }
   ],
   "upstream": [],
@@ -4594,23 +4929,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4645,7 +4980,7 @@
   "locations": [
    {
     "label": "`pals_to_impactx.py#L100-L130`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/pals_to_impactx.py#L100-L130"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/pals_to_impactx.py#L100-L130"
    }
   ],
   "upstream": [],
@@ -4675,23 +5010,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4726,14 +5061,23 @@
   "locations": [
    {
     "label": "`helper.py#L35-L63`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/dashboard/Toolbar/file_imports/python/helper.py#L35-L63"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Toolbar/file_imports/python/helper.py#L35-L63"
    },
    {
     "label": "`cyclotron/run_cyclotron.py` example",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/dashboard/Toolbar/examples_loader/loader.py#L18-L31"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Toolbar/examples_loader/loader.py#L18-L31"
    }
   ],
-  "upstream": [],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1787,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1787",
+    "relation": "fix",
+    "from_beambugs": true
+   }
+  ],
   "provenance": {
    "found": [
     {
@@ -4760,23 +5104,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4809,10 +5153,19 @@
   "locations": [
    {
     "label": "`helper.py#L122-L162`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/dashboard/Toolbar/file_imports/python/helper.py#L122-L162"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Toolbar/file_imports/python/helper.py#L122-L162"
    }
   ],
-  "upstream": [],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1787,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1787",
+    "relation": "fix",
+    "from_beambugs": true
+   }
+  ],
   "provenance": {
    "found": [
     {
@@ -4839,23 +5192,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4888,14 +5241,23 @@
   "locations": [
    {
     "label": "`simulation.py#L12-L20`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/dashboard/Run/simulation.py#L12-L20"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Run/simulation.py#L12-L20"
    },
    {
     "label": "`init_envelope` contract",
     "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/docs/source/usage/python.rst#L340-L348"
    }
   ],
-  "upstream": [],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1787,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1787",
+    "relation": "fix",
+    "from_beambugs": true
+   }
+  ],
   "provenance": {
    "found": [
     {
@@ -4922,23 +5284,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -4971,18 +5333,27 @@
   "locations": [
    {
     "label": "`lattice_helper.py#L217-L219`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/dashboard/Toolbar/file_imports/python/lattice_helper.py#L217-L219"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Toolbar/file_imports/python/lattice_helper.py#L217-L219"
    },
    {
     "label": "`parse()` and `parse_cleaned_lattice()`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/dashboard/Toolbar/file_imports/python/lattice_helper.py#L30-L80"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Toolbar/file_imports/python/lattice_helper.py#L30-L80"
    },
    {
     "label": "`sim.lattice.extend(cell * 3)`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/docs/source/usage/howto/lattice_manipulation.rst#L51-L65"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/howto/lattice_manipulation.rst#L51-L65"
    }
   ],
-  "upstream": [],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1787,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1787",
+    "relation": "fix",
+    "from_beambugs": true
+   }
+  ],
   "provenance": {
    "found": [
     {
@@ -5009,23 +5380,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -5058,14 +5429,23 @@
   "locations": [
    {
     "label": "`helper.py#L35-L63`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/dashboard/Toolbar/file_imports/python/helper.py#L35-L63"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Toolbar/file_imports/python/helper.py#L35-L63"
    },
    {
     "label": "`simulation.py#L172-L213`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/dashboard/Run/simulation.py#L172-L213"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Run/simulation.py#L172-L213"
    }
   ],
-  "upstream": [],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1787,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1787",
+    "relation": "fix",
+    "from_beambugs": true
+   }
+  ],
   "provenance": {
    "found": [
     {
@@ -5092,23 +5472,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -5185,23 +5565,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b7",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-05",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -5261,7 +5641,8 @@
     "number": 1755,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1755",
-    "relation": "report"
+    "relation": "report",
+    "from_beambugs": true
    }
   ],
   "provenance": {
@@ -5290,23 +5671,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b7",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-05",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -5342,11 +5723,11 @@
    },
    {
     "label": "`src/elements/Programmable.cpp#L19-L57`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/Programmable.cpp#L19-L57"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Programmable.cpp#L19-L57"
    },
    {
     "label": "`src/particles/PushAll.H#L105-L132`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/PushAll.H#L105-L132"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/PushAll.H#L105-L132"
    },
    {
     "label": "`docs/source/usage/python.rst#L2323-L2352`",
@@ -5380,23 +5761,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -5429,14 +5810,23 @@
   "locations": [
    {
     "label": "`src/python/impactx/dashboard/Input/lattice/variable_handler.py#L128-L147`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/impactx/dashboard/Input/lattice/variable_handler.py#L128-L147"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Input/lattice/variable_handler.py#L128-L147"
    },
    {
     "label": "`src/python/impactx/dashboard/Input/lattice/ui.py#L137-L178`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/impactx/dashboard/Input/lattice/ui.py#L137-L178"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Input/lattice/ui.py#L137-L178"
    }
   ],
-  "upstream": [],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1787,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1787",
+    "relation": "fix",
+    "from_beambugs": true
+   }
+  ],
   "provenance": {
    "found": [
     {
@@ -5463,23 +5853,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -5512,11 +5902,11 @@
   "locations": [
    {
     "label": "`src/python/impactx/dashboard/Run/simulation.py#L89-L131`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/impactx/dashboard/Run/simulation.py#L89-L131"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Run/simulation.py#L89-L131"
    },
    {
     "label": "`src/python/impactx/dashboard/Input/defaults.py#L64-L74`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/impactx/dashboard/Input/defaults.py#L64-L74"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Input/defaults.py#L64-L74"
    },
    {
     "label": "`src/ImpactX.cpp#L129-L154`",
@@ -5524,10 +5914,19 @@
    },
    {
     "label": "`src/particles/ImpactXParticleContainer.cpp#L106-L123`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/ImpactXParticleContainer.cpp#L106-L123"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/ImpactXParticleContainer.cpp#L106-L123"
    }
   ],
-  "upstream": [],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1787,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1787",
+    "relation": "fix",
+    "from_beambugs": true
+   }
+  ],
   "provenance": {
    "found": [
     {
@@ -5554,23 +5953,23 @@
     }
    ],
    "verified": {
-    "date": "2026-10-29",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "fa0a43b9bb07",
-     "build": "source, CPU, double, serial"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-10-29",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "fa0a43b9bb07",
-    "committed": "2026-10-28",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -5601,7 +6000,7 @@
   "locations": [
    {
     "label": "`Insert.cpp#L64-L74`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/fa0a43b9bb07decba15daa38ed56ca947160ed1d/src/elements/transformation/Insert.cpp#L64-L74"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/transformation/Insert.cpp#L64-L74"
    },
    {
     "label": "`RFCavity.H#L294-L317`",
@@ -5614,7 +6013,8 @@
     "number": 1728,
     "kind": "issue",
     "url": "https://github.com/BLAST-ImpactX/impactx/issues/1728",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -5654,23 +6054,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-05",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b7",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-05",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -5708,15 +6108,15 @@
    },
    {
     "label": "__init__.py:22",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/impactx/__init__.py#L22-L22"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/__init__.py#L22-L22"
    },
    {
     "label": "62",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/impactx/__init__.py#L62-L62"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/__init__.py#L62-L62"
    },
    {
     "label": "`src/particles/ReferenceParticle.H:111–122`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/ReferenceParticle.H#L111-L122"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/ReferenceParticle.H#L111-L122"
    },
    {
     "label": "`src/particles/ReferenceParticle.H:139–141`",
@@ -5724,11 +6124,11 @@
    },
    {
     "label": "`src/elements/Sol.H:116–123`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/Sol.H#L116-L123"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Sol.H#L116-L123"
    },
    {
     "label": "`src/elements/Sol.H:284–290`",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/Sol.H#L284-L290"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Sol.H#L284-L290"
    },
    {
     "label": "zero-anomaly guard",
@@ -5796,23 +6196,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-06",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b7",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD or SIMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-06",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -5865,7 +6265,16 @@
     "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/tests/python/test_madx_call.py#L380-L402"
    }
   ],
-  "upstream": [],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1790,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1790",
+    "relation": "fix",
+    "from_beambugs": true
+   }
+  ],
   "provenance": {
    "found": [
     {
@@ -5902,13 +6311,13 @@
     }
    ],
    "verified": {
-    "date": "2026-11-06",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b700be2fbe9196a8c7404eaab09dfc",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD or SIMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
-    "result": "reproduced"
+    "result": "not reproduced"
    }
   },
   "last_reproduced": {
@@ -5921,7 +6330,17 @@
     "release": null
    },
    "head": false,
-   "head_not_reproduced": null
+   "head_not_reproduced": {
+    "date": "2026-11-28",
+    "code": {
+     "ref": "ImpactX 26.11",
+     "repository": "BLAST-ImpactX/impactx",
+     "commit": "f2d3bf8f8a6f",
+     "committed": "2026-11-25",
+     "release": "26.11"
+    },
+    "head": true
+   }
   },
   "models": [
    "claude-opus-5-5",
@@ -5962,11 +6381,11 @@
    },
    {
     "label": "zero-length no-op",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/mixin/thin.H#L25-L33"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/mixin/thin.H#L25-L33"
    },
    {
     "label": "ThinDipole",
-    "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/ThinDipole.H#L131-L185"
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ThinDipole.H#L131-L185"
    },
    {
     "label": "thin-element model-floor contract",
@@ -6018,25 +6437,25 @@
     }
    ],
    "verified": {
-    "date": "2026-11-06",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b700be2fbe9196a8c7404eaab09dfc",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD or SIMD"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
-   "head": false,
+   "head": true,
    "head_not_reproduced": null
   },
   "models": [
@@ -6136,23 +6555,23 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b700be2fbe9196a8c7404eaab09dfc",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD or SIMD, ABLASTR from WarpX 26.10; head 6eb30ee17675 changes only docs/source/conf.py"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
     "result": "reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-28",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.11",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
    },
    "head": true,
    "head_not_reproduced": null
@@ -6200,7 +6619,16 @@
     "url": "https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/impactx/madx_to_impactx.py#L1537-L1553"
    }
   ],
-  "upstream": [],
+  "upstream": [
+   {
+    "repository": "BLAST-ImpactX/impactx",
+    "number": 1785,
+    "kind": "pull",
+    "url": "https://github.com/BLAST-ImpactX/impactx/pull/1785",
+    "relation": "fix",
+    "from_beambugs": true
+   }
+  ],
   "provenance": {
    "found": [
     {
@@ -6228,26 +6656,36 @@
     }
    ],
    "verified": {
-    "date": "2026-11-07",
+    "date": "2026-11-28",
     "code": {
-     "ref": "development",
-     "commit": "f9c2a82e24b700be2fbe9196a8c7404eaab09dfc",
-     "build": "source, CPU NOACC, double, serial, FFT, no openPMD or SIMD, ABLASTR from WarpX 26.10; head 6eb30ee17675 changes only docs/source/conf.py"
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
     },
-    "result": "reproduced"
+    "result": "not reproduced"
    }
   },
   "last_reproduced": {
-   "date": "2026-11-07",
+   "date": "2026-11-06",
    "code": {
-    "ref": "ImpactX development",
+    "ref": "ImpactX 26.10",
     "repository": "BLAST-ImpactX/impactx",
-    "commit": "f9c2a82e24b7",
-    "committed": "2026-11-05",
-    "release": null
+    "commit": "615921c6867c",
+    "committed": "2026-10-05",
+    "release": "26.10"
    },
-   "head": true,
-   "head_not_reproduced": null
+   "head": false,
+   "head_not_reproduced": {
+    "date": "2026-11-28",
+    "code": {
+     "ref": "ImpactX 26.11",
+     "repository": "BLAST-ImpactX/impactx",
+     "commit": "f2d3bf8f8a6f",
+     "committed": "2026-11-25",
+     "release": "26.11"
+    },
+    "head": true
+   }
   },
   "models": [
    "claude-opus-5-5",
@@ -6263,5 +6701,727 @@
    "numpy"
   ],
   "page": "impactx/API-23/"
+ },
+ {
+  "code": "impactx",
+  "id": "API-24",
+  "title": "`plot_survey()` raises `KeyError: 'k'` for a lattice containing `SoftQuadrupole`",
+  "area": "Python API",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Calling `plot_survey()` on a lattice that contains a `SoftQuadrupole` raises `KeyError: 'k'` instead of drawing it, with or without a reference particle and for every palette. The plot treats each element type whose name contains `Quad` as a quadrupole and reads its strength from the `k` entry of `to_dict()`, but a `SoftQuadrupole` stores its strength as `gscale` and has no `k`. The function is documented to plot all elements of the lattice and draws types it has no special case for at a default height; the same cell built from `Quad` elements is drawn. All other element classes, including the soft-edge `SoftSolenoid` and `RFCavity`, are drawn or, like drifts and markers, skipped by design.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`Survey.py#L85-L90`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/plot/Survey.py#L85-L90"
+   },
+   {
+    "label": "`SoftQuad.H#L127`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/SoftQuad.H#L127"
+   },
+   {
+    "label": "`to_dict()`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/elements.cpp#L3118-L3128"
+   },
+   {
+    "label": "manual",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L1571-L1583"
+   },
+   {
+    "label": "skip list",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/plot/Survey.py#L62-L69"
+   },
+   {
+    "label": "default height",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/plot/Survey.py#L82-L83"
+   },
+   {
+    "label": "`get_element_color()`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/plot/ElementColors.py#L110-L121"
+   },
+   {
+    "label": "`SoftQuadrupole` documentation",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L2829-L2845"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "claude-fable-5-2",
+     "effort": "high",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-11-28",
+    "code": {
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-28",
+   "code": {
+    "ref": "ImpactX 26.11",
+    "repository": "BLAST-ImpactX/impactx",
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-fable-5-2",
+   "claude-opus-5-5"
+  ],
+  "reproducers": [
+   "API-24.py"
+  ],
+  "requirements": [
+   "matplotlib"
+  ],
+  "page": "impactx/API-24/"
+ },
+ {
+  "code": "impactx",
+  "id": "API-25",
+  "title": "MAD-X import rejects a macro defined without a parameter list",
+  "area": "Python API",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Importing a MAD-X file that defines a macro without a parameter list, `name: MACRO = { … };`, raises `MADXInputError: Expected SEMICOLON, got EQUALS ('=')` at the definition, whether or not the macro is executed, so `lattice.load_file()` refuses the whole file. The MAD-X User Guide gives this as the first of its two macro forms, executed with `EXEC, name;`, and MAD-X reads such files without a warning. The same macro with an empty parameter list, `name(): MACRO = { … };`, imports and gives the MAD-X result: a body that changes a quadrupole's `K1` from 0.7 to 1.1 m⁻² yields the `Quad` strength k = 1.1 m⁻² after `EXEC`. Adding the empty parentheses avoids the error.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`MADXParser.py#L1416-L1434`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1416-L1434"
+   },
+   {
+    "label": "`_parse_labeled_definition()`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L2039-L2061"
+   },
+   {
+    "label": "`_parse_element_definition()`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L2063-L2126"
+   },
+   {
+    "label": "`_parse_macro_definition()`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1923-L1926"
+   },
+   {
+    "label": "`_parse_exec_command()`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1977"
+   },
+   {
+    "label": "skipped",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1504-L1553"
+   },
+   {
+    "label": "load_file contract",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L1209-L1211"
+   },
+   {
+    "label": "MACRO section",
+    "url": "https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/doc/latexuguide/programflow.tex#L102-L117"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "claude-fable-5-2",
+     "effort": "high",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-11-28",
+    "code": {
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-28",
+   "code": {
+    "ref": "ImpactX 26.11",
+    "repository": "BLAST-ImpactX/impactx",
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-fable-5-2",
+   "claude-opus-5-5"
+  ],
+  "reproducers": [
+   "API-25.py"
+  ],
+  "requirements": [],
+  "page": "impactx/API-25/"
+ },
+ {
+  "code": "impactx",
+  "id": "API-26",
+  "title": "Python `SoftQuadrupole`, `SoftSolenoid` and `RFCavity` constructors reject the documented default field profile",
+  "area": "Python API",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "The Python documentation lists the `cos_coefficients` and `sin_coefficients` arguments of `SoftQuadrupole`, `SoftSolenoid` and `RFCavity` as optional, with built-in default on-axis profiles (a tanh-fringe quadrupole, a thin-shell solenoid and a 9-cell TESLA cavity), and the constructor signatures show both as `None`. Omitting both, or passing `None`, raises `TypeError: incompatible constructor arguments`, because the Python wrapper forwards neither array and the compiled constructor requires both. An inputs file that omits them gets the documented default profiles of 25, 35 and 25 Fourier terms, and passing those arrays explicitly constructs the same element.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`SoftQuadrupole.py#L77-L80`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/extensions/SoftQuadrupole.py#L77-L80"
+   },
+   {
+    "label": "`SoftSolenoid.py#L76-L79`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/extensions/SoftSolenoid.py#L76-L79"
+   },
+   {
+    "label": "`RFCavity.py#L82-L85`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/extensions/RFCavity.py#L82-L85"
+   },
+   {
+    "label": "`elements.cpp#L2458-L2459`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/elements.cpp#L2458-L2459"
+   },
+   {
+    "label": "`#L2811-L2812`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/elements.cpp#L2811-L2812"
+   },
+   {
+    "label": "`#L3146-L3147`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/elements.cpp#L3146-L3147"
+   },
+   {
+    "label": "`RFCavity`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L2621-L2622"
+   },
+   {
+    "label": "`SoftSolenoid`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L2718-L2721"
+   },
+   {
+    "label": "`SoftQuadrupole`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L2846-L2849"
+   },
+   {
+    "label": "element initializer",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/initialization/InitElement.cpp#L305-L384"
+   },
+   {
+    "label": "`quadrupole_softedge` parameters",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/parameters.rst#L1659-L1671"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-fable-5-2",
+     "effort": "high",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-11-28",
+    "code": {
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-28",
+   "code": {
+    "ref": "ImpactX 26.11",
+    "repository": "BLAST-ImpactX/impactx",
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-fable-5-2",
+   "claude-opus-5-5"
+  ],
+  "reproducers": [
+   "API-26.py"
+  ],
+  "requirements": [],
+  "page": "impactx/API-26/"
+ },
+ {
+  "code": "impactx",
+  "id": "API-27",
+  "title": "MAD-X macro arguments inside longer names are not substituted",
+  "area": "Python API",
+  "priority": "P2",
+  "severity": "Wrong physics",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Importing a MAD-X file whose macro builds a name from a formal argument, such as `setk(nn, vv): MACRO = { kq.nn = vv; };` with `EXEC, setk(f, ka);`, leaves the formal inside the name unreplaced: the reader substitutes only body tokens equal to a formal. MAD-X replaces the formal's text anywhere in the body, as its User Guide states and its examples use, so the call sets `kq.f`. A quadrupole with `K1 := kq.f` and `ka = 0.4` then silently imports with k = 0 instead of 0.4 m⁻², the undefined `kq.f` being zero; a name built this way for an element of a `LINE` raises `Unknown line or element`. Formals that are whole tokens of the body are replaced correctly.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`MADXParser.py#L1964-L2022`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1964-L2022"
+   },
+   {
+    "label": "L1945–L1962",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1945-L1962"
+   },
+   {
+    "label": "`_read_identifier()`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L274-L295"
+   },
+   {
+    "label": "`get_variable()`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1112-L1118"
+   },
+   {
+    "label": "`exec_macro()`",
+    "url": "https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/mad_macro.c#L164-L213"
+   },
+   {
+    "label": "`myrepl()`",
+    "url": "https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/mad_str.c#L69-L90"
+   },
+   {
+    "label": "MACRO section",
+    "url": "https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/doc/latexuguide/programflow.tex#L119-L146"
+   },
+   {
+    "label": "load_file contract",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L1209-L1211"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-fable-5-2",
+     "effort": "high",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-11-28",
+    "code": {
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-28",
+   "code": {
+    "ref": "ImpactX 26.11",
+    "repository": "BLAST-ImpactX/impactx",
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-fable-5-2",
+   "claude-opus-5-5"
+  ],
+  "reproducers": [
+   "API-27.py"
+  ],
+  "requirements": [],
+  "page": "impactx/API-27/"
+ },
+ {
+  "code": "impactx",
+  "id": "API-28",
+  "title": "MAD-X macro `$` arguments substitute the variable's name instead of its truncated integer value",
+  "area": "Python API",
+  "priority": "P3",
+  "severity": "Wrong physics",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "In a MAD-X macro call such as `EXEC, setk($n);`, `$n` stands for the value of `n` at the call, truncated to an integer, as the MAD-X User Guide states and MAD-X implements. The reader substitutes the name `n` instead, so the body sees the untruncated value and a deferred `:=` expression follows later changes of `n`. With `n = 2.7`, a body `kq = 0.1*nn` gives the quadrupole strength k = 0.27 instead of 0.2 m⁻²; a deferred `kq := 0.1*nn` in a `WHILE` loop over `$i` = 1, 2, 3 gives 0.4 instead of 0.3 m⁻²; and the rounding macro of MAD-X's test decks leaves a 0.523456 m length unrounded instead of 0.523 m. An immediate expression of an integer-valued variable is correct.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`MADXParser.py#L1964-L2002`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1964-L2002"
+   },
+   {
+    "label": "`myrepl()`",
+    "url": "https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/mad_str.c#L76-L79"
+   },
+   {
+    "label": "Passing arguments",
+    "url": "https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/doc/latexuguide/programflow.tex#L134-L137"
+   },
+   {
+    "label": "load_file contract",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L1209-L1211"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-fable-5-2",
+     "effort": "high",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-11-28",
+    "code": {
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-28",
+   "code": {
+    "ref": "ImpactX 26.11",
+    "repository": "BLAST-ImpactX/impactx",
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-fable-5-2",
+   "claude-opus-5-5"
+  ],
+  "reproducers": [
+   "API-28.py"
+  ],
+  "requirements": [],
+  "page": "impactx/API-28/"
+ },
+ {
+  "code": "impactx",
+  "id": "API-29",
+  "title": "MAD-X import rejects a numeric macro argument in `EXEC`",
+  "area": "Python API",
+  "priority": "P4",
+  "severity": "Crash or API hazard",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "Importing a MAD-X file that calls a macro with a number as argument, such as `EXEC, setk(2);`, raises `MADXInputError: Expected IDENTIFIER, got NUMBER (2.0)`, so `lattice.load_file()` refuses the whole file. MAD-X inserts the argument's text `2` for the formal in the macro body, its User Guide passes digits this way (`EXEC, mkho(1);`, `EXEC, tricky(quadrupole, $n, 1);`), and it reads such files without a warning. A body `kq = 0.1*vv` then gives the quadrupole strength k = 0.2 m⁻², as the same call with the variable `v2 = 2` as argument does, which imports correctly. Passing a variable name instead of the number avoids the error.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`MADXParser.py#L1977-L1985`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1977-L1985"
+   },
+   {
+    "label": "`exec_macro()`",
+    "url": "https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/mad_macro.c#L164-L213"
+   },
+   {
+    "label": "MACRO example",
+    "url": "https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/doc/latexuguide/programflow.tex#L139-L146"
+   },
+   {
+    "label": "real-life example",
+    "url": "https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/doc/latexuguide/foot.tex#L163"
+   },
+   {
+    "label": "load_file contract",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L1209-L1211"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-fable-5-2",
+     "effort": "high",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-11-28",
+    "code": {
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-28",
+   "code": {
+    "ref": "ImpactX 26.11",
+    "repository": "BLAST-ImpactX/impactx",
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-fable-5-2",
+   "claude-opus-5-5"
+  ],
+  "reproducers": [
+   "API-29.py"
+  ],
+  "requirements": [],
+  "page": "impactx/API-29/"
+ },
+ {
+  "code": "impactx",
+  "id": "API-30",
+  "title": "Inputs files ignore the documented element key `unit`, so SI strengths are read as rigidity-normalized",
+  "area": "Python API",
+  "priority": "P2",
+  "severity": "Silent wrong result",
+  "level": "Reproduced, independently rechecked",
+  "tags": [],
+  "summary": "The inputs-file reference documents the key `<name>.unit` for nine elements (`cfbend_exact`, `kicker`, `multipole_exact`, `plasma_lens_chromatic`, `quad_chromatic`, `quad_exact`, `quadedge`, `solenoid_softedge` and the tapered plasma lens), but the reader queries only `<name>.units`. With `<name>.unit = 1` (`T-m` for the kicker) the element keeps its default unit, so a strength given in T, T/m or T·m is taken as rigidity-normalized and acts Bρ times as strongly as intended, Bρ being the reference particle's magnetic rigidity in T·m. For a 2 GeV kinetic-energy proton (Bρ = 9.288 T·m), a 0.02 T·m kick gives pₓ = 0.02 instead of 2.153×10⁻³. The run completes; the only signal is AMReX's unused-parameter notice. The key `<name>.units` and the Python argument `unit` work.",
+  "justification": null,
+  "locations": [
+   {
+    "label": "`InitElement.cpp`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/initialization/InitElement.cpp#L364"
+   },
+   {
+    "label": "`<solenoid_softedge_name>.unit`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/parameters.rst#L2108-L2112"
+   },
+   {
+    "label": "`<quad_chromatic_name>.k`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/parameters.rst#L1516-L1522"
+   },
+   {
+    "label": "kicker's key",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/parameters.rst#L1016-L1020"
+   },
+   {
+    "label": "`py::arg(\"unit\")`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/elements.cpp#L917"
+   },
+   {
+    "label": "`Kicker.H#L115`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Kicker.H#L115"
+   },
+   {
+    "label": "`ChrQuad.H#L115`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ChrQuad.H#L115"
+   },
+   {
+    "label": "`SoftSol.H#L412-L415`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/SoftSol.H#L412-L415"
+   },
+   {
+    "label": "`Warnings.cpp#L95`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/initialization/Warnings.cpp#L95"
+   },
+   {
+    "label": "`amrex.abort_on_unused_inputs`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/parameters.rst#L3110-L3115"
+   },
+   {
+    "label": "`examples/CMakeLists.txt#L114`",
+    "url": "https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/examples/CMakeLists.txt#L114"
+   }
+  ],
+  "upstream": [],
+  "provenance": {
+   "found": [
+    {
+     "model": "claude-opus-5-5",
+     "effort": "xhigh",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     },
+     "scope": "soft-edge solenoid"
+    }
+   ],
+   "confirmed": [
+    {
+     "model": "claude-fable-5-2",
+     "effort": "high",
+     "date": "2026-11-28",
+     "code": {
+      "ref": "26.11",
+      "commit": "f2d3bf8f8a6f",
+      "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+     }
+    }
+   ],
+   "verified": {
+    "date": "2026-11-28",
+    "code": {
+     "ref": "26.11",
+     "commit": "f2d3bf8f8a6f",
+     "build": "impactx-noacc 26.11 wheel, CPU, double, serial"
+    },
+    "result": "reproduced"
+   }
+  },
+  "last_reproduced": {
+   "date": "2026-11-28",
+   "code": {
+    "ref": "ImpactX 26.11",
+    "repository": "BLAST-ImpactX/impactx",
+    "commit": "f2d3bf8f8a6f",
+    "committed": "2026-11-25",
+    "release": "26.11"
+   },
+   "head": true,
+   "head_not_reproduced": null
+  },
+  "models": [
+   "claude-fable-5-2",
+   "claude-opus-5-5"
+  ],
+  "reproducers": [
+   "API-30.py"
+  ],
+  "requirements": [
+   "numpy"
+  ],
+  "page": "impactx/API-30/"
  }
 ]

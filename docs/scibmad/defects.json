@@ -501,14 +501,16 @@
     "number": 367,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/BeamTracking.jl/issues/367",
-    "relation": "report"
+    "relation": "report",
+    "from_beambugs": false
    },
    {
     "repository": "bmad-sim/BeamTracking.jl",
     "number": 369,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/BeamTracking.jl/pull/369",
-    "relation": "fix"
+    "relation": "fix",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -630,14 +632,16 @@
     "number": 366,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/BeamTracking.jl/issues/366",
-    "relation": "report"
+    "relation": "report",
+    "from_beambugs": false
    },
    {
     "repository": "bmad-sim/BeamTracking.jl",
     "number": 368,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/BeamTracking.jl/pull/368",
-    "relation": "fix"
+    "relation": "fix",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -1100,7 +1104,8 @@
     "number": 165,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/SciBmad.jl/pull/165",
-    "relation": "fix"
+    "relation": "fix",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -1264,7 +1269,8 @@
     "number": 165,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/SciBmad.jl/pull/165",
-    "relation": "fix"
+    "relation": "fix",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -1679,14 +1685,16 @@
     "number": 376,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/BeamTracking.jl/issues/376",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "bmad-sim/BeamTracking.jl",
     "number": 377,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/BeamTracking.jl/pull/377",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -2295,7 +2303,8 @@
     "number": 306,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/AtomicAndPhysicalConstants.jl/pull/306",
-    "relation": "discussion"
+    "relation": "discussion",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -2416,7 +2425,8 @@
     "number": 246,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/BeamTracking.jl/pull/246",
-    "relation": "discussion"
+    "relation": "discussion",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -2736,14 +2746,16 @@
     "number": 154,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/SciBmad.jl/issues/154",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "bmad-sim/SciBmad.jl",
     "number": 155,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/SciBmad.jl/pull/155",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -2883,14 +2895,16 @@
     "number": 156,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/SciBmad.jl/issues/156",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "bmad-sim/SciBmad.jl",
     "number": 157,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/SciBmad.jl/pull/157",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -3226,14 +3240,16 @@
     "number": 152,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/SciBmad.jl/issues/152",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "bmad-sim/SciBmad.jl",
     "number": 153,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/SciBmad.jl/pull/153",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -3497,21 +3513,24 @@
     "number": 150,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/SciBmad.jl/issues/150",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "bmad-sim/SciBmad.jl",
     "number": 151,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/SciBmad.jl/pull/151",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "bmad-sim/SciBmad.jl",
     "number": 158,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/SciBmad.jl/pull/158",
-    "relation": "fix"
+    "relation": "fix",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -5767,7 +5786,8 @@
     "number": 65,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/NonlinearNormalForm.jl/issues/65",
-    "relation": "report"
+    "relation": "report",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -6343,7 +6363,8 @@
     "number": 65,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/NonlinearNormalForm.jl/issues/65",
-    "relation": "report"
+    "relation": "report",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -6467,7 +6488,8 @@
     "number": 65,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/NonlinearNormalForm.jl/issues/65",
-    "relation": "discussion"
+    "relation": "discussion",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -6567,14 +6589,16 @@
     "number": 102,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/GTPSA.jl/issues/102",
-    "relation": "discussion"
+    "relation": "discussion",
+    "from_beambugs": false
    },
    {
     "repository": "bmad-sim/GTPSA.jl",
     "number": 180,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/GTPSA.jl/issues/180",
-    "relation": "discussion"
+    "relation": "discussion",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -6765,14 +6789,16 @@
     "number": 380,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/BeamTracking.jl/issues/380",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "bmad-sim/BeamTracking.jl",
     "number": 381,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/BeamTracking.jl/pull/381",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -6926,14 +6952,16 @@
     "number": 378,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/BeamTracking.jl/issues/378",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "bmad-sim/BeamTracking.jl",
     "number": 379,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/BeamTracking.jl/pull/379",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -9225,14 +9253,16 @@
     "number": 374,
     "kind": "issue",
     "url": "https://github.com/bmad-sim/BeamTracking.jl/issues/374",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    },
    {
     "repository": "bmad-sim/BeamTracking.jl",
     "number": 375,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/BeamTracking.jl/pull/375",
-    "relation": "filed"
+    "relation": "filed",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -9456,7 +9486,8 @@
     "number": 171,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/Beamlines.jl/pull/171",
-    "relation": "fix"
+    "relation": "fix",
+    "from_beambugs": false
    }
   ],
   "provenance": {
@@ -10069,7 +10100,8 @@
     "number": 370,
     "kind": "pull",
     "url": "https://github.com/bmad-sim/BeamTracking.jl/pull/370",
-    "relation": "fix"
+    "relation": "fix",
+    "from_beambugs": false
    }
   ],
   "provenance": {

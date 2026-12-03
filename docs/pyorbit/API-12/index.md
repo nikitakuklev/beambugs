@@ -12,9 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [meson_options.txt#L1](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/meson_options.txt#L1)<br>[src/meson.build#L19-L51](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/meson.build#L19-L51)<br>[README.md#L115-L125](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/README.md#L115-L125) |
+| Source | [meson_options.txt#L1](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/meson_options.txt#L1)<br>[src/meson.build#L19-L51](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/meson.build#L19-L51)<br>[README.md#L115-L125](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/README.md#L115-L125) |
 
 The description of the `USE_MPI` Meson option lists `mpich`, `openmpi`, `none` and `auto`, but the build recognizes `ompi` for OpenMPI and sends every other unlisted value to autodetection without a warning. Configuring with `-DUSE_MPI=openmpi` therefore takes the same branch as `-DUSE_MPI=bogus`: it uses MPICH when both libraries are installed and builds without MPI when neither is found, where an explicit request must select OpenMPI or fail. The README lists the correct value `ompi`.
 

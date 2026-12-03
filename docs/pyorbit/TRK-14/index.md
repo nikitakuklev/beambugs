@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
 | Tags | <span class="bb-tag">contract-unsettled</span> [?](../../methodology.md#tags) |
-| Source | [`Dual_Harmonic_Cav.cc#L127-L129`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/RFCavities/Dual_Harmonic_Cav.cc#L127-L129)<br>[`RFNode.py#L118-L126`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/rf_cavities/RFNode.py#L118-L126)<br>[`wrap_Dual_Harmonic_Cav.cc#L57-L66`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/RFCavities/wrap_Dual_Harmonic_Cav.cc#L57-L66) |
+| Source | [`Dual_Harmonic_Cav.cc#L127-L129`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/RFCavities/Dual_Harmonic_Cav.cc#L127-L129)<br>[`RFNode.py#L118-L126`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/rf_cavities/RFNode.py#L118-L126)<br>[`wrap_Dual_Harmonic_Cav.cc#L57-L66`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/RFCavities/wrap_Dual_Harmonic_Cav.cc#L57-L66) |
 
 `Dual_Harmonic_RFNode` and its kernel `Dual_Harmonic_Cav`, with fundamental voltage V, voltage ratio r, harmonic ratio n and phases φ₁ and φ₂, add q·V[sin φ − sin φ₁ − r(sin(φ₁ + n(φ − φ₁)) − sin φ₂)] to dE, φ being the particle's RF phase. Subtracting each harmonic's value at the synchronous phase φ₁ requires the second-harmonic wave sin(φ₂ + n(φ − φ₁)); with φ₁ in its place, φ₂ only adds q·V·r·sin φ₂ to every particle, and for φ₁ ≠ φ₂ the synchronous particle gains q·V·r(sin φ₂ − sin φ₁) per pass. For 1 GeV protons in a 100 m drift ring at harmonic number 1, V = 1 MV, n = 2, r = 0.25, φ₁ = 0 and φ₂ = 180°, the synchrotron tune is 0.003545, that of φ₂ = 0, instead of 0.006140.
 

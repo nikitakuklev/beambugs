@@ -10,7 +10,8 @@ matching an independent derivation from its generating function, while the repor
 unchanged.
 
 The script first checks zero-angle controls (`K1` = `K5` = 0), where the reported R₄₃ equals the
-particle map's derivative for both the linear and the nonlinear model. It then builds a realizable
+particle map's derivative for the nonlinear model and for both linear models (`linear_slac75` and
+`linear_hwang_lee`). It then builds a realizable
 fringe with `K1` = 0 and `K5` = 0.1, whose field moments it verifies by Gauss–Hermite quadrature,
 pushes protons at small vertical offsets through the nonlinear `DipEdge` with `K5` = 0 and 0.1, and
 extracts R₄₃ by central differences with Richardson extrapolation. It compares that derivative with
@@ -70,7 +71,15 @@ def measure(k1, gap, radius, model):
     reported = elements.KnownElementsList([edge]).transfer_map(ref).to_numpy().copy()
     push(sim.beam, edge)
     actual_py = sim.beam.to_df(local=True)["momentum_y"].to_numpy()
-    linear = gap / radius**2 * (1 + k1 / 2) if model == "nonlinear" else gap / radius**2
+    if model == "nonlinear":
+        linear = gap / radius**2 * (1 + k1 / 2)
+    elif model == "linear_hwang_lee":
+        linear = gap / radius**2
+    else:
+        # SLAC-75 (MAD-X) edge: R43 = -tan(psi - (g*K2/rc)*(1 + sin^2 psi)/cos psi)/rc,
+        # which is tan(g*K2/rc)/rc at psi=0; K2=1 by default.
+        assert model == "linear_slac75"
+        linear = tan(gap / radius) / radius
     cubic = -2 * (1 / 6) / (3 * radius**2 * gap) if model == "nonlinear" else 0
     np.testing.assert_allclose(actual_py, linear * ys + cubic * ys**3, rtol=4e-15, atol=1e-22)
     d_h = (actual_py[0] - actual_py[1]) / (2 * h)
@@ -78,7 +87,7 @@ def measure(k1, gap, radius, model):
     # Richardson extrapolation cancels the known cubic term exactly.
     derivative = (4 * d_half_h - d_h) / 3
     np.testing.assert_allclose(derivative, linear, rtol=0, atol=8e-17)
-    if model == "linear" or k1 == 0:
+    if model != "nonlinear" or k1 == 0:
         np.testing.assert_allclose(reported[3, 2], derivative, rtol=0, atol=8e-17)
     else:
         np.testing.assert_allclose(
@@ -131,7 +140,8 @@ def curved_field(k5):
 
 try:
     measure(0, 0.1, 1, "nonlinear")
-    measure(0, 0.1, 1, "linear")
+    measure(0, 0.1, 1, "linear_slac75")
+    measure(0, 0.1, 1, "linear_hwang_lee")
     # A realizable on-axis logistic field has K1=0, K0=pi^2/6, K2=1, K3=1/6.
     # Independently choose its horizontal second derivative as
     # (d^2 B_y/dx^2)/B0 = A*s/(g^2*R)*exp[-s^2/(2*g^2)]. It vanishes at both

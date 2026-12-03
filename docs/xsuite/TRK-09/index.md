@@ -13,7 +13,7 @@ hide:
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
 | Last reproduced | 2026-10-26 on xtrack release [v0.118.2](https://github.com/xsuite/xtrack/tree/v0.118.2) (`ad5e808`) |
-| Status | **Fixed upstream**: not reproduced on 2026-11-13 with xtrack release [v0.119.0](https://github.com/xsuite/xtrack/tree/v0.119.0) (`81c4ad1`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2026-11-28 with xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) (head build) |
 | Pull request | [[gh:https://github.com/xsuite/xtrack/pull/923]], fix |
 | Discussed in | [[gh:https://github.com/xsuite/xtrack/pull/922]] |
 | Source | [`magnet_spin`, track_magnet_radiation.h:141–166](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/beam_elements/elements_src/track_magnet_radiation.h#L141-L166) |

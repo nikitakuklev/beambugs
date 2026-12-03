@@ -18,6 +18,12 @@
    "superseded": false,
    "tip_seen": null
   },
+  "f2d3bf8f8a6f": {
+   "committed": "2026-11-25",
+   "sha": "f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef",
+   "superseded": false,
+   "tip_seen": null
+  },
   "f9c2a82e24b7": {
    "committed": "2026-11-05",
    "sha": "f9c2a82e24b700be2fbe9196a8c7404eaab09dfc",
@@ -32,6 +38,12 @@
   }
  },
  "PyORBIT-Collaboration/PyORBIT3": {
+  "1f7fce37f08f": {
+   "committed": "2026-11-19",
+   "sha": "1f7fce37f08f302f819af113fc92d25696620f6a",
+   "superseded": false,
+   "tip_seen": null
+  },
   "28df66018aeb": {
    "committed": "2026-10-14",
    "sha": "28df66018aebe4e2b780b9747f4a2d7b8430a5c0",
@@ -197,6 +209,12 @@
    "sha": "a3f730a14c49ddd4f4d6347b42d60d34aa7cadc6",
    "superseded": false,
    "tip_seen": null
+  },
+  "b756d7609e19": {
+   "committed": "2026-11-20",
+   "sha": "b756d7609e191b4fa2a649e5f9d6bc1e9c5b0100",
+   "superseded": false,
+   "tip_seen": null
   }
  },
  "rtsoliday/elegant": {
@@ -206,10 +224,22 @@
    "superseded": true,
    "tip_seen": null
   },
+  "5643c5b1344e": {
+   "committed": "2026-11-16",
+   "sha": "5643c5b1344e035aaab0967daf4b5600f0a73b81",
+   "superseded": false,
+   "tip_seen": null
+  },
   "7514db36f764": {
    "committed": "2026-11-04",
    "sha": "7514db36f7646d3dd05e221eb249a194fd0d7431",
-   "superseded": false,
+   "superseded": true,
+   "tip_seen": null
+  },
+  "75a2e1a1a58b": {
+   "committed": "2026-10-24",
+   "sha": "75a2e1a1a58b2a640f4c6d748b1901fa11c11790",
+   "superseded": true,
    "tip_seen": null
   }
  },
@@ -231,6 +261,12 @@
    "sha": "cbf03dc74ca7d602c1a3541b1cf66064b64c8d3a",
    "superseded": false,
    "tip_seen": null
+  },
+  "e1b41d333142": {
+   "committed": "2026-11-18",
+   "sha": "e1b41d333142b4dcd34910d69cda6804fccda592",
+   "superseded": false,
+   "tip_seen": null
   }
  },
  "xsuite/xdeps": {
@@ -239,9 +275,21 @@
    "sha": "64847952ef3ab1f882e2f51ba5d697dd5f6a088b",
    "superseded": false,
    "tip_seen": null
+  },
+  "6f713eaa654f": {
+   "committed": "2026-11-18",
+   "sha": "6f713eaa654f23362afd2d0378bb560d411bfe55",
+   "superseded": false,
+   "tip_seen": null
   }
  },
  "xsuite/xfields": {
+  "005368b944f5": {
+   "committed": "2026-11-19",
+   "sha": "005368b944f52cd75e540a0684513cd2f7c81a45",
+   "superseded": false,
+   "tip_seen": null
+  },
   "223b4fa134a1": {
    "committed": "2026-10-16",
    "sha": "223b4fa134a1435be9b45ef21ae8903f96c5f685",
@@ -293,12 +341,24 @@
    "sha": "4938a85c97a1d70784723393d5add99332ce0973",
    "superseded": false,
    "tip_seen": null
+  },
+  "d4a8766bf80a": {
+   "committed": "2026-11-18",
+   "sha": "d4a8766bf80afadae373a2d9cffb457dfdebd893",
+   "superseded": false,
+   "tip_seen": null
   }
  },
  "xsuite/xsuite": {
   "2a67ca5368b9": {
    "committed": "2026-11-09",
    "sha": "2a67ca5368b92affaf08093a077e982a3863cef2",
+   "superseded": false,
+   "tip_seen": null
+  },
+  "54569d740823": {
+   "committed": "2026-11-27",
+   "sha": "54569d7408238c560265728a45b2ce87ee900223",
    "superseded": false,
    "tip_seen": null
   },
@@ -344,6 +404,12 @@
    "committed": "2026-10-19",
    "sha": "ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028",
    "superseded": true,
+   "tip_seen": null
+  },
+  "c311462c6cf2": {
+   "committed": "2026-11-23",
+   "sha": "c311462c6cf2332232b94a57a5a1edd47fe7ae49",
+   "superseded": false,
    "tip_seen": null
   },
   "f09e0fbda37b": {

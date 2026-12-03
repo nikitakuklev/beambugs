@@ -7,7 +7,7 @@ hide:
 # Bmad
 
 Verified defects in [Bmad](https://www.classe.cornell.edu/bmad/) ([source](https://github.com/bmad-sim/bmad-ecosystem)).
-Each entry links to its reproducer, the models that found and confirmed it, and any upstream issue or pull request.
+Each entry links to its reproducer, the models that found and confirmed it, and any upstream issue, pull request or fix commit.
 Machine-readable: [defects.json](defects.json).
 Tags are explained in [Methodology](../methodology.md#tags).
 

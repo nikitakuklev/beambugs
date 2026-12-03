@@ -12,9 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
 | Tags | <span class="bb-tag">extreme-regime</span> [?](../../methodology.md#tags) |
-| Source | [`teapotbase.cc#L1367-L1413`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/teapot/teapotbase.cc#L1367-L1413)<br>[`teapot.py#L701-L716`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/teapot/teapot.py#L701-L716)<br>[`LinacAccNodes.py#L881-L893`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/py_linac/lattice/LinacAccNodes.py#L881-L893) |
+| Source | [`teapotbase.cc#L1367-L1413`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/teapot/teapotbase.cc#L1367-L1413)<br>[`teapot.py#L701-L716`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L701-L716)<br>[`LinacAccNodes.py#L881-L893`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/py_linac/lattice/LinacAccNodes.py#L881-L893) |
 
 The TEAPOT solenoid kernel, used by `SolenoidTEAPOT` and the linac `Solenoid`, switches to a drift only for a strength |B| < 10⁻¹⁰⁰ m⁻¹, B being the field over the rigidity. For weaker strengths it recovers the positions by subtracting terms of size p⊥/B, with p⊥ the transverse momentum, so cancellation leaves a position error of about 10⁻¹⁶·p⊥/B. For a 1 GeV proton with x = 1 mm, pₓ = 1 mrad, y = 0.5 mm and p_y = 2 mrad through 1 m, x is off by 1.362×10⁻⁷ m at B = 10⁻¹² m⁻¹ and 3.830×10⁻⁵ m at 10⁻¹⁴ m⁻¹, and for |B| ≤ 10⁻¹⁷ m⁻¹ the particle leaves at x = y = 0 instead of 2.000 mm and 2.500 mm. At 10⁻⁸ m⁻¹ (56.57 nT) the error is 2.049×10⁻¹¹ m.
 

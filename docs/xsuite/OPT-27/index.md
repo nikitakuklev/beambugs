@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-13 on xtrack release [v0.119.0](https://github.com/xsuite/xtrack/tree/v0.119.0) (`81c4ad1`) |
-| Source | [TwissInit._finish_initialization](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/twiss/twiss_init.py#L194-L202)<br>[_build_twiss_init_from_inputs](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/twiss/twiss_init.py#L627-L659)<br>[Twiss input contract](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/twiss/twiss.py#L130-L172) |
+| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Source | [TwissInit._finish_initialization](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/twiss/twiss_init.py#L194-L202)<br>[_build_twiss_init_from_inputs](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/twiss/twiss_init.py#L627-L659)<br>[Twiss input contract](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/twiss/twiss.py#L130-L172) |
 
 Open Twiss with reverse=True and scalar initial optics on an uncoupled line returns negative transverse phase advances when the line's reverse default is absent or false. The transverse envelopes propagate correctly, but relative-phase matching receives the wrong sign. An 80.00 m eight-cell focusing channel gives −0.7759 instead of +0.7759 turns in both planes, a −200.0% error established by the analytic cell matrix. Independent envelope integration and native particle backtracking confirm the sign in a finite-length quadrupole channel. Forward and periodic Twiss, table-derived initialization, and scalar reversal selected through the line default give the required phases.
 

@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`LinacRfGapNodes.py#L812-L861`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/py_linac/lattice/LinacRfGapNodes.py#L812-L861)<br>[`LinacRfGapNodes.py#L722-L725`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/py_linac/lattice/LinacRfGapNodes.py#L722-L725)<br>[`LinacFieldOverlappingNodes.py#L450-L453`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/py_linac/lattice/LinacFieldOverlappingNodes.py#L450-L453) |
+| Source | [`LinacRfGapNodes.py#L812-L861`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/py_linac/lattice/LinacRfGapNodes.py#L812-L861)<br>[`LinacRfGapNodes.py#L722-L725`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/py_linac/lattice/LinacRfGapNodes.py#L722-L725)<br>[`LinacFieldOverlappingNodes.py#L450-L453`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/py_linac/lattice/LinacFieldOverlappingNodes.py#L450-L453) |
 
 `AxisFieldRF_Gap` finds the entrance phase that puts the reference at the cavity phase at the first gap's centre by stepping a test particle from the field start to the centre. When the accumulated position reaches exactly 0.0 in floating point, the loop exits one step early, so the solve matches the phase one step upstream and the gap runs off phase by about that step's transit phase. For a 2.5 MeV proton at 402.5 MHz, a −30° cavity phase and a field over ±10 mm in 1 mm steps, the reference crosses the centre at −23.41°; for ±20 mm at the default 10 mm step, at +36.03°. With 0.5 mm steps it crosses at −30.00°.
 

@@ -12,7 +12,7 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on ImpactX commit [`f9c2a82`](https://github.com/BLAST-ImpactX/impactx/commit/f9c2a82e24b7), committed 2026-11-05 |
+| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Source | [`MADXParser._get_element_length()`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/impactx/MADXParser.py#L1812-L1821)<br>[`_parse_sequence_definition()`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/impactx/MADXParser.py#L1823-L1857)<br>[REFER conversion and gap loop](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/impactx/MADXParser.py#L1944-L1986)<br>[`_flatten_line()`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/impactx/MADXParser.py#L2460-L2495)<br>[load_file contract](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/python.rst#L1139-L1160)<br>[permits sub-sequences](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/doc/latexuguide/sequence.tex#L85-L98)<br>[the total sequence length](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/doc/latexuguide/sequence.tex#L32-L37) |
 
@@ -31,7 +31,7 @@ Run `python API-22.py` with [_slicing.py](../helpers/_slicing.py) in the same di
 
     Setup: run pinned to one CPU (`taskset -c <n>`); the shared `_slicing` helper refuses to run on more, and child processes inherit that CPU.
 
-    The script imports a 20 m parent sequence holding a 4 m child sequence (a drift between two markers) with every outer REFER convention, both non-default child conventions and all three model floors, and compares marker positions, length, R₁₂/R₃₄, a tracked ray and reference flight with the MAD-X placement rule and native MAD-X TWISS. A flat sequence with the same element positions, an explicit nested LINE and the child sequence alone are passing controls, and a terminal child placed with REFER=entry shows the case without a following element. Temporary decks and MAD-X scratch files live beside the shared helper and are removed on exit.
+    The script imports a 20 m parent sequence holding a 4 m child sequence (a drift between two markers) with every outer REFER convention, both non-default child conventions and all three model floors, and compares marker positions, length, R₁₂/R₃₄, a tracked ray and reference flight with the MAD-X placement rule and native MAD-X TWISS. A flat sequence with the same element positions, an explicit nested LINE and the child sequence alone are passing controls, and a terminal child placed with REFER=entry in a 10 m parent shows the case without a following element, where only the drift that closes the parent can expose the child's missing length. Temporary decks and MAD-X scratch files live beside the shared helper and are removed on exit.
     """
 
     from _slicing import environment, run
@@ -121,7 +121,9 @@ Run `python API-22.py` with [_slicing.py](../helpers/_slicing.py) in the same di
                 abs(result["ct"] - total / result["beta"]),
                 abs(result["rays"][1][0] - expected_x),
             )
-            if case == "nested" and total == 20:
+            if case == "nested":
+                # The terminal child (total == 10) fails once the importer closes the
+                # parent with a drift measured from the child's zero-length cursor.
                 failures += residual > TOL
             else:
                 assert residual < TOL, (case, outer, residual)

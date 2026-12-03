@@ -10,7 +10,7 @@ over 0.1 m at γ = 2, the built-in species precesses by +0.005146 rad instead of
 correct precession.
 
 The script first computes the magnetic moment implied by the built-in `Hminus` anomaly and charge,
-which must have the proton moment's sign. It then tracks an on-axis particle at γ = 2 with spin (1,
+which must have the proton moment's sign; a reversed moment is the defect. It then tracks an on-axis particle at γ = 2 with spin (1,
 0, 0) through a 0.1 m `ChrAcc` with zero electric field and a 0.1 T longitudinal magnetic field, and
 compares the spin rotation with the Thomas–BMT angle −(1 + a)qBL/(mcβγ) for a proton, the built-in
 `Hminus`, and `Hminus` with the anomaly set to the values derived from the proton moment and the H⁻
@@ -98,7 +98,10 @@ implied_mu_ratio = (
     / ((1 + proton.gyromagnetic_anomaly) * proton.qm_ratio_SI)
 )
 print(f"implied_mu_Hminus_over_mu_proton={implied_mu_ratio:.15g}; expected={1 - shield:.15g}")
-assert implied_mu_ratio < 0
+bad = implied_mu_ratio < 0
+if not bad:
+    # The stored anomaly carries eleven significant digits.
+    assert abs(implied_mu_ratio - (1 - shield)) < 1e-10, implied_mu_ratio
 try:
     for label, species, anomaly in (
         ("proton", "proton", None),
@@ -113,6 +116,6 @@ try:
         angle = np.arctan2(df.spin_y.iloc[0], df.spin_x.iloc[0])
         np.testing.assert_allclose(angle, expected, rtol=2e-14, atol=1e-16)
         print(f"{label}: spin_angle={angle:.15g} BMT={expected:.15g}", flush=True)
-    print("DEFECT REPRODUCED")
 finally:
     o.close()
+print("DEFECT REPRODUCED" if bad else "NOT REPRODUCED")

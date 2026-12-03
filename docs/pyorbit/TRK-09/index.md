@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [`RfGapThreePointTTF.cc#L44-L55`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/linac/rfgap/RfGapThreePointTTF.cc#L44-L55)<br>[`RfGapThreePointTTF_slow.cc#L48`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/linac/rfgap/RfGapThreePointTTF_slow.cc#L48-L48)<br>[`LinacRfGapNodes.py#L632-L650`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/py_linac/lattice/LinacRfGapNodes.py#L632-L650) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [`RfGapThreePointTTF.cc#L44-L55`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/linac/rfgap/RfGapThreePointTTF.cc#L44-L55)<br>[`RfGapThreePointTTF_slow.cc#L48`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/linac/rfgap/RfGapThreePointTTF_slow.cc#L48-L48)<br>[`LinacRfGapNodes.py#L632-L650`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/py_linac/lattice/LinacRfGapNodes.py#L632-L650) |
 
 `RfGapThreePointTTF`, the kernel of `AxisFieldRF_Gap`, fits E(s) = E₀(1 + as + bs²) through the fields at a step's start, centre and end, and returns without any kick when the centre field E₀ is zero, even when the end fields are not. The quadratic through those three points has a nonzero integral, and the kernel's energy gain has a finite limit as E₀ → 0. For a 2.5 MeV proton at 402.5 MHz, φ = −30° and a 10 mm step, end fields of 0 and 1 MV/m, as at the onset of a field, give no energy change instead of 1.768 keV, and end fields of 1 MV/m give none instead of 2.602 keV. The per-particle kernel behaves the same.
 

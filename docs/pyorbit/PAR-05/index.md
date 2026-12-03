@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [`madx_parser.py#L272-L290`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/parsers/madx_parser.py#L272-L290)<br>[`madx_parser.py#L600-L622`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/parsers/madx_parser.py#L600-L622) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [`madx_parser.py#L272-L290`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/parsers/madx_parser.py#L272-L290)<br>[`madx_parser.py#L600-L622`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/parsers/madx_parser.py#L600-L622) |
 
 `readMADX` rewrites `sin(` to `math.sin(` before it looks for `asin(`, so `asin(x)` becomes the invalid `amath.sin(x)`, and likewise for `acos` and `atan`; it also replaces every substring `pi`, so a variable named `kpip` becomes `kmath.pip`. Numbers with the exponent letter D, such as `1.5d-3` (0.0015 in MAD-X), are not translated at all. An element attribute written with such an expression cannot be evaluated, and the reader prints a warning, sets the attribute to 0 and builds the element. `k1=asin(0.5)` gives a quadrupole with k₁ = 0 instead of 0.5236 m⁻², and `k1=kpip` with `kpip = 0.2` gives 0 instead of 0.2000 m⁻². Expressions with `sin` and with `pi` itself evaluate correctly.
 

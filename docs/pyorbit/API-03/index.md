@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [wrap_orbit_mpi_send_receive_functions.hh#L31-L38](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/mpi/wrap_orbit_mpi_send_receive_functions.hh#L31-L38)<br>[#L63-L72](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/mpi/wrap_orbit_mpi_send_receive_functions.hh#L63-L72)<br>[#L186-L193](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/mpi/wrap_orbit_mpi_send_receive_functions.hh#L186-L193) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [wrap_orbit_mpi_send_receive_functions.hh#L31-L38](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/wrap_orbit_mpi_send_receive_functions.hh#L31-L38)<br>[#L63-L72](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/wrap_orbit_mpi_send_receive_functions.hh#L63-L72)<br>[#L186-L193](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/wrap_orbit_mpi_send_receive_functions.hh#L186-L193) |
 
 `orbit_mpi.MPI_Allreduce` and `MPI_Bcast` with `MPI_INT` read each Python integer as a C `long` and cast it to a 32-bit `int` without a range check. Values outside −2³¹ … 2³¹ − 1 wrap silently: an all-reduce of 2³¹ returns −2147483648, one of `[2**32 + 5]` returns `(5,)`, and a broadcast of 2³¹ returns −2147483648. Global counts above 2³¹ − 1, such as particle totals summed over ranks, are corrupted without an error, where an `OverflowError` is expected.
 

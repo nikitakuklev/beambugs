@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [`madx_parser.py#L770-L771`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/parsers/madx_parser.py#L770-L771)<br>[`teapot.py#L352-L360`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/teapot/teapot.py#L352-L360) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [`madx_parser.py#L770-L771`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/parsers/madx_parser.py#L770-L771)<br>[`teapot.py#L352-L360`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L352-L360) |
 
 `readMADX` imports an INSTRUMENT as a marker, which the TEAPOT element factory builds as a node without a tracking map. An instrument of nonzero length keeps its length, so element positions and the lattice length are right, but particles cross it without moving. In MAD-X an INSTRUMENT acts on the beam as a drift of its length. In a 10 m sequence holding a 2 m instrument, a particle with px = 1×10⁻³ leaves at x = 8.000×10⁻³ m instead of 1.000×10⁻² m. Monitors and collimators with length are drifted correctly.
 

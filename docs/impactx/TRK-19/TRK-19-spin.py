@@ -7,9 +7,11 @@ in a fresh single-threaded child process: coarser and finer steps, slicing, inte
 and species are varied, plus a pure dipole, an on-axis particle and spin tracking disabled. It
 compares the exit spins with a Cartesian Lorentz and Thomas–BMT integration to the exit plane in
 three field models: the physical field reconstructed from Maxwell's equations, the physical field
-along the implemented orbit, and the implemented field, which must reproduce ImpactX. A moving-frame
-integration of the documented potential cross-checks the physical result, and the pure-dipole and
-on-axis cases must agree with it.
+along the orbit of the reversed horizontal kick, and the field of the cited source with its reversed
+vertical skew-decapole component, labelled `implemented`. ImpactX follows the `implemented` model
+when the defect is present and the physical model when it is not; any other outcome stops the
+script. A moving-frame integration of the documented potential cross-checks the physical result, and
+the pure-dipole and on-axis cases must agree with it.
 """
 
 import argparse
@@ -368,7 +370,7 @@ def discovery_oracle(case):
     return solution.y[:, -1].reshape((-1, 9))
 
 
-def cross_case_controls(records, results, evaluate):
+def cross_case_controls(records, results, evaluate, reversed_field):
     """Check units, slicing, disabled spin and the local BMT field difference."""
     rows = {row["name"]: row for row in results}
 
@@ -424,7 +426,12 @@ def cross_case_controls(records, results, evaluate):
     extrapolated = (4 * deltas[1] - deltas[0]) / case["length"]
     print("initial_delta_omega_per_m", delta_omega.tolist())
     print("extrapolated_generator_error_per_m", float(np.max(np.abs(extrapolated - generator))))
-    assert np.max(np.abs(extrapolated - generator)) < 2e-7
+    # With the reversed field the per-metre spin error is the BMT generator of the
+    # field difference; with the physical field it vanishes.
+    if reversed_field:
+        assert np.max(np.abs(extrapolated - generator)) < 2e-7
+    else:
+        assert np.max(np.abs(extrapolated)) < 2e-7
 
     domain = [
         row["oracles"][model]
@@ -452,6 +459,7 @@ def main():
     print("Dimensionless implemented divergence:", div_bad, flush=True)
     results = []
     records = {}
+    follows = set()
     for name in CASES:
         process = subprocess.run(
             [sys.executable, str(Path(__file__).resolve()), "--case", name],
@@ -509,12 +517,20 @@ def main():
         )
         assert item["spin_norm_error"] < 2e-12
         assert item["replicate_spin_error"] < 1e-13
-        if case["spin"] and case["order"] == 6:
+        if name in {"dipole", "axis"}:
+            # Without a skew decapole, or on the axis, the models coincide.
+            assert oracles["physical"]["spin_error"] < 2e-12
             assert oracles["implemented"]["spin_error"] < 2e-11
             assert oracles["implemented"]["orbit_error"] < 2e-12
-        if name in {"dipole", "axis"}:
-            assert oracles["physical"]["spin_error"] < 2e-12
-        if name == "anchor":
+        elif case["spin"] and case["order"] == 6:
+            matches = {
+                model
+                for model in ("physical", "implemented")
+                if oracles[model]["spin_error"] < 2e-11 and oracles[model]["orbit_error"] < 2e-12
+            }
+            assert len(matches) == 1, (name, oracles)
+            follows |= matches
+        if name == "anchor" and follows == {"implemented"}:
             assert oracles["physical"]["spin_error"] > 7e-4
             assert oracles["corrected_spin"]["spin_error"] > 8e-4
         if not case["spin"]:
@@ -546,10 +562,13 @@ def main():
                 f"{name}: spin_preservation={item['spin_preservation_error']} implemented_orbit={i['orbit_error']:.15g}",
                 flush=True,
             )
-    cross_case_controls(records, results, evaluate)
+    # Every sixth-order spin case follows the same model.
+    assert len(follows) == 1, follows
+    reversed_field = follows == {"implemented"}
+    cross_case_controls(records, results, evaluate, reversed_field)
     print("SERIAL CASES COMPLETE", len(results), flush=True)
     print("Spin tracking is experimental and unsupported.")
-    print("DEFECT REPRODUCED", flush=True)
+    print("DEFECT REPRODUCED" if reversed_field else "NOT REPRODUCED", flush=True)
 
 
 if __name__ == "__main__":

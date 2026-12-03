@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on ImpactX commit [`f9c2a82`](https://github.com/BLAST-ImpactX/impactx/commit/f9c2a82e24b7), committed 2026-11-05 |
+| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1694]], fix |
-| Source | [`src/elements/Source.cpp:133–160`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/Source.cpp#L133-L160)<br>[`src/elements/Source.cpp:182–208`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/Source.cpp#L182-L208)<br>[Source contract](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/parameters.rst#L2110-L2118)<br>[reference-restoration option](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/parameters.rst#L2136-L2149) |
+| Source | [`src/elements/Source.cpp:133–160`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Source.cpp#L133-L160)<br>[`src/elements/Source.cpp:182–208`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Source.cpp#L182-L208)<br>[Source contract](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/parameters.rst#L2110-L2118)<br>[reference-restoration option](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/parameters.rst#L2136-L2149) |
 
 Loading a BeamMonitor file with zero saved particles through Source raises “Unallocated pointer passed during chunk loading.” instead of injecting an empty population. The reader passes a null buffer to openPMD even for a zero-length read. The same call is reached on MPI ranks assigned no particles when the file contains fewer particles than ranks. HDF5, JSON and TOML empty files fail in serial tests; one- and three-particle files preserve all tested coordinates and weights exactly.
 

@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
-| Source | [teapot.py#L110-L125](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/teapot/teapot.py#L110-L125)<br>[AccLattice.py#L218-L233](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/lattice/AccLattice.py#L218-L233)<br>[teapot.py#L1309-L1326](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/teapot/teapot.py#L1309-L1326) |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Source | [teapot.py#L110-L125](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L110-L125)<br>[AccLattice.py#L218-L233](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/lattice/AccLattice.py#L218-L233)<br>[teapot.py#L1309-L1326](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L1309-L1326) |
 
 `TEAPOT_Lattice.getSubLattice` builds a new lattice that shares its node objects with the original and initializes it, and `TEAPOT_Lattice.initialize` writes the lattice length into every `RingRFTEAPOT` node as its ring length C. Taking a sublattice that contains a ring RF cavity therefore changes the cavity in the original ring, whose RF kick qV·sin(2πhz/C) then uses the sublattice length. For a 100 m ring with a cavity after the first 10 m drift, `getSubLattice(0, 1)` changes the cavity's ring length from 100 m to 10 m, and the kick at z = 1 m grows from 6.279×10⁻⁵ GeV to 5.878×10⁻⁴ GeV. Calling `initialize()` on the original ring restores it.
 

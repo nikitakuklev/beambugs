@@ -12,9 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
+| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
 | Tags | <span class="bb-tag">contract-unsettled</span> [?](../../methodology.md#tags) |
-| Source | [particleidnumber.py#L19-L57](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/py/orbit/bunch_utils/particleidnumber.py#L19-L57) |
+| Source | [particleidnumber.py#L19-L57](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/bunch_utils/particleidnumber.py#L19-L57) |
 
 `ParticleIdNumber.addParticleIdNumbers(bunch)` takes the rank, the rank count and an all-reduce of the per-rank particle counts from `MPI_COMM_WORLD`, not from the bunch's communicator, and performs the all-reduce even when `fixedidnumber` makes it unnecessary. A bunch on a sub-communicator or on `MPI_COMM_SELF` therefore cannot be numbered unless every world rank calls the function: a call from the bunch's ranks alone hangs. When every group calls, each group's IDs start after the particle counts of the earlier world ranks, 6–11 for the second of two 6-particle bunches.
 

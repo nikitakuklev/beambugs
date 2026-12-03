@@ -12,9 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-10-29 on ImpactX commit [`fa0a43b`](https://github.com/BLAST-ImpactX/impactx/commit/fa0a43b9bb07), committed 2026-10-28 |
+| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`simulation.py#L12-L20`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/dashboard/Run/simulation.py#L12-L20)<br>[`init_envelope` contract](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/docs/source/usage/python.rst#L340-L348) |
+| Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1787]], fix, opened by others from this evidence |
+| Source | [`simulation.py#L12-L20`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Run/simulation.py#L12-L20)<br>[`init_envelope` contract](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/docs/source/usage/python.rst#L340-L348) |
 
 In envelope tracking mode, the ImpactX dashboard generates `sim.init_envelope(ref, distr)` without the selected beam intensity, so the envelope starts with zero bunch charge and its space-charge kicks vanish. `init_envelope` defines the intensity as bunch charge in C for 3D space charge and current in A for 2D, and the bundled envelope example passes it. Running the generated code for a 10 MeV proton envelope with 1 nC selected, through a 0.2 m drift with 3D space charge, leaves the normalized-momentum variance ⟨pₓ²⟩ at its vacuum value 1.000×10⁻⁸ instead of 3.889×10⁻⁵, the result of a closed-form uniform-ellipsoid field calculation. ImpactX logs a zero-charge warning; according to the source, the dashboard's Run and Export both use this generator.
 

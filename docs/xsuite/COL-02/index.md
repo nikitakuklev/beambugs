@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-13 on xfields release [v0.28.0](https://github.com/xsuite/xfields/tree/v0.28.0) (`c453e93`) |
-| Source | [`SpaceChargeBiGaussian_track_local_particle`, spacechargebigaussian.h:53–93](https://github.com/xsuite/xfields/blob/223b4fa134a1435be9b45ef21ae8903f96c5f685/xfields/beam_elements/spacecharge_src/spacechargebigaussian.h#L53-L93)<br>[manual prescribes the signed ray](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xfields.tex#L302-L323) |
+| Last reproduced | 2026-11-28 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
+| Source | [`SpaceChargeBiGaussian_track_local_particle`, spacechargebigaussian.h:53–93](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/beam_elements/spacecharge_src/spacechargebigaussian.h#L53-L93)<br>[manual prescribes the signed ray](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xfields.tex#L302-L323) |
 
 `SpaceChargeBiGaussian` computes the longitudinal kick by integrating the transverse field along a ray from the origin to (|x|, |y|), so a particle at a negative coordinate receives the kick of its mirror point. For a beam displaced from the axis (`mean_x` or `mean_y` nonzero), the manual's signed ray, an analytic exponential-integral potential and adaptive quadrature give different kicks on the two sides. For a 1 GeV/c proton beam (population 10¹⁰, `sigma_z` = 0.1 m, transverse RMS 1 mm) displaced by 2 mm, particles at x = ±1 mm in a 1 m lens get identical kicks in the relative momentum deviation δ: the difference is 0 instead of 2.668 × 10⁻⁷. Transverse kicks and centred beams are correct.
 

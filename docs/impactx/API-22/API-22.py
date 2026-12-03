@@ -4,7 +4,7 @@ Importing a MAD-X sequence that contains a positive-length sub-sequence treats t
 
 Setup: run pinned to one CPU (`taskset -c <n>`); the shared `_slicing` helper refuses to run on more, and child processes inherit that CPU.
 
-The script imports a 20 m parent sequence holding a 4 m child sequence (a drift between two markers) with every outer REFER convention, both non-default child conventions and all three model floors, and compares marker positions, length, R₁₂/R₃₄, a tracked ray and reference flight with the MAD-X placement rule and native MAD-X TWISS. A flat sequence with the same element positions, an explicit nested LINE and the child sequence alone are passing controls, and a terminal child placed with REFER=entry shows the case without a following element. Temporary decks and MAD-X scratch files live beside the shared helper and are removed on exit.
+The script imports a 20 m parent sequence holding a 4 m child sequence (a drift between two markers) with every outer REFER convention, both non-default child conventions and all three model floors, and compares marker positions, length, R₁₂/R₃₄, a tracked ray and reference flight with the MAD-X placement rule and native MAD-X TWISS. A flat sequence with the same element positions, an explicit nested LINE and the child sequence alone are passing controls, and a terminal child placed with REFER=entry in a 10 m parent shows the case without a following element, where only the drift that closes the parent can expose the child's missing length. Temporary decks and MAD-X scratch files live beside the shared helper and are removed on exit.
 """
 
 from _slicing import environment, run
@@ -94,7 +94,9 @@ def main():
             abs(result["ct"] - total / result["beta"]),
             abs(result["rays"][1][0] - expected_x),
         )
-        if case == "nested" and total == 20:
+        if case == "nested":
+            # The terminal child (total == 10) fails once the importer closes the
+            # parent with a drift measured from the child's zero-length cursor.
             failures += residual > TOL
         else:
             assert residual < TOL, (case, outer, residual)
