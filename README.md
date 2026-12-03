@@ -2,7 +2,7 @@
 
 Evidence for defects in accelerator and beam-physics codes. Each entry has a
 summary, a standalone reproducer, the models that found and confirmed it, and
-links to any upstream issue or pull request. It is an evidence store, not an
+links to any upstream issue, pull request or fix commit. It is an evidence store, not an
 issue tracker.
 
 Site: https://nikitakuklev.github.io/beambugs/

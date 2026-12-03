@@ -91,8 +91,8 @@ Tags qualify an entry's scope or status; an untagged entry holds as stated.
 
 ## Upstream links
 
-The *Issue* and *PR* columns link upstream issues and pull requests that report or fix the defect, each with an icon for its current state: open, closed or merged.
-:material-alpha-b-circle-outline:{ .bb-filed } marks those filed from this evidence.
+The *Issue* and *PR* columns link upstream issues and pull requests that report or fix the defect, each with an icon for its current state: open, closed or merged; the *PR* column also lists fixes committed without a pull request, marked :octicons-git-commit-16:{ .bb-commit }.
+:material-alpha-b-circle-outline:{ .bb-filed } marks those filed from this evidence, and :material-alpha-b-box-outline:{ .bb-from-beambugs } those that others, such as the code's developers, opened from a published entry.
 *Discussed in*, on entry pages, lists issues or pull requests that raise the defect or its cause without reporting or fixing it.
 
 ## Provenance

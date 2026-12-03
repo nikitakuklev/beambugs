@@ -24,10 +24,10 @@ hide:
 {% if e.tags %}
 | Tags | {% for t in e.tags %}<span class="bb-tag">{{ t }}</span> {% endfor %}[?](../../methodology.md#tags) |
 {% endif %}
-{% for kind, label in [('issue', 'Issue'), ('pull', 'Pull request')] %}
+{% for kind, label in [('issue', 'Issue'), ('pull', 'Pull request'), ('commit', 'Commit')] %}
 {% set rows = e.upstream | selectattr('kind', 'equalto', kind) | rejectattr('relation', 'equalto', 'discussion') | list %}
 {% if rows %}
-| {{ label }} | {% for u in rows %}[[gh:{{ u.url }}]]{% if u.relation == 'filed' %}, filed from this evidence{% elif u.relation == 'fix' %}, fix{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %} |
+| {{ label }} | {% for u in rows %}[[gh:{{ u.url }}]]{% if u.relation == 'filed' %}, filed from this evidence{% elif u.relation == 'fix' %}, fix{% endif %}{% if u.from_beambugs %}, opened by others from this evidence{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %} |
 {% endif %}
 {% endfor %}
 {% set disc = e.upstream | selectattr('relation', 'equalto', 'discussion') | list %}

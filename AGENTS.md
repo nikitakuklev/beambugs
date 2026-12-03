@@ -15,7 +15,7 @@ ledger, the templates or the exporter, then regenerate.
 | `title`, `summary` | Specific failure and the public paragraph. |
 | `area`, `priority`, `severity`, `level` | Classification; see `docs/methodology.md`. |
 | `locations` | Source permalinks of the faulty code. |
-| `upstream` | Linked issues and PRs: `repository`, `number`, `kind`, `url`, `relation` (`filed` from this evidence; others' `report` of the defect, `fix` of it, or `discussion` of it or its cause). Live state is shown on the site only. |
+| `upstream` | Linked issues, PRs and commits: `repository`, `kind` (`issue`, `pull`, or `commit` for a change committed without a PR), `number` (issue or PR) or `sha` (commit, all 40 hex digits), `url`, `relation` (`filed` from this evidence; others' `report` of the defect, `fix` of it, or `discussion` of it or its cause; a commit is a `fix` or a `discussion`), `from_beambugs` (true for a `report` or `fix` that others opened from this evidence, false otherwise). The live state of issues and PRs is shown on the site only. |
 | `provenance` | `found` and `confirmed` lists (`model`, `effort`, `date`, `code` {`ref`, `commit`, `build`}, optional `scope`, and `executed: false` for a session that read source and ran nothing), `verified` (last recorded run on a head build). |
 | `last_reproduced` | Most recent current reproducing run (else the most recent one, for a defect fixed upstream): `date`, `code` {`ref` (ledger label), `repository`, `commit`, `committed` (commit date), `release` (the upstream tag on the commit, or null)}, `head` (the commit was the development-branch head), `head_not_reproduced` (the head run, when it no longer reproduces). |
 | `models` | Distinct models in `found` and `confirmed`. |
@@ -56,14 +56,28 @@ shows their source. Entry pages link to each required helper's source and downlo
   absorbed it. Fetch `origin` first if the site was pushed from elsewhere.
 - `filed.md` rows open with the linked entry ID (`| [TRK-05](...) |`) or `| — |`
   for a filing without a published entry; any other row is an error. Those links
-  carry relation `filed`.
+  carry relation `filed`. Others' issues and PRs, and commits they made without a
+  PR (`https://github.com/<owner>/<repo>/commit/<sha>` with the full 40-hex sha;
+  relation `fix` or `discussion`, never `report`), are provenance `upstream:` items
+  `{url, relation}`; the optional `from_beambugs: true` (a boolean, set under a
+  rule the ledger README states for its code) is allowed only on `report` and
+  `fix` items and never on an issue or PR that `filed.md` lists. Other item keys
+  are errors. The Upstream cell of the area index links only the entry's filings
+  and items, a commit by its sha or a prefix of it; head and merge commits there
+  stay unlinked, and commit permalinks elsewhere in an entry are not items.
 - Commit dates and observed branch tips come from the GitHub API and are
   cached in `tools/commits.json`, whose facts do not change once observed; set
   `GITHUB_TOKEN` when new commits need lookups. `codes.yaml` maps each
   provenance ref's package prefix to its repository (`repositories`).
-- `[[gh:owner/repo#N]]` in generated Markdown is rendered by
-  `hooks/upstream_state.py` with the live GitHub state; API failures stop the
-  build. The code tables write our filings as `[[gh:<URL> filed]]`; with
-  `extra: mark_filed: true` in `mkdocs.yml` (required, true or false) the hook
-  puts a small marker after those links.
+- `[[gh:<issue, PR or commit URL>]]` in generated Markdown is rendered by
+  `hooks/upstream_state.py`: an issue or PR with its live GitHub state (API
+  failures stop the build), a commit, which has no state, with a commit icon and
+  its short sha and no API request. An unrecognized placeholder stops the build.
+  Entry pages list commits in their own Commit row, and the code tables in the PR
+  column. The code tables write our filings as `[[gh:<URL> filed]]` and others'
+  items with `from_beambugs` as `[[gh:<URL> from_beambugs]]`; the hook puts a
+  small marker after each kind of link, a circled B and a boxed B, switched by
+  `extra: mark_filed` and `extra: mark_from_beambugs` in `mkdocs.yml` (each
+  required, true or false). Entry pages name them "filed from this evidence"
+  and "opened by others from this evidence".
 - Adding a code: an entry in `codes.yaml` and a nav line in `mkdocs.yml`.

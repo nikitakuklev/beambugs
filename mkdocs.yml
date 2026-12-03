@@ -45,8 +45,10 @@ markdown_extensions:
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 extra:
-  # Mark issues and PRs filed from beambugs evidence in the code tables' Issue and PR columns.
+  # Markers in the code tables' Issue and PR columns: issues and PRs filed from beambugs
+  # evidence, and issues, PRs and fix commits that others made from it. Both keys are required.
   mark_filed: true
+  mark_from_beambugs: true
 
 extra_css:
   - stylesheets/extra.css

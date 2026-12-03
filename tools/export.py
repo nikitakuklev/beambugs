@@ -52,6 +52,10 @@ LEDGER_TZ = ZoneInfo("America/Chicago")
 ROLES = ("found", "confirmed")
 PROVENANCE_KEYS = {*ROLES, "verified", "upstream", "note", "evidence"}
 GITHUB_REF = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/(issues|pull)/(\d+)")
+# A commit item (a change made without a pull request, such as a direct commit to the default
+# branch) names its full sha; an index cell may link it by any prefix of seven or more digits.
+COMMIT_URL = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/commit/([0-9a-f]{40})")
+COMMIT_LINK = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/commit/([0-9a-f]{7,40})")
 BLOB_URL = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/blob/[^)\s]+")
 # A link label holds code spans and text without brackets, so prose such as the
 # interval "[0, N)" before a link is not taken into its label.
@@ -60,6 +64,9 @@ ENTRY_HEADING = re.compile(r"^## ([A-Z]+-\d+) — (.+)$", re.MULTILINE)
 FIELD = re.compile(r"^\*\*([A-Z][^*\n]*?)\.\*\*[ \t]*", re.MULTILINE)
 YAML_BLOCK = re.compile(r"```yaml\n(.*?)\n```", re.DOTALL)
 UPSTREAM_RELATIONS = {"report", "fix", "discussion"}
+# Keys of a provenance `upstream:` item. `from_beambugs: true` marks a report or fix that
+# others opened from beambugs evidence, set under a rule the ledger README states for its code.
+UPSTREAM_KEYS = {"url", "relation", "from_beambugs"}
 # Reproducer languages: code-fence name and the line-comment marker that opens
 # a non-Python script's description.
 LANGUAGES = {".py": ("python", None), ".jl": ("julia", "#"), ".sh": ("bash", "#")}
@@ -151,33 +158,54 @@ def parse_index_table(text: str, path: Path) -> dict[str, list[str]]:
     return rows
 
 
-def parse_filed(path: Path) -> dict[str, list[tuple[str, str, int]]]:
-    """Our filings per entry. A row opens with the linked entry ID, or with `—` for a
-    filing whose defect has no published entry; any other table row is an error, since
-    a skipped row would silently drop the entry's `filed` links."""
+def parse_filed(
+    path: Path,
+) -> tuple[dict[str, list[tuple[str, str, int]]], set[tuple[str, int]]]:
+    """Our filings per entry, and every issue and PR in the table rows. A row opens with
+    the linked entry ID, or with `—` for a filing whose defect has no published entry; any
+    other table row is an error, since a skipped row would silently drop the entry's
+    `filed` links."""
     filed: dict[str, list[tuple[str, str, int]]] = {}
+    ours: set[tuple[str, int]] = set()
     for line in path.read_text().splitlines():
-        if not line.startswith("|") or line.startswith(("| ID |", "|---", "| — |")):
+        if not line.startswith("|") or line.startswith(("| ID |", "|---")):
+            continue
+        refs = [(r, k, int(n)) for r, k, n in GITHUB_REF.findall(line)]
+        ours.update((r, n) for r, _k, n in refs)
+        if line.startswith("| — |"):
             continue
         m = re.match(r"^\| \[([A-Z]+-\d+)\]", line)
         if not m:
             raise LedgerError(f"{path}: row opens with neither a linked ID nor —: {line[:80]}")
-        filed[m.group(1)] = [(r, k, int(n)) for r, k, n in GITHUB_REF.findall(line)]
-    return filed
+        filed.setdefault(m.group(1), []).extend(refs)
+    return filed, ours
 
 
-def link_record(url: str, relation: str) -> dict:
-    m = GITHUB_REF.match(url)
-    if not m:
-        raise LedgerError(f"not a GitHub issue or pull request URL: {url}")
-    repo, kind, number = m.groups()
+def link_record(url: str, relation: str, from_beambugs: bool = False) -> dict:
+    """A published upstream link: an issue or PR (kind `issue` or `pull`) keyed by its
+    `number`, or a commit (kind `commit`) keyed by its full `sha`."""
+    if m := GITHUB_REF.match(url):
+        repo, kind, number = m.groups()
+        key = {"number": int(number), "kind": "pull" if kind == "pull" else "issue"}
+    elif m := COMMIT_URL.fullmatch(url):
+        repo, sha = m.groups()
+        key = {"sha": sha, "kind": "commit"}
+    else:
+        raise LedgerError(
+            f"not a GitHub issue or pull request URL, nor a commit URL with the full 40-hex sha: {url}"
+        )
     return {
         "repository": repo,
-        "number": int(number),
-        "kind": "pull" if kind == "pull" else "issue",
+        **key,
         "url": url,
         "relation": relation,
+        "from_beambugs": from_beambugs,
     }
+
+
+def link_key(link: dict) -> tuple[str, int | str]:
+    """(repository, number) for an issue or PR, (repository, sha) for a commit."""
+    return link["repository"], link["sha"] if link["kind"] == "commit" else link["number"]
 
 
 def upstream_links(
@@ -185,24 +213,65 @@ def upstream_links(
     index_cell: str,
     filed: list[tuple[str, str, int]],
     declared: list[dict],
+    ours: set[tuple[str, int]],
 ) -> list[dict]:
-    """Our filings from filed.md plus others' issues/PRs declared in the provenance block."""
+    """Our filings from filed.md plus others' issues, PRs and commits declared in the
+    provenance block.
+
+    `from_beambugs` marks a report or fix that others opened from beambugs evidence, so it
+    may not appear on a discussion item or on an issue or PR of filed.md (`ours`).
+
+    The index cell links only these items: each issue or PR it links is one of them, and
+    so is each commit, linked by its sha or a prefix of it. The cell names head and merge
+    commits by unlinked sha; commit permalinks elsewhere in the entry are not items."""
     links = [
         link_record(f"https://github.com/{r}/{k}/{n}", "filed") for r, k, n in filed
     ]
     for item in declared:
-        if item.get("relation") not in UPSTREAM_RELATIONS:
+        if not isinstance(item, dict) or set(item) - UPSTREAM_KEYS:
             raise LedgerError(
-                f"{entry_id}: upstream relation {item.get('relation')!r} not in "
-                f"{sorted(UPSTREAM_RELATIONS)}"
+                f"{entry_id}: upstream item {item!r} has keys outside {sorted(UPSTREAM_KEYS)}"
             )
-        links.append(link_record(item["url"], item["relation"]))
-    known = {(link["repository"], link["number"]) for link in links}
+        relation = item.get("relation")
+        if relation not in UPSTREAM_RELATIONS:
+            raise LedgerError(
+                f"{entry_id}: upstream relation {relation!r} not in {sorted(UPSTREAM_RELATIONS)}"
+            )
+        flag = item.get("from_beambugs", False)
+        link = link_record(item["url"], relation, flag)
+        if link["kind"] == "commit" and relation == "report":
+            # A commit changes code: it fixes the defect or touches its cause.
+            raise LedgerError(
+                f"{entry_id}: commit {item['url']} has relation report; a commit is a fix or a discussion"
+            )
+        if "from_beambugs" in item:
+            if not isinstance(flag, bool):
+                raise LedgerError(
+                    f"{entry_id}: from_beambugs of {item['url']} must be true or false, not {flag!r}"
+                )
+            if relation not in ("report", "fix"):
+                raise LedgerError(
+                    f"{entry_id}: from_beambugs on {relation} item {item['url']}; only a "
+                    "report or fix can be opened from beambugs evidence"
+                )
+            if link_key(link) in ours:
+                raise LedgerError(
+                    f"{entry_id}: from_beambugs on {item['url']}, which filed.md lists as our filing"
+                )
+        links.append(link)
+    known = {link_key(link) for link in links}
     for repo, _kind, number in GITHUB_REF.findall(index_cell):
         if (repo, int(number)) not in known:
             raise LedgerError(
                 f"{entry_id}: index links {repo}#{number}, which is neither in "
                 "filed.md nor in the provenance upstream list"
+            )
+    commits = [(link["repository"], link["sha"]) for link in links if link["kind"] == "commit"]
+    for repo, sha in COMMIT_LINK.findall(index_cell):
+        if not any(r == repo and full.startswith(sha) for r, full in commits):
+            raise LedgerError(
+                f"{entry_id}: index links commit {repo}@{sha}, which is not in the provenance "
+                "upstream list; the Upstream cell names head and merge commits unlinked"
             )
     return links
 
@@ -539,7 +608,7 @@ def requirements(own_modules: set[str], files: list[Path]) -> list[str]:
 
 def parse_ledger(code: str, config: dict) -> list[Entry]:
     ledger = Path(config["ledger"])
-    filed = parse_filed(ledger / "filed.md")
+    filed, ours = parse_filed(ledger / "filed.md")
     entries = []
     for filename, area in config["areas"].items():
         path = ledger / filename
@@ -593,6 +662,7 @@ def parse_ledger(code: str, config: dict) -> list[Entry]:
                         on_development,
                         filed.get(entry_id, []),
                         provenance.get("upstream", []),
+                        ours,
                     ),
                     tags=parse_tags(entry_id, fields.get("Tags")),
                     locations=source_links(

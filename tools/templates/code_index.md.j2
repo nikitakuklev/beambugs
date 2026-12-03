@@ -1,6 +1,8 @@
 {# A run's code: the release when its commit carries a tag, else the linked commit. #}
 {% macro ran(c, code) %}{% if c.release %}[{% if code.repositories %}{{ c.ref.split()[0] }} {% endif %}{{ c.release }}](https://github.com/{{ c.repository }}/tree/{{ c.release }}){% else %}[`{{ c.commit[:7] }}`](https://github.com/{{ c.repository }}/commit/{{ c.commit }}){% endif %}{% endmacro %}
-{% macro links(e, kind) %}{% for u in e.upstream if u.kind == kind and u.relation != 'discussion' %}[[gh:{{ u.url }}{% if u.relation == 'filed' %} filed{% endif %}]]{% if not loop.last %}<br>{% endif %}{% endfor %}{% endmacro %}
+{# The flag after the URL selects the hook's marker: our filing, or a report or fix others opened from beambugs evidence.
+   A fix committed without a pull request (kind `commit`) shares the PR column. #}
+{% macro links(e, kinds) %}{% for u in e.upstream if u.kind in kinds and u.relation != 'discussion' %}[[gh:{{ u.url }}{% if u.relation == 'filed' %} filed{% elif u.from_beambugs %} from_beambugs{% endif %}]]{% if not loop.last %}<br>{% endif %}{% endfor %}{% endmacro %}
 ---
 title: {{ code.name }}
 hide:
@@ -10,7 +12,7 @@ hide:
 # {{ code.name }}
 
 Verified defects in [{{ code.name }}]({{ code.homepage }}) ([source](https://github.com/{{ code.repository }})).
-Each entry links to its reproducer, the models that found and confirmed it, and any upstream issue or pull request.
+Each entry links to its reproducer, the models that found and confirmed it, and any upstream issue, pull request or fix commit.
 Machine-readable: [defects.json](defects.json).
 Tags are explained in [Methodology](../methodology.md#tags).
 
@@ -33,5 +35,5 @@ and confirmation builds.
 | ID | Priority | Defect | Area | Failure | Last reproduced | Issue | PR |
 |---|---|---|---|---|---|---|---|
 {% for e in rows %}
-| [{{ e.id }}]({{ e.id }}/index.md){% if e.last_reproduced.head_not_reproduced %} <span class="bb-fixed">Fixed</span>{% endif %} | {{ e.priority }} | {{ e.title }}{% for t in e.tags %} <span class="bb-tag">{{ t }}</span>{% endfor %} | {{ e.area }} | {{ e.severity }} | {{ e.last_reproduced.date }} ({{ ran(e.last_reproduced.code, code) }}) | {{ links(e, 'issue') }} | {{ links(e, 'pull') }} |
+| [{{ e.id }}]({{ e.id }}/index.md){% if e.last_reproduced.head_not_reproduced %} <span class="bb-fixed">Fixed</span>{% endif %} | {{ e.priority }} | {{ e.title }}{% for t in e.tags %} <span class="bb-tag">{{ t }}</span>{% endfor %} | {{ e.area }} | {{ e.severity }} | {{ e.last_reproduced.date }} ({{ ran(e.last_reproduced.code, code) }}) | {{ links(e, ['issue']) }} | {{ links(e, ['pull', 'commit']) }} |
 {% endfor %}

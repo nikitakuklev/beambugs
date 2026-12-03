@@ -5,6 +5,7 @@ from collections.abc import Set as AbstractSet
 from pathlib import Path
 
 import yaml
+from hooks import upstream_state
 from tools import export
 
 RUNS = (
@@ -263,3 +264,127 @@ def test_published_entries_stay(tmp_path, monkeypatch):
 
     filed.write_text("| TRK-01 | example/alpha | https://github.com/example/alpha/issues/1 |\n")
     assert "neither a linked ID nor —" in check(set())
+
+
+def test_from_beambugs(tmp_path, monkeypatch):
+    """`from_beambugs` reaches defects.json and the code table's marker flag only on others'
+    reports and fixes; a non-boolean, a discussion item, one of our filings or a misspelled
+    key is an error rather than a silently missing marker."""
+    isolate(tmp_path, monkeypatch)
+    seed_commits(tmp_path, {"example/alpha": {"abc123": commit("2026-01-01")}})
+    ledger = tmp_path / "alpha"
+    (ledger / "repro").mkdir(parents=True)
+    base = "https://github.com/example/alpha"
+    ours, report, fix, other = (
+        f"{base}/{p}" for p in ("issues/1", "issues/2", "pull/3", "issues/4")
+    )
+    (ledger / "filed.md").write_text(f"| [TRK-01](tracking.md) | {ours} |\n| — | {other} |\n")
+    (tmp_path / "codes.yaml").write_text(yaml.safe_dump({"alpha": config("alpha", ledger)}))
+
+    def write(items: str) -> None:
+        (ledger / "tracking.md").write_text(
+            "| TRK-01 | P2 | Example | Reproduced, independently rechecked | Wrong physics | |\n"
+            "## TRK-01 — Example\n\n**Summary.** Example summary.\n\n**Justification.** Example.\n\n"
+            + provenance(RUNS.format(commit="abc123") + "upstream:\n" + items)
+        )
+
+    write(
+        f"  - {{url: {report}, relation: report, from_beambugs: true}}\n"
+        f"  - {{url: {fix}, relation: fix}}\n"
+    )
+    export.main(["alpha"])
+    [record] = json.loads((tmp_path / "docs/defects.json").read_text())
+    assert [(u["url"], u["relation"], u["from_beambugs"]) for u in record["upstream"]] == [
+        (ours, "filed", False),
+        (report, "report", True),
+        (fix, "fix", False),
+    ]
+    index = (tmp_path / "docs/alpha/index.md").read_text()
+    assert f"[[gh:{ours} filed]]" in index
+    assert f"[[gh:{report} from_beambugs]]" in index
+    assert f"[[gh:{fix}]]" in index
+
+    for item, error in (
+        (f"{{url: {report}, relation: report, from_beambugs: 'true'}}", "must be true or false"),
+        (f"{{url: {report}, relation: discussion, from_beambugs: true}}", "on discussion item"),
+        (f"{{url: {ours}, relation: report, from_beambugs: true}}", "lists as our filing"),
+        (f"{{url: {other}, relation: fix, from_beambugs: true}}", "lists as our filing"),
+        (f"{{url: {report}, relation: report, from_beambug: true}}", "keys outside"),
+    ):
+        write(f"  - {item}\n")
+        try:
+            export.main(["--check", "alpha"])
+        except export.LedgerError as err:
+            assert error in str(err), err
+        else:
+            raise AssertionError(f"accepted {item}")
+
+
+def test_commit_items(tmp_path, monkeypatch):
+    """A fix committed without a pull request is an upstream item keyed by its full sha: it
+    reaches defects.json, the entry page's Commit row and the code table's PR column with its
+    marker, and the hook renders it with no GitHub request. The index cell may link it by a
+    sha prefix but may not link a commit that is not an item; commit permalinks elsewhere are
+    not items. A short sha in the item or a `report` relation is an error."""
+    isolate(tmp_path, monkeypatch)
+    seed_commits(tmp_path, {"example/alpha": {"abc123": commit("2026-01-01")}})
+    ledger = tmp_path / "alpha"
+    (ledger / "repro").mkdir(parents=True)
+    (ledger / "filed.md").write_text("")
+    (tmp_path / "codes.yaml").write_text(yaml.safe_dump({"alpha": config("alpha", ledger)}))
+    sha = "cbf3f37437e954f56e606ed283b5c4baaf1729ce"
+    base = "https://github.com/example/alpha/commit"
+    fix = f"{base}/{sha}"
+    head = f"[`0123456`]({base}/0123456789abcdef0123456789abcdef01234567)"
+
+    def write(item: str, cell: str) -> None:
+        (ledger / "tracking.md").write_text(
+            "| TRK-01 | P2 | Example | Reproduced, independently rechecked | Wrong physics"
+            f" | {cell} |\n## TRK-01 — Example\n\n**Summary.** Example summary.\n\n"
+            "**Justification.** Example.\n\n"
+            + provenance(RUNS.format(commit="abc123") + f"upstream:\n  - {item}\n")
+            + f"\n**Current upstream.** Fixed on head {head}.\n"
+        )
+
+    cell = f"Fixed by [`{sha[:12]}`]({base}/{sha[:12]})"  # a sha prefix links the item
+    write(f"{{url: {fix}, relation: fix, from_beambugs: true}}", cell)
+    export.main(["alpha"])
+    [record] = json.loads((tmp_path / "docs/defects.json").read_text())
+    assert record["upstream"] == [
+        {
+            "repository": "example/alpha",
+            "sha": sha,
+            "kind": "commit",
+            "url": fix,
+            "relation": "fix",
+            "from_beambugs": True,
+        }
+    ]
+    page = (tmp_path / "docs/alpha/TRK-01/index.md").read_text()
+    assert f"| Commit | [[gh:{fix}]], fix, opened by others from this evidence |" in page
+    index = (tmp_path / "docs/alpha/index.md").read_text()
+    assert f" |  | [[gh:{fix} from_beambugs]] |\n" in index  # empty Issue column, then PR
+
+    def no_request(url: str) -> dict:
+        raise AssertionError(f"GitHub request for a commit: {url}")
+
+    monkeypatch.setattr(upstream_state, "_get", no_request)
+    monkeypatch.delenv("BEAMBUGS_OFFLINE", raising=False)
+    extra = {"extra": {"mark_filed": True, "mark_from_beambugs": True}}
+    assert upstream_state.on_page_markdown(f"[[gh:{fix} from_beambugs]]", extra) == (
+        f':octicons-git-commit-16:{{ .bb-commit title="Commit" }} [`cbf3f37`]({fix})'
+        + upstream_state.MARKS["from_beambugs"][1]
+    )
+
+    for item, cell, error in (
+        (f"{{url: {base}/{sha[:12]}, relation: fix}}", "", "full 40-hex sha"),
+        (f"{{url: {fix}, relation: report}}", "", "a commit is a fix or a discussion"),
+        (f"{{url: {fix}, relation: fix}}", f"Present on {head}", "index links commit"),
+    ):
+        write(item, cell)
+        try:
+            export.main(["--check", "alpha"])
+        except export.LedgerError as err:
+            assert error in str(err), err
+        else:
+            raise AssertionError(f"accepted {item} with index cell {cell!r}")
