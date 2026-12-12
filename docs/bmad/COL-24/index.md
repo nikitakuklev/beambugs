@@ -13,11 +13,11 @@ hide:
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-10-21 on Bmad release [20261020-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261020-0) (`19b8afb`) |
-| Status | **Fixed upstream**: not reproduced on 2026-11-05 with Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2026-12-12 with Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) (head build) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Issue | [[gh:https://github.com/bmad-sim/bmad-ecosystem/issues/2230]], filed from this evidence |
 | Pull request | [[gh:https://github.com/bmad-sim/bmad-ecosystem/pull/2231]], filed from this evidence |
-| Source | [ibs_rates_mod.f90:83](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/bmad/multiparticle/ibs_rates_mod.f90#L83)<br>[ibs_mod.f90:759](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/bmad/multiparticle/ibs_mod.f90#L759)<br>[classical_radius, bmad/code/classical_radius.f90:23](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/code/classical_radius.f90#L23) |
+| Source | [ibs_rates_mod.f90:83](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/bmad/multiparticle/ibs_rates_mod.f90#L83)<br>[ibs_mod.f90:759](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/bmad/multiparticle/ibs_mod.f90#L759)<br>[classical_radius, bmad/code/classical_radius.f90:23](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/code/classical_radius.f90#L23) |
 
 For multiply charged ions, five IBS rate formulas and the Coulomb-logarithm helper used a classical radius proportional to charge magnitude instead of charge squared. For the Bjorken–Mtingwa formula with a fixed Coulomb logarithm, the rates were underestimated by the squared charge state. For carbon-12⁶⁺, the longitudinal Bjorken–Mtingwa rate was 1.640 × 10⁻⁷ s⁻¹ instead of 5.902 × 10⁻⁶ s⁻¹, a factor of 36. Unit-charge beams have the correct charge scaling.
 

@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [write_lattice_sad_format, bmad/output/write_lattice_sad_format.f90:703–738](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/output/write_lattice_sad_format.f90#L703-L738)<br>[multipole1_kt_to_ab, bmad/low_level/multipole1_kt_to_ab.f90:18–39](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/low_level/multipole1_kt_to_ab.f90#L18-L39) |
+| Source | [write_lattice_sad_format, bmad/output/write_lattice_sad_format.f90:703–738](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/output/write_lattice_sad_format.f90#L703-L738)<br>[multipole1_kt_to_ab, bmad/low_level/multipole1_kt_to_ab.f90:18–39](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/low_level/multipole1_kt_to_ab.f90#L18-L39) |
 
 A sextupole with an embedded horizontal kick takes the SAD MULT export path, which loses its body strength and creates normal and skew multipoles at unrelated orders. A 0.5 m sextupole with k₂ = 2 m⁻³ and a 0.1 mrad horizontal kick exports K₂ = −0.0002000 instead of 1.000 m⁻², SK₀ = 1.571 instead of zero, and SK₂₁ = 8.025 × 10¹⁹ instead of zero. The same sextupole without the kick exports K₂ correctly. The scalar-to-array additions and misplaced rotation arguments explain the spurious coefficients.
 

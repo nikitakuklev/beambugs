@@ -12,9 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [strong_beam_center, bmad/low_level/track_a_beambeam.f90:312–324](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/low_level/track_a_beambeam.f90#L312-L324)<br>[Bmad manual, BeamBeam crabbing polynomial, bmad/doc/elements.tex:375–389](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/elements.tex#L375-L389) |
+| Source | [strong_beam_center, bmad/low_level/track_a_beambeam.f90:312–324](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/low_level/track_a_beambeam.f90#L312-L324)<br>[Bmad manual, BeamBeam crabbing polynomial, bmad/doc/elements.tex:375–389](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/elements.tex#L375-L389) |
 
 Beam–beam crabbing interprets its coefficients as an angle polynomial, while the manual defines a transverse displacement polynomial. For a linear coefficient a and strong-beam longitudinal coordinate u, tracking uses x = u sin(a) instead of the documented x = ua, and also changes the longitudinal coordinate by cos(a). At a = 0.3 rad the transverse slice offset is 1.493% smaller than the documented displacement. The formulas agree to first order in small angle.
 

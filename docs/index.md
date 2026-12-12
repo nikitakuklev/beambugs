@@ -15,7 +15,7 @@ Where an entry has been reported or fixed upstream, its page links the issue, pu
 
 | Code | Entries | Fixed |
 |---|---|---|
-| [Bmad](bmad/index.md) | 287 | 4 |
+| [Bmad](bmad/index.md) | 293 | 7 |
 | [ImpactX](impactx/index.md) | 74 | 16 |
 | [Xsuite](xsuite/index.md) | 124 | 5 |
 | [SciBmad](scibmad/index.md) | 115 | 37 |

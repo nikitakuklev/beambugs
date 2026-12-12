@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
-| Source | [multi_coulomb_log species lookup](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/ibs_mod.f90#L737-L759)<br>[lat%param alias](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/low_level/allocate_branch_array.f90#L76-L80)<br>[bjmt1 species lookup](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/ibs_rates_mod.f90#L76-L85) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
+| Source | [multi_coulomb_log species lookup](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/multiparticle/ibs_mod.f90#L737-L759)<br>[lat%param alias](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/low_level/allocate_branch_array.f90#L76-L80)<br>[bjmt1 species lookup](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/multiparticle/ibs_rates_mod.f90#L76-L85) |
 
 Calling multi_coulomb_log for an ion element in a secondary branch uses the root branch’s
 species to compute its Lorentz factor and classical radius. The same ion element must give the

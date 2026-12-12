@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`read_beam_ascii` header loop, bmad/multiparticle/beam_file_io.f90:876–950](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/beam_file_io.f90#L876-L950)<br>[bunch transition, bmad/multiparticle/beam_file_io.f90:954–968](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/beam_file_io.f90#L954-L968)<br>[ASCII header contract, bmad/doc/beam-init.tex:334–362](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/beam-init.tex#L334-L362) |
+| Source | [`read_beam_ascii` header loop, bmad/multiparticle/beam_file_io.f90:876–950](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/multiparticle/beam_file_io.f90#L876-L950)<br>[bunch transition, bmad/multiparticle/beam_file_io.f90:954–968](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/multiparticle/beam_file_io.f90#L954-L968)<br>[ASCII header contract, bmad/doc/beam-init.tex:334–362](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/beam-init.tex#L334-L362) |
 
 When a modern ASCII particle file contains several bunches, the reader discards the first header line of every bunch after the first. An electron bunch followed by a proton bunch reads back species codes −1 and −999 instead of −1 and 2, although the later charge headers survive. Each recognized header assignment must apply to its own bunch. Inserting a comment before the second species header preserves both species.
 

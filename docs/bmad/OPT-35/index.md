@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`calc_emittances_and_twiss_from_sigma_matrix`, mode dispersion, bmad/multiparticle/beam_utils.f90:1573–1585](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/beam_utils.f90#L1573-L1585)<br>[Tao beam `eta.a/b`, tao/code/tao_evaluate_a_datum.f90:1362–1379](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/tao/code/tao_evaluate_a_datum.f90#L1362-L1379)<br>[beam `etap.a/b`, tao/code/tao_evaluate_a_datum.f90:1414–1431](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/tao/code/tao_evaluate_a_datum.f90#L1414-L1431) |
+| Source | [`calc_emittances_and_twiss_from_sigma_matrix`, mode dispersion, bmad/multiparticle/beam_utils.f90:1579–1591](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/multiparticle/beam_utils.f90#L1579-L1591)<br>[Tao beam `eta.a/b`, tao/code/tao_evaluate_a_datum.f90:1362–1379](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/tao/code/tao_evaluate_a_datum.f90#L1362-L1379)<br>[beam `etap.a/b`, tao/code/tao_evaluate_a_datum.f90:1414–1431](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/tao/code/tao_evaluate_a_datum.f90#L1414-L1431) |
 
 Extracting dispersion from a six-dimensional beam covariance returns the transverse mode cross-moments without dividing by the longitudinal-mode momentum variance. For an imposed horizontal dispersion of −0.12 m and longitudinal Twiss parameters β_c = 17 m and α_c = 0, the reported value is −0.007059 m instead of −0.12 m. For this dispersion shear, the error scales with γ_c = (1 + α_c²)/β_c, reaches −1.068 m at β_c = 0.4 m and α_c = 1.6, and leaves projected dispersion correct.
 

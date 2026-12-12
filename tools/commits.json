@@ -206,6 +206,12 @@
    "superseded": true,
    "tip_seen": null
   },
+  "bcef2af299ca": {
+   "committed": "2026-11-27",
+   "sha": "bcef2af299ca3e6287a4e32b9edcf1fbbf945f54",
+   "superseded": false,
+   "tip_seen": null
+  },
   "c4c629fc9071": {
    "committed": "2026-10-31",
    "sha": "c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3",

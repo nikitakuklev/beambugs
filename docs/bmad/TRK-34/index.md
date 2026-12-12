@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`check_aperture_limit`, bmad/low_level/check_aperture_limit.f90:173–228](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/low_level/check_aperture_limit.f90#L173-L228)<br>[Bmad manual, “Apertures and Element Offsets” (`s:offset.ap`), bmad/doc/attributes.tex:934–958](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/attributes.tex#L934-L958) |
+| Source | [`check_aperture_limit`, bmad/low_level/check_aperture_limit.f90:173–228](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/low_level/check_aperture_limit.f90#L173-L228)<br>[Bmad manual, “Apertures and Element Offsets” (`s:offset.ap`), bmad/doc/attributes.tex:934–958](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/attributes.tex#L934-L958) |
 
 A moved wall-transition aperture compares the current particle position in the aperture frame with the previous position in the laboratory frame. A particle remaining at the aperture centre can therefore appear to cross a wall and be marked lost. For a rectangular aperture with 10 mm half-widths and a 100 mm horizontal offset, identical old and current horizontal positions of 100 mm produce a loss. The centred-aperture control stays alive, as required for a stationary transverse point.
 

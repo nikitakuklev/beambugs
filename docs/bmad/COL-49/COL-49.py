@@ -28,6 +28,9 @@ integer m, ia
 real(rp) angle
 call init_ele(ele,lcavity$)
 ele%value(p0c$)=1e9_rp
+! init_coord at upstream_end$ copies p0c_start into particle%p0c, which
+! normalizes the long-range wake kick.
+ele%value(p0c_start$)=1e9_rp
 bmad_com%absolute_time_tracking=.true.
 do m=1,2
   do ia=0,1
@@ -87,7 +90,8 @@ for m in (1, 2):
             raise RuntimeError("Zero-angle polarization control failed")
         defect |= bad
         if m == 1:
-            # At a quarter period, delta px=b_sin/p0c and delta py=-a_sin/p0c.
+            # At a quarter period, delta px=b_sin/p0c and delta py=-a_sin/p0c,
+            # with p0c the particle reference momentum (1 GeV/c here).
             expected = amplitude * np.array([1, -1]) / 1e9
             bad = compare(
                 f"dipole angle={ia * 45} deg witness normalized momenta",

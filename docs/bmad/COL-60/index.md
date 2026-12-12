@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`sr_z_long_wake`, bmad/multiparticle/wake_mod.f90:548–580](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/wake_mod.f90#L548-L580)<br>[`track1_sr_wake`, bmad/multiparticle/wake_mod.f90:731–735](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/wake_mod.f90#L731-L735)<br>[`Short-Range Longitudinal Wake With a Wake Table (s:sr.wake.z.long)`, bmad/doc/attributes.tex:3108–3118](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/attributes.tex#L3108-L3118) |
+| Source | [`sr_z_long_wake`, bmad/multiparticle/wake_mod.f90:548–580](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/multiparticle/wake_mod.f90#L548-L580)<br>[`track1_sr_wake`, bmad/multiparticle/wake_mod.f90:739–743](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/multiparticle/wake_mod.f90#L739-L743)<br>[`Short-Range Longitudinal Wake With a Wake Table (s:sr.wake.z.long)`, bmad/doc/attributes.tex:3108–3118](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/attributes.tex#L3108-L3118) |
 
 When a bunch exceeds a tabulated short-range wake’s support, the error path marks only the final stored particle lost. With the first particle outside the table and the last inside it, the outlier remains alive while the in-window particle is lost. Both kicks remain zero, although the documented unrecoverable support error requires tracking of the whole bunch to stop.
 

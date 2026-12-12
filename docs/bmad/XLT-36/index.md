@@ -12,8 +12,8 @@ hide:
 | Priority | P5 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
-| Source | [manual passage](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/phase-space.tex#L227-L243) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
+| Source | [manual passage](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/phase-space.tex#L227-L243) |
 
 The manual’s discussion of MAD and Bmad energy-time coordinates contains the words “keept”, “cocordinates” and “differnt”. Their correct spellings are “kept”, “coordinates” and “different”. A check of the three sentences against those spellings identifies the errors directly.
 

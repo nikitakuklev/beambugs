@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [FOREST rest masses](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/forest/code/a_scratch_size.f90#L97-L103)<br>[physical_constants](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/sim_utils/interfaces/physical_constants.f90#L10-L65) |
+| Source | [FOREST rest masses](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/forest/code/a_scratch_size.f90#L97-L103)<br>[physical_constants](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/sim_utils/interfaces/physical_constants.f90#L10-L65) |
 
 Changing an electron drift from native tracking to PTC changes its longitudinal coordinate because the two libraries use different electron rest masses. At reference momentum 1 MeV/c, relative momentum offset δ = 0.2 and length 1.7 m, the exit longitudinal coordinate differs by 8.450 × 10⁻¹⁰ m. The exact finite-speed drift formula agrees with each result when supplied with that library’s mass. The proton rest masses also differ in source.
 

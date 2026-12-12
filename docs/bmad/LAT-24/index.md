@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`makeup_multipass_slave`, bmad/modules/bookkeeper_mod.f90:394–460](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/modules/bookkeeper_mod.f90#L394-L460)<br>[`multipole_ele_to_kt`, bmad/code/multipole_ele_to_kt.f90:49–80](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/code/multipole_ele_to_kt.f90#L49-L80)<br>[Bmad manual, “Multipass Fundamentals” (`c:multipass.fund`), bmad/doc/multipass.tex:13–59](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/multipass.tex#L13-L59) |
+| Source | [`makeup_multipass_slave`, bmad/modules/bookkeeper_mod.f90:394–460](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/modules/bookkeeper_mod.f90#L394-L460)<br>[`multipole_ele_to_kt`, bmad/code/multipole_ele_to_kt.f90:49–80](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/code/multipole_ele_to_kt.f90#L49-L80)<br>[Bmad manual, “Multipass Fundamentals” (`c:multipass.fund`), bmad/doc/multipass.tex:13–59](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/multipass.tex#L13-L59) |
 
 A multipass line containing magnetic multipole elements loses the multipole arrays of its tracked passes. For a particle at horizontal position x = 1 mm, two thin quadrupole passes, each with integrated strength 0.25 m⁻¹, produce zero normalized horizontal momentum kick instead of −0.0005000, and their matrix focusing terms vanish. The alternative multipole representation crashes when its deleted arrays are read. Ordinary repeated elements retain their kicks and matrices.
 

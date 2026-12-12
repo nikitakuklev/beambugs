@@ -13,11 +13,11 @@ hide:
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-10-20 on Bmad release [20261020-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261020-0) (`19b8afb`) |
-| Status | **Fixed upstream**: not reproduced on 2026-11-05 with Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2026-12-12 with Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) (head build) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Issue | [[gh:https://github.com/bmad-sim/bmad-ecosystem/issues/2228]], filed from this evidence |
 | Pull request | [[gh:https://github.com/bmad-sim/bmad-ecosystem/pull/2229]], filed from this evidence |
-| Source | [`write_lattice_mad_format`, bmad/output/write_lattice_mad_format.f90:960](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/bmad/output/write_lattice_mad_format.f90#L960)<br>[lines 267–286](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/bmad/output/write_lattice_mad_format.f90#L267-L286)<br>[line 960](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/output/write_lattice_mad_format.f90#L960) |
+| Source | [`write_lattice_mad_format`, bmad/output/write_lattice_mad_format.f90:960](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/bmad/output/write_lattice_mad_format.f90#L960)<br>[lines 267–286](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/bmad/output/write_lattice_mad_format.f90#L267-L286)<br>[line 960](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/output/write_lattice_mad_format.f90#L960) |
 
 Exporting a skew multipole of quadrupole order or higher to MAD-X negated its skew coefficients and reversed its transverse kick. The shared complex field expansion requires the same skew sign in both codes. For integrated skew-quadrupole strength 0.91 m⁻¹ at (x, y) = (1, 2) mm, the correct normalized transverse momentum changes are (0.001820, 0.0009100); the export gave (−0.001820, −0.0009100). The field expansion and Bmad tracking agree on the positive changes. The same writer handles skew field errors attached to thick magnets, while the main fields of thick skew magnets and the MAD8 export use separate, correct branches.
 

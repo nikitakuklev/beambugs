@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [make_slices, bmad/modules/srdt_mod.f90:558–597](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/modules/srdt_mod.f90#L558-L597)<br>[Bmad manual, Transfer Maps: Driving Terms, bmad/doc/subroutines.tex:3476–3513](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/subroutines.tex#L3476-L3513) |
+| Source | [make_slices, bmad/modules/srdt_mod.f90:558–597](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/modules/srdt_mod.f90#L558-L597)<br>[Bmad manual, Transfer Maps: Driving Terms, bmad/doc/subroutines.tex:3476–3513](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/subroutines.tex#L3476-L3513) |
 
 Calling srdt on a zero-length ab_multipole or sad_mult with a nonzero sextupole component returns NaN driving terms. Only the multipole element class takes the thin-element path; the other classes divide integrated strength by zero length and then multiply by a zero slice length. Equivalent thin elements should return the same finite terms. In a FODO ring, both affected representations return NaN where the equivalent multipole gives h₂₁₀₀₀ = −1.865 and h₁₀₁₁₀ = 0.9849.
 

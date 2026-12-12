@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`tao_load_this_datum` wrapped reductions, tao/code/tao_data_and_eval_mod.f90:595–612](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/tao/code/tao_data_and_eval_mod.f90#L595-L612)<br>[`tao_datum_integrate` length check, tao/code/tao_data_and_eval_mod.f90:739–757](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/tao/code/tao_data_and_eval_mod.f90#L739-L757)<br>[“Calculation of δD for a Datum” (`s:del.d`), tao/doc/optimization.tex:145–171](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/tao/doc/optimization.tex#L145-L171) |
+| Source | [`tao_load_this_datum` wrapped reductions, tao/code/tao_data_and_eval_mod.f90:595–612](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/tao/code/tao_data_and_eval_mod.f90#L595-L612)<br>[`tao_datum_integrate` length check, tao/code/tao_data_and_eval_mod.f90:739–757](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/tao/code/tao_data_and_eval_mod.f90#L739-L757)<br>[“Calculation of δD for a Datum” (`s:del.d`), tao/doc/optimization.tex:145–171](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/tao/doc/optimization.tex#L145-L171) |
 
 Average, integral, and RMS constraints over a range that wraps around the start of a ring are rejected when Tao passes the whole-branch value buffer alongside the shorter wrapped position array. A valid one-metre range in a two-metre ring receives an internal-error diagnostic and invalid model, base, and design values. Its default invalid-value setting leaves the residual and merit at zero, while the clock average should be 4.336 ns and its integral 4.336 ns·m. The constructed wrapped positions and reordered values must be passed together.
 

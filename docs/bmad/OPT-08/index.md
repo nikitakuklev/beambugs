@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [make_mat6, bmad/code/make_mat6.f90:105–163](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/code/make_mat6.f90#L105-L163)<br>[normal completion, bmad/code/make_mat6.f90:213–216](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/code/make_mat6.f90#L213-L216)<br>[track1_radiation, bmad/modules/radiation_mod.f90:117–120](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/modules/radiation_mod.f90#L117-L120) |
+| Source | [make_mat6, bmad/code/make_mat6.f90:105–163](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/code/make_mat6.f90#L105-L163)<br>[normal completion, bmad/code/make_mat6.f90:213–216](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/code/make_mat6.f90#L213-L216)<br>[track1_radiation, bmad/modules/radiation_mod.f90:117–120](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/modules/radiation_mod.f90#L117-L120) |
 
 A handled transfer-matrix calculation error leaves the global radiation-fluctuation switch off. Matrix construction temporarily disables quantum fluctuations, but it must restore the incoming setting before returning an error. A deliberately failing custom matrix callback is called once with fluctuations off and returns with them still off, although they were enabled before the call. Subsequent tracking therefore omits quantum fluctuations after the caller recovers from the error. Successful matrix construction restores the switch.
 

@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [touschek_lifetime, bmad/multiparticle/touschek_mod.f90:49–108](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/touschek_mod.f90#L49-L108) |
+| Source | [touschek_lifetime, bmad/multiparticle/touschek_mod.f90:49–108](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/multiparticle/touschek_mod.f90#L49-L108) |
 
 The basic Touschek lifetime routine uses the length after the final tracking element as a physical integration weight. A uniform local loss rate must retain its lifetime when averaged around a ring. For four equal-length elements, zero length in the following storage slot makes the lifetime 14.29% too long; setting that nontracking length to twice an element length makes it 11.11% too short. The same indexing reads outside the element array when storage ends at the last tracking element.
 

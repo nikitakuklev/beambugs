@@ -2,7 +2,7 @@
 
 With init_to_edge disabled, standard tracking accepts a live particle inside an element instead of reporting that this tracker requires an edge start. The guard compares the particle state with the inside location constant, so it cannot detect a live interior start. A particle starting halfway through a 1.2 m quadrupole receives the full 1.2 m map and returns no error. For entrance x = 1 mm and normalized horizontal momentum 0.0003, the returned x = 0.8394 mm and normalized horizontal momentum −0.0005447 match the full-element solution.
 
-The script compares an edge-start control with the independent quadrupole body solution. It then sets location to inside at s = 0.6 m and disables automatic edge initialization, checking whether track1 reports an error.
+The script compares an edge-start control with an independent evaluation of the documented split-step quadrupole body. It then sets location to inside at s = 0.6 m and disables automatic edge initialization, checking whether track1 reports an error.
 """
 
 import numpy as np
@@ -44,12 +44,36 @@ lat: line=(e)
 use,lat
 """
 rows = records(fortran(PROGRAM, files={"lat.bmad": LATTICE}).log)
-k = np.sqrt(0.7)
-phase = k * 1.2
-expected = [
-    0.001 * np.cos(phase) + 0.0003 * np.sin(phase) / k,
-    -0.001 * k * np.sin(phase) + 0.0003 * np.cos(phase),
-]
+
+
+def paraxial(x, px, length):
+    # Exact flow of H_par = px**2/2 + k1*x**2/2 (y = py = delta = 0): a focusing rotation.
+    k = np.sqrt(0.7)
+    return (
+        x * np.cos(k * length) + px * np.sin(k * length) / k,
+        -x * k * np.sin(k * length) + px * np.cos(k * length),
+    )
+
+
+def kinematic(x, px, length):
+    # Exact flow of H_kin = 1 - sqrt(1 - px**2) - px**2/2: px is constant and
+    # x' = px*(1/sqrt(1 - px**2) - 1), formed with expm1/log1p to keep its digits.
+    return x + length * px * np.expm1(-0.5 * np.log1p(-(px**2))), px
+
+
+# charged-tracking.tex "Quadrupole Tracking": the bmad_standard body composes
+# H_kin(L/6) H_par(L/2) H_kin(2L/3) H_par(L/2) H_kin(L/6), one step for a quadrupole
+# without multipoles. The kinematic terms move x by about 1.6e-11 m from the paraxial map.
+state = (0.001, 0.0003)
+for flow, length in (
+    (kinematic, 0.2),
+    (paraxial, 0.6),
+    (kinematic, 0.8),
+    (paraxial, 0.6),
+    (kinematic, 0.2),
+):
+    state = flow(*state, length)
+expected = list(state)
 if compare("edge-start x (m), px/p0, full quadrupole solution", rows["edge"], expected, atol=2e-16):
     raise RuntimeError("Edge control failed")
 if compare("interior setup location=inside, s (m)", rows["status"][2:], [1, 0.6], atol=0):

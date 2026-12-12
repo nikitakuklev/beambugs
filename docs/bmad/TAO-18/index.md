@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Issue | [[gh:https://github.com/bmad-sim/bmad-ecosystem/issues/1996]] |
-| Source | [tao_merit, tao/code/tao_merit.f90:30–41](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/tao/code/tao_merit.f90#L30-L41) |
+| Source | [tao_merit, tao/code/tao_merit.f90:30–41](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/tao/code/tao_merit.f90#L30-L41) |
 
 Querying pipe merit after disabling Tao lattice calculation reports zero even when the objective has a nonzero minimum. A weighted steering fit has analytic minimum 0.0003200, which Tao returns while calculation is enabled; the next query returns zero after lattice_calc_on is set false. Zero is presented as a valid scalar rather than an unavailable objective. The merit routine returns before evaluating the objective or setting its optional calculation-status argument.
 

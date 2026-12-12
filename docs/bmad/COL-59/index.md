@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`track1_sr_wake`, bmad/multiparticle/wake_mod.f90:728–754](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/wake_mod.f90#L728-L754)<br>[`sr_z_long_wake`, bmad/multiparticle/wake_mod.f90:498–505](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/wake_mod.f90#L498-L505) |
+| Source | [`track1_sr_wake`, bmad/multiparticle/wake_mod.f90:728–754](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/wake_mod.f90#L728-L754)<br>[`sr_z_long_wake`, bmad/multiparticle/wake_mod.f90:498–505](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/multiparticle/wake_mod.f90#L498-L505) |
 
 Reordering the stored particles of an otherwise identical bunch changes its tabulated short-range wake kicks. The dispatcher selects the table origin by averaging the storage indices of the head and tail, rather than their longitudinal coordinates. In a three-particle case, the leading particle’s normalized momentum kick changes from −1.194 × 10⁻⁶ to −1.000 × 10⁻⁶ under a storage permutation. A direct calculation with a fixed physical center agrees with an independent charge-deposition and interpolation sum.
 

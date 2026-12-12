@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [sc_field_calc early return, bmad/space_charge/space_charge_mod.f90:75–99](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/space_charge/space_charge_mod.f90#L75-L99)<br>[field outputs, bmad/space_charge/space_charge_mod.f90:148–160](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/space_charge/space_charge_mod.f90#L148-L160)<br>[sc_step, bmad/space_charge/space_charge_mod.f90:248–269](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/space_charge/space_charge_mod.f90#L248-L269) |
+| Source | [sc_field_calc early return, bmad/space_charge/space_charge_mod.f90:75–99](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/space_charge/space_charge_mod.f90#L75-L99)<br>[field outputs, bmad/space_charge/space_charge_mod.f90:148–160](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/space_charge/space_charge_mod.f90#L148-L160)<br>[sc_step, bmad/space_charge/space_charge_mod.f90:248–269](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/space_charge/space_charge_mod.f90#L248-L269) |
 
 When fewer than two eligible particles remain in a time-based space-charge calculation, the field routine returns without clearing its electric and magnetic outputs. With cathode images off, the skipped calculation should leave zero fields, but an earlier field can reach subsequent tracking. After seven of eight particles are lost, the survivor retains an electric field of (−5818, −5818, −2215) V/m. A fresh one-particle call also preserves arbitrary electric and magnetic sentinel values, locating an unwritten-output path.
 

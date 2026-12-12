@@ -2,13 +2,45 @@
 
 A temporary full-length slice with one lord and apertures at both ends keeps only the exit check. In a 1.2 m quadrupole, a particle starting at x = 2 mm outside a 1 mm aperture is lost by the original element but survives its slice, reaching x = 65.56 μm at the exit. The analytic quadrupole map confirms the exit position; preserving both physical ends requires the entrance loss to remain in force.
 
-The script creates a full-length quadrupole slice and compares its aperture selection and particle survival with the original element. It checks the surviving body's horizontal orbit against the analytic focusing map.
+The script creates a full-length quadrupole slice and compares its aperture selection and particle survival with the original element. It checks the surviving body's horizontal orbit against an independent evaluation of the documented split-step quadrupole body.
 """
 
 import math
 
 from _bmad import compare, fortran, verdict
 from _multipass_slicing import HEADER, control, rows
+
+
+def quadrupole_body(x, px, k1, length):
+    """bmad_standard quadrupole body at y = py = delta = 0, one step.
+
+    charged-tracking.tex "Quadrupole Tracking" splits the exact Hamiltonian into
+    H_par = px**2/2 + k1*x**2/2 and H_kin = 1 - sqrt(1 - px**2) - px**2/2 and composes
+    H_kin(L/6) H_par(L/2) H_kin(2L/3) H_par(L/2) H_kin(L/6); track_a_quadrupole takes one
+    step when the element has no multipoles or kicks.
+    """
+    k = math.sqrt(k1)
+
+    def paraxial(x, px, s):
+        # Exact H_par flow: a focusing rotation.
+        c, sn = math.cos(k * s), math.sin(k * s)
+        return c * x + sn * px / k, -k * sn * x + c * px
+
+    def kinematic(x, px, s):
+        # Exact H_kin flow: px is constant and x' = px*(1/sqrt(1 - px**2) - 1),
+        # formed with expm1/log1p to keep its digits.
+        return x + s * px * math.expm1(-0.5 * math.log1p(-(px**2))), px
+
+    for flow, s in (
+        (kinematic, length / 6),
+        (paraxial, length / 2),
+        (kinematic, 2 * length / 3),
+        (paraxial, length / 2),
+        (kinematic, length / 6),
+    ):
+        x, px = flow(x, px, s)
+    return [x, px]
+
 
 PROGRAM = r"""program probe
 use bmad
@@ -67,14 +99,11 @@ control(
     atol=2e-16,
 )
 if data["slice_alive"] == [1]:
-    # At delta=0, x''=-k1*x and px=x': use the exact quadrupole body map.
-    k = math.sqrt(0.7)
-    c, s = math.cos(k * 1.2), math.sin(k * 1.2)
-    expected = [c * 0.002 - s * 0.001 / k, -k * s * 0.002 - c * 0.001]
+    # The kinematic terms move x by about 2.5e-9 m from the paraxial focusing map.
     control(
-        "surviving body [x (m), px], analytic map",
+        "surviving body [x (m), px], split-step quadrupole map",
         data["slice_orbit"][:2],
-        expected,
+        quadrupole_body(0.002, -0.001, 0.7, 1.2),
         atol=2e-16,
         rtol=2e-13,
     )

@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
-| Source | [physical_constants](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/sim_utils/interfaces/physical_constants.f90#L10-L65)<br>[Bmad Manual, “Units and Constants,” table t:constants](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/lattice-file.tex#L969-L992)<br>[Bmad Manual, “Physical and Mathematical Constants” (s:physical.constants)](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/misc-programming.tex#L278-L318) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
+| Source | [physical_constants](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/sim_utils/interfaces/physical_constants.f90#L10-L65)<br>[Bmad Manual, “Units and Constants,” table t:constants](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/lattice-file.tex#L969-L992)<br>[Bmad Manual, “Physical and Mathematical Constants” (s:physical.constants)](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/misc-programming.tex#L278-L318) |
 
 Copying constants from the constants table or programming example in the Bmad manual gives values different from the module they describe. The table disagrees on electron and proton masses, electron radius and electron anomaly. The programming example gives different masses, radius and elementary charge; its charge exceeds the compiled value by 7.843 parts per million. Reading the manual passages and extracting the compiled module values establishes the discrepancy.
 

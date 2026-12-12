@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
-| Source | [track1_lr_wake polarization axis](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/wake_mod.f90#L185-L187)<br>[self-wake projection](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/wake_mod.f90#L227-L229)<br>[source projection](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/wake_mod.f90#L263-L276)<br>[“Long-Range Wakes” syntax, s:lr.wake.syntax](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/attributes.tex#L3243-L3249)<br>[“Long-Range Wakes”, s:lr.wake.eq](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/wakefields.tex#L220-L244) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
+| Source | [track1_lr_wake polarization axis](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/multiparticle/wake_mod.f90#L185-L187)<br>[self-wake projection](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/multiparticle/wake_mod.f90#L227-L229)<br>[source projection](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/multiparticle/wake_mod.f90#L263-L276)<br>[“Long-Range Wakes” syntax, s:lr.wake.syntax](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/attributes.tex#L3243-L3249)<br>[“Long-Range Wakes”, s:lr.wake.eq](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/wakefields.tex#L220-L244) |
 
 Polarized long-range wake modes use a reflected dipole axis and the wrong angular dependence
 for higher multipoles. A source at transverse coordinates x = y = 1 mm on a 45° dipole axis
@@ -59,6 +59,9 @@ Run `python COL-49.py` with [_bmad.py](../helpers/_bmad.py) in the same director
     real(rp) angle
     call init_ele(ele,lcavity$)
     ele%value(p0c$)=1e9_rp
+    ! init_coord at upstream_end$ copies p0c_start into particle%p0c, which
+    ! normalizes the long-range wake kick.
+    ele%value(p0c_start$)=1e9_rp
     bmad_com%absolute_time_tracking=.true.
     do m=1,2
       do ia=0,1
@@ -118,7 +121,8 @@ Run `python COL-49.py` with [_bmad.py](../helpers/_bmad.py) in the same director
                 raise RuntimeError("Zero-angle polarization control failed")
             defect |= bad
             if m == 1:
-                # At a quarter period, delta px=b_sin/p0c and delta py=-a_sin/p0c.
+                # At a quarter period, delta px=b_sin/p0c and delta py=-a_sin/p0c,
+                # with p0c the particle reference momentum (1 GeV/c here).
                 expected = amplitude * np.array([1, -1]) / 1e9
                 bad = compare(
                     f"dipole angle={ia * 45} deg witness normalized momenta",

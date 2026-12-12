@@ -12,9 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">experimental</span> [?](../../methodology.md#tags) |
-| Source | [calc_density_derivative_complex, bmad/space_charge/csr3d_mod.f90:182–204](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/space_charge/csr3d_mod.f90#L182-L204)<br>[track1_bunch_csr3d status, bmad/space_charge/csr_and_space_charge_mod.f90:1854–1860](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/space_charge/csr_and_space_charge_mod.f90#L1854-L1860) |
+| Source | [calc_density_derivative_complex, bmad/space_charge/csr3d_mod.f90:182–204](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/space_charge/csr3d_mod.f90#L182-L204)<br>[track1_bunch_csr3d status, bmad/space_charge/csr_and_space_charge_mod.f90:1854–1860](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/space_charge/csr_and_space_charge_mod.f90#L1854-L1860) |
 
 The experimental three-dimensional coherent synchrotron radiation solver uses integer division in its one-sided density-derivative stencils. The coefficients 3/2 and 1/2 become 1 and 0, so even a constant density acquires nonzero endpoint derivatives. For f(z) = 1 + 0.3z + 0.7z² on a grid of spacing 0.2, the endpoint derivatives are 5.880 and −5.880 instead of 0.3000 and 1.420. Interior derivatives and zero FFT padding are correct.
 

@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">known-limitation</span> [?](../../methodology.md#tags) |
-| Source | [`emit_6d`, artificial RF kick, bmad/modules/rad_6d_mod.f90:130–139](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/modules/rad_6d_mod.f90#L130-L139)<br>[longitudinal output branches, bmad/modules/rad_6d_mod.f90:182–199](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/modules/rad_6d_mod.f90#L182-L199)<br>[final RF-off invalidation, bmad/modules/rad_6d_mod.f90:222–224](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/modules/rad_6d_mod.f90#L222-L224) |
+| Source | [`emit_6d`, artificial RF kick, bmad/modules/rad_6d_mod.f90:130–139](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/modules/rad_6d_mod.f90#L130-L139)<br>[longitudinal output branches, bmad/modules/rad_6d_mod.f90:182–199](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/modules/rad_6d_mod.f90#L182-L199)<br>[final RF-off invalidation, bmad/modules/rad_6d_mod.f90:222–224](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/modules/rad_6d_mod.f90#L222-L224) |
 
 Calling emit_6d with RF off and photon opening angle disabled returns a positive longitudinal emittance from an artificial RF kick. The routine marks the ordinary longitudinal emittance invalid with −1, but leaves emittance_no_vert positive even though it comes from the same artificial focusing. A ring with zero damped-map M₆₅ returns −1 in the ordinary field and 5.578 × 10⁻⁶ m in emittance_no_vert. The invalid marker should apply to the emittance field selected by the opening-angle option.
 

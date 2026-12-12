@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`tao_geo_lm_func`, tao/code/tao_geodesic_lm_optimizer_mod.f90:148–163](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/tao/code/tao_geodesic_lm_optimizer_mod.f90#L148-L163)<br>[`jacobian`, tao/code/tao_geodesic_lm_optimizer_mod.f90:204–231](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/tao/code/tao_geodesic_lm_optimizer_mod.f90#L204-L231)<br>[“Optimization Overview”, Eq. `m1`, tao/doc/optimization.tex:50–65](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/tao/doc/optimization.tex#L50-L65) |
+| Source | [`tao_geo_lm_func`, tao/code/tao_geodesic_lm_optimizer_mod.f90:148–163](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/tao/code/tao_geodesic_lm_optimizer_mod.f90#L148-L163)<br>[`jacobian`, tao/code/tao_geodesic_lm_optimizer_mod.f90:204–231](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/tao/code/tao_geodesic_lm_optimizer_mod.f90#L204-L231)<br>[“Optimization Overview”, Eq. `m1`, tao/doc/optimization.tex:50–65](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/tao/doc/optimization.tex#L50-L65) |
 
 Geodesic Levenberg–Marquardt optimization ignores the weights of variable penalties while applying the weights of data constraints. For a quadrupole strength y with objective y² + 100(y − 0.1)², it returns y = 0.05000 and merit 0.2525 instead of y = 0.09901 and merit 0.009901. At y = −0.2000 m⁻², its residual norm squared is 0.1300 while Tao reports merit 9.040. SVD reaches the analytic weighted optimum on the same one-variable problem.
 

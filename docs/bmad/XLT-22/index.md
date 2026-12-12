@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`write_lattice_mad_format`, bmad/output/write_lattice_mad_format.f90:770–776](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/output/write_lattice_mad_format.f90#L770-L776)<br>[line 294](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/output/write_lattice_mad_format.f90#L294)<br>[src/madx_ptc_module.f90:905 and 950](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/madx_ptc_module.f90#L905-L950) |
+| Source | [`write_lattice_mad_format`, bmad/output/write_lattice_mad_format.f90:770–776](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/output/write_lattice_mad_format.f90#L770-L776)<br>[line 294](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/output/write_lattice_mad_format.f90#L294)<br>[src/madx_ptc_module.f90:905 and 950](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/madx_ptc_module.f90#L905-L950) |
 
 Exporting a bend with a vertical steering kick to MAD-X writes the kick into k0s, a skew dipole strength used by PTC but ignored by ordinary TWISS and TRACK. For a 1.5 m bend with angle 0.15 rad and vkick = 1 mrad, Bmad and MAD-X PTC give vertical displacement y = 0.7500 mm and normalized vertical momentum pᵧ = 0.001000. This agrees with a kick distributed along the bend, whereas ordinary MAD-X TWISS and TRACK give zero displacement and momentum. The exported lattice therefore loses this steering in those two calculation modes.
 

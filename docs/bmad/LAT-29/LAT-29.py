@@ -2,13 +2,45 @@
 
 A girder declared off is created enabled, and explicitly turning it off leaves its displacement applied to attached magnets. A 1 cm girder offset remains on a 1 m quadrupole with strength 1 m⁻², moving a centered particle to x = 4.597 mm with normalized horizontal momentum pₓ = 0.008415. An off girder is documented as unshifted relative to its reference frame, so this centered quadrupole must leave x and pₓ zero. The measured orbit matches the analytic map of the displaced magnet.
 
-The script parses a disabled girder, then explicitly switches it off and on through the API with bookkeeping. It checks the on-state orbit against the displaced-quadrupole map and the off state against zero displacement and zero orbit.
+The script parses a disabled girder, then explicitly switches it off and on through the API with bookkeeping. It checks the on-state orbit against an independent evaluation of the documented split-step body of the displaced quadrupole and the off state against zero displacement and zero orbit.
 """
 
 import math
 
 from _bmad import compare, fortran, verdict
 from _multipass_slicing import control, rows
+
+
+def quadrupole_body(x, px, k1, length):
+    """bmad_standard quadrupole body at y = py = delta = 0, one step.
+
+    charged-tracking.tex "Quadrupole Tracking" splits the exact Hamiltonian into
+    H_par = px**2/2 + k1*x**2/2 and H_kin = 1 - sqrt(1 - px**2) - px**2/2 and composes
+    H_kin(L/6) H_par(L/2) H_kin(2L/3) H_par(L/2) H_kin(L/6); track_a_quadrupole takes one
+    step when the element has no multipoles or kicks.
+    """
+    k = math.sqrt(k1)
+
+    def paraxial(x, px, s):
+        # Exact H_par flow: a focusing rotation.
+        c, sn = math.cos(k * s), math.sin(k * s)
+        return c * x + sn * px / k, -k * sn * x + c * px
+
+    def kinematic(x, px, s):
+        # Exact H_kin flow: px is constant and x' = px*(1/sqrt(1 - px**2) - 1),
+        # formed with expm1/log1p to keep its digits.
+        return x + s * px * math.expm1(-0.5 * math.log1p(-(px**2))), px
+
+    for flow, s in (
+        (kinematic, length / 6),
+        (paraxial, length / 2),
+        (kinematic, 2 * length / 3),
+        (paraxial, length / 2),
+        (kinematic, length / 6),
+    ):
+        x, px = flow(x, px, s)
+    return [x, px]
+
 
 PROGRAM = r"""program probe
 use bmad
@@ -62,10 +94,12 @@ use, lat
 """
 
 data = rows(fortran(PROGRAM, files={"lat.bmad": LATTICE}).log)
-# For L=1 and k1=1, translating the focusing map by dx gives x=dx*(1-cos(1)), px=dx*sin(1).
-shifted = [0.01 * (1 - math.cos(1)), 0.01 * math.sin(1)]
+# A pure x offset d enters the body at x = -d and is added back at the exit. The paraxial
+# part alone gives x = d*(1 - cos 1), px = d*sin 1; the kinematic terms move x by about 8.2e-8 m.
+body = quadrupole_body(-0.01, 0.0, 1.0, 1.0)
+shifted = [body[0] + 0.01, body[1]]
 control(
-    "enabled [is_on, x_offset_tot (m), x (m), px], translated quadrupole",
+    "enabled [is_on, x_offset_tot (m), x (m), px], translated split-step quadrupole",
     data["state2"],
     [1, 0.01, *shifted],
     atol=2e-15,

@@ -12,9 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [update_ele_from_fibre, bmad/ptc/ptc_layout_mod.f90:1294–1308](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/ptc/ptc_layout_mod.f90#L1294-L1308)<br>[ele_to_fibre cavity conversion, bmad/ptc/ele_to_fibre.f90:384–416](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/ptc/ele_to_fibre.f90#L384-L416) |
+| Source | [update_ele_from_fibre, bmad/ptc/ptc_layout_mod.f90:1294–1308](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/ptc/ptc_layout_mod.f90#L1294-L1308)<br>[ele_to_fibre cavity conversion, bmad/ptc/ele_to_fibre.f90:384–416](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/ptc/ele_to_fibre.f90#L384-L416) |
 
 Synchronizing an unchanged PTC cavity back into Bmad changes its voltage and linear-cavity phase. The inverse conversion omits the active length in the voltage and places the phase parentheses incorrectly. A 0.5 m standing-wave linear cavity specified with 1 MV and phase 0.13 turns becomes 3.336 MV and 1.451 turns. Inverting the forward conversion requires the original voltage and phase to be preserved.
 

@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`bunch_init_end_calc`, bmad/multiparticle/beam_utils.f90:1923–1968](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/beam_utils.f90#L1923-L1968)<br>[beta-dependent bunch spacing, bmad/multiparticle/beam_utils.f90:1991–1998](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/beam_utils.f90#L1991-L1998)<br>[centroid-offset contract, bmad/doc/beam-init.tex:318–327](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/beam-init.tex#L318-L327) |
+| Source | [`bunch_init_end_calc`, bmad/multiparticle/beam_utils.f90:1929–1974](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/multiparticle/beam_utils.f90#L1929-L1974)<br>[beta-dependent bunch spacing, bmad/multiparticle/beam_utils.f90:1997–2004](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/multiparticle/beam_utils.f90#L1997-L2004)<br>[centroid-offset contract, bmad/doc/beam-init.tex:318–327](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/beam-init.tex#L318-L327) |
 
 Applying a momentum-centroid offset while initializing an HDF5 beam changes particle momentum without updating β, the speed divided by the speed of light. An electron starting at 0.5 MeV/c and shifted to 1 MeV/c retains β = 0.6994 instead of the mass-shell value 0.8905. The final momentum determines β and the subsequent bunch-spacing conversion. The zero-offset control has the correct β.
 

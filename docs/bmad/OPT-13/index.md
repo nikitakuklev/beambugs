@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
-| Source | [transfer_matrix_calc, bmad/code/transfer_matrix_calc.f90:84–88](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/code/transfer_matrix_calc.f90#L84-L88)<br>[endpoint defaults, bmad/code/transfer_matrix_calc.f90:21–36](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/code/transfer_matrix_calc.f90#L21-L36) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
+| Source | [transfer_matrix_calc, bmad/code/transfer_matrix_calc.f90:84–88](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/code/transfer_matrix_calc.f90#L84-L88)<br>[endpoint defaults, bmad/code/transfer_matrix_calc.f90:21–36](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/code/transfer_matrix_calc.f90#L21-L36) |
 
 Requesting a closed-lattice transfer matrix with a start element and no end element returns identity. The documented omitted-endpoint contract promises a full turn back to the start element. In a 2 m FODO cell, the horizontal angle-to-position coefficient is zero instead of 2.150 m, as an independent thick-lens map establishes. Explicitly requesting one turn avoids the defect.
 

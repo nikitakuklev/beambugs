@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`sr_z_long_wake`, bmad/multiparticle/wake_mod.f90:552–558](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/wake_mod.f90#L552-L558)<br>[`sr_z_long_wake`, bmad/multiparticle/wake_mod.f90:590–607](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/wake_mod.f90#L590-L607)<br>[`s:sr.wake.z.long`, bmad/doc/attributes.tex:3110–3118](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/attributes.tex#L3110-L3118) |
+| Source | [`sr_z_long_wake`, bmad/multiparticle/wake_mod.f90:552–558](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/multiparticle/wake_mod.f90#L552-L558)<br>[`sr_z_long_wake`, bmad/multiparticle/wake_mod.f90:590–607](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/wake_mod.f90#L590-L607)<br>[`s:sr.wake.z.long`, bmad/doc/attributes.tex:3110–3118](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/attributes.tex#L3110-L3118) |
 
 A tabulated short-range wake can accept an outlier under its one-percent tolerance, skip that particle during charge deposition, and then give it a kick interpolated from wrapped grid nodes. With one outlier among 101 particles, all particles remain alive and the core receives the expected normalized momentum kick of −1.000 × 10⁻⁶. The outlier instead receives −5.720 × 10⁻⁶ where a zero-continued table gives zero. Signed interpolation weights of 1.500 and −0.500 explain this result.
 

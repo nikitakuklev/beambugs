@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
-| Source | [setup_high_energy_space_charge_calc, bmad/space_charge/high_energy_space_charge_mod.f90:132–143](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/space_charge/high_energy_space_charge_mod.f90#L132-L143) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
+| Source | [setup_high_energy_space_charge_calc, bmad/space_charge/high_energy_space_charge_mod.f90:132–143](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/space_charge/high_energy_space_charge_mod.f90#L132-L143) |
 
 A branch containing one tracking element receives only half of its prescribed high-energy space-charge interaction length. The last-element rule overwrites the first-element rule, leaving L/2 instead of the full branch length L. For a 0.6 m drift, the kick constant is 5.095e−10 instead of 1.019e−9, a factor-of-two underestimate.
 

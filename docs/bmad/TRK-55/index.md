@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
-| Source | [track_a_foil energy update](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/low_level/track_a_foil.f90#L130-L135)<br>[Bmad Manual, “Charged Particle Phase Space Coordinates,” Eq. zbctt](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/phase-space.tex#L80-L94)<br>[“Foil” (s:foil)](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/elements.tex#L2445-L2450) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
+| Source | [track_a_foil energy update](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/low_level/track_a_foil.f90#L130-L135)<br>[Bmad Manual, “Charged Particle Phase Space Coordinates,” Eq. zbctt](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/phase-space.tex#L80-L94)<br>[“Foil” (s:foil)](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/elements.tex#L2445-L2450) |
 
 A foil changes particle speed through energy loss but leaves its longitudinal coordinate z unchanged. Since z = −βc(t − t₀), with β the speed divided by the speed of light c and t − t₀ the arrival-time offset, unchanged arrival and reference times require z to scale by the final-to-initial speed ratio. A 150 MeV/c proton entering a carbon foil at z = 23 mm exits with z = 23 mm instead of 22.96 mm, an error of 40.58 μm. The stored time and independently reconstructed absolute-time coordinate identify the omitted z update.
 

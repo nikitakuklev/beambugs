@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">contract-unsettled</span> [?](../../methodology.md#tags) |
-| Source | [`sr_longitudinal_wake_particle`, bmad/multiparticle/wake_mod.f90:320–380](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/wake_mod.f90#L320-L380)<br>[`sr_transverse_wake_particle`, bmad/multiparticle/wake_mod.f90:416–456](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/wake_mod.f90#L416-L456)<br>[`Short--Range Wakes (s:sr.wake.eq), delvp1 and pelqxw2`, bmad/doc/wakefields.tex:26–69](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/wakefields.tex#L26-L69) |
+| Source | [`sr_longitudinal_wake_particle`, bmad/multiparticle/wake_mod.f90:320–380](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/wake_mod.f90#L320-L380)<br>[`sr_transverse_wake_particle`, bmad/multiparticle/wake_mod.f90:416–456](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/multiparticle/wake_mod.f90#L416-L456)<br>[`Short--Range Wakes (s:sr.wake.eq), delvp1 and pelqxw2`, bmad/doc/wakefields.tex:26–69](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/wakefields.tex#L26-L69) |
 
 The short-range modal wake routines use a momentum-kick normalization that omits the inverse particle-speed factor shown in the manual. With β = v/c = 0.5000, the computed kicks are half the values obtained from the documented equations for the same supplied wake. The longitudinal update also leaves stored β and the longitudinal coordinate unchanged after changing momentum. The implementation and documentation therefore specify different finite-velocity models; their ultrarelativistic limits agree.
 

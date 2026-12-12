@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [osc_freespace_solver2, bmad/space_charge/open_spacecharge_mod.f90:742–759](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/space_charge/open_spacecharge_mod.f90#L742-L759)<br>[CSR3D prefactor, bmad/space_charge/csr3d_mod.f90:100–102](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/space_charge/csr3d_mod.f90#L100-L102)<br>[space_charge_3d speed literal and B-field conversion, bmad/space_charge/open_spacecharge_mod.f90:639–663](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/space_charge/open_spacecharge_mod.f90#L639-L663) |
+| Source | [osc_freespace_solver2, bmad/space_charge/open_spacecharge_mod.f90:742–759](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/space_charge/open_spacecharge_mod.f90#L742-L759)<br>[CSR3D prefactor, bmad/space_charge/csr3d_mod.f90:100–102](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/space_charge/csr3d_mod.f90#L100-L102)<br>[space_charge_3d speed literal and B-field conversion, bmad/space_charge/open_spacecharge_mod.f90:639–663](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/space_charge/open_spacecharge_mod.f90#L639-L663) |
 
 The FFT free-space solver squares the speed-of-light literal in default real precision before converting to double precision. Its Coulomb prefactor falls short of the stated formula by 290.0 V m/C, making the electric field 32.27 parts per billion too small. Independent uniform-cell quadrature confirms the common normalization error while field direction and relative component strengths agree.
 

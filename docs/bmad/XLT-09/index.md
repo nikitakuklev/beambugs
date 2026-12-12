@@ -12,9 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">experimental</span> [?](../../methodology.md#tags) |
-| Source | [`write_lattice_elegant_format`, bmad/output/write_lattice_elegant_format.f90:646–661](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/output/write_lattice_elegant_format.f90#L646-L661)<br>[rtsoliday/elegant `0355dd6aca12`, src/track_data.c:3011 and 3076](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/track_data.c#L3011-L3076)<br>[line 120](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/output/write_lattice_elegant_format.f90#L120) |
+| Source | [`write_lattice_elegant_format`, bmad/output/write_lattice_elegant_format.f90:646–661](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/output/write_lattice_elegant_format.f90#L646-L661)<br>[rtsoliday/elegant `0355dd6aca12`, src/track_data.c:3011 and 3076](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/track_data.c#L3011-L3076)<br>[line 120](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/output/write_lattice_elegant_format.f90#L120) |
 
 Exporting a Bmad taylor element to Elegant writes second-order coefficients as first-order matrix entries, applying quadratic terms as linear focusing and overwriting linear coefficients with the same name. For normalized momentum pₓ and the map pₓ → pₓ − 2x², a particle at x = 1 mm leaves Elegant with slope x′ = −2.000 mrad instead of −2.000 µrad, as the polynomial and Bmad give. Adding the linear term −0.5x leaves the result at −2.000 mrad instead of −0.5020 mrad. Writing the coefficient as t211 with order = 2 restores the expected slopes within the canonical-momentum to slope conversion error.
 

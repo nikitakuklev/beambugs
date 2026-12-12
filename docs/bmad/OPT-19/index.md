@@ -12,9 +12,9 @@ hide:
 | Priority | P5 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`chrom_calc` argument descriptions, bmad/code/chrom_calc.f90:12–29](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/code/chrom_calc.f90#L12-L29)<br>[sixth-coordinate perturbation, bmad/code/chrom_calc.f90:204–217](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/code/chrom_calc.f90#L204-L217)<br>[Bmad manual, “Charged Particle Phase Space Coordinates”, `s:phase.space`, `ppp`, bmad/doc/phase-space.tex:62–78](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/phase-space.tex#L62-L78) |
+| Source | [`chrom_calc` argument descriptions, bmad/code/chrom_calc.f90:12–29](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/code/chrom_calc.f90#L12-L29)<br>[sixth-coordinate perturbation, bmad/code/chrom_calc.f90:204–217](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/code/chrom_calc.f90#L204-L217)<br>[Bmad manual, “Charged Particle Phase Space Coordinates”, `s:phase.space`, `ppp`, bmad/doc/phase-space.tex:62–78](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/phase-space.tex#L62-L78) |
 
 The chromaticity API describes its perturbation arguments as energy changes, although the routine differentiates tune Q with respect to fractional momentum δ. At reference speed β₀c, fractional energy and momentum changes obey dE/E = β₀² dδ, so the energy derivative requires division by β₀². In a 12-cell electron FODO ring at 1 MeV/c, the horizontal result is −0.3572 per fractional momentum instead of the labelled energy derivative −0.4505.
 

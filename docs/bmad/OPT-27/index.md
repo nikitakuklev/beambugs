@@ -12,9 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-12-12 on Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [srdt_lsq_solution, bmad/modules/srdt_mod.f90:729–800](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/modules/srdt_mod.f90#L729-L800)<br>[multipole slice weight, bmad/modules/srdt_mod.f90:558–565](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/modules/srdt_mod.f90#L558-L565)<br>[Bmad manual, Transfer Maps: Driving Terms, bmad/doc/subroutines.tex:3476–3513](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/subroutines.tex#L3476-L3513) |
+| Source | [srdt_lsq_solution, bmad/modules/srdt_mod.f90:729–800](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/modules/srdt_mod.f90#L729-L800)<br>[multipole slice weight, bmad/modules/srdt_mod.f90:558–565](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/modules/srdt_mod.f90#L558-L565)<br>[Bmad manual, Transfer Maps: Driving Terms, bmad/doc/subroutines.tex:3476–3513](https://github.com/bmad-sim/bmad-ecosystem/blob/bcef2af299ca3e6287a4e32b9edcf1fbbf945f54/bmad/doc/subroutines.tex#L3476-L3513) |
 
 When srdt_lsq_solution is asked to choose sextupole strengths that cancel first-order driving terms, it replaces every response column by the sum of all columns. The least-squares solver therefore returns the same strength for every variable and leaves large residuals. An eight-cell ring with 24 thick sextupoles returns the sextupole strength K₂ = 0.007165 m⁻³ everywhere and a largest first-order residual of 7.170, while an independently formed response matrix reduces all residuals below 2.139×10⁻¹¹. Source inspection also finds a negative slice weight for thin-multipole variables and incorrect signs and normalization for nonzero chromaticity targets.
 

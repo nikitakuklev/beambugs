@@ -12,9 +12,11 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-05 on Bmad release [20261031-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261031-0) (`c4c629f`) |
+| Last reproduced | 2026-10-28 on Bmad release [20261020-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261020-0) (`19b8afb`) |
+| Status | **Fixed upstream**: not reproduced on 2026-12-12 with Bmad release [20261128-0](https://github.com/bmad-sim/bmad-ecosystem/tree/20261128-0) (`bcef2af`) (head build) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Issue | [[gh:https://github.com/bmad-sim/bmad-ecosystem/issues/2239]] |
+| Pull request | [[gh:https://github.com/bmad-sim/bmad-ecosystem/pull/2284]], fix |
 | Source | [em_field_calc, steering, bmad/code/em_field_calc.f90:705–723](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/code/em_field_calc.f90#L705-L723)<br>[field conversion, bmad/code/em_field_calc.f90:1514–1518](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/code/em_field_calc.f90#L1514-L1518)<br>[Bmad manual, Hkick, Vkick, and Kick Attributes, bmad/doc/attributes.tex:806–816](https://github.com/bmad-sim/bmad-ecosystem/blob/c4c629fc9071d3a56cb1ba5bc714baba65e9c5d3/bmad/doc/attributes.tex#L806-L816) |
 
 Laboratory-frame field evaluation rotates a quadrupole’s steering field with the element tilt, although its horizontal kick must remain horizontal. For a 1 m quadrupole with a 1 GeV/c electron reference, a 1 mrad horizontal kick and π/6 tilt, the returned magnetic field is (−1.668, 2.889, 0) mT instead of (0, 3.336, 0) mT. The steering normalization and an explicit rotation of the body-frame result establish the expected vector. Zero tilt and the quadrupole’s main magnetic field pass their controls.
