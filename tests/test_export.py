@@ -222,6 +222,10 @@ def test_current_run_gate(tmp_path, monkeypatch):
     index = (tmp_path / "docs/alpha/index.md").read_text()
     assert '[TRK-05](TRK-05/index.md) <span class="bb-fixed">Fixed</span>' in index
     assert index.count('class="bb-fixed"') == 1
+    # The home page counts the fixed entry in both columns.
+    home = (tmp_path / "docs/index.md").read_text()
+    assert "| Code | Entries | Fixed |" in home
+    assert "](alpha/index.md) | 4 | 1 |" in home
 
 
 def test_published_entries_stay(tmp_path, monkeypatch):
