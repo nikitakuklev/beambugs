@@ -17,11 +17,12 @@
 # Lorentz kicks Δpx = −`Bn0`·L/R and Δpy = `Bs0`·L/R, which the same dipole built directly in that
 # convention reproduces; further dipole and round-trip cases follow.
 using SciBmad, Printf, LinearAlgebra
+using SciBmad.BeamTracking: track!
 BLAS.set_num_threads(1)
 
 key(order, normal, normalized, integrated) = Symbol(normalized ? "K" : "B", normal ? "n" : "s", order, integrated ? "L" : "")
 function magnet(L, R, order, normalized, integrated; n=-0.21, s=0.13)
-    e = Multipole(L=L, tracking_method=Exact(fringe_at=Fringe.NoEnd))
+    e = Multipole(L=L, tracking_method=Exact(), fringe_at=Fringe.NoEnd)
     f = (normalized ? inv(R) : 1.0) * (integrated ? L : 1.0)
     setproperty!(e, key(order, true, normalized, integrated), n*f)
     setproperty!(e, key(order, false, normalized, integrated), s*f)
@@ -69,7 +70,7 @@ function main()
     # intermediate representation has the wrong field. Inspect intermediates.
 
     # Reproduce the docstring's own sequence and inspect its stated ratio.
-    doc = LineElement(Kn1=0.1, Ks1=0.2, L=0.4)
+    doc = LatElement(Kn1=0.1, Ks1=0.2, L=0.4)
     doc.Kn1L = 0.3
     oldratio = doc.Ks1L/doc.Kn1L
     doc.Bn1 = 0.5
@@ -111,7 +112,7 @@ function line(L,normalized,integrated)
     factor=(normalized ? 1/R : 1.0)*(integrated ? L : 1.0)
     nkey=Symbol(normalized ? "Kn0" : "Bn0",integrated ? "L" : "")
     skey=Symbol(normalized ? "Ks0" : "Bs0",integrated ? "L" : "")
-    e=Multipole(L=L,tracking_method=Exact(fringe_at=Fringe.NoEnd))
+    e=Multipole(L=L,tracking_method=Exact(), fringe_at=Fringe.NoEnd)
     setproperty!(e,nkey,0.3factor)
     setproperty!(e,skey,0.4factor)
     Beamline([e],species_ref=SP,p_over_q_ref=R)

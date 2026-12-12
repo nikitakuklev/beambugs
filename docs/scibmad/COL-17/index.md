@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on BeamTracking commit [`0bf3585`](https://github.com/bmad-sim/BeamTracking.jl/commit/0bf3585fdc9c), committed 2026-10-28 |
+| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`ext/BeamTrackingBeamlinesExt/symplectic_bl.jl:433–444`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/symplectic_bl.jl#L433-L444)<br>[`src/kernels/fringe.jl:2–18`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/fringe.jl#L2-L18)<br>[`src/kernels/fringe.jl:62–68`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/fringe.jl#L62-L68)<br>[`src/kernels/fringe.jl:266–318`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/fringe.jl#L266-L318)<br>[`src/kernels/bend_kick.jl:45–63`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/bend_kick.jl#L45-L63)<br>[`src/kernels/integrators.jl:5–31`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/integrators.jl#L5-L31)<br>[`src/kernels/radiation.jl:95–127`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/radiation.jl#L95-L127)<br>[`src/kernels/radiation.jl:169–222`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/radiation.jl#L169-L222)<br>[`ext/BeamTrackingBeamlinesExt/symplectic_bl.jl:447–478`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/symplectic_bl.jl#L447-L478)<br>[`src/bend.jl:1–14`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/bend.jl#L1-L14)<br>[`src/bend.jl:31–35`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/bend.jl#L31-L35)<br>[`docs/src/track.md:26–30`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/track.md#L26-L30)<br>[`bmad/doc/synchrotron-radiation.tex:340–351`](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/bmad/doc/synchrotron-radiation.tex#L340-L351) |
+| Source | [`ext/BeamTrackingBeamlinesExt/symplectic_bl.jl:433–444`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/symplectic_bl.jl#L433-L444)<br>[`src/kernels/fringe.jl:2–18`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/fringe.jl#L2-L18)<br>[`src/kernels/fringe.jl:62–68`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/fringe.jl#L62-L68)<br>[`src/kernels/fringe.jl:267–319`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/fringe.jl#L267-L319)<br>[`src/kernels/bend_kick.jl:46–64`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/bend_kick.jl#L46-L64)<br>[`src/kernels/integrators.jl:5–31`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/integrators.jl#L5-L31)<br>[`src/kernels/radiation.jl:95–127`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/radiation.jl#L95-L127)<br>[`src/kernels/radiation.jl:169–222`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/radiation.jl#L169-L222)<br>[`ext/BeamTrackingBeamlinesExt/symplectic_bl.jl:447–478`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/symplectic_bl.jl#L447-L478)<br>[`src/bend.jl:1–14`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/bend.jl#L1-L14)<br>[`src/bend.jl:31–35`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/bend.jl#L31-L35)<br>[`docs/src/track.md:26–30`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/track.md#L26-L30)<br>[`bmad/doc/synchrotron-radiation.tex:340–351`](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/bmad/doc/synchrotron-radiation.tex#L340-L351) |
 
 With radiation enabled in a dipole with inclined hard-edge faces, tracking applies energy loss and quantum excitation only in the curved sector body and omits the field wedges between each physical face and the sector's end plane. In a 1.500 m, π/32 rad rectangular bend for 3.000 GeV/c electrons, rays displaced horizontally by ±10.00 mm lose momenta differing by the equivalent of 9.600 eV. Their field-filled trajectories are translations of each other along the parallel faces, and independent physical-face integration confirms equal losses. Along the nonradiating orbit, the excitation variance corresponds to field paths of 1.500 m ± 0.9825 mm instead of 1.500 m. Refining the integration, raising its order or subdividing the body preserves the discrepancy; perpendicular faces are unaffected.
 
@@ -134,18 +134,22 @@ Run `python COL-17.py` with [_scibmad.py](../helpers/_scibmad.py) in the same di
     end
     function line(n,e;pieces=1,rad=false)
         @assert n%pieces==0
-        eles=LineElement[]
+        eles=Any[]
         for i=1:pieces
             fr=pieces==1 ? Fringe.BothEnds : i==1 ? Fringe.EntranceEnd : i==pieces ? Fringe.ExitEnd : Fringe.NoEnd
-            push!(eles,SBend(L=L/pieces,g_ref=G,Kn0=G,e1=e,e2=e,
-                  tracking_method=Symplectic(order=2,n_steps=n÷pieces,fringe_at=fr,radiation_damping_on=rad)))
+            # Second-order kick integrator. Up to BeamTracking 0.9 the steps, fringes and radiation switch are
+            # `Symplectic` settings; from BeamTracking 0.10 on they are element properties.
+            kw=isdefined(SciBmad,:Symplectic) ?
+                (tracking_method=SciBmad.Symplectic(order=2,n_steps=n÷pieces,fringe_at=fr,radiation_damping_on=rad),) :
+                (tracking_method=SciBmad.BendKick(order=2),n_steps=n÷pieces,fringe_at=fr,rad_damping=rad)
+            push!(eles,SBend(;L=L/pieces,g_ref=G,Kn0=G,e1=e,e2=e,kw...))
             i<pieces && push!(eles,Marker())
         end
         Beamline(eles,species_ref=SP,pc_ref=PC)
     end
     function trk(bl,v)
         b=Bunch(reshape(copy(v),1,6),species=SP,p_over_q_ref=R)
-        track!(b,bl;use_explicit_SIMD=false)
+        BT.track!(b,bl;use_explicit_SIMD=false)
         @assert all(b.state .== BT.STATE_ALIVE) && all(isfinite,b.v)
         vec(b.v)
     end

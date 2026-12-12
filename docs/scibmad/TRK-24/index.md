@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on BeamTracking commit [`0bf3585`](https://github.com/bmad-sim/BeamTracking.jl/commit/0bf3585fdc9c), committed 2026-10-28 |
+| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`SciBmad docs/src/timedependent.md:25–44`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/timedependent.md#L25-L44)<br>[`src/utils/z_to_time.jl:15–29`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/utils/z_to_time.jl#L15-L29)<br>[`src/kernel.jl:239–246`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernel.jl#L239-L246)<br>[`src/kernel.jl:217–222`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernel.jl#L217-L222)<br>[`ext/BeamTrackingBeamlinesExt/sagan_cavity_bl.jl:15–19`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/sagan_cavity_bl.jl#L15-L19)<br>[`src/kernels/sagan_cavity.jl:179–211`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L179-L211) |
+| Source | [`SciBmad docs/src/timedependent.md:25–44`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/timedependent.md#L25-L44)<br>[`src/utils/z_to_time.jl:15–29`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/utils/z_to_time.jl#L15-L29)<br>[`src/kernel.jl:239–246`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernel.jl#L239-L246)<br>[`src/kernel.jl:256–261`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernel.jl#L256-L261)<br>[`ext/BeamTrackingBeamlinesExt/sagan_cavity_bl.jl:15–19`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/sagan_cavity_bl.jl#L15-L19)<br>[`src/kernels/sagan_cavity.jl:207–239`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/sagan_cavity.jl#L207-L239) |
 
 Fast time-dependent element parameters lose particle arrival-time resolution when evaluated against a long absolute reference clock. The conversion forms one floating-point absolute time before calling the user's function, so subtracting a clock origin inside that function cannot recover the offset. With a 50-hour clock, a zero-length RF kick whose voltage is modulated at 400.8 MHz gains 0.9997 MeV instead of 0.9871 MeV for a 10.00 ps early arrival, a 1.275% error. An analytic thin-kicker calculation independently confirms the timing mechanism. Constant-voltage relative RF remains accurate, and short clocks or slow parameter variation have much smaller errors.
 
@@ -38,7 +38,7 @@ Run `python TRK-24.py` with [_scibmad.py](../helpers/_scibmad.py) in the same di
 
     _PROGRAM = r'''
     using SciBmad, LinearAlgebra, Printf, SpaceCharge
-    const BT=SciBmad.BeamTracking
+    const BT=SciBmad.BeamTracking   # track! is not exported by SciBmad
     const BAD=Ref(false)
     BLAS.set_num_threads(1); SpaceCharge.FFTW.set_num_threads(1)
     setprecision(BigFloat,256)
@@ -55,7 +55,7 @@ Run `python TRK-24.py` with [_scibmad.py](../helpers/_scibmad.py) in the same di
         rf=RFCavity(L=0.,voltage=V,rf_frequency=fc,phi0=0.,zero_phase=PhaseRef.Accelerating,tracking_method=SaganCavity(n_cells=0,L_active=0.))
         branch=Branch([Beamline([Marker()];species_ref=sp,pc_ref=pc),Beamline([rf];dE_ref=0.)])
         b=Bunch(repeat([0. 0. 0. 0. z 0.],16,1);species=sp,p_over_q_ref=pc/C_LIGHT,t_ref=A)
-        track!(b,branch.beamlines[2];use_explicit_SIMD=simd)
+        BT.track!(b,branch.beamlines[2];use_explicit_SIMD=simd)
         @assert all(==(BT.STATE_ALIVE),b.state)
         p=BigFloat(pc); m=BigFloat(mass); E0=sqrt(p^2+m^2)
         # The momentum is the measured output; solve the mass shell at high precision.
@@ -90,7 +90,7 @@ Run `python TRK-24.py` with [_scibmad.py](../helpers/_scibmad.py) in the same di
         ele=HKicker(L=0.,Kn0L=1e-4*(1+0.5sin(omega*(Time()-A))))
         bl=Beamline([ele];species_ref=sp,pc_ref=pc)
         b=Bunch(repeat([0. 0. 0. 0. z 0.],16,1);species=sp,p_over_q_ref=pc/C_LIGHT,t_ref=A)
-        track!(b,bl;use_explicit_SIMD=simd)
+        BT.track!(b,bl;use_explicit_SIMD=simd)
         dt=-BigFloat(z)/(BigFloat(pc)/sqrt(BigFloat(pc)^2+BigFloat(mass)^2)*BigFloat(C_LIGHT))
         expected=-BigFloat(1e-4)*(1+BigFloat(0.5)*sin(BigFloat(omega)*dt))
         observed=b.v[1,2]

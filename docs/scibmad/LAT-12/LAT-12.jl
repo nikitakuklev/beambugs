@@ -11,7 +11,7 @@
 # `Beamline` expression containing `En0=1.0`. It also prints the field names of the electric
 # multipole, and writes a magnetic element with `Kn1` and `tilt1` as a control.
 using SciBmad
-bl = Beamline([LineElement(L=1.0, En0=1.0)], species_ref=Species("proton"), pc_ref=1e9)
+bl = Beamline([LatElement(L=1.0, En0=1.0)], species_ref=Species("proton"), pc_ref=1e9)
 # writebl reads `em.tilt` from each electric multipole, whose field is named `etilt`.
 r = try
     io = IOBuffer(); Beamlines.writebl(io, bl); String(take!(io))
@@ -21,7 +21,7 @@ end
 println("observed writebl(En0 element) -> ", r)
 em = first(bl.line[1].EMultipoleParams)
 println("EMultipole item properties: ", propertynames(em))
-blm = Beamline([LineElement(L=1.0, Kn1=0.2, tilt1=0.1)], species_ref=Species("proton"), pc_ref=1e9)
+blm = Beamline([LatElement(L=1.0, Kn1=0.2, tilt1=0.1)], species_ref=Species("proton"), pc_ref=1e9)
 io = IOBuffer(); Beamlines.writebl(io, blm); println("control magnetic writebl -> ", String(take!(io)))
 println("expected: a Julia Beamline expression containing En0=1.0")
 println(startswith(r, "ERROR") ? "DEFECT REPRODUCED" : "NOT REPRODUCED")

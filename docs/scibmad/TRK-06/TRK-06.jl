@@ -15,6 +15,7 @@
 # control repeats this with ordinary RF (at `phi0 = π`, which compensates the ordinary crest phase
 # error), which keeps the gain.
 using SciBmad
+const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
 
 const sp = Species("proton"); const pc = 2 * massof(sp); const M = massof(sp)
 const E0 = hypot(pc, M)
@@ -25,23 +26,23 @@ br = Branch([Beamline([Marker()], species_ref = sp, pc_ref = pc),
                        Drift(L = 1.0)], dE_ref = 1e6)])
 m, acc = br.beamlines
 b = Bunch(zeros(1, 6), species = sp, p_over_q_ref = pc / C_LIGHT)
-track!(b, m; use_explicit_SIMD = false)
-track!(b, acc.line[1]; use_explicit_SIMD = false)
+BT.track!(b, m; use_explicit_SIMD = false)
+BT.track!(b, acc.line[1]; use_explicit_SIMD = false)
 # Bunch.p_over_q_ref defines the coordinate normalization: an on-crest gain equal to dE_ref must
 # leave the reference particle at delta = 0 with energy E0 + 1 MeV after any later element.
 println("after Sagan cavity: delta = ", b.v[1, 6], "  bunch R = ", b.p_over_q_ref, "  beamline R = ", acc.p_over_q_ref)
 println("                    energy from bunch metadata - E0 = ", energy(b) - E0, " eV (expected 1e6)")
-track!(b, acc.line[2]; use_explicit_SIMD = false)
+BT.track!(b, acc.line[2]; use_explicit_SIMD = false)
 println("after 1 m drift:    delta = ", b.v[1, 6], "  bunch R = ", b.p_over_q_ref)
 println("                    energy from bunch metadata - E0 = ", energy(b) - E0, " eV (expected 1e6)")
 b2 = Bunch(zeros(1, 6), species = sp, p_over_q_ref = pc / C_LIGHT)
-track!(b2, m; use_explicit_SIMD = false); track!(b2, acc; use_explicit_SIMD = false)
+BT.track!(b2, m; use_explicit_SIMD = false); BT.track!(b2, acc; use_explicit_SIMD = false)
 println("whole-beamline track!: energy - E0 = ", energy(b2) - E0, " eV (expected 1e6)")
 # --- Independent recheck: the ordinary RF path with the same dE_ref keeps the gain -----------
 br2 = Branch([Beamline([Marker()], species_ref = sp, pc_ref = pc),
-              Beamline([RFCavity(L = 1e-6, voltage = 1e6, rf_frequency = 1e6, phi0 = pi), Drift(L = 1.0)], dE_ref = 1e6)])
+              Beamline([RFCavity(L = 1e-6, voltage = 1e6, rf_frequency = 1e6), Drift(L = 1.0)], dE_ref = 1e6)])
 b3 = Bunch(zeros(1, 6), species = sp, p_over_q_ref = pc / C_LIGHT)
-track!(b3, br2.beamlines[1]; use_explicit_SIMD = false); track!(b3, br2.beamlines[2]; use_explicit_SIMD = false)
-println("recheck: ordinary RF (phi0 = pi, see TRK-01) + drift: delta = ", b3.v[1, 6], "  bunch R = ", b3.p_over_q_ref,
+BT.track!(b3, br2.beamlines[1]; use_explicit_SIMD = false); BT.track!(b3, br2.beamlines[2]; use_explicit_SIMD = false)
+println("recheck: ordinary RF (on crest) + drift: delta = ", b3.v[1, 6], "  bunch R = ", b3.p_over_q_ref,
         "  energy - E0 = ", energy(b3) - E0, " eV")
 println(abs(energy(b) - E0) < 1e-3 && abs(energy(b2) - E0) < 1e-3 ? "DEFECT REPRODUCED" : "NOT REPRODUCED")

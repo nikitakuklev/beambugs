@@ -26,7 +26,9 @@ function cav_freq(Lup; Ldown=nothing)
     parts = isnothing(Ldown) ? [a, b] : [a, b, Beamline([Drift(L=Ldown)])]
     br = Branch(parts)
     e = br.beamlines[2].line[end]
-    return e.rf_frequency, ext.rf_omega_calc(e.RFParams, e.BeamlineParams) / (2pi), e.s_downstream
+    # The tracking setup gets the Beamline reference as a TrackReference(species_ref, p_over_q_ref, field_scale).
+    ref = ext.TrackReference(p, br.beamlines[2].p_over_q_ref, 1)
+    return e.rf_frequency, ext.rf_omega_calc(e.RFParams, e.BeamlineParams, ref) / (2pi), e.s_downstream
 end
 bad = false
 for (Lup, Ldown) in ((2.0, nothing), (4.0, nothing), (2.0, 7.0))

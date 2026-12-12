@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-10-31 on BeamTracking commit [`0bf3585`](https://github.com/bmad-sim/BeamTracking.jl/commit/0bf3585fdc9c), committed 2026-10-28 |
+| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`BeamTracking.jl/src/kernels/aperture.jl:4-7`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/aperture.jl#L4-L7)<br>[`BeamTracking.jl/src/kernels/aperture.jl:21-25`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/aperture.jl#L21-L25)<br>[`SciBmad.jl/docs/src/track.md:72-73`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/track.md#L72-L73)<br>[`BeamTracking.jl/src/types.jl:15-18`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/types.jl#L15-L18)<br>[`BeamTracking.jl/src/kernels/drift_kick.jl:66-67`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/drift_kick.jl#L66-L67)<br>[`BeamTracking.jl/test/RungeKuttaTracking_test.jl:331-337`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/test/RungeKuttaTracking_test.jl#L331-L337) |
+| Source | [`BeamTracking.jl/src/kernels/aperture.jl:4-7`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/aperture.jl#L4-L7)<br>[`BeamTracking.jl/src/kernels/aperture.jl:21-25`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/aperture.jl#L21-L25)<br>[`SciBmad.jl/docs/src/track.md:72-73`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/track.md#L72-L73)<br>[`BeamTracking.jl/src/types.jl:15-18`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/types.jl#L15-L18)<br>[`BeamTracking.jl/src/kernels/drift_kick.jl:66-67`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/drift_kick.jl#L66-L67)<br>[`BeamTracking.jl/test/RungeKuttaTracking_test.jl:309-315`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/test/RungeKuttaTracking_test.jl#L309-L315) |
 
 Rectangular aperture tracking overwrites an already-lost particle's loss-side code when its frozen coordinates lie outside a later aperture. A particle at x = y = 0.2 m first lost at an `x2_limit = 0.1` m aperture has state 4 (`STATE_LOST_POS_X`), but a later `y2_limit = 0.1` m aperture changes it to state 6 (`STATE_LOST_POS_Y`). The state should remain 4: the drift kernel keeps an already-set loss state, and BeamTracking's Runge–Kutta tests assert that a lost particle keeps its state. Source inspection shows the same missing live-particle check in the elliptical aperture kernel. Loss-side diagnostics are silently corrupted; surviving particles are unaffected.
 
@@ -41,6 +41,7 @@ Run `julia LAT-11.jl`.
     # preborn particles are also given loss codes; no contract for preborn states is documented, so that
     # case is only printed.
     using SciBmad
+    using SciBmad.BeamTracking: track!
     const BT = SciBmad.BeamTracking
     sp = Species("electron")
     first_ap = Marker(x1_limit=-1.0, x2_limit=0.1, y1_limit=-1.0, y2_limit=1.0, aperture_shape=ApertureShape.Rectangular)

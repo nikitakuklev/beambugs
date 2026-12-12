@@ -1,7 +1,7 @@
 # COL-03: SaganCavity fluctuations with multipoles throw `MethodError`
 #
-# Tracking a finite-length `SaganCavity` that carries magnetic multipoles with
-# `radiation_fluctuations_on` raises `MethodError` instead of applying the random radiation kicks.
+# Tracking a finite-length `SaganCavity` that carries magnetic multipoles with radiation
+# fluctuations switched on raises `MethodError` instead of applying the random radiation kicks.
 # The cavity's radiation helper calls `stochastic_radiation!` without the longitudinal-position and
 # backend arguments that its multipole method requires. A 1.000 m two-cell cavity with normalized
 # quadrupole strength `Kn1` = 0.05000 m⁻² tracks with fluctuations off and fails with them on, while
@@ -22,14 +22,17 @@ const BT = SciBmad.BeamTracking
 sp = Species("electron"); E0 = 1e9
 for fl in (false, true)
     m = Marker(E_ref = E0, species_ref = sp)
-    c = RFCavity(L = 1.0, voltage = 1e6, rf_frequency = 5e8, dE_ref = 0.0, Kn1 = 0.05,
-                 tracking_method = SaganCavity(n_cells = 2, radiation_damping_on = true,
-                                               radiation_fluctuations_on = fl))
+    # Up to BeamTracking 0.9 the radiation switches belong to the `SaganCavity` tracking method; from
+    # BeamTracking 0.10 on they are element properties.
+    kw = hasfield(SaganCavity, :radiation_fluctuations_on) ?
+         (tracking_method = SaganCavity(n_cells = 2, radiation_damping_on = true, radiation_fluctuations_on = fl),) :
+         (tracking_method = SaganCavity(n_cells = 2), rad_damping = true, rad_fluctuations = fl)
+    c = RFCavity(; L = 1.0, voltage = 1e6, rf_frequency = 5e8, dE_ref = 0.0, Kn1 = 0.05, kw...)
     br = Branch([m, c])                      # same construction as BeamTracking's Sagan tests
     cav = br.beamlines[2].line[1]
-    b = Bunch(v = [1e-3 0.0 1e-3 0.0 0.0 0.0], species = sp, p_over_q_ref = BT.E_to_R(sp, E0))
+    b = Bunch(v = [1e-3 0.0 1e-3 0.0 0.0 0.0], species = sp, p_over_q_ref = SciBmad.Beamlines.E_to_R(sp, E0))
     try
-        track!(b, cav)
+        BT.track!(b, cav)
         println("fluctuations=", fl, ": tracked, v = ", vec(b.coords.v))
     catch err
         msg = first(split(sprint(showerror, err), '\n'))
@@ -44,8 +47,8 @@ if @isdefined(failed) && failed isa MethodError
     # The helper calls stochastic_radiation! without the `s` and `backend` arguments that the only
     # multipole method takes after the coordinates: 11 arguments against 13 before the radiation
     # rotation arguments were added, 12 against 14 after.
-    call = failed.args                       # arguments of the failing call at sagan_cavity.jl:302
-    println("applicable(stochastic_radiation!, ", length(call), "-argument call used by sagan_cavity.jl:302) = ",
+    call = failed.args                       # arguments of the failing call in multipole_kick_with_rad!
+    println("applicable(stochastic_radiation!, ", length(call), "-argument call used by multipole_kick_with_rad!) = ",
             applicable(BT.stochastic_radiation!, call...))
     # Independent recheck: the same helper arguments with s and backend inserted after the coordinates. The
     # failing call passes a zero length for this cavity, which would make the kick vanish, so the control

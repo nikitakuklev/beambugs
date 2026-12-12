@@ -7,21 +7,28 @@
 # deleted and the Julia version of the same notebook moved to `track_spin`. The Python example
 # therefore fails at its first spin step. The failure is loud.
 #
-# Setup: `SCIBMAD_SOURCE` set to a clone of bmad-sim/SciBmad.jl at the pinned commit `5f0fb83`; the
-# script reads an example notebook from the clone.
+# Setup: `SCIBMAD_SOURCE` set to a clone of bmad-sim/SciBmad.jl at the commit of the build under
+# test; the script reads an example notebook from the clone.
 #
-# The script prints the notebook lines that call `jl.rotate_spins` and checks whether SciBmad
-# defines `rotate_spins`, `rotate_spins!`, `track_spin` and `track_spin!`; the example's call target
-# should exist.
+# The script prints the notebook lines that name `rotate_spins` or call `track_spin` and checks
+# whether SciBmad defines `rotate_spins`, `rotate_spins!`, `track_spin` and `track_spin!`. The
+# defect is reported while the notebook names `rotate_spins` and SciBmad does not define it.
 using SciBmad
-haskey(ENV, "SCIBMAD_SOURCE") || error("set SCIBMAD_SOURCE to a SciBmad.jl checkout (commit 5f0fb83 or the build under test)")
+haskey(ENV, "SCIBMAD_SOURCE") || error("set SCIBMAD_SOURCE to a SciBmad.jl clone at the commit of the build under test")
 nb = joinpath(ENV["SCIBMAD_SOURCE"], "examples", "python", "ags-spin-ramp.ipynb")
 isfile(nb) || error("notebook not found at $nb")
+uses = 0
 for (i, l) in enumerate(readlines(nb))
-    occursin("jl.rotate_spins", l) && println("notebook line $i: ", strip(l))
+    if occursin("rotate_spins", l)
+        global uses += 1
+        println("notebook line $i names rotate_spins: ", first(strip(l), 160))
+    elseif occursin("track_spin(", l)
+        println("notebook line $i calls track_spin: ", first(strip(l), 160))
+    end
 end
+println("notebook lines naming rotate_spins: ", uses)
 has = [s => isdefined(SciBmad, s) for s in (:rotate_spins, :rotate_spins!, :track_spin, :track_spin!)]
 println("defined in SciBmad: ", has)
 println("track_spin methods: ", methods(track_spin))
 println("expected: the example's call target exists")
-println(isdefined(SciBmad, :rotate_spins) ? "NOT REPRODUCED" : "DEFECT REPRODUCED")
+println(uses > 0 && !isdefined(SciBmad, :rotate_spins) ? "DEFECT REPRODUCED" : "NOT REPRODUCED")

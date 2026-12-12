@@ -13,7 +13,7 @@ hide:
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
 | Last reproduced | 2026-10-22 on BeamTracking release [v0.8.7](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.8.7) (`65e343f`) |
-| Status | **Fixed upstream**: not reproduced on 2026-11-07 with BeamTracking commit [`0bf3585`](https://github.com/bmad-sim/BeamTracking.jl/commit/0bf3585fdc9c) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2026-12-05 with BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) (head build) |
 | Issue | [[gh:https://github.com/bmad-sim/BeamTracking.jl/issues/378]], filed from this evidence |
 | Pull request | [[gh:https://github.com/bmad-sim/BeamTracking.jl/pull/379]], filed from this evidence |
 | Source | [`BeamTracking.jl/ext/BeamTrackingBeamlinesExt/symplectic_bl.jl:415,425-426,436`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/ext/BeamTrackingBeamlinesExt/symplectic_bl.jl#L415-L436)<br>[`symplectic_bl.jl:448,459-460,470`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/ext/BeamTrackingBeamlinesExt/symplectic_bl.jl#L448-L470)<br>[`symplectic_bl.jl:545,558-559,568`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/ext/BeamTrackingBeamlinesExt/symplectic_bl.jl#L545-L568)<br>[`symplectic_bl.jl:594-600,610`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/ext/BeamTrackingBeamlinesExt/symplectic_bl.jl#L594-L610)<br>[`BeamTracking.jl/src/kernels/radiation.jl:242-246,269-270`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/src/kernels/radiation.jl#L242-L270)<br>[`BeamTracking.jl/src/kernels/implicit.jl:763-777`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/src/kernels/implicit.jl#L763-L777)<br>[`BeamTracking.jl/src/kernels/elsep.jl:1-4`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/src/kernels/elsep.jl#L1-L4)<br>[`115-123`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/src/kernels/elsep.jl#L115-L123)<br>[`BeamTracking.jl/src/kernels/integrators.jl:11-12,17-18,25-26`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/src/kernels/integrators.jl#L11-L26)<br>[`radiation.jl:181`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/src/kernels/radiation.jl#L181)<br>[`208-227`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/src/kernels/radiation.jl#L208-L227)<br>[`BeamTracking.jl/src/kernels/bend_kick.jl:37-39`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/src/kernels/bend_kick.jl#L37-L39)<br>[`68-69`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/src/kernels/bend_kick.jl#L68-L69)<br>[`implicit.jl:16-17,30-31`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/src/kernels/implicit.jl#L16-L31)<br>[`general_bl.jl:102-104`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/ext/BeamTrackingBeamlinesExt/general_bl.jl#L102-L104)<br>[`rungekutta.jl:53-55`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/ext/BeamTrackingBeamlinesExt/rungekutta.jl#L53-L55) |
@@ -50,7 +50,11 @@ Run `julia COL-02.jl`.
 
     sp = Species("electron"); E = 3e9; t = 0.4; g = 0.1; L = 0.5
     v0 = [0.03 0.0 0.02 0.0 0.0 0.0]
-    tm(fl) = Symplectic(order = 2, n_steps = 1, radiation_damping_on = false, radiation_fluctuations_on = fl)
+    # Second-order kick integrator, one step, fluctuations only. Up to BeamTracking 0.9 the radiation switches
+    # belong to the `Symplectic` tracking method; from BeamTracking 0.10 on they are element properties.
+    bendkw(fl) = isdefined(SciBmad, :Symplectic) ?
+        (tracking_method = SciBmad.Symplectic(order = 2, n_steps = 1, radiation_damping_on = false, radiation_fluctuations_on = fl),) :
+        (tracking_method = SciBmad.BendKick(order = 2), n_steps = 1, rad_damping = false, rad_fluctuations = fl)
 
     function rotate(v, q)                         # apply BeamTracking's own frame rotation
         c = Bunch(v = copy(v)).coords
@@ -63,10 +67,10 @@ Run `julia COL-02.jl`.
     win = BT.rot_quaternion(0, 0, -t); wout = BT.inv_rot_quaternion(0, 0, -t)
 
     function trk(v, tilt, fl, seed)
-        line = Beamline([SBend(g = g, L = L, tilt_ref = tilt, tracking_method = tm(fl))], species_ref = sp, E_ref = E)
+        line = Beamline([SBend(; g = g, L = L, tilt_ref = tilt, bendkw(fl)...)], species_ref = sp, E_ref = E)
         b = Bunch(v = copy(v), species = sp, p_over_q_ref = line.p_over_q_ref)
         Random.seed!(seed)
-        track!(b, line; use_explicit_SIMD = false)
+        BT.track!(b, line; use_explicit_SIMD = false)
         return b.coords.v
     end
 

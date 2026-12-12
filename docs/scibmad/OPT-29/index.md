@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-10-29 on BeamTracking commit [`0bf3585`](https://github.com/bmad-sim/BeamTracking.jl/commit/0bf3585fdc9c), committed 2026-10-28 |
-| Source | [`src/kernels/implicit.jl:138-147`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/implicit.jl#L138-L147)<br>[`:228-236`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/implicit.jl#L228-L236)<br>[`:243`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/implicit.jl#L243)<br>[`SciBmad.jl/README.md:24`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/README.md#L24)<br>[`:34`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/README.md#L34)<br>[`Beamlines.jl/src/misc.jl:97-113`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/misc.jl#L97-L113) |
+| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
+| Source | [`src/kernels/implicit.jl:140-149`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/implicit.jl#L140-L149)<br>[`:230-238`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/implicit.jl#L230-L238)<br>[`:245`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/implicit.jl#L245)<br>[`SciBmad.jl/README.md:26-27`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/README.md#L26-L27)<br>[`:55`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/README.md#L55)<br>[`Beamlines.jl/src/misc.jl:97-113`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/misc.jl#L97-L113) |
 
 Differentiating with ForwardDiff with respect to a strength parameter of a four-potential field tracked by BeamTracking's implicit integrator throws `MethodError: no method matching Float64(::ForwardDiff.Dual…)` in both fixed-point and Newton modes, although SciBmad advertises differentiable tracking through arbitrary electromagnetic fields. For the normalized potential A_s = −kx, Hamilton's equations give an exit derivative ∂pₓ/∂k = −L. A proton with reference momentum P₀c = 4mc²/3 through L = 0.55 m at k = 0.037 m⁻¹ should give −0.5500 m, and finite differences of tracking agree within 4.47×10⁻¹³ m. Plain tracking and the derivative with respect to the incoming pₓ work for this field, while field-strength differentiation also fails in a direct call of the implicit kernel.
 
@@ -66,10 +66,10 @@ Run `julia OPT-29.jl`.
         # Preallocate coordinates with the AD number type, required for mutating AD.
         b = Bunch(INITIAL .+ zero(k+px_shift);species=SP,p_over_q_ref=R)
         b.v[2] += px_shift
-        e = LineElement(L=LEN,four_potential=uniform_potential,
+        e = LatElement(L=LEN,four_potential=uniform_potential,
             four_potential_params=(k,),four_potential_normalized=true,
-            tracking_method=Symplectic(order=2,n_steps=3,implicit_use_newton=newton))
-        track!(b,Beamline([e];species_ref=SP,p_over_q_ref=R);use_explicit_SIMD=false)
+            tracking_method=Implicit(order=2,use_newton=newton),n_steps=3)
+        BT.track!(b,Beamline([e];species_ref=SP,p_over_q_ref=R);use_explicit_SIMD=false)
         @assert b.state[1] == BT.STATE_ALIVE
         return b.v[2]
     end
@@ -111,7 +111,8 @@ Run `julia OPT-29.jl`.
     end
 
     # Direct kernel recheck excludes lattice promotion, BatchParam and builder shortcuts.
-    const MT, GS, B0 = BT.drift_params(SP,R)
+    # drift_params lives in BeamTracking's Beamlines extension.
+    const MT, GS, B0 = Base.get_extension(BT,:BeamTrackingBeamlinesExt).drift_params(SP,R)
     function direct_step(k)
         v = INITIAL .+ zero(k)
         v[5] /= (1+INITIAL[6])/sqrt((1+INITIAL[6])^2+MT^2)

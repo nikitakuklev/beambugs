@@ -11,10 +11,10 @@
 #
 # The script compares `sincu`, `sinhcu` and `one_cos_norm` with 256-bit `BigFloat` values at
 # arguments inside and just outside the series window, and the ForwardDiff derivative of `sincu`
-# with the exact derivative. It then tracks a proton with p₀c = 2mc² through a 0.73 m `Exact()`
-# `SBend` at bend angles inside and outside the window, and compares the exit coordinates with a
-# circular trajectory intersected with the exit face, computed in `BigFloat` without BeamTracking
-# code. Arguments outside the window are the controls.
+# with the exact derivative. It then tracks a proton with p₀c = 2mc² through the body of a 0.73 m
+# `Exact()` `SBend` (`fringe_at = Fringe.NoEnd`) at bend angles inside and outside the window, and
+# compares the exit coordinates with a circular trajectory intersected with the exit face, computed
+# in `BigFloat` without BeamTracking code. Arguments outside the window are the controls.
 using SciBmad
 const BT = SciBmad.BeamTracking
 const FD = SciBmad.ForwardDiff
@@ -35,7 +35,7 @@ println("one_cos_norm($x) relative error = ", Float64((BT.one_cos_norm(x) - (1 -
 x = 0.0039; bx = big(x)
 dexact = (bx * cos(bx) - sin(bx)) / bx^2
 println("ForwardDiff d sincu/dx at $x: relative error = ", Float64((FD.derivative(BT.sincu, x) - dexact) / dexact), "  (series derivative -x/3 drops x^3/30)")
-# Exact() bend body (Exact has no fringe, TRK-03, so e1 = e2 = 0 gives the pure body) against the circle.
+# Exact() bend body (fringe_at = NoEnd, e1 = e2 = 0: the pure body) against the circle.
 # Oracle: the particle moves on a circle of horizontal radius P_h/Kn0, P_h = sqrt((1+pz)^2 - py^2),
 # intersected with the exit face, the ray from the reference centre of curvature at angle g L.
 function circle(v, g, L; m=0.5)
@@ -54,9 +54,9 @@ end
 sp = Species("proton"); pc = 2 * massof(sp)            # m/P0 = 0.5
 v = [0.013, 0.021, -0.009, -0.017, 0.025, 0.08]
 function trk(g, L)
-    bl = Beamline([SBend(L=L, g=g, tracking_method=Exact())], species_ref=sp, pc_ref=pc)
+    bl = Beamline([SBend(L=L, g=g, tracking_method=Exact(), fringe_at=Fringe.NoEnd)], species_ref=sp, pc_ref=pc)
     b = Bunch(reshape(copy(v), 1, 6), species=sp, p_over_q_ref=pc / (C_LIGHT * chargeof(sp)))
-    track!(b, bl); vec(b.v)
+    BT.track!(b, bl); vec(b.v)
 end
 res = Dict{Float64,Float64}()
 for (g, L) in ((0.004, 0.73), (0.1, 0.73), (0.0004, 0.73))

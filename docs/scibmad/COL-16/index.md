@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on BeamTracking commit [`0bf3585`](https://github.com/bmad-sim/BeamTracking.jl/commit/0bf3585fdc9c), committed 2026-10-28 |
-| Source | [`ibs_damping_and_diffusion!`, ibs_kick.jl:81–126](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/ibs_kick.jl#L81-L126)<br>[ibs_kick.jl:17–35](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/ibs_kick.jl#L17-L35)<br>[`ibs_kick`, general_bl.jl:165–167](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/general_bl.jl#L165-L167)<br>[unpack_bl.jl:156–160](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L156-L160)<br>[`drift`, symplectic_bl.jl:67–71](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/symplectic_bl.jl#L67-L71)<br>[unpack_bl.jl:82–90](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L82-L90)<br>[tracking guide, track.md:25–29](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/track.md#L25-L29)<br>[`compute_time`, z_to_time.jl:15–29](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/utils/z_to_time.jl#L15-L29)<br>[`bmad_to_mad!` and `mad_to_bmad!`, rfcavity_kick.jl:47–98](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/rfcavity_kick.jl#L47-L98) |
+| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
+| Source | [`ibs_damping_and_diffusion!`, ibs_kick.jl:83–128](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/ibs_kick.jl#L83-L128)<br>[ibs_kick.jl:19–37](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/ibs_kick.jl#L19-L37)<br>[`ibs_kick`, general_bl.jl:165–167](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/general_bl.jl#L165-L167)<br>[unpack_bl.jl:156–160](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L156-L160)<br>[`drift`, symplectic_bl.jl:67–71](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/symplectic_bl.jl#L67-L71)<br>[unpack_bl.jl:82–90](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L82-L90)<br>[tracking guide, track.md:25–29](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/track.md#L25-L29)<br>[`compute_time`, z_to_time.jl:15–29](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/utils/z_to_time.jl#L15-L29)<br>[`bmad_to_mad!` and `mad_to_bmad!`, rfcavity_kick.jl:51–102](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/rfcavity_kick.jl#L51-L102) |
 
 Deterministic intrabeam-scattering (IBS) impulses change particle speed without rescaling the longitudinal coordinate z, shifting the represented arrival time. The coordinate definition z = βc(t_ref − t), where β is speed divided by the speed of light c, t_ref is reference time and t is arrival time, requires z_out = z_in β_out/β_in at a fixed event. For a 1.230 nC electron bunch at reference kinetic energy 60.32 keV, an impulse assigned to a 7.000 cm drift produces a maximum time jump of 1.115 fs instead of zero. An isolated impulse and independent Cartesian flight calculation agree; disabling IBS preserves time to 9.530 × 10⁻²⁶ s.
 
@@ -78,11 +78,21 @@ Run `julia COL-16.jl`.
 
     function impulse(v, bg, weight; damping=true, fluctuations=false)
         bunch = newbunch(v, bg, weight)
-        tm = Symplectic(order=2, n_steps=1, ibs_damping_on=damping,
-                        ibs_fluctuations_on=fluctuations)
         ref = BT.RefState{Float64}(t_enter=0.0, beta_gamma_enter=bg)
         chain = BT.KernelChain(Val(1), ref)
-        chain = EXT.ibs_kick(tm, chain, bunch.p_over_q_ref, bunch, nothing, L)
+        # Up to BeamTracking 0.9 the builder takes the `Symplectic` tracking method that carries the IBS
+        # switches; from BeamTracking 0.10 on it takes the element's IBSParams.
+        if isdefined(SciBmad, :Symplectic)
+            tm = SciBmad.Symplectic(order=2, n_steps=1, ibs_damping_on=damping,
+                                    ibs_fluctuations_on=fluctuations)
+            chain = EXT.ibs_kick(tm, chain, bunch.p_over_q_ref, bunch, nothing, L)
+        else
+            model = damping ? (fluctuations ? IBSModel.Gaussian : IBSModel.GaussianDampingOnly) :
+                              (fluctuations ? IBSModel.GaussianFluctuationsOnly : IBSModel.None)
+            # Tracking builds no IBS kernel for IBSModel.None (the builder itself reads None as both terms on).
+            model == IBSModel.None && return bunch
+            chain = EXT.ibs_kick(chain, bunch, SciBmad.Beamlines.IBSParams(ibs_model=model), nothing, L, false)
+        end
         call = only(chain.chain)
         call.kernel === BT.ibs_damping_and_diffusion! || error("Unexpected kernel")
         Random.seed!(0xc502)
@@ -98,11 +108,13 @@ Run `julia COL-16.jl`.
 
     function public_flight(v, bg, weight; enabled=true, simd=false)
         bunch = newbunch(v, bg, weight)
-        tm = Symplectic(order=2, n_steps=1, ibs_damping_on=enabled)
-        line = Beamline([Drift(L=L, tracking_method=tm)],
+        kw = isdefined(SciBmad, :Symplectic) ?
+             (tracking_method=SciBmad.Symplectic(order=2, n_steps=1, ibs_damping_on=enabled),) :
+             (ibs_model=enabled ? IBSModel.GaussianDampingOnly : IBSModel.None,)
+        line = Beamline([Drift(; L=L, kw...)],
                         species_ref=species, pc_ref=bg*massof(species))
         Random.seed!(0xc502)
-        track!(bunch, line; use_explicit_SIMD=simd, use_cpu_multithreading=false)
+        BT.track!(bunch, line; use_explicit_SIMD=simd, use_cpu_multithreading=false)
         @assert all(==(BT.STATE_ALIVE), bunch.state)
         return bunch
     end

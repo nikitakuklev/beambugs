@@ -13,12 +13,15 @@
 # The script runs `twiss` on the coasting cell [Multipole(Kn1L=0.8), Drift(1), Multipole(Kn1L=−0.7),
 # Drift(1)] at `chrom=2` and 3 and compares the δ² and δ³ coefficients of `q1` and the δ²
 # coefficients of `etac` and `alphac` with nested ForwardDiff derivatives of the analytic tune,
-# five-point differences of tracked tunes and derivatives of the tracked one-turn z. It compares the
+# five-point differences of tracked tunes and derivatives of the tracked turn time. It compares the
 # octupole detuning increment with K3L βₓ²/(16π) at orders 2 and 3, prints the bunched (RF on)
 # action coefficients at both orders, and checks for each request whether the requested monomial and
 # the map term it is read from are valid in the descriptor.
 using SciBmad, LinearAlgebra
 const FD = SciBmad.ForwardDiff
+# A coefficient, or the error raised for a term the truncation does not resolve (the contract:
+# the complete coefficient or an error, never 0.0 for an unresolved term).
+gt(x; kw...) = try getterm(x; kw...) catch err; err isa ErrorException ? "ErrorException: " * first(split(err.msg, '\n')) : rethrow() end
 qf = Multipole(Kn1L = 0.8); qd = Multipole(Kn1L = -0.7); d = Drift(L = 1.0)
 cell = Beamline([qf, d, qd, d], species_ref = Species("proton"), pc_ref = 1e9)
 # The closed orbit is zero at every δ and the thin kicks in px do not depend on δ, so the one-turn
@@ -31,21 +34,23 @@ c2 = FD.derivative(x -> FD.derivative(qa, x), 0.0) / 2
 t2 = twiss(cell, rf_on = false, chrom = 2, at = [])
 t3 = twiss(cell, rf_on = false, chrom = 3, at = [])
 println("descriptor of twiss(chrom=2): ", GTPSA.getdesc(t2.q1.taylor_series))
-println("q1 δ² : chrom=2 ", getterm(t2.q1, delta = 2), "  chrom=3 ", getterm(t3.q1, delta = 2), "  analytic ", c2)
-println("q1 δ³ : chrom=3 ", getterm(t3.q1, delta = 3), "  analytic ",
+println("q1 δ² : chrom=2 ", gt(t2.q1, delta = 2), "  chrom=3 ", gt(t3.q1, delta = 2), "  analytic ", c2)
+println("q1 δ³ : chrom=3 ", gt(t3.q1, delta = 3), "  analytic ",
         FD.derivative(y -> FD.derivative(x -> FD.derivative(qa, x), y), 0.0) / 6)
-q1t(δ) = acos(tr(FD.jacobian(u -> vec(track(cell, v0 = reshape(u, 1, 6), rf_on = false).v[1, :, end]),
+q1t(δ) = acos(tr(FD.jacobian(u -> vec(track(cell, v0 = reshape(u, 1, 6), rf_on = false).v[turn=1, particle=1]),
                              [0, 0, 0, 0, 0, δ])[1:2, 1:2]) / 2) / 2pi
 h = 1e-3; f = [q1t(k * h) for k in -2:2]
 println("independent: tracked q1 five-point δ² coefficient (h=$h) = ", (-f[1] + 16f[2] - 30f[3] + 16f[4] - f[5]) / (24h^2))
 
-# Coordinate slip etac(δ) = −(1/C) dz/dδ with z the tracked one-turn z and C = 2 m: its δ²
-# coefficient is −3 z₃/C, with z₃ the δ³ coefficient of z.
-z1(δ) = track(cell, v0 = reshape([0, 0, 0, 0, 0, δ], 1, 6), rf_on = false).v[1, 5, end]
-z3 = FD.derivative(z -> FD.derivative(y -> FD.derivative(z1, y), z), 0.0) / 6
-println("etac δ² : chrom=2 ", getterm(t2.etac, delta = 2), "  chrom=3 ", getterm(t3.etac, delta = 2),
-        "  independent: tracked -3 z₃/C = ", -3z3 / 2)
-println("alphac δ²: chrom=2 ", getterm(t2.alphac, delta = 2), "  chrom=3 ", getterm(t3.alphac, delta = 2))
+# etac is the flight-time slip η(δ) = (1/T₀) dT/dδ. The tracked one-turn z is −βcΔt with β the
+# particle's velocity, so T = T₀ − z/(βc) and η = −(β₀/C) d(z/β)/dδ with C = 2 m; its δ² coefficient
+# is −3 β₀ w₃/C, with w₃ the δ³ coefficient of w = z/β.
+z1(δ) = track(cell, v0 = reshape([0, 0, 0, 0, 0, δ], 1, 6), rf_on = false).z[turn=1, particle=1]
+βp(δ) = (1 + δ) / sqrt((1 + δ)^2 + (938.27208943e6 / 1e9)^2)   # proton rest energy [eV], pc = 1 GeV
+w3 = FD.derivative(z -> FD.derivative(y -> FD.derivative(δ -> z1(δ) / βp(δ), y), z), 0.0) / 6
+println("etac δ² : chrom=2 ", gt(t2.etac, delta = 2), "  chrom=3 ", gt(t3.etac, delta = 2),
+        "  independent: tracked -3 β₀ w₃/C = ", -3 * βp(0.0) * w3 / 2)
+println("alphac δ²: chrom=2 ", gt(t2.alphac, delta = 2), "  chrom=3 ", gt(t3.alphac, delta = 2))
 
 # First-order perturbation theory: a thin octupole adds dQ1/dJ1 = K3L βx²/(16π), compared with the
 # increment at order 2 and at the complete order 3.
@@ -54,7 +59,7 @@ el = Species("electron")
 base = Beamline([qf, d, qd, d], species_ref = el, pc_ref = 1e9)
 oct = Beamline([Multipole(Kn3L = K3), qf, d, qd, d], species_ref = el, pc_ref = 1e9)
 βx = twiss(base, rf_on = false, at = [1], cols = ["beta1"]).beta1[1]
-inc(kw) = getterm(twiss(oct; rf_on = false, at = [], kw...).q1, J1 = 1) - getterm(twiss(base; rf_on = false, at = [], kw...).q1, J1 = 1)
+inc(kw) = (o = gt(twiss(oct; rf_on = false, at = [], kw...).q1, J1 = 1); o isa String ? o : o - gt(twiss(base; rf_on = false, at = [], kw...).q1, J1 = 1))
 println("dQ1/dJ1 octupole increment: chrom=2 ", inc((chrom = 2,)), "  chrom=3 ", inc((chrom = 3,)), "  order=2 ", inc((order = 2,)),
         "  order=3 ", inc((order = 3,)), "  analytic K3L βx²/(16π) = ", K3 * βx^2 / (16pi))
 
@@ -63,8 +68,8 @@ rfc = RFCavity(L = 0.5, voltage = 2e6, harmon = 1, zero_phase = PhaseRef.BelowTr
 rbl = Beamline([Multipole(Kn3L = K3), qf, d, qd, d, rfc], species_ref = Species("proton"), pc_ref = 1e9)
 for o in (2, 3)
     tw = twiss(rbl; order = o, at = [])
-    println("bunched order=$o: q1 J1 ", getterm(tw.q1, J1 = 1), "  q1 J3 ", getterm(tw.q1, J3 = 1), "  q3 J1 ", getterm(tw.q3, J1 = 1),
-            "  q3 J3 ", getterm(tw.q3, J3 = 1), "  etac J3 ", getterm(tw.etac, J3 = 1))
+    println("bunched order=$o: q1 J1 ", gt(tw.q1, J1 = 1), "  q1 J3 ", gt(tw.q1, J3 = 1), "  q3 J1 ", gt(tw.q3, J1 = 1),
+            "  q3 J3 ", gt(tw.q3, J3 = 1), "  etac J3 ", gt(tw.etac, J3 = 1))
 end
 
 # Guard comparison: the requested monomial (current guard) and the map term it is read from
@@ -81,5 +86,6 @@ for (lab, kw, what, m, e) in (("chrom=2", (chrom = 2,), "q1 δ²", [0, 0, 0, 0, 
     println("guard $lab $what: request valid = ", valid(desc, m), "  map term valid = ", valid(desc, m .+ e))
 end
 
-bad = getterm(t2.q1, delta = 2) == 0.0 && abs(c2) > 0.1 && getterm(t2.etac, delta = 2) == 0.0 && inc((order = 2,)) == 0.0
+# The defect: an unresolved request returns 0.0 instead of raising
+bad = gt(t2.q1, delta = 2) == 0.0 && abs(c2) > 0.1 && gt(t2.etac, delta = 2) == 0.0 && inc((order = 2,)) == 0.0
 println(bad ? "DEFECT REPRODUCED" : "NOT REPRODUCED")

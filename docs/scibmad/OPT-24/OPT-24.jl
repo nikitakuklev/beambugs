@@ -24,7 +24,7 @@ for (name, bl, rf, guess) in cases
   v0 = copy(guess)
   twiss(bl; rf_on=rf, v0=v0, cols=["beta1"])
   println(name, ": v0 before twiss = ", guess, ", after = ", v0)
-  turn = track(bl; v0=copy(v0), rf_on=rf).v[1, :, end]
+  turn = vec(track(bl; v0=copy(v0), rf_on=rf).v[turn=1, particle=1])
   closed = rf ? (1:6) : [1, 2, 3, 4, 6] # a coasting beam's z advances every turn
   co = find_closed_orbit(bl; v0=copy(guess), rf_on=rf).v0
   println("  independent: |track(v0 after) - v0 after| = ", maximum(abs.(turn[closed] .- v0[closed])),

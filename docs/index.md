@@ -18,7 +18,7 @@ Where an entry has been reported or fixed upstream, its page links the issue, pu
 | [Bmad](bmad/index.md) | 287 | 4 |
 | [ImpactX](impactx/index.md) | 74 | 16 |
 | [Xsuite](xsuite/index.md) | 124 | 5 |
-| [SciBmad](scibmad/index.md) | 107 | 10 |
+| [SciBmad](scibmad/index.md) | 115 | 37 |
 | [Elegant](elegant/index.md) | 221 | 4 |
 | [PyORBIT](pyorbit/index.md) | 124 | 0 |
 

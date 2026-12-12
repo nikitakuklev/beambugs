@@ -13,7 +13,7 @@ from pathlib import Path
 
 _PROGRAM = r'''
 using SciBmad, LinearAlgebra, Printf
-const BT = SciBmad.BeamTracking
+const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
 BLAS.set_num_threads(1)
 setprecision(BigFloat, 384)
 const SP = Species("proton")
@@ -81,7 +81,7 @@ function main()
         observed = direct(T,0)
         @assert iszero(observed)
         println("ZERO_CONTROL ",T," observed_delta=",observed," expected_delta=0 oracle=zero_energy_impulse")
-        npublic = 0
+        npublic = 0; agree = true
         # Three length branches, each scalar/SIMD, plus the zero-length KA CPU path.
         for (ka,simd) in ((false,false),(false,true),(true,false)),
             (len,active) in ((0.0,0.0),(0.4,0.0),(0.4,0.4))
@@ -92,18 +92,19 @@ function main()
                 Beamline([elem];dE_ref=0.0)])
             line = branch.beamlines[2]
             bunch = Bunch(zeros(T,16,6);species=SP,p_over_q_ref=P/C_LIGHT)
-            track!(bunch,line;use_KA=ka,use_explicit_SIMD=simd)
+            BT.track!(bunch,line;use_KA=ka,use_explicit_SIMD=simd)
             @assert all(==(BT.STATE_ALIVE),bunch.state) && all(isfinite,bunch.v)
             @assert all(==(bunch.v[1,6]),bunch.v[:,6])
             # Mirror the public lowering of its stored reference, not decimal inputs: the
             # stored p/q can return a momentum one ulp from P, so the kernel gets that value.
-            pc = T(sqrt(BT.R_to_E(SP,line.p_over_q_ref)^2-M^2))
+            # (Energy conversions live in Beamlines since BeamTracking 0.9.)
+            pc = T(sqrt(SciBmad.Beamlines.R_to_E(SP,line.p_over_q_ref)^2-M^2))
             @assert abs(pc-T(P)) <= eps(T(P))
-            @assert bunch.v[1,6]==direct(T,1000.0;pc=pc)
+            agree &= bunch.v[1,6]==direct(T,1000.0;pc=pc)
             npublic += 1
         end
-        @printf("PUBLIC %s cases=%d particles_per_case=16 observed_delta=%.17g expected_delta=%.17g all_alive=true direct_agreement=true oracle=384-bit_incremental_mass_shell\n",
-            T,npublic,direct(T,1000.0),Float64(expected_delta(T(P),T(M),T(1000))))
+        @printf("PUBLIC %s cases=%d particles_per_case=16 observed_delta=%.17g expected_delta=%.17g all_alive=true direct_agreement=%s oracle=384-bit_incremental_mass_shell\n",
+            T,npublic,direct(T,1000.0),Float64(expected_delta(T(P),T(M),T(1000))),agree)
         # Condition the oracle on the native signed fringe impulse. This isolates
         # momentum conversion from the guide's separate fringe-equation mismatch.
         pc, mass = T.((P,M))

@@ -38,7 +38,7 @@ function main()
     M = A*R/A
     @printf("map_symplectic_defect=%.16g known_A_symplectic_defect=%.3g\n", norm(NNF.checksymp(M)), norm(NNF.checksymp(A)))
     for (tag, matrix) in (("damped", M), ("undamped", A*(R/Diagonal(repeat(radii,inner=2)))/A))
-        ring = Beamline([LineElement(L=1., transport_map=linear_transport, transport_map_params=matrix)], species_ref=Species("electron"), pc_ref=1e9)
+        ring = Beamline([LatElement(L=1., transport_map=linear_transport, transport_map_params=matrix, tracking_method=Exact())], species_ref=Species("electron"), pc_ref=1e9)
         for damping in (nothing, true)
             tw = twiss(ring; damping, cols=["beta1","beta2","alpha1","alpha2"])
             @printf("%s damping=%s beta1=%.16g -> %.16g beta2=%.16g -> %.16g damp1_present=%s\n", tag, string(damping), tw.beta1[1], tw.beta1[end], tw.beta2[1], tw.beta2[end], string(:damp1 in propertynames(tw)))

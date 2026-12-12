@@ -13,19 +13,24 @@
 # the `Exact()` matrix does not change when both face angles are set to zero, while
 # `Symplectic(order=2)` matches the analytic matrix as the control. A recheck at finite amplitude
 # shows that `Exact()` equals the fringe-free `Symplectic(order=2, fringe_at=NoEnd)` body.
+#
+# BeamTracking 0.9 removed `Symplectic`; the bend-kick split it ran for an `SBend` is now
+# `BendKick`, and `fringe_at` is an element property. The script uses `BendKick(order=2)` as the
+# control and also checks that an `Exact()` bend with `fringe_at = Fringe.NoEnd` drops its edge kicks.
 using SciBmad
+const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
 using SciBmad: ForwardDiff
 using LinearAlgebra
 
 const sp = Species("proton"); const pc = 2 * massof(sp)
 const L = 0.73; const g = 0.2; const e1 = 0.11; const e2 = 0.13
 
-function jac(tm; e1 = e1, e2 = e2)
-  ele = SBend(L = L, g = g, e1 = e1, e2 = e2, tracking_method = tm)
+function jac(tm; e1 = e1, e2 = e2, fringe_at = Fringe.BothEnds)
+  ele = SBend(L = L, g = g, e1 = e1, e2 = e2, tracking_method = tm, fringe_at = fringe_at)
   bl = Beamline([ele], species_ref = sp, pc_ref = pc)
   f = x -> begin
     b = Bunch(reshape(copy(x), 1, 6), species = sp, p_over_q_ref = pc / (C_LIGHT * chargeof(sp)))
-    track!(b, bl; use_explicit_SIMD = false)
+    BT.track!(b, bl; use_explicit_SIMD = false)
     vec(b.v)
   end
   return ForwardDiff.jacobian(f, zeros(6))
@@ -40,20 +45,25 @@ Ex(e) = [1 0; g*tan(e) 1]; Ey(e) = [1 0; -g*tan(e) 1]
 Mx = Ex(e2) * Sx * Ex(e1); My = Ey(e2) * Sy * Ey(e1)
 
 Jexact = jac(Exact()); Jexact0 = jac(Exact(); e1 = 0.0, e2 = 0.0)
-Jsym   = jac(Symplectic(order = 2))
+JexactN = jac(Exact(); fringe_at = Fringe.NoEnd)
+Jsym   = jac(BendKick(order = 2))
 println("Exact(): x-plane R = ", Jexact[1:2, 1:2])
 println("expected x-plane   = ", Mx)
 println("Exact(): max |R - expected| (x,y)        = ", max(maximum(abs, Jexact[1:2,1:2] - Mx), maximum(abs, Jexact[3:4,3:4] - My)))
 println("Exact(): max |R - sector-only| (x,y)     = ", max(maximum(abs, Jexact[1:2,1:2] - Sx), maximum(abs, Jexact[3:4,3:4] - Sy)))
 println("Exact(): max |J(e1,e2) - J(0,0)| (6x6)    = ", maximum(abs, Jexact - Jexact0))
-println("Symplectic(order=2): max |R - expected|  = ", max(maximum(abs, Jsym[1:2,1:2] - Mx), maximum(abs, Jsym[3:4,3:4] - My)))
-bad = maximum(abs, Jexact - Jexact0) == 0 && maximum(abs, Jexact[1:2,1:2] - Mx) > 1e-3
-# --- Independent recheck: Exact() equals the fringe-free Symplectic body at finite amplitude ---
+println("Exact(), fringe_at=NoEnd: max |R - sector-only| (x,y) = ", max(maximum(abs, JexactN[1:2,1:2] - Sx), maximum(abs, JexactN[3:4,3:4] - Sy)))
+println("BendKick(order=2): max |R - expected|    = ", max(maximum(abs, Jsym[1:2,1:2] - Mx), maximum(abs, Jsym[3:4,3:4] - My)))
+# Defect: Exact() ignores the face angles (its matrix does not change with e1, e2 and misses the
+# edge matrices), or it ignores fringe_at = NoEnd (the edge kicks stay on).
+bad = (maximum(abs, Jexact - Jexact0) == 0 && maximum(abs, Jexact[1:2,1:2] - Mx) > 1e-3) ||
+      maximum(abs, JexactN[1:2,1:2] - Sx) > 1e-3
+# --- Independent recheck: Exact() against the BendKick body with and without fringes, finite amplitude
 let v = [0.013 0.021 -0.009 -0.017 0.025 0.08]
-  o(tm) = (b = Bunch(copy(v), species = sp, p_over_q_ref = pc / C_LIGHT);
-           track!(b, Beamline([SBend(L = L, g = g, e1 = e1, e2 = e2, tracking_method = tm)], species_ref = sp, pc_ref = pc); use_explicit_SIMD = false);
+  o(tm; fringe_at = Fringe.BothEnds) = (b = Bunch(copy(v), species = sp, p_over_q_ref = pc / C_LIGHT);
+           BT.track!(b, Beamline([SBend(L = L, g = g, e1 = e1, e2 = e2, tracking_method = tm, fringe_at = fringe_at)], species_ref = sp, pc_ref = pc); use_explicit_SIMD = false);
            vec(b.v))
-  println("recheck: max|Exact - Symplectic(2, NoEnd)|    = ", maximum(abs, o(Exact()) - o(Symplectic(order = 2, fringe_at = Fringe.NoEnd))))
-  println("recheck: max|Exact - Symplectic(2, BothEnds)| = ", maximum(abs, o(Exact()) - o(Symplectic(order = 2))))
+  println("recheck: max|Exact - BendKick(2, NoEnd)|    = ", maximum(abs, o(Exact()) - o(BendKick(order = 2); fringe_at = Fringe.NoEnd)))
+  println("recheck: max|Exact - BendKick(2, BothEnds)| = ", maximum(abs, o(Exact()) - o(BendKick(order = 2))))
 end
 println(bad ? "DEFECT REPRODUCED" : "NOT REPRODUCED")

@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-10-31 on SciBmad commit [`ae9423d`](https://github.com/bmad-sim/SciBmad.jl/commit/ae9423d703b4), committed 2026-10-28 |
-| Source | [`SciBmad.jl/src/track.jl:210`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/track.jl#L210)<br>[`:56`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/track.jl#L56)<br>[`SciBmad.jl/src/track.jl:225-226`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/track.jl#L225-L226)<br>[`BeamTracking.jl/src/kernel.jl:262-263`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernel.jl#L262-L263)<br>[`SciBmad.jl/src/track.jl:167-168`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/track.jl#L167-L168) |
+| Last reproduced | 2026-12-05 on SciBmad release [v0.9.1](https://github.com/bmad-sim/SciBmad.jl/tree/v0.9.1) (`b93a922`) |
+| Source | [`SciBmad.jl/julia/src/track.jl:426`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/track.jl#L426)<br>[`:65`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/track.jl#L65)<br>[`SciBmad.jl/julia/src/track.jl:443-444`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/track.jl#L443-L444)<br>[`track.jl:210`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/track.jl#L210)<br>[`BeamTracking.jl/src/kernel.jl:319-320`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernel.jl#L319-L320)<br>[`SciBmad.jl/julia/src/track.jl:377-378`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/track.jl#L377-L378) |
 
-On the CPU, `track(bl; v0, use_KA=true)`, which selects KernelAbstractions (KA) kernels, raises “Cannot use both KernelAbstractions (KA) and explicit SIMD”, because `use_explicit_SIMD` keeps its CPU default `true` instead of following `use_KA`. The `track` docstring gives the default of `use_explicit_SIMD` as `!use_KA`, and both `TrackingConfig(use_KA=true)` and the lower-level `launch!` apply that rule. The single-keyword call fails, while adding `use_explicit_SIMD=false` or passing `config=TrackingConfig(use_KA=true)` returns identical coordinates. The failure is loud.
+On the CPU, `track(bl; v0, use_KA=true)`, which selects KernelAbstractions (KA) kernels, raises “Cannot use both KernelAbstractions (KA) and explicit SIMD”, because `use_explicit_SIMD` keeps its CPU default `true` instead of following `use_KA`. The `track` docstring gives the default of `use_explicit_SIMD` as `!use_KA`, and both `TrackConfig(use_KA=true)` and the lower-level `launch!` apply that rule. The single-keyword call fails, while adding `use_explicit_SIMD=false` or passing `config=TrackConfig(use_KA=true)` returns identical coordinates. The failure is loud.
 
 Run `julia LAT-09.jl`.
 
@@ -29,20 +29,20 @@ Run `julia LAT-09.jl`.
     # On the CPU, `track(bl; v0, use_KA=true)`, which selects KernelAbstractions (KA) kernels, raises
     # “Cannot use both KernelAbstractions (KA) and explicit SIMD”, because `use_explicit_SIMD` keeps its
     # CPU default `true` instead of following `use_KA`. The `track` docstring gives the default of
-    # `use_explicit_SIMD` as `!use_KA`, and both `TrackingConfig(use_KA=true)` and the lower-level
+    # `use_explicit_SIMD` as `!use_KA`, and both `TrackConfig(use_KA=true)` and the lower-level
     # `launch!` apply that rule. The single-keyword call fails, while adding `use_explicit_SIMD=false`
-    # or passing `config=TrackingConfig(use_KA=true)` returns identical coordinates. The failure is
+    # or passing `config=TrackConfig(use_KA=true)` returns identical coordinates. The failure is
     # loud.
     #
     # The script tracks one electron through a 1.5 m drift with `use_KA=true` alone, with `use_KA=true`
-    # and `use_explicit_SIMD=false`, with `config=TrackingConfig(use_KA=true)` and with the defaults.
+    # and `use_explicit_SIMD=false`, with `config=TrackConfig(use_KA=true)` and with the defaults.
     # The single-keyword call should behave as the explicit pair.
     using SciBmad
     bl = Beamline([Drift(L=1.5)], species_ref=Species("electron"), E_ref=1e9)
     v0 = [1e-3 2e-3 -1e-3 1e-3 0 0]
     function run(; kw...)
         try
-            return track(bl; v0=v0, kw...).v[1, :, end]
+            return track(bl; v0=v0, kw...).v[turn=1, particle=1]
         catch e
             return "ERROR: " * first(split(sprint(showerror, e), '\n'))
         end
@@ -51,11 +51,11 @@ Run `julia LAT-09.jl`.
     # independently from that config, so use_KA=true alone keeps explicit SIMD on and the kernel launch rejects both.
     a = run(use_KA=true)
     b = run(use_KA=true, use_explicit_SIMD=false)
-    c = run(config=TrackingConfig(use_KA=true))
+    c = run(config=TrackConfig(use_KA=true))
     d = run()
     println("track(bl; v0, use_KA=true)                          -> ", a)
     println("track(bl; v0, use_KA=true, use_explicit_SIMD=false) -> ", b)
-    println("track(bl; v0, config=TrackingConfig(use_KA=true))   -> ", c)
+    println("track(bl; v0, config=TrackConfig(use_KA=true))   -> ", c)
     println("track(bl; v0) default                               -> ", d)
     println("expected: use_KA=true alone behaves as use_KA=true, use_explicit_SIMD=!use_KA=false")
     println(a isa String && !(b isa String) ? "DEFECT REPRODUCED" : "NOT REPRODUCED")

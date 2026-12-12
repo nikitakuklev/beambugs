@@ -30,7 +30,7 @@ end
 ok = Bool[]
 push!(ok, attempt("Quadrupole(Kn1=1f0); tilt1 = 0.1", () -> (e = Quadrupole(Kn1=1f0); e.tilt1 = 0.1; e.tilt1), 0.1))
 push!(ok, attempt("Quadrupole(Kn1=0.36); tilt1 = Dual(0.1,1)", () -> (e = Quadrupole(Kn1=0.36); d = FD.Dual(0.1, 1.0); e.tilt1 = d; e.tilt1 == d), true))
-push!(ok, attempt("LineElement(En1=1f0); etilt1 = 0.1", () -> (e = LineElement(En1=1f0); e.etilt1 = 0.1; e.etilt1), 0.1))
+push!(ok, attempt("LatElement(En1=1f0); etilt1 = 0.1", () -> (e = LatElement(En1=1f0); e.etilt1 = 0.1; e.etilt1), 0.1))
 println("controls (promotion through the add-new-order branch, bmultipole.jl:159-165):")
 push!(ok, attempt("Quadrupole(Kn1=1f0); tilt2 = 0.1 (new order)", () -> (e = Quadrupole(Kn1=1f0); e.tilt2 = 0.1; e.tilt2), 0.1))
 push!(ok, attempt("Quadrupole(Kn1=1.0); tilt1 = 0.1 (no promotion)", () -> (e = Quadrupole(Kn1=1.0); e.tilt1 = 0.1; e.tilt1), 0.1))

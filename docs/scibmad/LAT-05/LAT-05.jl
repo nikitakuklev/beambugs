@@ -28,7 +28,7 @@ function xfinal(f)
     bl = Beamline([q, Drift(L=1.0)], species_ref=Species("electron"), E_ref=1e9)
     bl.context.K1 = BatchParam([0.3, 0.6])
     res = track(bl; v0=repeat([1e-3 0 0 0 0 0], 2, 1))
-    return res.v[:, 1, end]
+    return res.x[turn=1]               # x of every particle after turn 1
 end
 xa = xfinal(c -> 0 - c.K1); xb = xfinal(c -> -c.K1)
 println("tracked x with Kn1 = 0 - K1: ", xa, "; with Kn1 = -K1: ", xb)

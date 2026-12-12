@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-10-29 on SciBmad commit [`ae9423d`](https://github.com/bmad-sim/SciBmad.jl/commit/ae9423d703b4), committed 2026-10-28 |
-| Source | [`src/twiss/twiss.jl:336`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss.jl#L336)<br>[`twiss.jl:106-110`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss.jl#L106-L110)<br>[`Beamlines.jl/src/misc.jl:18-52`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/misc.jl#L18-L52) |
+| Last reproduced | 2026-12-05 on SciBmad release [v0.9.1](https://github.com/bmad-sim/SciBmad.jl/tree/v0.9.1) (`b93a922`) |
+| Source | [`julia/src/twiss/twiss.jl:496`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss.jl#L496)<br>[`twiss.jl:133-138`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss.jl#L133-L138)<br>[`Beamlines.jl/src/misc.jl:18-52`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/misc.jl#L18-L52) |
 
 With `damping` and the initial normalizer `a_initial` omitted, `twiss` decides whether the optics are damped by checking the normalizer's symplecticity instead of the transport map's, and misses damping in a supported user transport map. For M = A·diag(ρᵢRᵢ)·A⁻¹ with symplectic Courant–Snyder A, rotations Rᵢ and amplitude factors ρᵢ, the matched beta functions must be periodic. With β = (2, 3, 4) m and ρ = (0.93, 0.87, 0.81), automatic selection instead changes β₁ from 2.000 to 1.730 m and β₂ from 3.000 to 2.271 m and omits damping summaries. Explicit `damping=true` restores periodicity and the analytic decrements −log ρᵢ. The undamped control passes.
 
@@ -64,7 +64,7 @@ Run `julia OPT-30.jl`.
         M = A*R/A
         @printf("map_symplectic_defect=%.16g known_A_symplectic_defect=%.3g\n", norm(NNF.checksymp(M)), norm(NNF.checksymp(A)))
         for (tag, matrix) in (("damped", M), ("undamped", A*(R/Diagonal(repeat(radii,inner=2)))/A))
-            ring = Beamline([LineElement(L=1., transport_map=linear_transport, transport_map_params=matrix)], species_ref=Species("electron"), pc_ref=1e9)
+            ring = Beamline([LatElement(L=1., transport_map=linear_transport, transport_map_params=matrix, tracking_method=Exact())], species_ref=Species("electron"), pc_ref=1e9)
             for damping in (nothing, true)
                 tw = twiss(ring; damping, cols=["beta1","beta2","alpha1","alpha2"])
                 @printf("%s damping=%s beta1=%.16g -> %.16g beta2=%.16g -> %.16g damp1_present=%s\n", tag, string(damping), tw.beta1[1], tw.beta1[end], tw.beta2[1], tw.beta2[end], string(:damp1 in propertynames(tw)))

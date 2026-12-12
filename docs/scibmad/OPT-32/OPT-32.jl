@@ -30,13 +30,15 @@ function main()
     line = Beamline([Drift(L=.4),Drift(L=.9)],species_ref=Species("electron"),pc_ref=1e9)
     tw = twiss(line;a_initial=initial,order=3,chrom=3,cols=["beta1","alpha1","dbeta1","dalpha1","w1a","w1b","w1","beta2","alpha2","dbeta2","dalpha2","w2"])
     for (mode,beta0,alpha0) in ((1,b1,a1),(2,b2,a2))
-        beta = getproperty(tw,Symbol("beta",mode))
-        alpha = getproperty(tw,Symbol("alpha",mode))
-        dbeta = getproperty(tw,Symbol("dbeta",mode))
-        dalpha = getproperty(tw,Symbol("dalpha",mode))
-        reported = getproperty(tw,Symbol("w",mode))
-        for i in eachindex(tw.s)
-            s = tw.s[i]
+        beta = collect(getproperty(tw,Symbol("beta",mode)))
+        alpha = collect(getproperty(tw,Symbol("alpha",mode)))
+        dbeta = collect(getproperty(tw,Symbol("dbeta",mode)))
+        dalpha = collect(getproperty(tw,Symbol("dalpha",mode)))
+        reported = collect(getproperty(tw,Symbol("w",mode)))
+        # Twiss columns are TwissColumns; collect them to plain vectors.
+        svals = collect(tw.s)
+        for i in eachindex(svals)
+            s = svals[i]
             # Analytic drift: β_c(s) = (β0 − 2α0 s + γ0 s²)/q and α_c(s) = α0 − γ0 s, so at δ = 0
             # the δ-derivatives are β′/β = −1 and α′ = 0, and the unnormalized W is √(1 + α²).
             gamma0 = (1+alpha0^2)/beta0

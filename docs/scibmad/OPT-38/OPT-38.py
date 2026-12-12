@@ -114,7 +114,7 @@ if mode == "normal"
     X = vars(Descriptor([2,2,2,2,2,2],2))
     b = Bunch(v=reshape(copy.(X),1,6), species=Species("proton"),
               p_over_q_ref=1e9/C_LIGHT)
-    track!(b,bl; rf_on=false,use_explicit_SIMD=false)
+    SciBmad.BeamTracking.track!(b,bl; rf_on=false,use_explicit_SIMD=false)
     m = DAMap(v=vec(copy.(b.v)),v0=zeros(5),nv=5,np=1)
     M = Matrix(NNF.jacobian(m,NNF.HVARS))
     map_error = maximum(abs,M-Mref)

@@ -1,15 +1,14 @@
-# LAT-23: `BatchParam` scalar shortcuts test `≈ 0` and `≈ 1`, dropping factors, derivatives and
-# knobs
+# LAT-23: `BatchParam` scalar shortcuts at `0` and `≈ 1` drop factors, derivatives and knobs
 #
 # Arithmetic between a scalar and an array-backed `BatchParam` (addition, subtraction,
-# multiplication and batch/scalar division) takes shortcuts when the scalar is approximately 0 or 1,
-# discarding derivatives and power-series terms. ForwardDiff multipliers at 1 lose their
-# derivatives, zero cases depend on the signs of the zero and the derivative, and GTPSA series with
-# scalar part 0 or 1 lose their nonconstant coefficients. For a 0.5 m quadrupole with `Kn1 = s *
-# BatchParam([0.3, 0.6])` and initial x = 1 mm, dx/ds at s = 1 is [0, 0] instead of [−1.833×10⁻⁴,
-# −3.583×10⁻⁴] m, which scalar tracking and finite differences recover. Float64 factors within a
-# relative 1.490×10⁻⁸ of 1 and Float32 factors within 3.453×10⁻⁴ are ignored, and division by zero
-# gives +∞ in every lane.
+# multiplication and batch/scalar division) takes shortcuts when the scalar equals 0 or is
+# approximately 1, discarding derivatives and power-series terms. ForwardDiff multipliers and
+# divisors at 1 lose their derivatives, and GTPSA series with scalar part 0 or 1 lose their
+# nonconstant coefficients; ForwardDiff values at 0 keep theirs. For a 0.5 m quadrupole with `Kn1 =
+# s * BatchParam([0.3, 0.6])` and initial x = 1 mm, dx/ds at s = 1 is [0, 0] instead of
+# [−1.833×10⁻⁴, −3.583×10⁻⁴] m, which scalar tracking and finite differences recover. Float64
+# factors within a relative 1.490×10⁻⁸ of 1 and Float32 factors within 3.453×10⁻⁴ are ignored, and
+# division by zero gives +∞ in every lane.
 #
 # With the batch b = [1, −2, 0.5], the script checks (a) a Float64 factor 1 + 10⁻⁹ and division by
 # zero, (b) ForwardDiff derivatives of the lanes at scalar values 0 and 1 against central
@@ -18,6 +17,7 @@
 # * BatchParam([0.3, 0.6])` at s = 1 and compares with central differences and with per-lane scalar
 # tracking.
 using SciBmad
+using SciBmad.BeamTracking: track!
 using SciBmad: ForwardDiff
 using SciBmad.GTPSA
 const D = ForwardDiff.Dual
@@ -25,10 +25,11 @@ b = [1.0, -2.0, 0.5]; bp = BatchParam(b)
 lanes(r) = r.batch isa Number ? fill(r.batch, length(b)) : collect(r.batch)
 bad = false
 
-# A scalar operand ≈ 0 or ≈ 1 returns the batch unchanged (or BatchParam(0f0) / BatchParam(Inf32)). isapprox
-# admits a relative difference up to sqrt(eps) = 1.49e-8; a Dual with value 1 is ≈ 1 whatever its partials, and
-# a Dual with value ±0 is ≈ 0 for one sign of its partial (|x - y| <= rtol*max(|x|, |y|), with ForwardDiff
-# ordering equal values by their partials); GTPSA's isapprox compares only the scalar part of a TPS.
+# A scalar operand == 0 or ≈ 1 returns the batch unchanged (or BatchParam(0f0) / BatchParam(Inf32)). isapprox
+# admits a relative difference up to sqrt(eps) = 1.49e-8, and a Dual with value 1 is ≈ 1 whatever its partials.
+# ForwardDiff's == also compares the partials, so a Dual with value 0 and a nonzero partial takes the lane-wise
+# path (BeamTracking 0.8 tested ≈ 0, which such a Dual passed for one sign of its partial). GTPSA's == and isapprox
+# compare only the scalar part of a TPS, so a knob with scalar part 0 or 1 takes the shortcut.
 println("(a) Float factor 1 + 1e-9: lanes unchanged?  expected lane-wise b .* f (every lane scaled)")
 f = 1 + 1e-9
 for (name, r, e) in (("bp * f", bp * f, b .* f), ("f * bp", f * bp, f .* b), ("bp / f", bp / f, b ./ f))

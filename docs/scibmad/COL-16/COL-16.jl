@@ -52,11 +52,21 @@ end
 
 function impulse(v, bg, weight; damping=true, fluctuations=false)
     bunch = newbunch(v, bg, weight)
-    tm = Symplectic(order=2, n_steps=1, ibs_damping_on=damping,
-                    ibs_fluctuations_on=fluctuations)
     ref = BT.RefState{Float64}(t_enter=0.0, beta_gamma_enter=bg)
     chain = BT.KernelChain(Val(1), ref)
-    chain = EXT.ibs_kick(tm, chain, bunch.p_over_q_ref, bunch, nothing, L)
+    # Up to BeamTracking 0.9 the builder takes the `Symplectic` tracking method that carries the IBS
+    # switches; from BeamTracking 0.10 on it takes the element's IBSParams.
+    if isdefined(SciBmad, :Symplectic)
+        tm = SciBmad.Symplectic(order=2, n_steps=1, ibs_damping_on=damping,
+                                ibs_fluctuations_on=fluctuations)
+        chain = EXT.ibs_kick(tm, chain, bunch.p_over_q_ref, bunch, nothing, L)
+    else
+        model = damping ? (fluctuations ? IBSModel.Gaussian : IBSModel.GaussianDampingOnly) :
+                          (fluctuations ? IBSModel.GaussianFluctuationsOnly : IBSModel.None)
+        # Tracking builds no IBS kernel for IBSModel.None (the builder itself reads None as both terms on).
+        model == IBSModel.None && return bunch
+        chain = EXT.ibs_kick(chain, bunch, SciBmad.Beamlines.IBSParams(ibs_model=model), nothing, L, false)
+    end
     call = only(chain.chain)
     call.kernel === BT.ibs_damping_and_diffusion! || error("Unexpected kernel")
     Random.seed!(0xc502)
@@ -72,11 +82,13 @@ end
 
 function public_flight(v, bg, weight; enabled=true, simd=false)
     bunch = newbunch(v, bg, weight)
-    tm = Symplectic(order=2, n_steps=1, ibs_damping_on=enabled)
-    line = Beamline([Drift(L=L, tracking_method=tm)],
+    kw = isdefined(SciBmad, :Symplectic) ?
+         (tracking_method=SciBmad.Symplectic(order=2, n_steps=1, ibs_damping_on=enabled),) :
+         (ibs_model=enabled ? IBSModel.GaussianDampingOnly : IBSModel.None,)
+    line = Beamline([Drift(; L=L, kw...)],
                     species_ref=species, pc_ref=bg*massof(species))
     Random.seed!(0xc502)
-    track!(bunch, line; use_explicit_SIMD=simd, use_cpu_multithreading=false)
+    BT.track!(bunch, line; use_explicit_SIMD=simd, use_cpu_multithreading=false)
     @assert all(==(BT.STATE_ALIVE), bunch.state)
     return bunch
 end

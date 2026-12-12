@@ -14,7 +14,7 @@
 # so its principal value is the true advance, the ring tune is 8q_c and the phase after four cells
 # is 4q_c. It compares `twiss` with every element sampled (`at=:`), with only element 17 sampled
 # (`at=[17]`) and with no rows (`at=[]`), and shows that the principal angle of the four-cell matrix
-# is 4q_c − 1, the value the sparse run returns.
+# is 4q_c − 1, the value a sparse run that adds principal angles returns.
 using SciBmad, LinearAlgebra
 qf = Multipole(Kn1L=0.8); qd = Multipole(Kn1L=-0.7); d = Drift(L=1.0)
 ring = Beamline(repeat([qf, d, qd, d], 8), species_ref=Species("electron"), pc_ref=1e9)
@@ -30,10 +30,10 @@ println("independent: principal angle of the 4-cell matrix = ", mu(Mc^4), "  (= 
 # segment, so the sum is the true phase advance; with sparse at, a segment longer than half a turn
 # loses an integer.
 tall = twiss(ring, rf_on=false, cols=["phi1"])
-i8 = findfirst(==(8.0), tall.s)
-println("independent: at=:     q1 = ", num(tall.q1), "  phi1 at s=8 m (entrance of element 17) = ", tall.phi1[i8])
+i8 = findfirst(==(8.0), collect(tall.s))
+println("independent: at=:     q1 = ", num(tall.q1), "  phi1 at s=8 m (entrance of element 17) = ", collect(tall.phi1)[i8])
 t17 = twiss(ring, rf_on=false, at=[17], cols=["phi1"])
-println("observed:    at=[17]  q1 = ", num(t17.q1), "  rows s = ", t17.s, "  phi1 = ", t17.phi1)
+println("observed:    at=[17]  q1 = ", num(t17.q1), "  rows s = ", collect(t17.s), "  phi1 = ", collect(t17.phi1))
 tnone = twiss(ring, rf_on=false, at=[])
 println("observed:    at=[]    q1 = ", num(tnone.q1), "  (principal value of 8*qc = ", 8qc - 1, ")")
 bad = abs(num(t17.q1) - 8qc) > 0.5 && abs(num(tall.q1) - 8qc) < 1e-12

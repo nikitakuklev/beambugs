@@ -12,9 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-10-31 on BeamTracking commit [`0bf3585`](https://github.com/bmad-sim/BeamTracking.jl/commit/0bf3585fdc9c), committed 2026-10-28 |
+| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`BeamTracking.jl/src/types.jl:132-148`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/types.jl#L132-L148)<br>[`BeamTracking.jl/src/BeamTracking.jl:26`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/BeamTracking.jl#L26) |
+| Source | [`BeamTracking.jl/src/types.jl:143-159`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/types.jl#L143-L159)<br>[`BeamTracking.jl/src/BeamTracking.jl:26`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/BeamTracking.jl#L26) |
 
 Constructing the exported `ParticleView(bunch, i)`, meant as a view of particle i of a `Bunch`, fails with “too many parameters for type ParticleView”: the struct declares six type parameters, but its inner constructor supplies eight, one per field, as reflection confirms. For a bunch whose particle 2 has coordinates [2, 5, 8, 11, 14, 17], the call raises instead of returning that row. Source reading shows a second fault behind the first: the outer constructor takes coordinate columns `view(v, :, i)` and `view(q, :, i)`, whereas particles are rows of the N×6 and N×4 arrays, so the view would hold wrong data once construction works. No code in the SciBmad packages uses `ParticleView`.
 

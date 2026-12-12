@@ -52,6 +52,18 @@
   }
  },
  "bmad-sim/AtomicAndPhysicalConstants.jl": {
+  "2ae54dc7d74e": {
+   "committed": "2026-10-29",
+   "sha": "2ae54dc7d74ef1c036263d4d565a6bbce6dee3bb",
+   "superseded": false,
+   "tip_seen": null
+  },
+  "4095d795a50a": {
+   "committed": "2026-10-17",
+   "sha": "4095d795a50aafd63687f66f868bb4adcb034a08",
+   "superseded": true,
+   "tip_seen": null
+  },
   "750a9f276b7d": {
    "committed": "2026-10-26",
    "sha": "750a9f276b7d69d5363b7b9324ce8f4f96439d62",
@@ -72,6 +84,12 @@
    "superseded": true,
    "tip_seen": null
   },
+  "6a11a33f1d00": {
+   "committed": "2026-11-30",
+   "sha": "6a11a33f1d0050f9ba210a437b80462d80e4486a",
+   "superseded": false,
+   "tip_seen": null
+  },
   "b4cc40a246ed": {
    "committed": "2026-11-11",
    "sha": "b4cc40a246ed71dbaf2fb5f7f77e7c96f0b39919",
@@ -90,6 +108,12 @@
    "committed": "2026-10-13",
    "sha": "35fe0162c72d0899a02a67eb929e8a900a165bc1",
    "superseded": true,
+   "tip_seen": null
+  },
+  "5b90c01a93a2": {
+   "committed": "2026-11-23",
+   "sha": "5b90c01a93a2bc213c035777b376a5094cd10b87",
+   "superseded": false,
    "tip_seen": null
   },
   "9ccd9a382f5b": {
@@ -122,6 +146,12 @@
    "superseded": true,
    "tip_seen": null
   },
+  "c9eeff4fffe2": {
+   "committed": "2026-11-18",
+   "sha": "c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c",
+   "superseded": false,
+   "tip_seen": null
+  },
   "dfc5c2697e53": {
    "committed": "2026-11-06",
    "sha": "dfc5c2697e5385e2eceb97c8164f415dd1598709",
@@ -145,6 +175,12 @@
   "ae9423d703b4": {
    "committed": "2026-10-28",
    "sha": "ae9423d703b4e612ae66e9deb0546aa79f62a340",
+   "superseded": false,
+   "tip_seen": null
+  },
+  "b93a92230a99": {
+   "committed": "2026-12-04",
+   "sha": "b93a92230a99f35bb004cd3340a1d6e4393619c7",
    "superseded": false,
    "tip_seen": null
   },
@@ -200,6 +236,12 @@
    "committed": "2026-09-22",
    "sha": "ac41c095255df9a3d4f33c4242a4e5d69e32a7ec",
    "superseded": true,
+   "tip_seen": null
+  },
+  "ac7774eb9e50": {
+   "committed": "2026-12-01",
+   "sha": "ac7774eb9e505c2644bbeaeac01afe5df4db9e7b",
+   "superseded": false,
    "tip_seen": null
   }
  },

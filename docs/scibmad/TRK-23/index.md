@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-07 on BeamTracking commit [`0bf3585`](https://github.com/bmad-sim/BeamTracking.jl/commit/0bf3585fdc9c), committed 2026-10-28 |
+| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Discussed in | [[gh:https://github.com/bmad-sim/BeamTracking.jl/pull/246]] |
-| Source | [SciBmad docs/src/track.md:202–214](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/track.md#L202-L214)<br>[docs/src/sagancavity-tracking.md:22–32](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-tracking.md#L22-L32)<br>[BeamTracking src/kernel.jl:18–26](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernel.jl#L18-L26)<br>[149–150](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernel.jl#L149-L150)<br>[src/kernels/sagan_cavity.jl:179–211](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L179-L211)<br>[257–262](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L257-L262)<br>[src/kernels/sagan_cavity.jl:332–345](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L332-L345)<br>[350–352](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L350-L352)<br>[src/kernels/sagan_cavity.jl:74–116](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L74-L116)<br>[src/kernels/rfcavity_kick.jl:52–97](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/rfcavity_kick.jl#L52-L97) |
+| Source | [SciBmad docs/src/track.md:202–214](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/track.md#L202-L214)<br>[docs/src/sagancavity-tracking.md:22–32](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-tracking.md#L22-L32)<br>[BeamTracking src/kernel.jl:18–26](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernel.jl#L18-L26)<br>[188–189](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernel.jl#L188-L189)<br>[src/kernels/sagan_cavity.jl:207–239](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/sagan_cavity.jl#L207-L239)<br>[285–290](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/sagan_cavity.jl#L285-L290)<br>[src/kernels/sagan_cavity.jl:360–373](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/sagan_cavity.jl#L360-L373)<br>[378–380](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/sagan_cavity.jl#L378-L380)<br>[src/kernels/sagan_cavity.jl:74–116](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L74-L116)<br>[src/kernels/rfcavity_kick.jl:56–101](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/rfcavity_kick.jl#L56-L101) |
 
 With Float32 particle coordinates, SaganCavity loses accuracy in small relative momentum changes by subtracting two full momenta. For a proton at Lorentz factor γ=2 receiving 1.000 keV, the stored relative momentum offset δ=(p−p₀)/p₀ is 7.089×10⁻⁷ instead of 7.105×10⁻⁷, understating the gain by 2.339 eV (0.2339%). An independent solution of the relativistic energy–momentum relation establishes the expected value; the existing rationalized reference-momentum helper retains Float32 accuracy. The same subtraction affects fringe energy changes. Scalar and SIMD tracking reproduce the error, while the ordinary RF conversion uses a rationalized expression.
 
@@ -41,7 +41,7 @@ Run `python TRK-23.py`.
 
     _PROGRAM = r'''
     using SciBmad, LinearAlgebra, Printf
-    const BT = SciBmad.BeamTracking
+    const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
     BLAS.set_num_threads(1)
     setprecision(BigFloat, 384)
     const SP = Species("proton")
@@ -109,7 +109,7 @@ Run `python TRK-23.py`.
             observed = direct(T,0)
             @assert iszero(observed)
             println("ZERO_CONTROL ",T," observed_delta=",observed," expected_delta=0 oracle=zero_energy_impulse")
-            npublic = 0
+            npublic = 0; agree = true
             # Three length branches, each scalar/SIMD, plus the zero-length KA CPU path.
             for (ka,simd) in ((false,false),(false,true),(true,false)),
                 (len,active) in ((0.0,0.0),(0.4,0.0),(0.4,0.4))
@@ -120,18 +120,19 @@ Run `python TRK-23.py`.
                     Beamline([elem];dE_ref=0.0)])
                 line = branch.beamlines[2]
                 bunch = Bunch(zeros(T,16,6);species=SP,p_over_q_ref=P/C_LIGHT)
-                track!(bunch,line;use_KA=ka,use_explicit_SIMD=simd)
+                BT.track!(bunch,line;use_KA=ka,use_explicit_SIMD=simd)
                 @assert all(==(BT.STATE_ALIVE),bunch.state) && all(isfinite,bunch.v)
                 @assert all(==(bunch.v[1,6]),bunch.v[:,6])
                 # Mirror the public lowering of its stored reference, not decimal inputs: the
                 # stored p/q can return a momentum one ulp from P, so the kernel gets that value.
-                pc = T(sqrt(BT.R_to_E(SP,line.p_over_q_ref)^2-M^2))
+                # (Energy conversions live in Beamlines since BeamTracking 0.9.)
+                pc = T(sqrt(SciBmad.Beamlines.R_to_E(SP,line.p_over_q_ref)^2-M^2))
                 @assert abs(pc-T(P)) <= eps(T(P))
-                @assert bunch.v[1,6]==direct(T,1000.0;pc=pc)
+                agree &= bunch.v[1,6]==direct(T,1000.0;pc=pc)
                 npublic += 1
             end
-            @printf("PUBLIC %s cases=%d particles_per_case=16 observed_delta=%.17g expected_delta=%.17g all_alive=true direct_agreement=true oracle=384-bit_incremental_mass_shell\n",
-                T,npublic,direct(T,1000.0),Float64(expected_delta(T(P),T(M),T(1000))))
+            @printf("PUBLIC %s cases=%d particles_per_case=16 observed_delta=%.17g expected_delta=%.17g all_alive=true direct_agreement=%s oracle=384-bit_incremental_mass_shell\n",
+                T,npublic,direct(T,1000.0),Float64(expected_delta(T(P),T(M),T(1000))),agree)
             # Condition the oracle on the native signed fringe impulse. This isolates
             # momentum conversion from the guide's separate fringe-equation mismatch.
             pc, mass = T.((P,M))

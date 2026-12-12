@@ -34,7 +34,7 @@ end
 mp = 938.27208943e6; β0 = (pc / mp) / sqrt(1 + (pc / mp)^2)
 # No dispersion, so the longitudinal block is decoupled: M₅₆ = B₃[5,6]·sin μ₃ exactly and slip(END)
 # = M₅₆/β₀.
-M = FD.jacobian(v -> vec(track(bl, v0 = reshape(v, 1, 6)).v[1, :, end]), zeros(6))
+M = FD.jacobian(v -> vec(track(bl, v0 = reshape(v, 1, 6)).v[turn=1, particle=1]), zeros(6))
 μ = acos((M[5, 5] + M[6, 6]) / 2)
 println("independent: tracked M56/β0=", M[5, 6] / β0, "  μ3/2π=", μ / 2pi,
         "  M56/(β0·sin μ3) = B3[5,6]/β0 = ", M[5, 6] / (β0 * sin(μ * sign(M[5, 6]))),

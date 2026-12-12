@@ -16,7 +16,11 @@
 # recheck follows a proton for 40 turns in a drift-only ring, which is below transition, and prints
 # the growth of its longitudinal amplitude: a correct `BelowTransition` cavity keeps it bounded and
 # a correct `AboveTransition` one does not.
+#
+# BeamTracking 0.9 removed `SciBmadStandard`; ordinary RF is tracked by `SolenoidKick`, the
+# `RFCavity` default.
 using SciBmad
+const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
 
 function gain(species, method, zp, z)
   M = massof(species); pc = 2M; E0 = hypot(pc, M)
@@ -30,7 +34,7 @@ function gain(species, method, zp, z)
   end
   v = zeros(1, 6); v[1, 5] = z
   b = Bunch(v, species = species, p_over_q_ref = pc / (C_LIGHT * chargeof(species)))
-  track!(b, bl; use_explicit_SIMD = false)
+  BT.track!(b, bl; use_explicit_SIMD = false)
   return hypot(pc * (1 + b.v[1, 6]), M) - E0
 end
 
@@ -44,7 +48,7 @@ for s in (Species("proton"), Species("electron"))
   for (zp, sgn) in ((PhaseRef.BelowTransition, +1), (PhaseRef.AboveTransition, -1))
     exp_dE = sgn * 1000 * sin(w * dt)
     dS = gain(s, SaganCavity(n_cells = 0, L_active = 0.0), zp, z)
-    dO = gain(s, SciBmadStandard(), zp, z)
+    dO = gain(s, SolenoidKick(), zp, z)
     println(rpad(nameof(s), 9), rpad(string(zp), 32), " Sagan dE = ", dS, "  ordinary dE = ", dO,
             "  expected = ", exp_dE)
     global bad |= abs(dS + exp_dE) < 1e-4 * abs(exp_dE) && abs(dO - exp_dE) < 1e-4 * abs(exp_dE)
@@ -59,14 +63,14 @@ function ring_growth(method, zp)
                  zero_phase = zp, tracking_method = method)
   br = Branch([Beamline([Marker()], species_ref = s0, pc_ref = pc), Beamline([cav, Drift(L = 10.0)], dE_ref = 0.0)])
   b = Bunch([0.0 0.0 0.0 0.0 1e-3 0.0], species = s0, p_over_q_ref = pc / C_LIGHT)
-  track!(b, br.beamlines[1]; use_explicit_SIMD = false)
+  BT.track!(b, br.beamlines[1]; use_explicit_SIMD = false)
   zmax = 0.0
   for _ in 1:40
-    track!(b, br.beamlines[2]; use_explicit_SIMD = false); zmax = max(zmax, abs(b.v[1, 5]))
+    BT.track!(b, br.beamlines[2]; use_explicit_SIMD = false); zmax = max(zmax, abs(b.v[1, 5]))
   end
   return zmax / 1e-3
 end
-for (lab, m) in (("ordinary", SciBmadStandard()), ("Sagan", SaganCavity(n_cells = 0, L_active = 0.0))),
+for (lab, m) in (("ordinary", SolenoidKick()), ("Sagan", SaganCavity(n_cells = 0, L_active = 0.0))),
     zp in (PhaseRef.BelowTransition, PhaseRef.AboveTransition)
   println("recheck: drift ring, ", rpad(lab, 9), rpad(string(zp), 28), " max|z|/z0 over 40 turns = ", ring_growth(m, zp))
 end

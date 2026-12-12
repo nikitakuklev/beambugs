@@ -6,14 +6,14 @@
 # closed`, and an independent count finds one opening and no closing parenthesis on the offending
 # line. It is the only syntax error found by that parser check.
 #
-# Setup: `SCIBMAD_SOURCE` set to a clone of bmad-sim/SciBmad.jl at the pinned commit `5f0fb83`, and
-# `python3` on `PATH`; the script reads an example notebook from the clone and parses its cells with
-# CPython.
+# Setup: `SCIBMAD_SOURCE` set to a clone of bmad-sim/SciBmad.jl at the commit of the build under
+# test, and `python3` on `PATH`; the script reads an example notebook from the clone and parses its
+# cells with CPython.
 #
 # The script parses every code cell of the notebook with CPython's `ast` module, after dropping
 # IPython magic and shell lines, and counts the parentheses on the offending raw notebook line;
 # every code cell of a shipped example should parse.
-haskey(ENV, "SCIBMAD_SOURCE") || error("set SCIBMAD_SOURCE to a SciBmad.jl checkout (commit 5f0fb83 or the build under test)")
+haskey(ENV, "SCIBMAD_SOURCE") || error("set SCIBMAD_SOURCE to a SciBmad.jl clone at the commit of the build under test")
 nb = joinpath(ENV["SCIBMAD_SOURCE"], "examples", "python", "nonlinear-twiss.ipynb")
 isfile(nb) || error("notebook not found at $nb")
 py = raw"""
@@ -34,7 +34,14 @@ print(f"cells with syntax errors: {bad}")
 """
 out = read(`python3 -I -c $py $nb`, String)
 print(out)
-line = readlines(nb)[333]
-println("notebook file line 333: ", strip(line), "  '(' count = ", count(==('('), line), ", ')' count = ", count(==(')'), line))
+# The offending source line (file line 333 at SciBmad 0.6.0); outputs that echo it carry ANSI escapes.
+lines = readlines(nb)
+k = findfirst(l -> occursin("tw2.dbeta1 / tw2.beta1", l) && !occursin("\\u001b", l), lines)
+if isnothing(k)
+    println("notebook: no source line contains `tw2.dbeta1 / tw2.beta1`")
+else
+    line = lines[k]
+    println("notebook file line $k: ", strip(line), "  '(' count = ", count(==('('), line), ", ')' count = ", count(==(')'), line))
+end
 println("expected: every code cell of a shipped example parses")
 println(occursin("cells with syntax errors: 0", out) ? "NOT REPRODUCED" : "DEFECT REPRODUCED")

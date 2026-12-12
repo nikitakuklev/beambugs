@@ -35,7 +35,7 @@ println("dbeta1_3: scalar=", ts.dbeta1_3[1], "  taylor scalar part=", scalar(tt.
         "  analytic/scalar=", d3 / ts.dbeta1_3[1])
 
 # Independent check: beta from tracked one-turn Jacobians, 5-point stencils in δ.
-βt(δ) = beta(FD.jacobian(v -> vec(track(bl, v0 = reshape(v, 1, 6)).v[1, :, end]), [0, 0, 0, 0, 0, δ])[1:2, 1:2])
+βt(δ) = beta(FD.jacobian(v -> vec(track(bl, v0 = reshape(v, 1, 6)).v[turn=1, particle=1]), [0, 0, 0, 0, 0, δ])[1:2, 1:2])
 h = 2e-3
 b = [βt(k * h) for k in -2:2]
 fd2 = (-b[1] + 16b[2] - 30b[3] + 16b[4] - b[5]) / (12h^2)

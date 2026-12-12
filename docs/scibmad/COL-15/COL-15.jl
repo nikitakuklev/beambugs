@@ -75,14 +75,20 @@ function helix(v,K,L,bg)
     end
     return out
 end
+# Second-order solenoid integrator without fringes and deterministic IBS only. Up to BeamTracking 0.9
+# these are `Symplectic` settings; from BeamTracking 0.10 on the steps, fringes and IBS model are
+# element properties.
+solenoid_kw(n_steps,ibs) = isdefined(SciBmad,:Symplectic) ?
+    (tracking_method=SciBmad.Symplectic(order=2,n_steps=n_steps,fringe_at=Fringe.NoEnd,
+        ibs_damping_on=ibs,ibs_fluctuations_on=false),) :
+    (tracking_method=SciBmad.SolenoidKick(order=2),n_steps=n_steps,fringe_at=Fringe.NoEnd,
+        ibs_model=ibs ? SciBmad.IBSModel.GaussianDampingOnly : SciBmad.IBSModel.None)
 function run(v,K,L,sp,bg,weight,simd;ibs=true,n_steps=1)
-    tm = Symplectic(order=2,n_steps=n_steps,fringe_at=BT.Fringe.NoEnd,
-        ibs_damping_on=ibs,ibs_fluctuations_on=false)
-    line = Beamline([Solenoid(L=L,Ksol=K,tracking_method=tm)],
+    line = Beamline([Solenoid(;L=L,Ksol=K,solenoid_kw(n_steps,ibs)...)],
         species_ref=sp,pc_ref=bg*massof(sp))
     b = Bunch(v=copy(v),species=sp,p_over_q_ref=line.p_over_q_ref,weight=weight)
     @assert all(==(BT.STATE_ALIVE),b.coords.state)
-    track!(b,line;use_explicit_SIMD=simd)
+    BT.track!(b,line;use_explicit_SIMD=simd)
     return copy(b.coords.v),copy(b.coords.state)
 end
 
@@ -122,7 +128,7 @@ function audit_sample(physical,sp,bg,K,L,weight,simd;gaussian=false)
                 @assert relative > 0.007
             end
             @printf("TIMING species=%s bg=%.6g K=%.6g L=%.6g simd=%s gaussian=%s shift=(%.9g,%.9g) relative_error=%.17g timing_prediction_residual=%.17g min_physical_ps2=%.17g helix_error=%.17g covariance_error=%.17g kick0_1=%.17g shifted_kick_1=%.17g\n",
-                string(sp),bg,K,L,simd,gaussian,dx,dy,relative,prediction,minimum(physical_shell),helix_error,cov_err,kick0[1],kick[1])
+                nameof(sp),bg,K,L,simd,gaussian,dx,dy,relative,prediction,minimum(physical_shell),helix_error,cov_err,kick0[1],kick[1])
         else
             @assert alive == 0
             # False loss occurs before any damping; unit population weight
@@ -130,7 +136,7 @@ function audit_sample(physical,sp,bg,K,L,weight,simd;gaussian=false)
             _,unit_state = run(v,K,L,sp,bg,1.0,simd)
             @assert count(==(BT.STATE_ALIVE),unit_state) == 0
             @printf("LOSS species=%s bg=%.6g K=%.6g simd=%s gaussian=%s shift=(%.9g,%.9g) expected_alive=%d actual_alive=%d unit_weight_alive=0 min_physical_ps2=%.17g min_canonical_ps2=%.17g helix_error=%.17g\n",
-                string(sp),bg,K,simd,gaussian,dx,dy,size(v,1),alive,minimum(physical_shell),minimum(canonical_shell),helix_error)
+                nameof(sp),bg,K,simd,gaussian,dx,dy,size(v,1),alive,minimum(physical_shell),minimum(canonical_shell),helix_error)
         end
     end
     return kick0
@@ -211,9 +217,8 @@ function helix(v,k,length)
 end
 function tracked(v,k,on,simd;weight=WEIGHT)
     b=Bunch(;v=copy(v),species=SP,p_over_q_ref=R,weight)
-    tm=Symplectic(order=2,n_steps=1,fringe_at=Fringe.NoEnd,ibs_damping_on=on)
-    bl=Beamline([Solenoid(;L,Ksol=k,tracking_method=tm)];species_ref=SP,pc_ref=PC)
-    track!(b,bl;use_explicit_SIMD=simd,use_KA=false)
+    bl=Beamline([Solenoid(;L,Ksol=k,Main.IndependentChecks.solenoid_kw(1,on)...)];species_ref=SP,pc_ref=PC)
+    BT.track!(b,bl;use_explicit_SIMD=simd,use_KA=false)
     b
 end
 function physical_ps2(v,k)

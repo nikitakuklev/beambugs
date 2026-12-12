@@ -14,6 +14,7 @@
 # preborn particles are also given loss codes; no contract for preborn states is documented, so that
 # case is only printed.
 using SciBmad
+using SciBmad.BeamTracking: track!
 const BT = SciBmad.BeamTracking
 sp = Species("electron")
 first_ap = Marker(x1_limit=-1.0, x2_limit=0.1, y1_limit=-1.0, y2_limit=1.0, aperture_shape=ApertureShape.Rectangular)

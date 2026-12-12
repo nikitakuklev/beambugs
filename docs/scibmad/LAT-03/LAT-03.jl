@@ -10,8 +10,8 @@
 #
 # The script builds a 10 m `RFCavity` Beamline with `harmon` = 1 for ⁴He²⁺ at `pc_ref` = 10 GeV/c.
 # It compares the speed from Beamlines' `R_to_v` and the `rf_frequency` getter with v = c·pc/E and
-# h·v/L. As controls it prints BeamTracking's `R_to_v`, the RF frequency of the tracking setup
-# `rf_omega_calc` and BeamTracking's `R_to_gamma` against E/m.
+# h·v/L. As controls it prints the drift clock's speed `beta_gamma_to_v(R_to_beta_gamma)`, the RF
+# frequency of the tracking setup `rf_omega_calc` and `R_to_gamma` against E/m.
 using SciBmad
 const BT = SciBmad.BeamTracking
 ext = Base.get_extension(BT, :BeamTrackingBeamlinesExt)
@@ -29,8 +29,9 @@ println("Beamlines.R_to_v   = ", v_bl, " m/s")
 println("expected v = c*pc/sqrt(pc^2+m^2) = ", v_exp, " m/s (c = ", C_LIGHT, ")")
 f_obs = bl.line[1].rf_frequency
 println("rf_frequency getter = ", f_obs, " Hz; expected h*v/L = ", v_exp / L, " Hz")
-w_obs = ext.rf_omega_calc(bl.line[1].RFParams, bl.line[1].BeamlineParams)
-println("controls: BeamTracking.R_to_v = ", BT.R_to_v(he, R), " m/s; tracking omega/2pi = ", w_obs / (2pi),
-        " Hz; BeamTracking.R_to_gamma = ", BT.R_to_gamma(he, R), ", E/m = ", bl.E_ref / m)
+# The tracking setup gets the Beamline reference as a TrackReference(species_ref, p_over_q_ref, field_scale).
+w_obs = ext.rf_omega_calc(bl.line[1].RFParams, bl.line[1].BeamlineParams, ext.TrackReference(he, R, 1))
+println("controls: drift clock beta_gamma_to_v(R_to_beta_gamma) = ", BT.beta_gamma_to_v(Beamlines.R_to_beta_gamma(he, R)),
+        " m/s; tracking omega/2pi = ", w_obs / (2pi), " Hz; R_to_gamma = ", Beamlines.R_to_gamma(he, R), ", E/m = ", bl.E_ref / m)
 bad = !isapprox(v_bl, v_exp; rtol=1e-14) || !isapprox(f_obs, v_exp / L; rtol=1e-14)
 println(bad ? "DEFECT REPRODUCED" : "NOT REPRODUCED")

@@ -21,7 +21,11 @@ const BT = SciBmad.BeamTracking
 
 sp = Species("electron"); E = 3e9; t = 0.4; g = 0.1; L = 0.5
 v0 = [0.03 0.0 0.02 0.0 0.0 0.0]
-tm(fl) = Symplectic(order = 2, n_steps = 1, radiation_damping_on = false, radiation_fluctuations_on = fl)
+# Second-order kick integrator, one step, fluctuations only. Up to BeamTracking 0.9 the radiation switches
+# belong to the `Symplectic` tracking method; from BeamTracking 0.10 on they are element properties.
+bendkw(fl) = isdefined(SciBmad, :Symplectic) ?
+    (tracking_method = SciBmad.Symplectic(order = 2, n_steps = 1, radiation_damping_on = false, radiation_fluctuations_on = fl),) :
+    (tracking_method = SciBmad.BendKick(order = 2), n_steps = 1, rad_damping = false, rad_fluctuations = fl)
 
 function rotate(v, q)                         # apply BeamTracking's own frame rotation
     c = Bunch(v = copy(v)).coords
@@ -34,10 +38,10 @@ end
 win = BT.rot_quaternion(0, 0, -t); wout = BT.inv_rot_quaternion(0, 0, -t)
 
 function trk(v, tilt, fl, seed)
-    line = Beamline([SBend(g = g, L = L, tilt_ref = tilt, tracking_method = tm(fl))], species_ref = sp, E_ref = E)
+    line = Beamline([SBend(; g = g, L = L, tilt_ref = tilt, bendkw(fl)...)], species_ref = sp, E_ref = E)
     b = Bunch(v = copy(v), species = sp, p_over_q_ref = line.p_over_q_ref)
     Random.seed!(seed)
-    track!(b, line; use_explicit_SIMD = false)
+    BT.track!(b, line; use_explicit_SIMD = false)
     return b.coords.v
 end
 

@@ -13,7 +13,7 @@ hide:
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
 | Last reproduced | 2026-10-22 on BeamTracking release [v0.8.7](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.8.7) (`65e343f`) |
-| Status | **Fixed upstream**: not reproduced on 2026-11-07 with BeamTracking commit [`0bf3585`](https://github.com/bmad-sim/BeamTracking.jl/commit/0bf3585fdc9c) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2026-12-05 with BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) (head build) |
 | Issue | [[gh:https://github.com/bmad-sim/BeamTracking.jl/issues/374]], filed from this evidence |
 | Pull request | [[gh:https://github.com/bmad-sim/BeamTracking.jl/pull/375]], filed from this evidence |
 | Source | [`BeamTracking.jl/src/batch.jl:102-103`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/src/batch.jl#L102-L103)<br>[`BeamTracking.jl/src/batch.jl:131`](https://github.com/bmad-sim/BeamTracking.jl/blob/d8e45fdc25dbebf4be8195e69be04df13d7383b1/src/batch.jl#L131) |
@@ -57,7 +57,7 @@ Run `julia LAT-05.jl`.
         bl = Beamline([q, Drift(L=1.0)], species_ref=Species("electron"), E_ref=1e9)
         bl.context.K1 = BatchParam([0.3, 0.6])
         res = track(bl; v0=repeat([1e-3 0 0 0 0 0], 2, 1))
-        return res.v[:, 1, end]
+        return res.x[turn=1]               # x of every particle after turn 1
     end
     xa = xfinal(c -> 0 - c.K1); xb = xfinal(c -> -c.K1)
     println("tracked x with Kn1 = 0 - K1: ", xa, "; with Kn1 = -K1: ", xb)

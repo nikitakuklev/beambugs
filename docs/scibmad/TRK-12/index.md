@@ -13,7 +13,7 @@ hide:
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-10-22 on SciBmad release [v0.6.0](https://github.com/bmad-sim/SciBmad.jl/tree/v0.6.0) (`62399f9`) |
-| Status | **Fixed upstream**: not reproduced on 2026-11-13 with SciBmad release [v0.7.1](https://github.com/bmad-sim/SciBmad.jl/tree/v0.7.1) (`c751bca`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2026-12-05 with SciBmad release [v0.9.1](https://github.com/bmad-sim/SciBmad.jl/tree/v0.9.1) (`b93a922`) (head build) |
 | Pull request | [[gh:https://github.com/bmad-sim/SciBmad.jl/pull/165]], fix |
 | Source | [docs/src/sagancavity-tracking.md:16](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-tracking.md#L16)<br>[docs/src/sagancavity-tracking.md:28](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-tracking.md#L28)<br>[docs/src/sagancavity-tracking.md:32](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-tracking.md#L32)<br>[docs/src/sagancavity-tracking.md:42](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-tracking.md#L42)<br>[docs/src/sagancavity-tracking.md:56–58](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-tracking.md#L56-L58)<br>[docs/src/sagancavity-physics.md:37](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-physics.md#L37)<br>[docs/src/sagancavity-physics.md:95](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-physics.md#L95)<br>[src/tracking_methods.jl:79–89](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/tracking_methods.jl#L79-L89)<br>[src/rf.jl:9](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/rf.jl#L9)<br>[src/rf.jl:23](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/rf.jl#L23)<br>[src/rf.jl:61–68](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/rf.jl#L61-L68) |
 
@@ -56,11 +56,19 @@ Run `julia TRK-12.jl`.
     const TRACKING = guide("sagancavity-tracking.md")
     const PHYSICS = guide("sagancavity-physics.md")
 
-    # The fenced code block that follows the sentence ending in `intro`; a reworded guide stops the run.
+    # The fenced code block that follows the sentence ending in `intro` (a regular expression); a guide
+    # reworded beyond it stops the run.
     function block(intro)
         m = match(Regex(intro * raw"[ \t]*\n```[^\n]*\n(.*?)\n```", "s"), TRACKING)
         m === nothing && error("no code block after \"$intro\" in the tracking guide")
         return m[1]
+    end
+    # The guide's example: the first fenced code block that builds an `RFCavity`.
+    function example_block()
+        for m in eachmatch(r"```[^\n]*\n(.*?)\n```"s, TRACKING)
+            occursin("RFCavity(", m[1]) && return m[1]
+        end
+        error("no code block with an RFCavity example in the tracking guide")
     end
     # Backquoted names containing "cells": the cell-count keyword as the prose names it.
     function cell_names(text, which)
@@ -69,11 +77,11 @@ Run `julia TRK-12.jl`.
         return names
     end
 
-    params = [(m[1], m[2]) for m in eachmatch(r"(?m)^\s*(\w+)::(\S+)", block("tracking method itself has parameters:"))]
+    params = [(m[1], m[2]) for m in eachmatch(r"(?m)^\s*(\w+)::(\S+)", block(raw"tracking method itself has (?:\w+ )?parameters:"))]
     isempty(params) && error("the tracking guide's SaganCavity parameter list is empty")
     rf_line = match(r"(?m)^\s*zero_phase::(\w+)\.T\b", block("Other RF parameters that can be set are:"))
     rf_line === nothing && error("the tracking guide's RF parameter list has no `zero_phase::<Enum>.T` line")
-    example_text = block("Example:")
+    example_text = example_block()
     example = Meta.parseall(example_text)
 
     # Every call in the example with its keyword arguments, `f(k = v)` or `f(; k = v)`.
@@ -96,9 +104,10 @@ Run `julia TRK-12.jl`.
     length(sagan_calls) == 1 || error("the example has $(length(sagan_calls)) SaganCavity calls, expected one")
     sagan_kws = only(sagan_calls)
     zp_callers = [f for (f, kws) in calls if any(first(p) == :zero_phase for p in kws)]
-    length(zp_callers) == 1 || error("the example passes zero_phase $(length(zp_callers)) times, expected once")
-    zp_value = only(last(p) for (f, kws) in calls for p in kws if first(p) == :zero_phase)
-    zp_value isa Expr && zp_value.head == :. && zp_value.args[1] isa Symbol ||
+    # The example may leave zero_phase at its default; when it sets it, it sets it once to `<Enum>.<value>`.
+    length(zp_callers) <= 1 || error("the example passes zero_phase $(length(zp_callers)) times, expected at most once")
+    zp_value = isempty(zp_callers) ? nothing : only(last(p) for (f, kws) in calls for p in kws if first(p) == :zero_phase)
+    isnothing(zp_value) || zp_value isa Expr && zp_value.head == :. && zp_value.args[1] isa Symbol ||
         error("the example's zero_phase value $(zp_value) is not `<Enum>.<value>`")
 
     using SciBmad
@@ -141,7 +150,7 @@ Run `julia TRK-12.jl`.
         end
     end
 
-    enums = unique([rf_line[1], string(zp_value.args[1])])
+    enums = unique([rf_line[1]; isnothing(zp_value) ? String[] : [string(zp_value.args[1])]])
     undefined = [e for e in enums if !isdefined(SciBmad, Symbol(e))]
     push!(claims, !isempty(undefined))
     println("zero_phase enum: guide names ", join(enums, ", "), "; undefined in SciBmad: ",
@@ -150,7 +159,7 @@ Run `julia TRK-12.jl`.
     bad_kws = [k for (k, _) in sagan_kws if !accepts(k)]
     push!(claims, !isempty(bad_kws))
     println("example SaganCavity keywords: ", join(first.(sagan_kws), ", "), "; not constructor keywords: ",
-            isempty(bad_kws) ? "none" : join(bad_kws, ", "), "; zero_phase passed to ", only(zp_callers), "; ", expected)
+            isempty(bad_kws) ? "none" : join(bad_kws, ", "), "; zero_phase passed to ", isempty(zp_callers) ? "no call (default)" : only(zp_callers), "; ", expected)
     for (k, v) in sagan_kws
         # The value as written, evaluated where the example runs.
         r = attempt(() -> (val = Core.eval(sandbox(), v); SC(; k => val)))

@@ -28,11 +28,19 @@ end
 const TRACKING = guide("sagancavity-tracking.md")
 const PHYSICS = guide("sagancavity-physics.md")
 
-# The fenced code block that follows the sentence ending in `intro`; a reworded guide stops the run.
+# The fenced code block that follows the sentence ending in `intro` (a regular expression); a guide
+# reworded beyond it stops the run.
 function block(intro)
     m = match(Regex(intro * raw"[ \t]*\n```[^\n]*\n(.*?)\n```", "s"), TRACKING)
     m === nothing && error("no code block after \"$intro\" in the tracking guide")
     return m[1]
+end
+# The guide's example: the first fenced code block that builds an `RFCavity`.
+function example_block()
+    for m in eachmatch(r"```[^\n]*\n(.*?)\n```"s, TRACKING)
+        occursin("RFCavity(", m[1]) && return m[1]
+    end
+    error("no code block with an RFCavity example in the tracking guide")
 end
 # Backquoted names containing "cells": the cell-count keyword as the prose names it.
 function cell_names(text, which)
@@ -41,11 +49,11 @@ function cell_names(text, which)
     return names
 end
 
-params = [(m[1], m[2]) for m in eachmatch(r"(?m)^\s*(\w+)::(\S+)", block("tracking method itself has parameters:"))]
+params = [(m[1], m[2]) for m in eachmatch(r"(?m)^\s*(\w+)::(\S+)", block(raw"tracking method itself has (?:\w+ )?parameters:"))]
 isempty(params) && error("the tracking guide's SaganCavity parameter list is empty")
 rf_line = match(r"(?m)^\s*zero_phase::(\w+)\.T\b", block("Other RF parameters that can be set are:"))
 rf_line === nothing && error("the tracking guide's RF parameter list has no `zero_phase::<Enum>.T` line")
-example_text = block("Example:")
+example_text = example_block()
 example = Meta.parseall(example_text)
 
 # Every call in the example with its keyword arguments, `f(k = v)` or `f(; k = v)`.
@@ -68,9 +76,10 @@ sagan_calls = [kws for (f, kws) in calls if f == :SaganCavity]
 length(sagan_calls) == 1 || error("the example has $(length(sagan_calls)) SaganCavity calls, expected one")
 sagan_kws = only(sagan_calls)
 zp_callers = [f for (f, kws) in calls if any(first(p) == :zero_phase for p in kws)]
-length(zp_callers) == 1 || error("the example passes zero_phase $(length(zp_callers)) times, expected once")
-zp_value = only(last(p) for (f, kws) in calls for p in kws if first(p) == :zero_phase)
-zp_value isa Expr && zp_value.head == :. && zp_value.args[1] isa Symbol ||
+# The example may leave zero_phase at its default; when it sets it, it sets it once to `<Enum>.<value>`.
+length(zp_callers) <= 1 || error("the example passes zero_phase $(length(zp_callers)) times, expected at most once")
+zp_value = isempty(zp_callers) ? nothing : only(last(p) for (f, kws) in calls for p in kws if first(p) == :zero_phase)
+isnothing(zp_value) || zp_value isa Expr && zp_value.head == :. && zp_value.args[1] isa Symbol ||
     error("the example's zero_phase value $(zp_value) is not `<Enum>.<value>`")
 
 using SciBmad
@@ -113,7 +122,7 @@ for (which, text) in (("tracking", TRACKING), ("physics", PHYSICS))
     end
 end
 
-enums = unique([rf_line[1], string(zp_value.args[1])])
+enums = unique([rf_line[1]; isnothing(zp_value) ? String[] : [string(zp_value.args[1])]])
 undefined = [e for e in enums if !isdefined(SciBmad, Symbol(e))]
 push!(claims, !isempty(undefined))
 println("zero_phase enum: guide names ", join(enums, ", "), "; undefined in SciBmad: ",
@@ -122,7 +131,7 @@ println("zero_phase enum: guide names ", join(enums, ", "), "; undefined in SciB
 bad_kws = [k for (k, _) in sagan_kws if !accepts(k)]
 push!(claims, !isempty(bad_kws))
 println("example SaganCavity keywords: ", join(first.(sagan_kws), ", "), "; not constructor keywords: ",
-        isempty(bad_kws) ? "none" : join(bad_kws, ", "), "; zero_phase passed to ", only(zp_callers), "; ", expected)
+        isempty(bad_kws) ? "none" : join(bad_kws, ", "), "; zero_phase passed to ", isempty(zp_callers) ? "no call (default)" : only(zp_callers), "; ", expected)
 for (k, v) in sagan_kws
     # The value as written, evaluated where the example runs.
     r = attempt(() -> (val = Core.eval(sandbox(), v); SC(; k => val)))

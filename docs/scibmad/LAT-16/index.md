@@ -12,7 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-10-31 on SciBmad commit [`ae9423d`](https://github.com/bmad-sim/SciBmad.jl/commit/ae9423d703b4), committed 2026-10-28 |
+| Last reproduced | 2026-10-22 on SciBmad release [v0.6.0](https://github.com/bmad-sim/SciBmad.jl/tree/v0.6.0) (`62399f9`) |
+| Status | **Fixed upstream**: not reproduced on 2026-12-05 with SciBmad release [v0.9.1](https://github.com/bmad-sim/SciBmad.jl/tree/v0.9.1) (`b93a922`) (head build) |
+| Pull request | [[gh:https://github.com/bmad-sim/SciBmad.jl/pull/172]], fix |
 | Source | [`SciBmad.jl/examples/python/nonlinear-twiss.ipynb:333`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/examples/python/nonlinear-twiss.ipynb#L333) |
 
 The Python example notebook `nonlinear-twiss.ipynb` contains `nparray(tw2.dbeta1 / tw2.beta1` without a closing parenthesis, in notebook cell 15 counting all cells from zero (code cell 8 counting only code cells). Parsing the notebook's code cells reports `SyntaxError: '(' was never closed`, and an independent count finds one opening and no closing parenthesis on the offending line. It is the only syntax error found by that parser check.
@@ -32,14 +34,14 @@ Run `julia LAT-16.jl`.
     # closed`, and an independent count finds one opening and no closing parenthesis on the offending
     # line. It is the only syntax error found by that parser check.
     #
-    # Setup: `SCIBMAD_SOURCE` set to a clone of bmad-sim/SciBmad.jl at the pinned commit `5f0fb83`, and
-    # `python3` on `PATH`; the script reads an example notebook from the clone and parses its cells with
-    # CPython.
+    # Setup: `SCIBMAD_SOURCE` set to a clone of bmad-sim/SciBmad.jl at the commit of the build under
+    # test, and `python3` on `PATH`; the script reads an example notebook from the clone and parses its
+    # cells with CPython.
     #
     # The script parses every code cell of the notebook with CPython's `ast` module, after dropping
     # IPython magic and shell lines, and counts the parentheses on the offending raw notebook line;
     # every code cell of a shipped example should parse.
-    haskey(ENV, "SCIBMAD_SOURCE") || error("set SCIBMAD_SOURCE to a SciBmad.jl checkout (commit 5f0fb83 or the build under test)")
+    haskey(ENV, "SCIBMAD_SOURCE") || error("set SCIBMAD_SOURCE to a SciBmad.jl clone at the commit of the build under test")
     nb = joinpath(ENV["SCIBMAD_SOURCE"], "examples", "python", "nonlinear-twiss.ipynb")
     isfile(nb) || error("notebook not found at $nb")
     py = raw"""
@@ -60,8 +62,15 @@ Run `julia LAT-16.jl`.
     """
     out = read(`python3 -I -c $py $nb`, String)
     print(out)
-    line = readlines(nb)[333]
-    println("notebook file line 333: ", strip(line), "  '(' count = ", count(==('('), line), ", ')' count = ", count(==(')'), line))
+    # The offending source line (file line 333 at SciBmad 0.6.0); outputs that echo it carry ANSI escapes.
+    lines = readlines(nb)
+    k = findfirst(l -> occursin("tw2.dbeta1 / tw2.beta1", l) && !occursin("\\u001b", l), lines)
+    if isnothing(k)
+        println("notebook: no source line contains `tw2.dbeta1 / tw2.beta1`")
+    else
+        line = lines[k]
+        println("notebook file line $k: ", strip(line), "  '(' count = ", count(==('('), line), ", ')' count = ", count(==(')'), line))
+    end
     println("expected: every code cell of a shipped example parses")
     println(occursin("cells with syntax errors: 0", out) ? "NOT REPRODUCED" : "DEFECT REPRODUCED")
 

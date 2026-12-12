@@ -51,7 +51,7 @@ for gain in (2000.,2.)
     push!(checks, abs(angle/exact-2) < 4e-12)
     line=Branch([Beamline([Marker()],species_ref=sp,pc_ref=pc),Beamline([RFCavity(L=0.,voltage=gain,rf_frequency=7e7,tracking_method=SaganCavity())],dE_ref=0.)]).beamlines[2]
     public_beam=Bunch(v=[0. px 0 0 0 0],spin=true,species=sp,p_over_q_ref=pc/C_LIGHT)
-    track!(public_beam,line;use_explicit_SIMD=false)
+    BT.track!(public_beam,line;use_explicit_SIMD=false)
     @printf("public angle=%.17g public/kernel residual=%.3g\n",rfangle(public_beam),rfangle(public_beam)-angle)
     @assert abs(rfangle(public_beam)-angle) < 1e-23
 end

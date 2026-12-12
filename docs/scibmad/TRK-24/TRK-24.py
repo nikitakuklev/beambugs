@@ -11,7 +11,7 @@ from _scibmad import run_julia
 
 _PROGRAM = r'''
 using SciBmad, LinearAlgebra, Printf, SpaceCharge
-const BT=SciBmad.BeamTracking
+const BT=SciBmad.BeamTracking   # track! is not exported by SciBmad
 const BAD=Ref(false)
 BLAS.set_num_threads(1); SpaceCharge.FFTW.set_num_threads(1)
 setprecision(BigFloat,256)
@@ -28,7 +28,7 @@ function track_rf(A,fc,fm,tau;simd=false,dynamic=true)
     rf=RFCavity(L=0.,voltage=V,rf_frequency=fc,phi0=0.,zero_phase=PhaseRef.Accelerating,tracking_method=SaganCavity(n_cells=0,L_active=0.))
     branch=Branch([Beamline([Marker()];species_ref=sp,pc_ref=pc),Beamline([rf];dE_ref=0.)])
     b=Bunch(repeat([0. 0. 0. 0. z 0.],16,1);species=sp,p_over_q_ref=pc/C_LIGHT,t_ref=A)
-    track!(b,branch.beamlines[2];use_explicit_SIMD=simd)
+    BT.track!(b,branch.beamlines[2];use_explicit_SIMD=simd)
     @assert all(==(BT.STATE_ALIVE),b.state)
     p=BigFloat(pc); m=BigFloat(mass); E0=sqrt(p^2+m^2)
     # The momentum is the measured output; solve the mass shell at high precision.
@@ -63,7 +63,7 @@ function kicker(A,f,tau;simd=false)
     ele=HKicker(L=0.,Kn0L=1e-4*(1+0.5sin(omega*(Time()-A))))
     bl=Beamline([ele];species_ref=sp,pc_ref=pc)
     b=Bunch(repeat([0. 0. 0. 0. z 0.],16,1);species=sp,p_over_q_ref=pc/C_LIGHT,t_ref=A)
-    track!(b,bl;use_explicit_SIMD=simd)
+    BT.track!(b,bl;use_explicit_SIMD=simd)
     dt=-BigFloat(z)/(BigFloat(pc)/sqrt(BigFloat(pc)^2+BigFloat(mass)^2)*BigFloat(C_LIGHT))
     expected=-BigFloat(1e-4)*(1+BigFloat(0.5)*sin(BigFloat(omega)*dt))
     observed=b.v[1,2]

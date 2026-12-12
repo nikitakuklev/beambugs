@@ -15,6 +15,7 @@
 # particle through a `Multipole` whose dipole kick ramps as 3 × 10⁵ s⁻¹ × `Time()`, with and without
 # the patch in front; the kick should not change.
 using SciBmad
+const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
 
 const sp = Species("proton"); const pc = 2 * massof(sp)
 const R = pc / (C_LIGHT * chargeof(sp))
@@ -23,7 +24,7 @@ beta = (1 + v[6]) / hypot(1 + v[6], massof(sp) / pc)
 t0 = 3e-8; dt = 2e-9
 
 b = Bunch(copy(v), species = sp, p_over_q_ref = R, t_ref = t0)
-track!(b, Beamline([Patch(dt = dt)], species_ref = sp, pc_ref = pc); use_explicit_SIMD = false)
+BT.track!(b, Beamline([Patch(dt = dt)], species_ref = sp, pc_ref = pc); use_explicit_SIMD = false)
 # A reference-clock shift advances t_ref by dt together with z += beta c dt, so the particle's
 # absolute time t = t_ref - z/(beta c) must not change (Fortran Bmad does both).
 t_before = t0 - v[5] / (beta * C_LIGHT)
@@ -34,7 +35,7 @@ println("particle time change   = ", t_after - t_before, " s   (expected 0)")
 # --- Independent recheck: a Time()-dependent kicker after the patch sees the shifted clock ---
 slope = 3e5
 kick(line) = (bb = Bunch(copy(v), species = sp, p_over_q_ref = R, t_ref = t0);
-              track!(bb, Beamline(line, species_ref = sp, pc_ref = pc); use_explicit_SIMD = false); bb.v[1, 2])
+              BT.track!(bb, Beamline(line, species_ref = sp, pc_ref = pc); use_explicit_SIMD = false); bb.v[1, 2])
 k0 = kick([Multipole(Kn0L = slope * Time())]); k1 = kick([Patch(dt = dt), Multipole(Kn0L = slope * Time())])
 println("recheck: Kn0L = slope*Time() kick without patch = ", k0, ", after Patch(dt) = ", k1,
         ", difference = ", k1 - k0, " (slope*dt = ", slope * dt, "; expected 0)")

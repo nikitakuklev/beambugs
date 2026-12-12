@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-10-29 on BeamTracking commit [`0bf3585`](https://github.com/bmad-sim/BeamTracking.jl/commit/0bf3585fdc9c), committed 2026-10-28 |
-| Source | [src/kernels/implicit.jl:789–807](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/implicit.jl#L789-L807)<br>[src/kernels/implicit.jl:792](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/implicit.jl#L792)<br>[docs/src/track.md:178–203](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/track.md#L178-L203)<br>[src/kernels/rfcavity_kick.jl:47–98](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/rfcavity_kick.jl#L47-L98) |
+| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
+| Source | [src/kernels/implicit.jl:792–810](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/implicit.jl#L792-L810)<br>[src/kernels/implicit.jl:792](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/implicit.jl#L792)<br>[docs/src/track.md:178–203](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/track.md#L178-L203)<br>[src/kernels/rfcavity_kick.jl:51–102](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/rfcavity_kick.jl#L51-L102) |
 
 A callback whose coordinate transforms only take particles out for observation and back in changes their momentum in a time-dependent scalar potential. The observer contract requires an unchanged trajectory, and an independent mass-shell calculation identifies an incorrect time in the inward conversion. For a proton in a 0.6000 m element with dimensionless potential φ = κct·16(s/L)²(1 − s/L)², where κ = 0.3000 m⁻¹, c is light speed, t is time, s is position and L is the element length, the final relative momentum offset is 0.1993 instead of 0.1835. Constant-potential and no-op-callback controls agree with tracking without an observer; the error requires both the coordinate transforms and time dependence.
 
@@ -41,15 +41,21 @@ Run `julia TRK-19.jl`.
     # predicted κ(τ − z), where τ = z/β, and checks that re-entering with the correct time restores
     # every coordinate. It then tracks through the 0.6 m element above in five second-order steps with
     # no callback, a no-op callback, and an observer that applies the out and in transforms, at κ = 0
-    # and 0.3 m⁻¹.
+    # and 0.3 m⁻¹. It prints `DEFECT REPRODUCED` when the inward conversion changes the energy
+    # coordinate by κ(τ − z) and the observer changes the tracked momentum at κ = 0.3 m⁻¹.
+    #
+    # BeamTracking 0.9 removed `Symplectic` and `LineElement`: the element is a `LatElement` tracked
+    # with `Implicit(order=2)` and `n_steps = 5`, and callbacks receive a `TrackPoint` whose transforms
+    # are `transforms_out!` and `transforms_in!`.
     using SciBmad
     using SciBmad: BeamTracking
     using LinearAlgebra, Printf
     const BT = BeamTracking
+    const EXT = Base.get_extension(BT, :BeamTrackingBeamlinesExt)
     BLAS.set_num_threads(1)
     const SP = Species("proton")
     const R = (4/3)*massof(SP)/C_LIGHT
-    const MT, GS, B0 = BT.drift_params(SP, R)
+    const MT, GS, B0 = EXT.drift_params(SP, R)
     const LAB = [0.012 0.025 -0.008 -0.015 0.07 0.04]
 
     # Returned scalar potential is divided by c inside the integrator.
@@ -84,7 +90,6 @@ Run `julia TRK-19.jl`.
         # time and the energy coordinate changes by kappa*(tau - z).
         measured = b.v[6]-eta
         expected = k*(tau-outside[5])
-        @assert abs(measured-expected) < 2e-16
         @assert b.state[1] == BT.STATE_ALIVE
         # Re-enter using the physical time z/(beta*c).
         b.v .= outside
@@ -93,10 +98,10 @@ Run `julia TRK-19.jl`.
         @assert restored < 5e-16
         @printf("roundtrip k=%+.2f normalized=%s eta_error=%.17g analytic=%.17g residual=%.3g correct_time_maxerr=%.3g\n",
                 k, normalized, measured, expected, abs(measured-expected), restored)
+        # Defect signature: a nonzero energy error equal to kappa*(tau - z) (k = 0 is the control).
+        return k == 0 ? abs(measured) < 5e-16 : abs(measured) > 1e-6 && abs(measured-expected) < 2e-16
     end
-    for normalized in (true,false), k in (0.0,0.15,-0.11)
-        roundtrip(k,normalized)
-    end
+    direct = all(roundtrip(k,normalized) for normalized in (true,false), k in (0.0,0.15,-0.11))
 
     # Smooth compact-element scalar potential; both potential and s derivative
     # vanish at the boundaries, avoiding a boundary/gauge-step interpretation.
@@ -110,36 +115,34 @@ Run `julia TRK-19.jl`.
         a = k*C_LIGHT^2*t
         return (a*h,z,z,z), ntuple(j -> j == 3 ? a*dh : j == 4 ? k*C_LIGHT^2*h : z, 16)
     end
-    function observer(i,c,s,t,bg,ds,g,outfun,infun)
-        outfun(i,c,s,t)
-        infun(i,c,s,t)
+    function observer(i,c,p)
+        BT.transforms_out!(i,c,p)
+        BT.transforms_in!(i,c,p)
         return nothing
     end
-    noop(i,c,s,t,bg,ds,g,outfun,infun) = nothing
+    noop(i,c,p) = nothing
     function transport(callbacks,k)
         b = Bunch(copy(LAB);species=SP,p_over_q_ref=R,callbacks)
-        e = LineElement(L=LEN,four_potential=enveloped_potential,
+        e = LatElement(L=LEN,four_potential=enveloped_potential,
             four_potential_params=(k,),four_potential_normalized=true,
-            tracking_method=Symplectic(order=2,n_steps=5))
+            tracking_method=Implicit(order=2),n_steps=5)
         line = Beamline([e];species_ref=SP,p_over_q_ref=R)
-        track!(b,line;use_explicit_SIMD=false)
+        BT.track!(b,line;use_explicit_SIMD=false)
         @assert b.state[1] == BT.STATE_ALIVE
         return copy(b.v)
     end
+    public = true
     for k in (0.0,0.3)
         baseline = transport((),k)
         untouched = transport((noop,),k)
         observed = transport((observer,),k)
         @assert maximum(abs,baseline-untouched) < 5e-16
-        if k == 0
-            @assert maximum(abs,baseline-observed) < 5e-16
-        else
-            @assert abs(baseline[6]-observed[6]) > 1e-4
-        end
+        # Controls: k = 0 and the no-op callback leave the trajectory unchanged; the defect changes it at k = 0.3.
+        global public &= k == 0 ? maximum(abs,baseline-observed) < 5e-16 : abs(baseline[6]-observed[6]) > 1e-4
         @printf("public k=%.1f no_callback_delta=%.17g noop_delta=%.17g observer_delta=%.17g alive=true\n",
                 k,baseline[6],untouched[6],observed[6])
     end
-    println("DEFECT REPRODUCED")
+    println(direct && public ? "DEFECT REPRODUCED" : "NOT REPRODUCED")
 
     ```
 

@@ -40,10 +40,10 @@ function solve_public(k,px_shift,newton)
     # Preallocate coordinates with the AD number type, required for mutating AD.
     b = Bunch(INITIAL .+ zero(k+px_shift);species=SP,p_over_q_ref=R)
     b.v[2] += px_shift
-    e = LineElement(L=LEN,four_potential=uniform_potential,
+    e = LatElement(L=LEN,four_potential=uniform_potential,
         four_potential_params=(k,),four_potential_normalized=true,
-        tracking_method=Symplectic(order=2,n_steps=3,implicit_use_newton=newton))
-    track!(b,Beamline([e];species_ref=SP,p_over_q_ref=R);use_explicit_SIMD=false)
+        tracking_method=Implicit(order=2,use_newton=newton),n_steps=3)
+    BT.track!(b,Beamline([e];species_ref=SP,p_over_q_ref=R);use_explicit_SIMD=false)
     @assert b.state[1] == BT.STATE_ALIVE
     return b.v[2]
 end
@@ -85,7 +85,8 @@ for newton in (false,true)
 end
 
 # Direct kernel recheck excludes lattice promotion, BatchParam and builder shortcuts.
-const MT, GS, B0 = BT.drift_params(SP,R)
+# drift_params lives in BeamTracking's Beamlines extension.
+const MT, GS, B0 = Base.get_extension(BT,:BeamTrackingBeamlinesExt).drift_params(SP,R)
 function direct_step(k)
     v = INITIAL .+ zero(k)
     v[5] /= (1+INITIAL[6])/sqrt((1+INITIAL[6])^2+MT^2)

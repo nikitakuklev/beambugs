@@ -12,7 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-10-29 on AtomicAndPhysicalConstants release [v0.11.6](https://github.com/bmad-sim/AtomicAndPhysicalConstants.jl/tree/v0.11.6) (`750a9f2`) |
+| Last reproduced | 2026-10-29 on AtomicAndPhysicalConstants commit [`4095d79`](https://github.com/bmad-sim/AtomicAndPhysicalConstants.jl/commit/4095d795a50a), committed 2026-10-17 |
+| Status | **Fixed upstream**: not reproduced on 2026-12-05 with AtomicAndPhysicalConstants release [v0.12.0](https://github.com/bmad-sim/AtomicAndPhysicalConstants.jl/tree/v0.12.0) (`2ae54dc`) (head build) |
+| Pull request | [[gh:https://github.com/bmad-sim/AtomicAndPhysicalConstants.jl/pull/311]], fix<br>[[gh:https://github.com/bmad-sim/AtomicAndPhysicalConstants.jl/pull/310]], fix |
 | Discussed in | [[gh:https://github.com/bmad-sim/AtomicAndPhysicalConstants.jl/pull/306]] |
 | Source | [src/constants.jl:183](https://github.com/bmad-sim/AtomicAndPhysicalConstants.jl/blob/750a9f276b7d69d5363b7b9324ce8f4f96439d62/src/constants.jl#L183)<br>[src/species_data.jl:26](https://github.com/bmad-sim/AtomicAndPhysicalConstants.jl/blob/750a9f276b7d69d5363b7b9324ce8f4f96439d62/src/species_data.jl#L26)<br>[src/species_data.jl:42](https://github.com/bmad-sim/AtomicAndPhysicalConstants.jl/blob/750a9f276b7d69d5363b7b9324ce8f4f96439d62/src/species_data.jl#L42)<br>[src/constructors.jl:11–43](https://github.com/bmad-sim/AtomicAndPhysicalConstants.jl/blob/750a9f276b7d69d5363b7b9324ce8f4f96439d62/src/constructors.jl#L11-L43)<br>[src/functions.jl:164–167](https://github.com/bmad-sim/AtomicAndPhysicalConstants.jl/blob/750a9f276b7d69d5363b7b9324ce8f4f96439d62/src/functions.jl#L164-L167)<br>[test/values_test.jl:34](https://github.com/bmad-sim/AtomicAndPhysicalConstants.jl/blob/750a9f276b7d69d5363b7b9324ce8f4f96439d62/test/values_test.jl#L34)<br>[src/functions.jl:142–150](https://github.com/bmad-sim/AtomicAndPhysicalConstants.jl/blob/750a9f276b7d69d5363b7b9324ce8f4f96439d62/src/functions.jl#L142-L150)<br>[docs/src/constants.md:91–121](https://github.com/bmad-sim/AtomicAndPhysicalConstants.jl/blob/750a9f276b7d69d5363b7b9324ce8f4f96439d62/docs/src/constants.md#L91-L121) |
 
@@ -42,6 +44,10 @@ Run `julia TRK-22.jl`.
     # magnetic-moment identity in eV. The charged controls must agree.
 
     using AtomicAndPhysicalConstants
+    const DEFECT = Ref(true); const CONTROLS = Ref(true)
+    # The raw NIST neutron g (nuclear magneton): the exported G_NEUTRON before AtomicAndPhysicalConstants
+    # 0.12, which renamed the release field to G_NEUTRON_NUCLEAR_MAGNETON.
+    raw_g_neutron(release) = hasproperty(release, :G_NEUTRON_NUCLEAR_MAGNETON) ? release.G_NEUTRON_NUCLEAR_MAGNETON : release.G_NEUTRON
 
     # Independent SI constants and the measured gyromagnetic ratio from the 2022
     # CODATA table, https://physics.nist.gov/cuu/pdf/all.pdf, pages 1 and 4.
@@ -68,19 +74,18 @@ Run `julia TRK-22.jl`.
             println("SPECIES ",name," g_signed=",g_spin(sp;signed=true)," g_abs=",g_spin(sp),
                 " mass_kg=",m_si," moment_J_per_T=",moment_si," gamma_g=",gamma_from_g,
                 " gamma_moment=",gamma_from_moment," relative_error=",residual)
-            @assert g_spin(sp) == abs(g_spin(sp;signed=true))
+            CONTROLS[] &= g_spin(sp) == abs(g_spin(sp;signed=true))
             if occursin("neutron",name)
-                @assert abs(residual) > 1e-3
-                @assert abs(abs(gamma_from_moment)-gamma_n_codata) < gamma_n_uncertainty
+                DEFECT[] &= abs(residual) > 1e-3
+                CONTROLS[] &= abs(abs(gamma_from_moment)-gamma_n_codata) < gamma_n_uncertainty
                 rescaled_gamma = gamma_from_g*M_NEUTRON/M_PROTON
                 println("NEUTRON rescaled_gamma=",rescaled_gamma,
                     " discrepancy_in_CODATA_sigmas=",abs(abs(gamma_from_g)-gamma_n_codata)/gamma_n_uncertainty,
                     " required_own_mass_g=",gamma_from_moment*2m_si/e_si,
                     " nuclear_convention_g=",moment_si/(0.5*e_si*hbar_si/(2*(M_PROTON*e_si/c_si^2))))
-                @assert abs(abs(rescaled_gamma)-gamma_n_codata) < gamma_n_uncertainty
-                @assert isnan(gyromagnetic_anomaly(sp))
+                DEFECT[] &= abs(abs(rescaled_gamma)-gamma_n_codata) < gamma_n_uncertainty
             else
-                @assert abs(residual) < 2e-9
+                CONTROLS[] &= abs(residual) < 2e-9
             end
         end
         sp=Species("neutron")
@@ -91,14 +96,14 @@ Run `julia TRK-22.jl`.
         end
         # Inspect immutable release records without changing active preferences.
         for release in (CODATA2002,CODATA2006,CODATA2010,CODATA2014,CODATA2018,CODATA2022)
-            println("RAW_RELEASE G_NEUTRON=",release.G_NEUTRON," mn_over_mp=",release.M_NEUTRON/release.M_PROTON)
+            println("RAW_RELEASE G_NEUTRON (nuclear magneton)=",raw_g_neutron(release)," mn_over_mp=",release.M_NEUTRON/release.M_PROTON)
         end
-        println("CONFIRMED neutron own-mass contract mismatch; no neutral tracking asserted")
     end
     main()
 
     module MomentIdentityCheck
     using AtomicAndPhysicalConstants, Printf
+    import ..DEFECT, ..CONTROLS, ..raw_g_neutron
     const APC=AtomicAndPhysicalConstants
     println("CODATA release=",APC.RELEASE_YEAR)
     println("Independent magnetic-moment identity: mu = g * I * hbar * c^2 / (2*m), using eV units.")
@@ -113,20 +118,19 @@ Run `julia TRK-22.jl`.
         @printf("%-14s g_actual=% .17g g_from_moment=% .17g mu_actual=% .17g mu_from_g=% .17g relative_moment_error=% .17g\n",
             name,g,inferred,physical,implied,implied/physical-1)
         if occursin("neutron",name)
-            @assert abs(implied/physical-1)>0.001
-            @assert isnan(gyromagnetic_anomaly(s))
+            DEFECT[] &= abs(implied/physical-1)>0.001
         else
-            @assert abs(implied/physical-1)<2e-8
+            CONTROLS[] &= abs(implied/physical-1)<2e-8
         end
     end
-    rescaled=APC.G_NEUTRON*APC.M_NEUTRON/APC.M_PROTON
+    rescaled=raw_g_neutron(APC.CODATA2022)*APC.M_NEUTRON/APC.M_PROTON
     println("NIST nuclear-magneton conversion g_expected=",rescaled," g_actual=",g_spin(Species("neutron");signed=true))
     println("converted neutron moment=",rescaled*0.5*APC.H_BAR*C_LIGHT^2/(2APC.M_NEUTRON)," tabulated=",APC.MU_NEUTRON)
     println("mass ratio=",APC.M_NEUTRON/APC.M_PROTON," predicted relative error=",APC.M_PROTON/APC.M_NEUTRON-1)
-    println("NEUTRON NORMALIZATION DEFECT REPRODUCED; neutral-particle tracking impact is unclaimed")
     end
 
-    println("DEFECT REPRODUCED")
+    println("charged-species controls hold: ", CONTROLS[])
+    println(DEFECT[] && CONTROLS[] ? "DEFECT REPRODUCED" : "NOT REPRODUCED")
 
     ```
 

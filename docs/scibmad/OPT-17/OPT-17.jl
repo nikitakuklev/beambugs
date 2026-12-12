@@ -27,7 +27,7 @@ mk(ksf, ksd) = Beamline([Quadrupole(Kn1=0.36, L=0.5), Sextupole(Kn2=ksf, L=0.2),
 # of its 2×2 blocks.
 function trk(bl, δ)
     v = find_closed_orbit(bl; v0=[0.0 0 0 0 0 δ], rf_on=false).v0
-    J = FD.jacobian(u -> vec(track(bl, v0=reshape(u, 1, 6), rf_on=false).v[1, :, end]), vec(v))
+    J = FD.jacobian(u -> vec(track(bl, v0=reshape(u, 1, 6), rf_on=false).v[turn=1, particle=1]), vec(v))
     tb(m) = (c = tr(m) / 2; s = sign(m[1, 2]) * sqrt(1 - c^2); (mod(atan(s, c) / 2pi, 1), m[1, 2] / s))
     qx, bx = tb(J[1:2, 1:2]); qy, _ = tb(J[3:4, 3:4])
     (qx=qx, qy=qy, bx=bx, x=v[1])

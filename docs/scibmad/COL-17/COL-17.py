@@ -107,18 +107,22 @@ function frozen_variance(v,e,n)
 end
 function line(n,e;pieces=1,rad=false)
     @assert n%pieces==0
-    eles=LineElement[]
+    eles=Any[]
     for i=1:pieces
         fr=pieces==1 ? Fringe.BothEnds : i==1 ? Fringe.EntranceEnd : i==pieces ? Fringe.ExitEnd : Fringe.NoEnd
-        push!(eles,SBend(L=L/pieces,g_ref=G,Kn0=G,e1=e,e2=e,
-              tracking_method=Symplectic(order=2,n_steps=n÷pieces,fringe_at=fr,radiation_damping_on=rad)))
+        # Second-order kick integrator. Up to BeamTracking 0.9 the steps, fringes and radiation switch are
+        # `Symplectic` settings; from BeamTracking 0.10 on they are element properties.
+        kw=isdefined(SciBmad,:Symplectic) ?
+            (tracking_method=SciBmad.Symplectic(order=2,n_steps=n÷pieces,fringe_at=fr,radiation_damping_on=rad),) :
+            (tracking_method=SciBmad.BendKick(order=2),n_steps=n÷pieces,fringe_at=fr,rad_damping=rad)
+        push!(eles,SBend(;L=L/pieces,g_ref=G,Kn0=G,e1=e,e2=e,kw...))
         i<pieces && push!(eles,Marker())
     end
     Beamline(eles,species_ref=SP,pc_ref=PC)
 end
 function trk(bl,v)
     b=Bunch(reshape(copy(v),1,6),species=SP,p_over_q_ref=R)
-    track!(b,bl;use_explicit_SIMD=false)
+    BT.track!(b,bl;use_explicit_SIMD=false)
     @assert all(b.state .== BT.STATE_ALIVE) && all(isfinite,b.v)
     vec(b.v)
 end

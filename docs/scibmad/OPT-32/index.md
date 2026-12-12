@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-10-29 on SciBmad commit [`ae9423d`](https://github.com/bmad-sim/SciBmad.jl/commit/ae9423d703b4), committed 2026-10-28 |
-| Source | [`src/twiss/twiss_operators.jl:877-939`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss_operators.jl#L877-L939)<br>[`src/twiss/twiss.jl:182-187`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss.jl#L182-L187)<br>[`bmad/doc/optics.tex:505-527`](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/bmad/doc/optics.tex#L505-L527) |
+| Last reproduced | 2026-12-05 on SciBmad release [v0.9.1](https://github.com/bmad-sim/SciBmad.jl/tree/v0.9.1) (`b93a922`) |
+| Source | [`julia/src/twiss/twiss_operators.jl:1015-1077`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss_operators.jl#L1015-L1077)<br>[`julia/src/twiss/twiss.jl:220-225`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss.jl#L220-L225)<br>[`bmad/doc/optics.tex:505-527`](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/bmad/doc/optics.tex#L505-L527) |
 
 In uncoupled transverse optics, the scalar Montague chromatic functions `w`, W = √(A² + B²) built from the δ-derivatives β′ and α′ of the Twiss functions, use canonical-coordinate beta derivatives without the standard momentum normalization. With δ the relative momentum offset, the angle-coordinate beta is β_angle = (1+δ)β_c, so B requires β_c′/β_c + 1/(1+δ), and A = α_c′ − α_cB. Analytic drift transport and exact rational propagation confirm that momentum-independent angle ellipses have W = 0. For entrance (β_angle, α) = (2 m, 0.3) and (3 m, −0.2), `twiss` instead gives W = 1.044 and 1.020 initially, then 1.080 and 1.193 after 1.3 m of drift. This corrupts the chromatic-amplitude diagnostic without invalidating the canonical-coordinate beta convention itself.
 
@@ -56,13 +56,15 @@ Run `julia OPT-32.jl`.
         line = Beamline([Drift(L=.4),Drift(L=.9)],species_ref=Species("electron"),pc_ref=1e9)
         tw = twiss(line;a_initial=initial,order=3,chrom=3,cols=["beta1","alpha1","dbeta1","dalpha1","w1a","w1b","w1","beta2","alpha2","dbeta2","dalpha2","w2"])
         for (mode,beta0,alpha0) in ((1,b1,a1),(2,b2,a2))
-            beta = getproperty(tw,Symbol("beta",mode))
-            alpha = getproperty(tw,Symbol("alpha",mode))
-            dbeta = getproperty(tw,Symbol("dbeta",mode))
-            dalpha = getproperty(tw,Symbol("dalpha",mode))
-            reported = getproperty(tw,Symbol("w",mode))
-            for i in eachindex(tw.s)
-                s = tw.s[i]
+            beta = collect(getproperty(tw,Symbol("beta",mode)))
+            alpha = collect(getproperty(tw,Symbol("alpha",mode)))
+            dbeta = collect(getproperty(tw,Symbol("dbeta",mode)))
+            dalpha = collect(getproperty(tw,Symbol("dalpha",mode)))
+            reported = collect(getproperty(tw,Symbol("w",mode)))
+            # Twiss columns are TwissColumns; collect them to plain vectors.
+            svals = collect(tw.s)
+            for i in eachindex(svals)
+                s = svals[i]
                 # Analytic drift: β_c(s) = (β0 − 2α0 s + γ0 s²)/q and α_c(s) = α0 − γ0 s, so at δ = 0
                 # the δ-derivatives are β′/β = −1 and α′ = 0, and the unnormalized W is √(1 + α²).
                 gamma0 = (1+alpha0^2)/beta0

@@ -12,12 +12,12 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-10-31 on Beamlines release [v0.11.0](https://github.com/bmad-sim/Beamlines.jl/tree/v0.11.0) (`35fe016`) |
+| Last reproduced | 2026-12-05 on Beamlines release [v0.14.1](https://github.com/bmad-sim/Beamlines.jl/tree/v0.14.1) (`5b90c01`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Pull request | [[gh:https://github.com/bmad-sim/Beamlines.jl/pull/171]], fix |
-| Source | [`Beamlines.jl/ext/BeamlinesGTPSAExt/BeamlinesGTPSAExt.jl:16-20`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/ext/BeamlinesGTPSAExt/BeamlinesGTPSAExt.jl#L16-L20)<br>[`Beamlines.jl/src/defexpr.jl:132-160`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/defexpr.jl#L132-L160)<br>[`Beamlines.jl/src/defexpr.jl:94-99`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/defexpr.jl#L94-L99)<br>[`Beamlines.jl/src/context.jl:88-97`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/context.jl#L88-L97) |
+| Source | [`Beamlines.jl/ext/BeamlinesGTPSAExt/BeamlinesGTPSAExt.jl:43-47`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/ext/BeamlinesGTPSAExt/BeamlinesGTPSAExt.jl#L43-L47)<br>[`Beamlines.jl/src/defexpr.jl:111-139`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/defexpr.jl#L111-L139)<br>[`Beamlines.jl/src/defexpr.jl:64-69`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/defexpr.jl#L64-L69)<br>[`Beamlines.jl/src/defexpr.jl:60`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/defexpr.jl#L60)<br>[`Beamlines.jl/src/context.jl:205-220`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/context.jl#L205-L220)<br>[`Beamlines.jl/src/context.jl:88-97`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/context.jl#L88-L97) |
 
-Applying `sincu` (sin x/x) to a deferred expression (`DefExpr`) discards the Context supplied when the expression is evaluated and looks up variables in the global Contexts instead. With `d` reading a variable `a`, evaluating `sincu(d)` in `Context(a=0.3)` raises “Variable a is not defined” when no global `a` exists. A global `a = 0.1` instead produces 0.9983 without warning, rather than the correct sin(0.3)/0.3 = 0.9851, and a Beamline's `Kn1` built this way takes that wrong value; the generic `sin` correctly uses the supplied Context. Source inspection extends the failure to the other functions in the GTPSA extension list, including `sinhc`, `erf` and `wf`.
+Applying `sincu` (sin x/x) to a deferred expression (`DefExpr`) discards the Context supplied when the expression is evaluated and looks up variables in the global `DEFAULT_CONTEXT` instead. With `d` reading a variable `a`, evaluating `sincu(d)` in `Context(a=0.3)` raises “Variable a is not defined” when no global `a` exists. A global `a = 0.1` instead produces 0.9983 without warning, rather than the correct sin(0.3)/0.3 = 0.9851, and a Beamline's `Kn1` built this way takes that wrong value; the generic `sin` correctly uses the supplied Context. Source inspection extends the failure to the other functions in the GTPSA extension list, including `sinhc`, `erf` and `wf`.
 
 Run `julia LAT-07.jl`.
 
@@ -29,15 +29,15 @@ Run `julia LAT-07.jl`.
     # LAT-07: GTPSA special functions of a `DefExpr` discard the evaluation Context
     #
     # Applying `sincu` (sin x/x) to a deferred expression (`DefExpr`) discards the Context supplied when
-    # the expression is evaluated and looks up variables in the global Contexts instead. With `d`
-    # reading a variable `a`, evaluating `sincu(d)` in `Context(a=0.3)` raises “Variable a is not
+    # the expression is evaluated and looks up variables in the global `DEFAULT_CONTEXT` instead. With
+    # `d` reading a variable `a`, evaluating `sincu(d)` in `Context(a=0.3)` raises “Variable a is not
     # defined” when no global `a` exists. A global `a = 0.1` instead produces 0.9983 without warning,
     # rather than the correct sin(0.3)/0.3 = 0.9851, and a Beamline's `Kn1` built this way takes that
     # wrong value; the generic `sin` correctly uses the supplied Context. Source inspection extends the
     # failure to the other functions in the GTPSA extension list, including `sinhc`, `erf` and `wf`.
     #
     # The script evaluates `sincu(DefExpr(c -> c.a))` in `Context(a=0.3)`, first with no global `a` and
-    # then after adding a global Context with `a = 0.1`, and reads the `Kn1` of a quadrupole built from
+    # then after setting `a = 0.1` in `DEFAULT_CONTEXT`, and reads the `Kn1` of a quadrupole built from
     # the same expression in a Beamline whose Context has `a = 0.3`. Each must equal sincu(0.3); `sin`
     # of the same expression is printed as a control.
     using SciBmad
@@ -45,14 +45,14 @@ Run `julia LAT-07.jl`.
     exp = GTPSA.sincu(0.3)
     println("expected sincu(0.3) = ", exp, " (generic control: sin(d)(Context(a=0.3)) = ", sin(d)(Context(a=0.3)), ", sin(0.3) = ", sin(0.3), ")")
     # GTPSA.f(d::DefExpr) = DefExpr(() -> f(d())): the zero-argument lambda is wrapped as (c=NULL_CONTEXT) -> f(),
-    # so d is evaluated in NULL_CONTEXT, which falls back to GLOBAL_CONTEXTS; generic functions pass c through.
+    # so d() is evaluated in its default Context, DEFAULT_CONTEXT, not in c; generic functions pass c through.
     r1 = try
         GTPSA.sincu(d)(Context(a=0.3))
     catch e
         "ERROR: " * first(split(sprint(showerror, e), '\n'))
     end
     println("(a) no global a:   sincu(d)(Context(a=0.3)) = ", r1)
-    push!(Beamlines.GLOBAL_CONTEXTS, Context(a=0.1))
+    DEFAULT_CONTEXT.a = 0.1
     r2 = GTPSA.sincu(d)(Context(a=0.3))
     println("(b) global a=0.1:  sincu(d)(Context(a=0.3)) = ", r2, "  (= sincu(0.1) = ", GTPSA.sincu(0.1), ")")
     # Same through a lattice: a quadrupole strength defined in the Beamline's Context

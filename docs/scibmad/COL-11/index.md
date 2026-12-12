@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-10-29 on BeamTracking commit [`0bf3585`](https://github.com/bmad-sim/BeamTracking.jl/commit/0bf3585fdc9c), committed 2026-10-28 |
-| Source | [`BeamTracking.jl/src/kernels/sagan_cavity.jl:193-198,215-216`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L193-L216)<br>[`SciBmad.jl/docs/src/sagancavity-physics.md:104-107`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-physics.md#L104-L107) |
+| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
+| Source | [`BeamTracking.jl/src/kernels/sagan_cavity.jl:221-226,243-244`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/sagan_cavity.jl#L221-L244)<br>[`SciBmad.jl/docs/src/sagancavity-physics.md:104-107`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/docs/src/sagancavity-physics.md#L104-L107) |
 
 The `SaganCavity` RF energy kick applies two full-strength electric spin rotations, doubling the leading spin rotation of particles with transverse momentum. An independent high-precision integral of the Thomas–BMT spin equation requires the single integrated electric impulse, or half-strength rotations if it is split around the acceleration. For a proton with P₀c, the reference momentum times the speed of light, equal to three rest energies and normalized horizontal momentum 0.1300, a 2000 eV energy gain in a zero-length cavity rotates the spin by −1.136 × 10⁻⁶ rad instead of −5.682 × 10⁻⁷ rad. Public tracking agrees with the kernel, and an on-axis particle is not rotated; exact doubling is established in the weak-gain limit, not for arbitrary finite gains.
 
@@ -77,7 +77,7 @@ Run `julia COL-11.jl`.
         push!(checks, abs(angle/exact-2) < 4e-12)
         line=Branch([Beamline([Marker()],species_ref=sp,pc_ref=pc),Beamline([RFCavity(L=0.,voltage=gain,rf_frequency=7e7,tracking_method=SaganCavity())],dE_ref=0.)]).beamlines[2]
         public_beam=Bunch(v=[0. px 0 0 0 0],spin=true,species=sp,p_over_q_ref=pc/C_LIGHT)
-        track!(public_beam,line;use_explicit_SIMD=false)
+        BT.track!(public_beam,line;use_explicit_SIMD=false)
         @printf("public angle=%.17g public/kernel residual=%.3g\n",rfangle(public_beam),rfangle(public_beam)-angle)
         @assert abs(rfangle(public_beam)-angle) < 1e-23
     end

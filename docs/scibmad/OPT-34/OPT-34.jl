@@ -11,9 +11,10 @@
 # The script wraps an uncoupled six-dimensional rotation map with angles (0.29, 0.51, 0.83) in a
 # user transport element with no apertures and runs `dynamic_aperture` with four radial and nine
 # angular samples and four turns over `theta_lims` (0, π), (−π, π), (0, 2π) and (2π, 3π). The two
-# principal ranges must return infinite acceptance, the other two are expected to throw the analysis
-# error, and the script prints the principal `atan` of the direction 3π/2. It runs in a temporary
-# directory, which holds and then removes the diagnostic files that the failing call writes.
+# principal ranges are the control and return infinite acceptance; the other two cover the same
+# directions and must too, and the defect is reported when they throw the analysis error. The
+# script prints the principal `atan` of the direction 3π/2. It runs in a temporary directory, which
+# holds and then removes the diagnostic files that a failing call writes.
 using SciBmad, LinearAlgebra, Printf
 BLAS.set_num_threads(1)
 rotation(t) = [cos(t) sin(t); -sin(t) cos(t)]
@@ -26,24 +27,27 @@ function main()
         M[2i-1:2i,2i-1:2i] = rotation(theta)
     end
     @assert norm(M'*M-I) < 1e-15
-    ring=Beamline([LineElement(L=1.,transport_map=linear_transport,transport_map_params=M)],species_ref=Species("electron"),pc_ref=1e9)
-    for (label,limits,expected_failure) in (("upper_half",(0.,pi),false),("principal_full",(-pi,pi),false),("unwrapped_full",(0.,2pi),true),("shifted_half",(2pi,3pi),true))
+    ring=Beamline([LatElement(L=1.,transport_map=linear_transport,transport_map_params=M,tracking_method=Exact())],species_ref=Species("electron"),pc_ref=1e9)
+    failed=Dict{String,Bool}()
+    for (label,limits) in (("upper_half",(0.,pi)),("principal_full",(-pi,pi)),("unwrapped_full",(0.,2pi)),("shifted_half",(2pi,3pi)))
         println("SCAN ",label," theta_lims=",limits)
-        failed=false
+        failed[label]=false
         try
-            xx,yy = dynamic_aperture(ring;n_r=4,n_theta=9,deltas=[0.],max_sig_x=3.,max_sig_y=2.,emit_1=2e-6,emit_2=3e-6,n_turns=4,theta_lims=limits,output_file=label*".csv")
-            println("RETURN all_infinite=",all(isinf,xx)&&all(isinf,yy))
-            @assert all(isinf,xx)&&all(isinf,yy)
+            da = dynamic_aperture(ring;n_r=4,n_theta=9,deltas=[0.],max_sig_x=3.,max_sig_y=2.,emit_1=2e-6,emit_2=3e-6,n_turns=4,theta_lims=limits,output_file=label*".csv")
+            println("RETURN all_infinite=",all(isinf,da.x)&&all(isinf,da.y))
+            # The map is orthogonal and has no apertures: no particle can be lost.
+            @assert all(isinf,da.x)&&all(isinf,da.y)
         catch e
             e isa ErrorException || rethrow()
             occursin("Something went wrong with the analysis",e.msg) || rethrow()
-            failed=true
-            println("EXPECTED_ANALYSIS_EXCEPTION ",e.msg)
+            failed[label]=true
+            println("ANALYSIS_EXCEPTION ",e.msg)
         end
-        @assert failed == expected_failure
     end
+    # Control: the principal ranges must succeed, otherwise the run says nothing about the defect.
+    @assert !failed["upper_half"] && !failed["principal_full"]
     @printf("3pi/2 principal_atan=%.16g requested=%.16g difference=%.16g\n",atan(sin(3pi/2),cos(3pi/2)),3pi/2,3pi/2-atan(sin(3pi/2),cos(3pi/2)))
-    println("DEFECT REPRODUCED")
+    println(failed["unwrapped_full"] || failed["shifted_half"] ? "DEFECT REPRODUCED" : "NOT REPRODUCED")
 end
 # The failing API writes error.dlm; contain and clean up its diagnostic files.
 mktempdir(; prefix="OPT-34-") do output_dir

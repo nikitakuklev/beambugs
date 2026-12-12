@@ -28,7 +28,10 @@ b = br.beamlines[1]
 println("(a) E_ref = ", b.E_ref, ", pc_ref = ", b.pc_ref, ", p_over_q_ref = ", b.p_over_q_ref)
 println("    observed dE_ref = ", b.dE_ref, ", dpc_ref = ", b.dpc_ref, ", dp_over_q_ref = ", b.dp_over_q_ref)
 pc_exp = sqrt(2e9^2 - m^2)
-println("    expected dE_ref = 2.0e9, dpc_ref = sqrt(E^2-m^2) = ", pc_exp, ", dp_over_q_ref = pc/c = ", pc_exp / C_LIGHT)
+# dE_ref depends on what the first segment is relative to (E with upstream = 0, E - m from a particle at rest, the
+# convention of later Beamlines versions); dpc_ref = pc and dp_over_q_ref = R under both, so only they are checked.
+println("    expected dE_ref = E = 2.0e9 or E - m = ", 2e9 - m, " (not checked), dpc_ref = sqrt(E^2-m^2) = ", pc_exp,
+        ", dp_over_q_ref = pc/c = ", pc_exp / C_LIGHT)
 bad |= !(isapprox(b.dpc_ref, pc_exp; rtol=1e-14) && isapprox(b.dp_over_q_ref, pc_exp / C_LIGHT; rtol=1e-14))
 
 # (b) Segments: pc = 1e9, then dpc = +2e8, then no reference change (two variants of "unchanged":
