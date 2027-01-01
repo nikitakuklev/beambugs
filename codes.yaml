@@ -165,3 +165,30 @@ pyorbit:
     1. Build PyORBIT3 from source; the build needs a C++ compiler and FFTW. In a clone of the
        repository, run `pip install --config-settings=setup-args=-DUSE_MPI=none .`.
     2. Run `python <ID>.py` with `OMP_NUM_THREADS=1`, one script per process.
+madng:
+  name: MAD-NG
+  homepage: https://github.com/MethodicalAcceleratorDesign/MAD-NG
+  repository: MethodicalAcceleratorDesign/MAD-NG
+  branch: master
+  repositories:
+    pymadng: MethodicalAcceleratorDesign/MAD-NG.py
+    MAD-NG.libs: MethodicalAcceleratorDesign/MAD-NG.libs
+    MAD-NG.docs: MethodicalAcceleratorDesign/MAD-NG.docs
+  ledger: /mnt/apollo/ref_docs/madng/upstream_defects
+  areas:
+    tracking.md: Tracking and runtime
+    gtpsa_maps.md: GTPSA, maps and normal forms
+    optics_matching.md: Optics and matching
+    radiation_bbeam_aper.md: Radiation, beam-beam and apertures
+    lattice_io_pymad.md: Lattices, I/O and pymadng
+  modules: [pymadng]
+  run: |
+    1. Build MAD-NG from source on Linux x86_64 from the pinned commit (`src/Makefile.linux` against
+       the `MAD-NG.libs` `bin/linux` archives, with `OPT='-O3 -ftree-vectorize -fPIC -march=x86-64-v3'`,
+       a matching `MethodicalAcceleratorDesign/LuaJIT` `mad-patch` bytecode compiler, and FFTW 3.3.10,
+       NFFT 3.5.3 and NLopt 2.7.1 headers).
+    2. Set `MADNG_BIN` to the built `mad` executable (or put it first on `PATH`). Do not rely on the
+       older `mad_Linux` bundled with `pymadng`.
+    3. Download a reproducer and the `_*.py` helpers linked on its entry page from the shared
+       [helpers directory](helpers/index.md), and save the helpers beside the script.
+    4. Run `python <ID>.py` with `OMP_NUM_THREADS=1`, one script per process.

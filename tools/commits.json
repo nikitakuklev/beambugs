@@ -37,6 +37,42 @@
    "tip_seen": null
   }
  },
+ "MethodicalAcceleratorDesign/MAD-NG": {
+  "78b2387e982b": {
+   "committed": "2026-12-14",
+   "sha": "78b2387e982bf27306c1aaff260aa912333939a9",
+   "superseded": false,
+   "tip_seen": null
+  },
+  "8f11e76977dd": {
+   "committed": "2026-12-10",
+   "sha": "8f11e76977dd89b6bc938ad449aa499ec76e96eb",
+   "superseded": false,
+   "tip_seen": null
+  }
+ },
+ "MethodicalAcceleratorDesign/MAD-NG.libs": {
+  "ac60582fe7aa": {
+   "committed": "2026-12-06",
+   "sha": "ac60582fe7aa2a27efb5ed4dd76f930a5109e71e",
+   "superseded": false,
+   "tip_seen": null
+  }
+ },
+ "MethodicalAcceleratorDesign/MAD-NG.py": {
+  "93b2cd914cb5": {
+   "committed": "2026-12-14",
+   "sha": "93b2cd914cb52c018eefaadde8221fd0b56d65e4",
+   "superseded": false,
+   "tip_seen": null
+  },
+  "fa21c8630304": {
+   "committed": "2026-12-10",
+   "sha": "fa21c8630304370e52f677f7124704a361a2a93d",
+   "superseded": false,
+   "tip_seen": null
+  }
+ },
  "PyORBIT-Collaboration/PyORBIT3": {
   "1f7fce37f08f": {
    "committed": "2026-11-19",

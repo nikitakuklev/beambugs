@@ -27,6 +27,7 @@ nav:
       - SciBmad: scibmad/index.md
       - Elegant: elegant/index.md
       - PyORBIT: pyorbit/index.md
+      - MAD-NG: madng/index.md
 
 hooks:
   - hooks/upstream_state.py
