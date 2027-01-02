@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
-| Source | [Bunch.cc#L339-L402](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/Bunch.cc#L339-L402)<br>[Bunch.cc#L600-L627](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/Bunch.cc#L600-L627)<br>[Bunch.cc#L390-L401](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/Bunch.cc#L390-L401)<br>[Bunch.cc#L334-L337](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/Bunch.cc#L334-L337)<br>[wrap_bunch.cc#L1162-L1175](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/wrap_bunch.cc#L1162-L1175) |
+| Last reproduced | 2027-01-02 on PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e), committed 2026-12-29 |
+| Source | [Bunch.cc#L339-L402](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/orbit/Bunch.cc#L339-L402)<br>[Bunch.cc#L600-L627](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/orbit/Bunch.cc#L600-L627)<br>[Bunch.cc#L390-L401](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/orbit/Bunch.cc#L390-L401)<br>[Bunch.cc#L334-L337](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/orbit/Bunch.cc#L334-L337)<br>[wrap_bunch.cc#L1162-L1175](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/orbit/wrap_bunch.cc#L1162-L1175) |
 
 `Bunch.addParticlesTo(target)` appends the source particles to a target bunch with the
 same particle attributes, but writes every source attribute value (per-particle `macrosize`, IDs,

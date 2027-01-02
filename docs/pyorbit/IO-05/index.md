@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
-| Source | [Bunch.cc#L924-L950](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/Bunch.cc#L924-L950)<br>[SyncPart.cc#L483-L483](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/SyncPart.cc#L483-L483)<br>[SyncPart.cc#L427-L436](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/SyncPart.cc#L427-L436)<br>[SyncPart.cc#L298-L305](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/SyncPart.cc#L298-L305) |
+| Last reproduced | 2027-01-02 on PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e), committed 2026-12-29 |
+| Source | [Bunch.cc#L924-L950](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/orbit/Bunch.cc#L924-L950)<br>[SyncPart.cc#L483-L483](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/orbit/SyncPart.cc#L483-L483)<br>[SyncPart.cc#L427-L436](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/orbit/SyncPart.cc#L427-L436)<br>[SyncPart.cc#L298-L305](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/orbit/SyncPart.cc#L298-L305) |
 
 `Bunch.dumpBunch(path)` writes the scalar bunch attributes (mass, charge, `macro_size`
 and user doubles) before it sets any output precision, so they carry the stream default of six

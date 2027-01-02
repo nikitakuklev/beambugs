@@ -12,8 +12,8 @@ hide:
 | Priority | P5 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
-| Source | [bunch_utils/__init__.py#L10-L28](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/bunch_utils/__init__.py#L10-L28) |
+| Last reproduced | 2027-01-02 on PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e), committed 2026-12-29 |
+| Source | [bunch_utils/__init__.py#L10-L28](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/py/orbit/bunch_utils/__init__.py#L10-L28) |
 
 `orbit.bunch_utils` imports its serialization helpers inside `try/except ImportError`, so that the package loads without NumPy, but always lists them in `__all__`. Without NumPy, `from orbit.bunch_utils import *` therefore raises `AttributeError: module 'orbit.bunch_utils' has no attribute 'collect_bunch'` instead of importing `ParticleIdNumber`; seven of the eight `__all__` names are missing. Named imports such as `from orbit.bunch_utils import ParticleIdNumber` work, and with NumPy installed the star import works.
 

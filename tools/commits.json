@@ -91,6 +91,12 @@
    "sha": "28df66018aebe4e2b780b9747f4a2d7b8430a5c0",
    "superseded": true,
    "tip_seen": null
+  },
+  "db377365e58e": {
+   "committed": "2026-12-29",
+   "sha": "db377365e58eb076a1651251aa1631cb5b87276e",
+   "superseded": false,
+   "tip_seen": null
   }
  },
  "bmad-sim/AtomicAndPhysicalConstants.jl": {

@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
-| Source | [`profiles.py#L12-L52`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/diagnostics/profiles.py#L12-L52)<br>[`orbit_mpi.cc#L84-L124`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/orbit_mpi.cc#L84-L124) |
+| Last reproduced | 2027-01-02 on PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e), committed 2026-12-29 |
+| Source | [`profiles.py#L12-L52`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/py/orbit/diagnostics/profiles.py#L12-L52)<br>[`orbit_mpi.cc#L84-L124`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/mpi/orbit_mpi.cc#L84-L124) |
 
 `orbit.diagnostics.profiles(bunch, coord, histogram, …)` documents its coordinates as "x[m] xp[rad] y[m] yp[rad] z[m] dE[GeV]" and its error message repeats "x,xp,y,yp,z, or dE", but the code accepts only `x`, `px`, `y`, `py`, `z` and `dE`. Passing `xp` or `yp`, or any other unrecognized name, calls the fatal MPI finalizer, which prints the message and exits the Python process with status 1 instead of returning a histogram or raising an exception. For a five-particle bunch, `xp` and `yp` end the process without writing the histogram file, while `px` and `py` return a grid with sum 5.
 

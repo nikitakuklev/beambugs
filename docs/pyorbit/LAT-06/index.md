@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
-| Source | [LinacRfGapNodes.py#L355-L369](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/py_linac/lattice/LinacRfGapNodes.py#L355-L369) |
+| Last reproduced | 2027-01-02 on PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e), committed 2026-12-29 |
+| Source | [LinacRfGapNodes.py#L356-L370](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/py/orbit/py_linac/lattice/LinacRfGapNodes.py#L356-L370) |
 
 `RF_AxisFieldsStore.addAxisFieldsForAccSeq(accLattice, accSeqNamesList, dir_location)` loops over the undefined name `accSeqList` instead of its argument, so every call raises `NameError` before it reads any file, even for an empty list of sequence names. Its documented purpose, loading the axis fields of all RF gaps in the named sequences into the field store, is unavailable.
 

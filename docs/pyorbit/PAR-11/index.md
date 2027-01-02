@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
-| Source | [`teapot.py#L302-L308`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L302-L308)<br>[`teapot.py#L701-L716`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot.py#L701-L716)<br>[`teapotbase.cc#L1367-L1375`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/teapot/teapotbase.cc#L1367-L1375) |
+| Last reproduced | 2027-01-02 on PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e), committed 2026-12-29 |
+| Source | [`teapot.py#L302-L308`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/py/orbit/teapot/teapot.py#L302-L308)<br>[`teapot.py#L696-L711`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/py/orbit/teapot/teapot.py#L696-L711)<br>[`teapotbase.cc#L1387-L1395`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/teapot/teapotbase.cc#L1387-L1395) |
 
 `readMADX` and `readMAD` copy a SOLENOID's strength KS into the parameter `B` of a TEAPOT solenoid, whose map multiplies `B` by the bunch charge number q. MAD defines KS = B_s/(Bρ), with B_s the longitudinal field and Bρ the beam particle's rigidity, so its map is the same for every charge. The imported solenoid applies q·KS instead: antiprotons, electrons and H⁻ ions (q = −1) rotate the opposite way, and a q = 2 ion by twice the angle. For KS = 0.5 m⁻¹ over 1 m and a particle starting at x = 1 mm, q = −1 leaves at y = +0.2397 mm and q = +2 at x = 0.7702 mm, where MAD-X gives y = −0.2397 mm and x = 0.9388 mm.
 

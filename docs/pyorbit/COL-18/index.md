@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
-| Source | [SpaceChargeCalcSliceBySlice2D.cc#L86-L108](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/spacecharge/SpaceChargeCalcSliceBySlice2D.cc#L86-L108)<br>[#L261](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/spacecharge/SpaceChargeCalcSliceBySlice2D.cc#L261-L261) |
+| Last reproduced | 2027-01-02 on PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e), committed 2026-12-29 |
+| Source | [SpaceChargeCalcSliceBySlice2D.cc#L86-L108](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/spacecharge/SpaceChargeCalcSliceBySlice2D.cc#L86-L108)<br>[#L261-L261](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/spacecharge/SpaceChargeCalcSliceBySlice2D.cc#L261-L261) |
 
 `SpaceChargeCalcSliceBySlice2D.trackBunch` solves the 2-D potential of slice iz only on the rank whose `MPI_COMM_WORLD` rank equals iz modulo the world size, zeroes it on the other ranks, and then sums the potentials over the bunch's own communicator. For a bunch whose communicator lacks some world ranks, set with `setMPIComm`, the slices owned by the missing ranks keep zero potential and the transverse kicks are silently wrong. With two ranks each tracking its own uniform-disk bunch on `MPI_COMM_SELF`, every second of 16 slices is unsolved and the kicks differ from the one-rank kicks by up to 0.7886 of the peak kick. Bunches on `MPI_COMM_WORLD` or a duplicate of it match the one-rank run to 3×10⁻¹⁴.
 

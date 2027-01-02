@@ -27,13 +27,13 @@ from orbit.core.bunch import Bunch, BunchTwissAnalysis  # ty: ignore[unresolved-
 EXPECTED = {"alpha": 0.0, "beta": 10.0, "gamma": 0.1, "eps": 1e-7, "D": 0.0, "D'": 0.0}
 
 
-def analyze(dE_values):
+def analyze(dE_values, x_shift=0.0):
     b = Bunch()
     b.mass(0.93827208816)
     b.getSyncParticle().kinEnergy(1.0)
     for sx, sxp, sy, syp in itertools.product((1, -1), repeat=4):
         for de in dE_values:
-            b.addParticle(sx * 1e-3, sxp * 1e-4, sy * 2e-3, syp * 1e-4, 0.0, de)
+            b.addParticle(x_shift + sx * 1e-3, sxp * 1e-4, sy * 2e-3, syp * 1e-4, 0.0, de)
     t = BunchTwissAnalysis()
     t.analyzeBunch(b)
     alpha, beta, gamma, eps = t.getTwiss(0)
@@ -47,7 +47,11 @@ def analyze(dE_values):
     }
     # emitnormflag = -1: (2,0) = <x^2>/beta_x = 1e-7 m.
     t.computeBunchMoments(b, 2, -1, -1)
-    return vals, t.getBunchMoment(2, 0), t.getCorrelation(5, 5)
+    m20 = t.getBunchMoment(2, 0)
+    # dispersionflag = 1 (TeapotMomentsNode default): (1,0) must equal <x> when D = 0.
+    t.computeBunchMoments(b, 2, 1, -1)
+    m10_disp = t.getBunchMoment(1, 0)
+    return vals, m20, m10_disp, t.getCorrelation(5, 5)
 
 
 def line(label, vals):
@@ -56,23 +60,37 @@ def line(label, vals):
     )
 
 
-mono, m20_mono, _ = analyze([0.0])
+mono, m20_mono, m10_mono, _ = analyze([0.0])
 print(line("dE = 0", mono))
 print(f"dE = 0: moment (2,0) {m20_mono:.6g} (expected 1e-07 = <x^2>/beta_x)")
+print(f"dE = 0 (dispersionflag=1): centroid (1,0) {m10_mono:.6g} (expected 0)")
 
-const, _, var_const = analyze([1e-3])
+const, _, m10_const, var_const = analyze([1e-3])
 print(line("dE = 1 MeV for all", const))
 print(f"dE = 1 MeV for all: <dE^2> - <dE>^2 evaluated as {var_const:.4g} GeV^2 (exact value 0)")
+print(f"dE = 1 MeV for all (dispersionflag=1): centroid (1,0) {m10_const:.6g} (expected 0)")
 
-ctrl, m20_ctrl, _ = analyze([1e-3, -1e-3])
+ctrl, m20_ctrl, m10_ctrl, _ = analyze([1e-3, -1e-3])
 print(line("dE = +-1 MeV (control)", ctrl))
 print(f"dE = +-1 MeV (control): moment (2,0) {m20_ctrl:.6g} (expected 1e-07)")
+print(f"dE = +-1 MeV (control, dispersionflag=1): centroid (1,0) {m10_ctrl:.6g} (expected 0)")
 
 twiss_nan = all(math.isnan(mono[k]) for k in ("alpha", "beta", "gamma", "D", "D'"))
 eps_ok = abs(mono["eps"] - 1e-7) < 1e-20
 const_wrong = abs(const["D"]) > 1e-3
-ctrl_ok = all(abs(ctrl[k] - EXPECTED[k]) < 1e-12 for k in EXPECTED) and abs(m20_ctrl - 1e-7) < 1e-20
-if twiss_nan and math.isnan(m20_mono) and eps_ok and const_wrong and ctrl_ok:
+ctrl_ok = (
+    all(abs(ctrl[k] - EXPECTED[k]) < 1e-12 for k in EXPECTED)
+    and abs(m20_ctrl - 1e-7) < 1e-20
+    and abs(m10_ctrl) < 1e-15
+)
+if (
+    twiss_nan
+    and math.isnan(m20_mono)
+    and math.isnan(m10_mono)
+    and eps_ok
+    and const_wrong
+    and ctrl_ok
+):
     print("DEFECT REPRODUCED")
 else:
     print("NOT REPRODUCED")

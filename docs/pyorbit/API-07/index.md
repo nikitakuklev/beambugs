@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
-| Source | [wrap_orbit_mpi_group_functions.hh#L126-L129](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/wrap_orbit_mpi_group_functions.hh#L126-L129) |
+| Last reproduced | 2027-01-02 on PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e), committed 2026-12-29 |
+| Source | [wrap_orbit_mpi_group_functions.hh#L126-L129](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/mpi/wrap_orbit_mpi_group_functions.hh#L126-L129) |
 
 `orbit_mpi.MPI_Group_translate_ranks(group_a, ranks, group_b)` creates a list of length n with `PyList_New(n)` and then appends the n translated ranks, so it returns 2n entries whose first n slots are `NULL`. Translating `[0]` within one group prints as `[<NULL>, 0]` instead of `[0]`, and indexing, `list()` or `sorted()` on the result crash the interpreter with a segmentation fault. The wrapper logic is the same with and without MPI.
 
@@ -45,8 +45,11 @@ Run `python API-07.py`.
     # Translating ranks of a group into the same group returns the input ranks.
     for ranks in ([0], [0, 0, 0]):
         r = mpi.MPI_Group_translate_ranks(g, ranks, g)
+        # Only the last n entries are read here: repr() of a NULL slot prints <NULL> up to Python 3.12
+        # and crashes the interpreter from 3.13 on.
         print(
-            f"translate_ranks(g, {ranks}, g): observed length {len(r)}, {r!r}; expected length {len(ranks)}, {ranks!r}"
+            f"translate_ranks(g, {ranks}, g): observed length {len(r)}, last {len(ranks)} entries {r[-len(ranks) :]}; "
+            f"expected length {len(ranks)}, {ranks}"
         )
         reproduced |= len(r) != len(ranks)
 

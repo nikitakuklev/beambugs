@@ -19,8 +19,11 @@ reproduced = False
 # Translating ranks of a group into the same group returns the input ranks.
 for ranks in ([0], [0, 0, 0]):
     r = mpi.MPI_Group_translate_ranks(g, ranks, g)
+    # Only the last n entries are read here: repr() of a NULL slot prints <NULL> up to Python 3.12
+    # and crashes the interpreter from 3.13 on.
     print(
-        f"translate_ranks(g, {ranks}, g): observed length {len(r)}, {r!r}; expected length {len(ranks)}, {ranks!r}"
+        f"translate_ranks(g, {ranks}, g): observed length {len(r)}, last {len(ranks)} entries {r[-len(ranks) :]}; "
+        f"expected length {len(ranks)}, {ranks}"
     )
     reproduced |= len(r) != len(ranks)
 

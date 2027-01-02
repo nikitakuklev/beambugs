@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
-| Source | [`FieldTracker.cc#L171-L182`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/FieldTracker/FieldTracker.cc#L171-L182)<br>[`FieldTracker.cc#L646-L651`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/FieldTracker/FieldTracker.cc#L646-L651) |
+| Last reproduced | 2027-01-02 on PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e), committed 2026-12-29 |
+| Source | [`FieldTracker.cc#L171-L182`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/orbit/FieldTracker/FieldTracker.cc#L171-L182)<br>[`FieldTracker.cc#L646-L651`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/orbit/FieldTracker/FieldTracker.cc#L646-L651) |
 
 `FieldTracker` sets the momentum that scales its field kicks to √(E² − (m·K)²), with E the total energy, m the mass and K the kinetic energy in GeV, instead of √(E² − m²). The two agree only at K = 1 GeV, so at other energies particles are bent with the wrong magnetic rigidity. At K = 0.3 GeV a proton-mass particle gets 1.206 GeV/c instead of 0.8081 GeV/c, so its kicks are 0.6701 of their correct size: in a 0.1 T/m quadrupole gradient over 1 m, a charge −1 particle starting 1 mm off axis leaves with x′ = 2.496×10⁻² mrad instead of 3.733×10⁻² mrad. At K = 1.5 GeV the kicks are 1.130 times too strong.
 

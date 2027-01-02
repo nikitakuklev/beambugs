@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
-| Source | [`TeapotDiagnosticsNode.py#L289-L297`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/diagnostics/TeapotDiagnosticsNode.py#L289-L297)<br>[`TeapotDiagnosticsNode.py#L300-L326`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/diagnostics/TeapotDiagnosticsNode.py#L300-L326) |
+| Last reproduced | 2027-01-02 on PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e), committed 2026-12-29 |
+| Source | [`TeapotDiagnosticsNode.py#L289-L297`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/py/orbit/diagnostics/TeapotDiagnosticsNode.py#L289-L297)<br>[`TeapotDiagnosticsNode.py#L300-L326`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/py/orbit/diagnostics/TeapotDiagnosticsNode.py#L300-L326) |
 
 `TeapotTuneAnalysisNode.getData(bunch, index)` raises "particle index < 0" when `index < bunch.getSize()` holds and "particle index > bunch.getSize() - 1" for every other index, so every integer index raises `ValueError`. The per-particle forms of `getData`, `getTunes` and `getActions` therefore cannot be used; only the all-particle form, with the index omitted, returns data. For a three-particle bunch, indices 0, 1 and 2 raise "particle index < 0" instead of returning that particle's phases, tunes and actions, such as the action 5.000e-8 m of particle 0.
 

@@ -2,7 +2,7 @@
 
 Setup: needs the MPI build of PyORBIT and its launcher; set `PYORBIT_MPI_PYTHON` to that build's interpreter and `PYORBIT_MPIEXEC` to its `mpiexec`. The script launches itself under `mpiexec -n 2`.
 
-The script duplicates `MPI_COMM_WORLD` 10000 times in a loop and drops each duplicate, which must release it, and reports how many duplicates were made before the run ended and with what error. The control frees each duplicate explicitly with `free()` and must complete the loop.
+The script duplicates `MPI_COMM_WORLD` 70000 times in a loop and drops each duplicate, which must release it, and reports how many duplicates were made before the run ended and with what error. The control frees each duplicate explicitly with `free()` and must complete the loop.
 """
 
 import os
@@ -12,7 +12,7 @@ import sys
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
 
-LOOPS = 10000
+LOOPS = 70000
 
 
 def worker(mode):
@@ -55,7 +55,12 @@ def main():
         made = max([int(ln.split()[1]) for ln in out.splitlines() if ln.startswith("made ")] or [0])
         done = out.count(f"completed {LOOPS}")
         err = next(
-            (ln.strip() for ln in out.splitlines() if "Too many communicators" in ln), "<none>"
+            (
+                ln.strip()
+                for ln in out.splitlines()
+                if "Too many communicators" in ln or "MPI_ERR_" in ln
+            ),
+            "<none>",
         )
         print(
             f"{label}: ranks completed {done} of 2, {made} duplicates made on rank 0, status {status}, error {err!r}; "

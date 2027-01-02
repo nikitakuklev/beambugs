@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
-| Source | [wrap_mpi_comm.cc#L162-L167](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/wrap_mpi_comm.cc#L162-L167)<br>[#L61-L68](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/wrap_mpi_comm.cc#L61-L68)<br>[#L47-L55](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/wrap_mpi_comm.cc#L47-L55)<br>[wrap_orbit_mpi_comm_functions.hh#L8-L57](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/wrap_orbit_mpi_comm_functions.hh#L8-L57)<br>[Bunch.cc#L59](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/Bunch.cc#L59)<br>[#L107](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/Bunch.cc#L107)<br>[wrap_mpi_group.cc#L155-L159](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/wrap_mpi_group.cc#L155-L159) |
+| Last reproduced | 2027-01-02 on PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e), committed 2026-12-29 |
+| Source | [wrap_mpi_comm.cc#L162-L167](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/mpi/wrap_mpi_comm.cc#L162-L167)<br>[#L61-L68](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/mpi/wrap_mpi_comm.cc#L61-L68)<br>[#L47-L55](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/mpi/wrap_mpi_comm.cc#L47-L55)<br>[wrap_orbit_mpi_comm_functions.hh#L8-L57](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/mpi/wrap_orbit_mpi_comm_functions.hh#L8-L57)<br>[Bunch.cc#L59](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/orbit/Bunch.cc#L59)<br>[#L107](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/orbit/Bunch.cc#L107)<br>[wrap_mpi_group.cc#L155-L159](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/mpi/wrap_mpi_group.cc#L155-L159) |
 
 The helper that creates the communicator objects returned by `orbit_mpi.MPI_Comm_create`, `MPI_Comm_dup` and `MPI_Comm_split` takes one reference more than it hands out, so these objects are never deallocated: `sys.getrefcount` reports 3 for a communicator held in one variable, where 2 is expected, and each call keeps 24 bytes. Their destructor, which frees the MPI communicator, therefore never runs; only an explicit `comm.free()` releases it. On an MPICH build, a loop that drops `MPI_Comm_dup` results without `free()` aborts the job after 2046 duplicates with "Too many communicators". Each `Bunch` also leaks its 24-byte communicator wrapper; groups from `MPI_Comm_group` are released correctly.
 
@@ -98,7 +98,7 @@ Run `python API-09.py`.
 
     Setup: needs the MPI build of PyORBIT and its launcher; set `PYORBIT_MPI_PYTHON` to that build's interpreter and `PYORBIT_MPIEXEC` to its `mpiexec`. The script launches itself under `mpiexec -n 2`.
 
-    The script duplicates `MPI_COMM_WORLD` 10000 times in a loop and drops each duplicate, which must release it, and reports how many duplicates were made before the run ended and with what error. The control frees each duplicate explicitly with `free()` and must complete the loop.
+    The script duplicates `MPI_COMM_WORLD` 70000 times in a loop and drops each duplicate, which must release it, and reports how many duplicates were made before the run ended and with what error. The control frees each duplicate explicitly with `free()` and must complete the loop.
     """
 
     import os
@@ -108,7 +108,7 @@ Run `python API-09.py`.
     for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ.setdefault(_v, "1")
 
-    LOOPS = 10000
+    LOOPS = 70000
 
 
     def worker(mode):
@@ -151,7 +151,12 @@ Run `python API-09.py`.
             made = max([int(ln.split()[1]) for ln in out.splitlines() if ln.startswith("made ")] or [0])
             done = out.count(f"completed {LOOPS}")
             err = next(
-                (ln.strip() for ln in out.splitlines() if "Too many communicators" in ln), "<none>"
+                (
+                    ln.strip()
+                    for ln in out.splitlines()
+                    if "Too many communicators" in ln or "MPI_ERR_" in ln
+                ),
+                "<none>",
             )
             print(
                 f"{label}: ranks completed {done} of 2, {made} duplicates made on rank 0, status {status}, error {err!r}; "

@@ -20,7 +20,7 @@ Where an entry has been reported or fixed upstream, its page links the issue, pu
 | [Xsuite](xsuite/index.md) | 129 | 19 |
 | [SciBmad](scibmad/index.md) | 115 | 37 |
 | [Elegant](elegant/index.md) | 319 | 51 |
-| [PyORBIT](pyorbit/index.md) | 124 | 0 |
+| [PyORBIT](pyorbit/index.md) | 142 | 4 |
 | [MAD-NG](madng/index.md) | 117 | 0 |
 
 All entries as JSON: [defects.json](defects.json).

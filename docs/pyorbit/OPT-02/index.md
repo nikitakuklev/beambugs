@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
-| Source | [`MatrixGenerator.cc#L118-L170`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/teapot/MatrixGenerator.cc#L118-L170)<br>[`teapot_matrix_lattice.py#L209-L225`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/teapot/teapot_matrix_lattice.py#L209-L225) |
+| Last reproduced | 2027-01-02 on PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e), committed 2026-12-29 |
+| Source | [`MatrixGenerator.cc#L118-L170`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/teapot/MatrixGenerator.cc#L118-L170)<br>[`teapot_matrix_lattice.py#L209-L225`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/py/orbit/teapot/teapot_matrix_lattice.py#L209-L225) |
 
 `TEAPOT_MATRIX_Lattice.getChromaticitiesXY` takes the energy derivative of the one-turn matrix from probe particles that start on the reference axis with an energy offset, not on the off-momentum closed orbit. With sextupoles and nonzero dispersion at the lattice start, the sextupole part of the chromaticity ξ = dν/dδ (ν the tune, δ the relative momentum deviation) then depends on where the lattice starts. In an eight-cell FODO ring with bends and thin sextupoles, and with the ring tune restored in the method's denominator, it gives ξx, ξy = 6.562, 6.641 when the ring starts at its first element and 9.578, 5.655 when it starts at its first bend. The closed-orbit tune derivative is 7.592, 5.978 at both starts.
 

@@ -12,7 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Last reproduced | 2026-11-07 on PyORBIT commit [`28df660`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/28df66018aeb), committed 2026-10-14 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e) (head build) |
 | Issue | [[gh:https://github.com/PyORBIT-Collaboration/PyORBIT3/issues/121]] |
 | Pull request | [[gh:https://github.com/PyORBIT-Collaboration/PyORBIT3/pull/132]], fix<br>[[gh:https://github.com/PyORBIT-Collaboration/PyORBIT3/pull/174]], fix |
 | Source | [`BunchTwissAnalysis.cc#L256-L260`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/BunchDiagnostics/BunchTwissAnalysis.cc#L256-L260)<br>[`#L286-L289`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/BunchDiagnostics/BunchTwissAnalysis.cc#L286-L289)<br>[`#L209-L212`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/BunchDiagnostics/BunchTwissAnalysis.cc#L209-L212)<br>[`#L332-L334`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/28df66018aebe4e2b780b9747f4a2d7b8430a5c0/src/orbit/BunchDiagnostics/BunchTwissAnalysis.cc#L332-L334)<br>[`diagnostics.py#L190-L194`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/diagnostics/diagnostics.py#L190-L194) |

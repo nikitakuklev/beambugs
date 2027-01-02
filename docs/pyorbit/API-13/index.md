@@ -12,8 +12,8 @@ hide:
 | Priority | P5 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
-| Source | [wrap_bunch.cc#L87-L102](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/wrap_bunch.cc#L87-L102)<br>[wrap_orbit_mpi_comm_functions.hh#L142-L150](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/wrap_orbit_mpi_comm_functions.hh#L142-L150)<br>[wrap_orbit_mpi_send_receive_functions.hh#L136-L145](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/mpi/wrap_orbit_mpi_send_receive_functions.hh#L136-L145) |
+| Last reproduced | 2027-01-02 on PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e), committed 2026-12-29 |
+| Source | [wrap_bunch.cc#L87-L102](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/orbit/wrap_bunch.cc#L87-L102)<br>[wrap_orbit_mpi_comm_functions.hh#L142-L150](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/mpi/wrap_orbit_mpi_comm_functions.hh#L142-L150)<br>[wrap_orbit_mpi_send_receive_functions.hh#L136-L145](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/mpi/wrap_orbit_mpi_send_receive_functions.hh#L136-L145) |
 
 `Bunch.setMPIComm` and the `orbit_mpi` functions cast their communicator, datatype and operation arguments to PyORBIT's wrapper structures without checking the Python type. A string is accepted as a bunch communicator and returned by `getMPIComm()`, and in a serial build `MPI_Comm_rank("x")` returns 0 and `MPI_Comm_size(None)` returns 1, with no `TypeError`. In an MPI build the handle is read from the foreign object's memory and passed to MPI: on MPICH, `MPI_Comm_rank("x")`, `MPI_Comm_rank(7)` and `getSizeGlobal()` of a bunch given a string abort the job with "Invalid communicator".
 

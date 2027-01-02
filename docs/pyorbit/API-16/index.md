@@ -12,8 +12,8 @@ hide:
 | Priority | P5 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
-| Source | [bin/pyORBIT#L1-L10](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/bin/pyORBIT#L1-L10)<br>[Dockerfile#L1-L7](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/Dockerfile#L1-L7)<br>[MesonBuild.md#L36-L40](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/MesonBuild.md#L36-L40) |
+| Last reproduced | 2027-01-02 on PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e), committed 2026-12-29 |
+| Source | [bin/pyORBIT#L1-L10](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/bin/pyORBIT#L1-L10)<br>[Dockerfile#L1-L7](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/Dockerfile#L1-L7)<br>[MesonBuild.md#L36-L40](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/MesonBuild.md#L36-L40) |
 
 Three files in the repository describe build or launch paths that no longer exist. `bin/pyORBIT` runs `python -m orbit.core.pyORBIT`, a module the package does not contain, so it fails at once with an import error. The `Dockerfile` installs Python 2 and runs `make` after sourcing `setupEnvironment.sh`, but the repository has neither that script nor a `Makefile`. `MesonBuild.md` tells users to clone the `meson` branch of a personal fork, which no longer has that branch. The README and the Meson files describe the working build.
 

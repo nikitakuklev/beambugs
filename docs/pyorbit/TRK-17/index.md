@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
-| Source | [`RFNode.py#L516-L527`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/rf_cavities/RFNode.py#L516-L527)<br>[`RFNode.py#L189-L223`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/rf_cavities/RFNode.py#L189-L223)<br>[`Harmonic_Cav.cc#L108-L109`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/RFCavities/Harmonic_Cav.cc#L108-L109) |
+| Last reproduced | 2027-01-02 on PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e), committed 2026-12-29 |
+| Source | [`RFNode.py#L516-L527`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/py/orbit/rf_cavities/RFNode.py#L516-L527)<br>[`RFNode.py#L189-L223`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/py/orbit/rf_cavities/RFNode.py#L189-L223)<br>[`Harmonic_Cav.cc#L108-L109`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/orbit/RFCavities/Harmonic_Cav.cc#L108-L109) |
 
 `BRhoDep_Harmonic_RFNode` stores as the synchronous z the position of the phase φs = arcsin(ΔEs/(qV)) below transition and π − arcsin above, with ΔEs the reference energy gain per pass, q the charge number and V the voltage, whatever the sign of qV. The cavity kick is qV sin φ, so for qV < 0 the stored z is the unstable fixed point. In a 248 m ring at 1 GeV with harmonic 4, 10 kV and q = −1, the stored z is +0.7329 m and the stable point −31.73 m; over 3000 turns a particle started 5 cm from the stored z runs 52.18 m away, one 5 cm from the stable point stays within 5.000 cm. The cavity kick and reference energy update are correct for either sign.
 

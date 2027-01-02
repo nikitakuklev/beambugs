@@ -12,9 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
+| Last reproduced | 2027-01-02 on PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e), committed 2026-12-29 |
 | Tags | <span class="bb-tag">extreme-regime</span> [?](../../methodology.md#tags) |
-| Source | [`Bunch.cc#L465-L489`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/src/orbit/Bunch.cc#L465-L489)<br>[`test_bunch.py#L424-L430`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/tests/py/orbit/test_bunch.py#L424-L430) |
+| Source | [`Bunch.cc#L465-L489`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/src/orbit/Bunch.cc#L465-L489)<br>[`test_bunch.py#L424-L430`](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/tests/py/orbit/test_bunch.py#L424-L430) |
 
 `Bunch.ringwrap(L)` maps a longitudinal coordinate z with |z| > L/2 to −sign(z)·L/2 + fmod(z, L/2), which equals the representative z − L·round(z/L) of z modulo the ring length L only for L/2 < |z| < L. For |z| between L and 3L/2, between 2L and 5L/2, and so on, the result is shifted by half a ring. With L = 20 m, z = 25 m wraps to −5 m instead of 5 m and z = 45 m to −5 m instead of 5 m, a 10 m error. Particles within one ring length of the reference, the case of wrapping on every turn, wrap correctly.
 

@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on PyORBIT commit [`1f7fce3`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/1f7fce37f08f), committed 2026-11-19 |
-| Source | [orbitFinalize.py#L1-L13](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/1f7fce37f08f302f819af113fc92d25696620f6a/py/orbit/utils/orbitFinalize.py#L1-L13) |
+| Last reproduced | 2027-01-02 on PyORBIT commit [`db37736`](https://github.com/PyORBIT-Collaboration/PyORBIT3/commit/db377365e58e), committed 2026-12-29 |
+| Source | [orbitFinalize.py#L1-L13](https://github.com/PyORBIT-Collaboration/PyORBIT3/blob/db377365e58eb076a1651251aa1631cb5b87276e/py/orbit/utils/orbitFinalize.py#L1-L13) |
 
 `orbit.utils.orbitFinalize(message=None)` concatenates the message to a string on rank 0, so calling it with the default argument, with `None` or with a non-string raises `TypeError` before it prints `STOP` and raises `SystemExit(1)`. A caller that relies on the helper to stop the run, or that catches `SystemExit` to handle a stop, sees an unrelated exception instead. With a string message the helper prints it and stops with `SystemExit(1)`.
 
