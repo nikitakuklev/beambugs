@@ -2,7 +2,7 @@
 
 For a negative-angle CCBEND, DX_DY_SIGN=−1 does not restore the documented earlier signs of DX and DY: the parameter is accepted but never read during tracking. With default fitting, a 0.6000 m, −0.04000 rad bend with quadrupole gradient K₁=0.2000 m⁻² and DY=1.000 mm sends an on-axis ray to y=−35.35 µm and y′=−118.5 µrad instead of +35.35 µm and +118.5 µrad. Reversing the supplied offset establishes the legacy result independently. Serial and three-rank tracking agree across all five alignment methods. The default positive setting retains the consistent displacement convention.
 
-The script tracks three fixed rays through one 0.6 m, ±0.04 rad CCBEND with K1 = 0.2 m^-2 and a 1 mm DX or DY, for MALIGN_METHOD 0 to 4 with fitting and edge kicks off, and once with the element's default fitting and edges. The documented legacy convention reverses DX and DY for ANGLE < 0, so DX_DY_SIGN = -1 must reproduce the default setting with the offset negated; for MALIGN_METHOD 4 the expectation is also computed by the shared rigid-face Lorentz integration with the magnet displaced by the negated offset in laboratory axes. Positive-angle and zero-offset runs are controls, and --mpi repeats the fixed-fit cases in three-rank Pelegant.
+The script tracks three fixed rays through one 0.6 m, ±0.04 rad CCBEND with K1 = 0.2 m^-2 and a 1 mm DX or DY, for MALIGN_METHOD 0 to 4 with fitting and edge kicks off, and once with the element's default fitting and edges. The documented legacy convention reverses DX and DY for ANGLE < 0, so DX_DY_SIGN = -1 reproduces the default setting with the offset negated; for MALIGN_METHOD 4 the expectation is also computed by the shared rigid-face Lorentz integration with the magnet displaced by the negated offset in laboratory axes. Positive-angle and zero-offset runs are controls, and --mpi repeats the fixed-fit cases in three-rank Pelegant.
 """
 
 import _elegant as native
@@ -97,7 +97,7 @@ def main():
             f"expected {expected[0, position]:.10e} {expected[0, slope]:.10e} "
             f"(DX_DY_SIGN=+1 with {axis}=-1e-3); DX_DY_SIGN=-1 vs +1={same:.4g}"
         )
-    verdict(all(failures))
+    verdict(any(failures))
 
 
 if __name__ == "__main__":

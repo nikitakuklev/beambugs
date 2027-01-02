@@ -1,17 +1,18 @@
 """TRK-42: RFCA END1_FOCUS and END2_FOCUS edge lenses omit the 1/β² factor
 
 RFCA's END1_FOCUS and END2_FOCUS edge lenses, in tracking and in the transfer matrix, have inverse
-focal length γ′/(2γ), where γ′ is the energy gain per length in units of mc². Integrating the radial
-field −(r/2)∂E_z/∂z of a hard field edge over the transit time dz/(βc) gives γ′/(2β²γ) at the local
-β and γ, so both lenses are too weak by the factor β². For electrons entering a 0.7 m cavity that
-adds 12 MeV at 1.5 MeV kinetic energy, the entrance lens is 4.262 m⁻¹ instead of 4.556 m⁻¹, 6.457%
-weak; at 5 MeV it is 0.8598% weak and at 20 MeV 0.06207% weak.
+focal length γ′/(2γ), where γ is the Lorentz factor and γ′ is the energy gain per length in units
+of mc². Integrating the radial field −(r/2)∂E_z/∂z of a hard field edge over the transit time
+dz/(βc), with β the normalized speed, gives γ′/(2β²γ) at the local β and γ, so both lenses are too
+weak by the factor β². For electrons entering a 0.7 m cavity that adds 12 MeV at 1.5 MeV kinetic
+energy, the entrance lens is 4.262 m⁻¹ instead of 4.556 m⁻¹, 6.457% weak; at 5 MeV it is 0.8598%
+weak and at 20 MeV 0.06207% weak.
 
 The script sends electrons of 1.5, 5 and 20 MeV kinetic energy through a 0.7 m RFCA that adds 12 MeV
 in a static field (FREQ=0), with each edge lens alone and with none, in matrix-method tracking
 (N_KICKS = 0), one-kick tracking and Elegant's own transfer matrix. The lens strengths follow from
 the tracked and matrix maps and are compared with the finite-β hard-edge impulse. The control is the
-cavity without edge lenses, whose map must conserve transverse momentum.
+cavity without edge lenses, whose map conserves transverse momentum.
 """
 
 import numpy as np
@@ -72,6 +73,6 @@ for mode in modes():
                     f"(rel {e1:+.6e}, -1/gamma_in^2 = {-1 / gamma_i**2:+.6e}); exit 1/f "
                     f"observed={k2:.12g} expected={k2_phys:.12g} /m (rel {e2:+.6e})"
                 )
-                defect |= abs(e1) > 1e-6 and kinetic < 10
+                defect |= max(abs(e1), abs(e2)) > 1e-6
 print(f"control: edge-free maps give R21 = 0 and R22 = p_in/p_out within {RTOL:g}")
 verdict(defect)

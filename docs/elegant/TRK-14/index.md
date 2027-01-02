@@ -12,11 +12,13 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2026-11-03 on Elegant commit [`0355dd6`](https://github.com/rtsoliday/elegant/commit/0355dd6aca12), committed 2026-11-03 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`polarizeBeam`, generate_bunch.c:1367–1508](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/generate_bunch.c#L1367-L1508)<br>[axis normalization and two-state routing, generate_bunch.c:1381–1391](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/generate_bunch.c#L1381-L1391)<br>[narrow-cone rotation, generate_bunch.c:1451–1453](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/generate_bunch.c#L1451-L1453)<br>[wide-cone rotation, generate_bunch.c:1472–1474](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/generate_bunch.c#L1472-L1474)<br>[von Mises–Fisher rotation, generate_bunch.c:1491–1493](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/generate_bunch.c#L1491-L1493)<br>[`performQuaternionRotation`, spinUpdate.c:127–163](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/spinUpdate.c#L127-L163)<br>[POLAR manual, polar.tex:1–19](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/polar.tex#L1-L19)<br>[POLAR dispatch, do_tracking.c:2136–2139](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L2136-L2139) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/794f04002198746d3fdb548e29c2038061610000]], fix, opened by others from this evidence |
+| Source | [`polarizeBeam`, generate_bunch.c:1367–1508](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/generate_bunch.c#L1367-L1508)<br>[axis normalization and two-state routing, generate_bunch.c:1396–1406](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/generate_bunch.c#L1396-L1406)<br>[narrow-cone rotation, generate_bunch.c:1451–1453](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/generate_bunch.c#L1451-L1453)<br>[wide-cone rotation, generate_bunch.c:1472–1474](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/generate_bunch.c#L1472-L1474)<br>[von Mises–Fisher rotation, generate_bunch.c:1491–1493](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/generate_bunch.c#L1491-L1493)<br>[`performQuaternionRotation`, spinUpdate.c:134–170](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/spinUpdate.c#L134-L170)<br>[POLAR manual, polar.tex:1–19](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/polar.tex#L1-L19)<br>[POLAR dispatch, do_tracking.c:2258–2261](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L2258-L2261) |
 
-With spin tracking enabled, POLAR's narrow-cone, wide-cone and von Mises–Fisher modes return NaN (not-a-number) spin components for every tested particle when the polarization axis is (0, 0, ±1). At requested polarizations P = 0.25 and 0.8, all 12 spins become nonfinite without warning; the tilted axis (0.6, 0, 0.8) gives 12 finite unit spins. Rotations should preserve unit spin length, and a narrow cone should satisfy S·v = P, where S is the spin and v the unit axis. The rotation these modes share is singular on that axis, so by source inspection the failure extends to every 0 < P < 1.
+With spin tracking enabled, POLAR's narrow-cone, wide-cone and von Mises–Fisher modes return NaN (not-a-number) spin components for every particle when the polarization axis is (0, 0, ±1). At requested polarizations P = 0.25 and 0.8, all 12 spins become nonfinite without warning; the tilted axis (0.6, 0, 0.8) gives 12 finite unit spins. Rotations preserve unit spin length, and a narrow cone satisfies S·v = P, where S is the spin and v the unit axis. The rotation these modes share is singular on that axis, so by source inspection the failure extends to every 0 < P < 1.
 
 Run `python TRK-14.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -28,12 +30,11 @@ Run `python TRK-14.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     """TRK-14: POLAR random-direction modes give NaN spins along a longitudinal axis
 
     With spin tracking enabled, POLAR's narrow-cone, wide-cone and von Mises–Fisher modes return NaN
-    (not-a-number) spin components for every tested particle when the polarization axis is (0, 0, ±1).
-    At requested polarizations P = 0.25 and 0.8, all 12 spins become nonfinite without warning; the
-    tilted axis (0.6, 0, 0.8) gives 12 finite unit spins. Rotations should preserve unit spin length,
-    and a narrow cone should satisfy S·v = P, where S is the spin and v the unit axis. The rotation
-    these modes share is singular on that axis, so by source inspection the failure extends to every
-    0 < P < 1.
+    (not-a-number) spin components for every particle when the polarization axis is (0, 0, ±1). At
+    requested polarizations P = 0.25 and 0.8, all 12 spins become nonfinite without warning; the
+    tilted axis (0.6, 0, 0.8) gives 12 finite unit spins. Rotations preserve unit spin length, and a
+    narrow cone satisfies S·v = P, where S is the spin and v the unit axis. The rotation these modes
+    share is singular on that axis, so by source inspection the failure extends to every 0 < P < 1.
 
     The script tracks 12 identical electrons with spin tracking enabled through a POLAR element for each
     mode, P of 0.25 and 0.8, and the axes (0, 0, 1) and (0, 0, -1), and counts the particles whose three

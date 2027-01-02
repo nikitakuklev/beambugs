@@ -1,20 +1,20 @@
 """SCT-20: Touschek scattering rates use the electron's classical radius for every species
 
-After change_particle selects a muon, a proton or a custom species, touschek_scatter computes the
-Touschek scattering rates at TSCATTER elements with the electron's classical radius rₑ instead of
-the species' r_c = q²/(4πε₀Mc²). At fixed βγ, beam geometry, particle count and momentum aperture,
-Piwinski's rate scales as r_c², so the correct rate for a singly charged species is the electron's
-times (mₑ/M)²; Elegant instead writes the electron's rates, from Piwinski's formula and from the
-Monte Carlo, 4.275×10⁴ times too large for muons and 3.372×10⁶ for protons. For a 1 nC beam at βγ =
-100 with a ±10⁻³ momentum aperture, it reports 5.375×10¹¹ s⁻¹ for protons against 1.594×10⁵ s⁻¹ from
-an independent evaluation of Piwinski's formula.
+After change_particle selects a muon, a proton, or a custom species of mass M and charge q,
+touschek_scatter computes Touschek rates at TSCATTER elements with the electron classical radius rₑ
+instead of the species radius r_c = q²/(4πε₀Mc²). At fixed normalized momentum βγ, beam geometry,
+particle count, and momentum aperture, Piwinski's rate scales as r_c², giving (mₑ/M)² times the
+electron rate for singly charged species (mₑ the electron mass). Both Piwinski and Monte Carlo rates
+instead match the electron value, exceeding the physical rate by 4.275×10⁴ for muons and 3.372×10⁶
+for protons. For a 1 nC beam at βγ = 100 with ±10⁻³ momentum aperture, proton rates are
+5.375×10¹¹ s⁻¹ instead of 1.594×10⁵ s⁻¹.
 
 The script runs touschek_scatter on a 1 m drift between two TSCATTER elements (βx = 10 m, βy = 5 m,
 αx = αy = 0 at the first, no dispersion) with a ±10⁻³ momentum aperture file, once each for the
 electron, the muon and the proton at βγ = 100, with the same seed. It evaluates Piwinski's formula
 independently by quadrature at the second element for each species' classical radius and compares
-it with the written Piwinski rate; the electron is the control and must agree to 10⁻⁶. It also
-checks that the Monte Carlo rate and the per-particle rates of the heavy species equal the
+it with the written Piwinski rate; the electron serves as the control (agreement within 10⁻⁶). It
+also checks that the Monte Carlo rate and the per-particle rates of the heavy species equal the
 electron's.
 """
 

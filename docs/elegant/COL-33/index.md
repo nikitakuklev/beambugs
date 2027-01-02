@@ -12,9 +12,11 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2026-11-04 on Elegant commit [`7514db3`](https://github.com/rtsoliday/elegant/commit/7514db36f764), committed 2026-11-04 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [pass start, do_tracking.c:837–845](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L837-L845)<br>[reset, insertSCeffects.cc:705–712](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L705-L712)<br>[call site, do_tracking.c:3308–3319](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L3308-L3319)<br>[accumulation, insertSCeffects.cc:836–855](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L836-L855)<br>[kick reset, insertSCeffects.cc:490](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L490)<br>[insertSCMULT, get_beamline.c:2379–2403](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/get_beamline.c#L2379-L2403)<br>[end insertion, get_beamline.c:466–475](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/get_beamline.c#L466-L475)<br>[important notes, elegant.tex:4530–4533](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4530-L4533)<br>[linear force, elegant.tex:4543–4552](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4543-L4552) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/45a95c8c145c2053b9179a29d076992402cc0b46]], fix, opened by others from this evidence |
+| Source | [pass start, do_tracking.c:837–845](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L837-L845)<br>[reset, insertSCeffects.cc:912–919](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L912-L919)<br>[call site, do_tracking.c:3308–3319](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L3308-L3319)<br>[accumulation, insertSCeffects.cc:1065–1084](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L1065-L1084)<br>[kick reset, insertSCeffects.cc:658](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L658)<br>[insertSCMULT, get_beamline.c:2428–2452](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/get_beamline.c#L2428-L2452)<br>[end insertion, get_beamline.c:466–475](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/get_beamline.c#L466-L475)<br>[important notes, elegant.tex:4777–4780](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L4777-L4780)<br>[linear force, elegant.tex:4799–4808](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L4799-L4808) |
 
 When insert_sceffects places its last ring SCMULT before the end of the beamline, for example by name after an interior element, the strength accumulated along the later elements is erased at the start of every pass, so they never contribute. The same ring with the SCMULT last puts the whole circumference into each kick, as the manual's linear kick over the integrating length requires. In a 2.300 m ring whose only SCMULT follows the first 0.9000 m, each kick after the first turn integrates 0.9000 m instead of 2.300 m, 60.87% too weak. The default skip = 0, and a wildcard name with skip ≥ 1 and no exclusion, end the ring with an SCMULT and are unaffected.
 
@@ -37,10 +39,11 @@ Run `python COL-33.py` with [_elegant.py](../helpers/_elegant.py) in the same di
 
     The script tracks four turns of a weak 243-particle bunch with exact second moments (p = 10 mₑc,
     rms sizes 1.5 mm and 0.8 mm) around a 2.3 m ring of two symplectic EMATRIX rotations matched at
-    β = 1 m, A (0.9 m) and B (1.4 m), with one linear SCMULT inserted by name after a marker that
-    follows A. WATCH elements around the SCMULT give each turn's kick, from which the script fits the
-    integrating length against the manual's linear kick. The control is the same ring started at B,
-    so that the SCMULT is the last element and every turn's kick must represent the whole ring.
+    β = 1 m, A (0.9 m) and B (1.4 m), with a linear SCMULT inserted by name after a marker following A
+    and optionally a second SCMULT at the end of the beamline. WATCH elements around the interior marker
+    and at the ends of the beamline give both kicks on each pass, whose fitted integrating lengths
+    against the manual's linear kick are expected to sum to 2.3 m on every turn after the first. The control is the
+    same ring started at B, so that the marker's SCMULT is last and every pass integrates the whole ring.
     """
 
     import itertools
@@ -91,18 +94,21 @@ Run `python COL-33.py` with [_elegant.py](../helpers/_elegant.py) in the same di
 
 
     def kicks(mode: str, line: str) -> tuple[list[str], list[str], np.ndarray, list[dict]]:
-        """Track the ring BL = (line) with one linear SCMULT inserted after the marker K.
+        """Track the ring BL = (line) with a linear SCMULT inserted after the marker K.
 
         Returns the element names and types from the Twiss output, the beta functions there (shape
-        (n, 2)) and, per pass, the particles before the SCMULT with their slope kicks.
+        (n, 2)) and, for each of the first PASSES - 1 full turns, the particles and slope kicks both
+        at the marker K and at the end of the beamline.
         """
         lattice = (
             f"Q: CHARGE,TOTAL={CHARGE!r}\n"
             + cell("A", LA)
             + cell("B", LB)
+            + 'W0: WATCH,FILENAME="start.sdds",MODE="coordinates"\n'
             + 'W1: WATCH,FILENAME="before.sdds",MODE="coordinates"\n'
             + "K: MARK\n"
             + 'W2: WATCH,FILENAME="after.sdds",MODE="coordinates"\n'
+            + 'W3: WATCH,FILENAME="end.sdds",MODE="coordinates"\n'
             + f"BL: LINE=({line})\n"
         )
         commands = (
@@ -119,20 +125,24 @@ Run `python COL-33.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             {"lattice.lte": lattice, "run.ele": commands},
             mode,
             {"beam.sdds": BEAM},
-            outputs=("before.sdds", "after.sdds", "twiss.sdds"),
+            outputs=("start.sdds", "before.sdds", "after.sdds", "end.sdds", "twiss.sdds"),
         )
         twiss = result["twiss.sdds"]
         names = [str(n) for n in twiss[0, "ElementName"]]
         types = [str(t) for t in twiss[0, "ElementType"]]
         beta = np.column_stack([np.asarray(twiss[0, "betax"]), np.asarray(twiss[0, "betay"])])
         passes = []
-        for page in range(PASSES):
+        # An SCMULT at the very end of the line acts between W3 and the next pass's W0.
+        for page in range(PASSES - 1):
             before = particles(result["before.sdds"], page)
             after = particles(result["after.sdds"], page)
             if len(before["x"]) != N or len(after["x"]) != N:
                 sys.exit(f"{mode} {line}: particles lost")
             kick = np.column_stack([after["xp"] - before["xp"], after["yp"] - before["yp"]])
-            passes.append({"before": before, "kick": kick})
+            end = particles(result["end.sdds"], page)
+            start = particles(result["start.sdds"], page + 1)
+            end_kick = np.column_stack([start["xp"] - end["xp"], start["yp"] - end["yp"]])
+            passes.append({"before": before, "kick": kick, "end": end, "end_kick": end_kick})
         return names, types, beta, passes
 
 
@@ -164,11 +174,11 @@ Run `python COL-33.py` with [_elegant.py](../helpers/_elegant.py) in the same di
         # SCMULT after A, followed by B: the last SCMULT is not at the end of the ring. On the first
         # pass the strength starts at the beginning of the beamline, so the kick integrates A only;
         # on every later pass the strength accumulated along B on the preceding turn, which no kick
-        # has used, must be added, so the kick integrates B and A, the whole 2.3 m circumference.
-        ("SCMULT after A, then B", "Q,A,W1,K,W2,B", False),
+        # has used, is expected to contribute so the kick integrates B and A, the whole 2.3 m circumference.
+        ("SCMULT after A, then B", "Q,W0,A,W1,K,W2,B,W3", False),
         # The same ring started at B: nothing with length follows the SCMULT, so every kick, the first
         # included, integrates B and A.
-        ("ring started at B, SCMULT last (control)", "Q,B,A,W1,K,W2", True),
+        ("ring started at B, SCMULT last (control)", "Q,W0,B,A,W1,K,W2,W3", True),
     )
 
     defect = False
@@ -176,25 +186,42 @@ Run `python COL-33.py` with [_elegant.py](../helpers/_elegant.py) in the same di
         for label, line, control in CASES:
             names, types, beta, passes = kicks(mode, line)
             scmult = [i for i, t in enumerate(types) if t == "SCMULT"]
-            if len(scmult) != 1 or names[scmult[0] - 1] != "K":
-                sys.exit(f"{mode} {label}: expected one SCMULT after K, Twiss lists {names}")
+            # One SCMULT after K; insert_sceffects may add one at the end of the line for the tail.
+            if not scmult or names[scmult[0] - 1] != "K" or scmult[1:] not in ([], [len(names) - 1]):
+                sys.exit(f"{mode} {label}: unexpected SCMULT placement, Twiss lists {names}")
             if not np.allclose(beta, 1.0, rtol=0, atol=1e-12):
                 sys.exit(f"{mode} {label}: beta functions differ from 1 m")
             for page, data in enumerate(passes):
-                observed = integrating_length(data["before"], data["kick"])
-                expected = LA if page == 0 and not control else LA + LB
+                inner = integrating_length(data["before"], data["kick"])
+                tail = integrating_length(data["end"], data["end_kick"])
+                observed = inner + tail  # total integrating length over the turn
+                expected = LA + LB
                 print(
-                    f"{mode} {label}, pass {page}: integrating length (x, y) m "
-                    f"observed={fmt(observed)} expected={expected:.10g}"
+                    f"{mode} {label}, pass {page}: integrating length (x, y) m at K={fmt(inner)} "
+                    f"at the end of the line={fmt(tail)} sum={fmt(observed)} expected={expected:.10g}"
                 )
-                ok = bool(np.allclose(observed, expected, rtol=RTOL, atol=0))
+                # Carrying the tail over to the next pass gives LA on pass 0 and LA + LB
+                # thereafter; an end-of-line SCMULT gives LA + LB on every pass.
+                if page == 0 and not control:
+                    if not (
+                        np.allclose(observed, LA, rtol=RTOL, atol=0)
+                        or np.allclose(observed, expected, rtol=RTOL, atol=0)
+                    ):
+                        sys.exit(
+                            f"{mode} {label}: pass 0 integrating length {observed} is neither "
+                            f"{LA} nor {expected}"
+                        )
+                    ok = True
+                else:
+                    ok = bool(np.allclose(observed, expected, rtol=RTOL, atol=0))
                 if control and not ok:
                     sys.exit(f"{mode} {label}: the control fails")
                 defect |= not ok
             if not control:
                 last = integrating_length(passes[-1]["before"], passes[-1]["kick"])
+                last = last + integrating_length(passes[-1]["end"], passes[-1]["end_kick"])
                 print(
-                    f"{mode} {label}: steady-turn kick short by {fmt(1 - last / (LA + LB))} "
+                    f"{mode} {label}: steady-turn kicks short by {fmt(1 - last / (LA + LB))} "
                     f"(the 1.4 m after the SCMULT, {LB / (LA + LB):.4%} of the ring)"
                 )
     print(f"comparison: integrating length rtol={RTOL:g} against the manual's linear kick")

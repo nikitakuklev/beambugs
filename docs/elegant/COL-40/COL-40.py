@@ -45,7 +45,7 @@ print(f"serial IGF=1, BINS=128 (control): exit status observed={fixed} expected=
 if fixed:
     raise SystemExit("The fixed-bin IGF control fails.")
 
-# The case: IGF=1 with BIN_SIZE. The Green-function arrays must follow the bin count; any
+# The case: IGF=1 with BIN_SIZE. Expected: valid memory access as the bin count grows; any
 # invalid access or abnormal exit is the defect.
 LATTICE = CHARGE + f"B: CSRCSBEND,{BEND},IGF=1,BIN_SIZE=4e-15"
 exit_status, log = 0, ""

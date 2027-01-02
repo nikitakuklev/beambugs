@@ -1,8 +1,8 @@
 """IO-13: Placed apertures project loss coordinates before restoring the reference frame
 
-With global loss coordinates enabled, displaced or rolled TAPERAPR, TAPERAPE and APCONTOUR apertures project aperture-frame particle coordinates as reference-frame coordinates. A 10.00 mm half-width shifted horizontally by 1.000 mm reports a wall at 10.00 mm from the reference line instead of 11.00 mm. Roll can also change the reported horizontal direction of an unchanged straight ray. Independent ray–wall intersections and Cartesian floor projection establish the discrepancy. Ordinary loss coordinates, longitudinal interception and survival pass; a pure vertical shift without roll does not corrupt X, Z or thetaX.
+With global loss coordinates enabled, displaced or rolled TAPERAPR, TAPERAPE and APCONTOUR apertures project aperture-frame particle coordinates as reference-frame coordinates. A 10.00 mm half-width shifted horizontally by 1.000 mm reports a wall at 10.00 mm from the reference line instead of 11.00 mm. Roll can also change the reported horizontal direction of an unchanged straight ray. Independent ray–wall intersections and Cartesian floor projection establish the discrepancy. Ordinary loss coordinates, longitudinal interception and survival pass; a pure vertical shift without roll does not affect the global floor coordinates X, Z or horizontal angle thetaX.
 
-Track fixed Cartesian rays through displaced and rolled tapered apertures and single/logical contours, solving each wall crossing independently. Compare the global columns with a rigid floor projection and check ordinary loss coordinates, survivor IDs, aligned and vertical-shift controls, and output enabled/disabled.
+The script tracks fixed Cartesian rays through displaced and rolled tapered apertures and single and logical contours, solving each wall crossing independently. It compares the global columns with a rigid floor projection and checks ordinary loss coordinates, survivor IDs, aligned and vertical-shift controls, and output with global coordinates enabled and disabled.
 """
 
 import math

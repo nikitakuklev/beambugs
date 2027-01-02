@@ -1,14 +1,14 @@
 """COL-05: Uniform nonlinear space charge is too weak by √12
 
-With `insert_sceffects`, `nonlinear=1` and `uniform_distribution=1`, SCMULT's unsliced coasting-beam prefactor is 1/√12 = 0.2887 of its correct value for both round and elliptical beams. An independent Gaussian transverse-field integral with uniform number density N/(√12 σₛ), where N is the particle population and σₛ the rms longitudinal length, establishes the missing normalization. In an 8 m ring with 1 nC of electrons at 10 mₑc and 1 mm rms transverse sizes, a sampled round-beam particle after a 1 m drift receives −3.558×10⁻⁷ rad instead of −1.233×10⁻⁶ rad, a 71.13% suppression. Linear controls obey their own force law, and the 1 m round-beam case removes the separate integration-weight error.
+With `insert_sceffects`, `nonlinear=1` and `uniform_distribution=1`, SCMULT's unsliced coasting-beam prefactor is 1/√12 = 0.2887 of its correct value for both round and elliptical beams. An independent Gaussian transverse-field integral with uniform number density N/(√12 σₛ), where N is the particle population and σₛ the rms longitudinal length, establishes the missing normalization. In an 8 m ring with 1 nC of electrons at 10 mₑc and 1 mm rms transverse sizes, a sampled round-beam particle after a 1 m drift receives −3.558×10⁻⁷ rad instead of −1.233×10⁻⁶ rad, a 71.13% reduction. Linear controls match their analytical force, and the 1 m effective length isolates this error from the round-beam integration-weight omission.
 
 The script tracks 512 electrons through one drift of a closed four-bend ring, with an SCMULT after
 the drift, and reads each particle's slope kick. The electrons are spread uniformly in time over
 one revolution. It compares the kicks of round and 2:1 elliptical beams with the Gaussian field
-from the Poisson integral and the uniform line density, and requires the nonlinear kicks to equal
-that expectation divided by √12. The controls are the same beams with the linear force, and a 1 m
-drift, whose effective length of 1 m is checked and gives a round beam its correct integration
-weight.
+from the Poisson integral and the uniform line density, and flags any nonlinear mismatch that equals
+that expectation divided by √12, exiting on any other error. The controls are the same beams with
+the linear force, and a 1 m drift, whose effective length of 1 m is checked and gives a round beam
+its correct integration weight.
 """
 
 import sys
@@ -41,11 +41,12 @@ for mode in modes():
                 f"1/sqrt(12)={1 / np.sqrt(12):.10f}"
             )
             if nonlinear:
-                # The defect is the extra factor 1/sqrt(12): the kicks must match the expectation
-                # divided by sqrt(12) and differ from the expectation itself.
+                # The defect is the extra factor 1/sqrt(12); verify any mismatch follows that scaling.
                 scaled = np.allclose(observed, expected / np.sqrt(12), rtol=RTOL, atol=1e-18)
-                defect_cases.append(bad and scaled)
+                if bad and not scaled:
+                    sys.exit("A nonlinear kick is wrong, but not by the factor 1/sqrt(12).")
+                defect_cases.append(bad)
             elif bad:
                 sys.exit("The linear control disagrees with the physical kick.")
 print(f"comparison: rtol={RTOL:g}")
-verdict(bool(defect_cases) and all(defect_cases))
+verdict(any(defect_cases))

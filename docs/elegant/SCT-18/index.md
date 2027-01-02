@@ -12,11 +12,11 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`IBSRate` prefactor, zibs.c:110–113](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/zibs.c#L110-L113)<br>[`coulombLog`, zibs.c:250–295](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/zibs.c#L250-L295)<br>[rate calls, ibs_tracking.c:408–451](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ibs_tracking.c#L408-L451)<br>[update, ibs_tracking.c:511–536](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ibs_tracking.c#L511-L536)<br>[`particleRadius`, elegant.c:3333](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.c#L3333)<br>[change_particle, elegant.tex:1497–1514](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L1497-L1514)<br>[IBSCATTER, ibscatter.tex:1–4](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/doc/ibscatter.tex#L1-L4)<br>[`ibs_iterations`, elegant.tex:5631–5638](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L5631-L5638)<br>[moments.c:1592–1594](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/moments.c#L1592-L1594) |
+| Source | [`IBSRate` prefactor, zibs.c:110–113](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/zibs.c#L110-L113)<br>[`coulombLog`, zibs.c:250–295](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/zibs.c#L250-L295)<br>[rate calls, ibs_tracking.c:408–451](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ibs_tracking.c#L408-L451)<br>[update, ibs_tracking.c:511–536](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ibs_tracking.c#L511-L536)<br>[`particleRadius`, elegant.c:3337](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.c#L3337)<br>[change_particle, elegant.tex:1675–1692](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L1675-L1692)<br>[IBSCATTER, ibscatter.tex:1–4](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/doc/ibscatter.tex#L1-L4)<br>[`ibs_iterations`, elegant.tex:5894–5901](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L5894-L5901)<br>[moments.c:1592–1594](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/moments.c#L1592-L1594) |
 
-After change_particle selects a muon, a proton or a custom species, IBSCATTER computes its intrabeam-scattering growth rates with the electron's classical radius and mass, and so reports and applies the electron rates of the same beam. At fixed velocity, geometric phase space and particle count, the Bjorken–Mtingwa rate scales as r_c² ln Λ, with r_c the classical radius and ln Λ the Coulomb logarithm; for protons this is 4.106×10⁻⁷ of the electron rate. For a 1 nC beam at βγ = 30, the element gives protons a longitudinal rate of 8.067 s⁻¹, 2.436×10⁶ times the correct 3.312×10⁻⁶ s⁻¹. The IBS computed by moments_output is a separate calculation that uses the species' classical radius.
+After change_particle selects a muon, a proton, or a custom species, IBSCATTER computes intrabeam-scattering (IBS) growth rates with the electron's classical radius and mass, reporting and applying electron rates for the same beam. At fixed velocity, geometric phase space, and particle count, the Bjorken–Mtingwa rate scales as r_c² ln Λ, with r_c the classical radius and ln Λ the Coulomb logarithm; for protons this is 4.106×10⁻⁷ of the electron rate. For a 1 nC beam at normalized momentum βγ = 30, IBSCATTER reports a proton longitudinal rate of 8.067 s⁻¹ instead of 3.312×10⁻⁶ s⁻¹ (2.436×10⁶ times too large). moments_output computes IBS separately using the species' classical radius.
 
 Run `python SCT-18.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -27,14 +27,14 @@ Run `python SCT-18.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """SCT-18: IBSCATTER uses the electron's classical radius and mass for every species
 
-    After change_particle selects a muon, a proton or a custom species, IBSCATTER computes its
-    intrabeam-scattering growth rates with the electron's classical radius and mass, and so reports and
-    applies the electron rates of the same beam. At fixed velocity, geometric phase space and particle
-    count, the Bjorken–Mtingwa rate scales as r_c² ln Λ, with r_c the classical radius and ln Λ the
-    Coulomb logarithm; for protons this is 4.106×10⁻⁷ of the electron rate. For a 1 nC beam at βγ = 30,
-    the element gives protons a longitudinal rate of 8.067 s⁻¹, 2.436×10⁶ times the correct
-    3.312×10⁻⁶ s⁻¹. The IBS computed by moments_output is a separate calculation that uses the species'
-    classical radius.
+    After change_particle selects a muon, a proton, or a custom species, IBSCATTER computes
+    intrabeam-scattering (IBS) growth rates with the electron's classical radius and mass, reporting
+    and applying electron rates for the same beam. At fixed velocity, geometric phase space, and
+    particle count, the Bjorken–Mtingwa rate scales as r_c² ln Λ, with r_c the classical radius and
+    ln Λ the Coulomb logarithm; for protons this is 4.106×10⁻⁷ of the electron rate. For a 1 nC beam
+    at normalized momentum βγ = 30, IBSCATTER reports a proton longitudinal rate of 8.067 s⁻¹ instead
+    of 3.312×10⁻⁶ s⁻¹ (2.436×10⁶ times too large). moments_output computes IBS separately using the
+    species' classical radius.
 
     The script tracks one fixed 4096-particle beam at βγ = 30 through a 0.5 m drift line ending in an
     IBSCATTER, as electron, positron, muon and proton, first with the updates switched off to read the

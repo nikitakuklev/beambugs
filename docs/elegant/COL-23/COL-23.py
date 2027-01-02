@@ -1,9 +1,9 @@
 """COL-23: TRWAKE quadrupole probe coordinates omit element misalignment
 
 TRWAKE quadrupole wakes (probe exponents 1, drive exponents 0) use each particle's global transverse
-coordinate even when the structure has misalignments DX and DY. The kick must use displacement from
-the structure, so translating beam and structure together must preserve the kicks, and a beam on the
-structure's axis must receive none. For a 0.6000 nC electron bunch represented by 18 macroparticles,
+coordinate even when the structure has misalignments DX and DY. Because the wake force depends on
+displacement from the structure, translating beam and structure together preserves the kicks, and
+a beam on the structure's axis receives none. For a 0.6000 nC electron bunch represented by 18 macroparticles,
 a common shift of (3.100, −1.700) mm raises the trailing particle's horizontal slope kick from
 1.498×10⁻⁵ to 6.660×10⁻⁵, and an on-axis beam receives 5.161×10⁻⁵ instead of zero. Dipole wakes,
 with probe factor 1, pass the translation controls.
@@ -53,7 +53,7 @@ for mode in modes():
         translated = shift != (0.0, 0.0)
         if translated and quadrupole:
             if bad:
-                # A mismatch must be explained by the global-frame probe to count as the defect.
+                # Require the global-frame probe model to account for any mismatch before reporting the defect.
                 if not np.allclose(observed, global_probe, rtol=RTOL, atol=ATOL):
                     sys.exit(f"{mode} {label}: kick follows neither the pair sum nor global probe")
             else:

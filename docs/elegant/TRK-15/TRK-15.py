@@ -12,9 +12,9 @@ The script tracks 24 identical electrons (p0 = 4200 mₑc, entrance slope 0.004)
 a 0.6 m GKICKMAP whose map is a constant kick of 0.025, for the four combinations of the
 SYNCH_RAD and ISR switches, all with the same random seed. It checks the classical-only case
 against a paraxial one-slice radiation model (curvature κ = KICK/L, path weighted by the post-kick
-slope; not an exact constant-curvature arc), and the no-radiation case against zero loss; these
-controls validate the oracle. It then compares the case with only ISR against the case with both
-switches, which must differ by exactly that classical loss.
+slope), and the no-radiation case against zero loss; these controls validate the oracle. It then
+compares the case with only ISR against the case with both switches, which differ by that classical
+loss when the switches act independently.
 """
 
 import sys
@@ -29,7 +29,7 @@ RE = QE**2 / (4 * np.pi * EPS0 * ME * C**2)  # classical electron radius, m
 P0, LENGTH, SLOPE, KICK = 4200.0, 0.6, 0.004, 0.025  # m_e c, m, rad, rad
 COPIES = 24
 SEED = 24681357
-ATOL = 2e-16  # delta is recovered from p/p0 - 1, which rounds at about 1e-16
+ATOL = 1e-15  # delta = p/p0 - 1 rounds at ~1e-16 per run; paired differences span a few ulps
 
 # Constant kick (xpFactor) on a 5 x 5 grid, y outer and x inner as the manual documents.
 GRID = [-0.05, -0.025, 0.0, 0.025, 0.05]
@@ -51,8 +51,8 @@ def classical_loss():
     approximation (a slope change is not exactly an angular bend). An electron radiates classically
     d(delta) = -(2/3) r_e p0^3 (1 + delta)^2 kappa^2 ds per path length ds (p0 in units of
     m_e c; the power (2/3) r_e m c^3 gamma^4 kappa^2 divided by the energy gamma m c^2). The path
-    weight is L sqrt(1 + xp^2) with the slope xp = SLOPE + KICK after the kick, as for one slice
-    in the code, not the exact circular path integral.
+    weight is L sqrt(1 + xp^2) with the slope xp = SLOPE + KICK after the kick, matching the
+    single-slice path weighting.
     """
     kappa = KICK / LENGTH
     return 2 / 3 * RE * P0**3 * kappa**2 * LENGTH * np.sqrt(1 + (SLOPE + KICK) ** 2)

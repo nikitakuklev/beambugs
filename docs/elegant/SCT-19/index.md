@@ -12,11 +12,11 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [moments.c:1496–1503](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/moments.c#L1496-L1503)<br>[moments.c:1531–1539](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/moments.c#L1531-L1539)<br>[Coulomb log, moments.c:1555–1582](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/moments.c#L1555-L1582)<br>[moments.c:1592–1594](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/moments.c#L1592-L1594)<br>[elegant.c:3309–3333](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.c#L3309-L3333)<br>[change_particle, elegant.tex:1497–1517](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L1497-L1517)<br>[`ibs_iterations`, elegant.tex:5631–5638](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L5631-L5638) |
+| Source | [moments.c:1496–1503](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/moments.c#L1496-L1503)<br>[moments.c:1531–1539](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/moments.c#L1531-L1539)<br>[Coulomb log, moments.c:1555–1582](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/moments.c#L1555-L1582)<br>[moments.c:1592–1594](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/moments.c#L1592-L1594)<br>[elegant.c:3313–3337](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.c#L3313-L3337)<br>[change_particle, elegant.tex:1675–1695](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L1675-L1695)<br>[`ibs_iterations`, elegant.tex:5894–5901](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L5894-L5901) |
 
-After change_particle selects a muon or a custom heavy species, moments_output with ibs_iterations forms the Coulomb logarithm ln Λ of its intrabeam-scattering (IBS) diffusion from momentum spreads in electron units but a classical minimum impact parameter with the species mass M, which inflates that cutoff by (M/mₑ)². Where it exceeds the other cutoff, ln Λ and the IBS diffusion, proportional to it, are too small. The correct value follows from Kubo and Oide's cutoffs in physical units on the same beam moments. In a radiating test ring at normalized momentum βγ = 1200 with 1 pC, ln Λ is 12.76–18.63% low for muons and 86.64–95.11% low for antiprotons, a custom species. Electrons and positrons are not affected.
+After change_particle selects a muon or a custom heavy species, moments_output with ibs_iterations forms the intrabeam-scattering (IBS) Coulomb logarithm ln Λ from electron-unit momentum spreads paired with the species mass M in the classical minimum impact parameter, inflating that cutoff by (M/mₑ)², where mₑ is the electron mass. Where that cutoff dominates, both ln Λ and the proportional IBS diffusion are reduced. Physical-unit Kubo–Oide cutoffs evaluated on the same beam moments give the expected value. In a radiating test ring at normalized momentum βγ = 1200 with 1 pC, ln Λ is 12.76–18.63% low for muons and 86.64–95.11% low for custom antiprotons. Electrons and positrons are unaffected.
 
 Run `python SCT-19.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -28,21 +28,21 @@ Run `python SCT-19.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     """SCT-19: moments_output IBS Coulomb logarithm mixes electron-unit momenta with the species mass
 
     After change_particle selects a muon or a custom heavy species, moments_output with ibs_iterations
-    forms the Coulomb logarithm ln Λ of its intrabeam-scattering (IBS) diffusion from momentum spreads
-    in electron units but a classical minimum impact parameter with the species mass M, which inflates
-    that cutoff by (M/mₑ)². Where it exceeds the other cutoff, ln Λ and the IBS diffusion, proportional
-    to it, are too small. The correct value follows from Kubo and Oide's cutoffs in physical units on
-    the same beam moments. In a radiating test ring at normalized momentum βγ = 1200 with 1 pC, ln Λ is
-    12.76–18.63% low for muons and 86.64–95.11% low for antiprotons, a custom species. Electrons and
-    positrons are not affected.
+    forms the intrabeam-scattering (IBS) Coulomb logarithm ln Λ from electron-unit momentum spreads
+    paired with the species mass M in the classical minimum impact parameter, inflating that cutoff by
+    (M/mₑ)², where mₑ is the electron mass. Where that cutoff dominates, both ln Λ and the proportional
+    IBS diffusion are reduced. Physical-unit Kubo–Oide cutoffs evaluated on the same beam moments give
+    the expected value. In a radiating test ring at normalized momentum βγ = 1200 with 1 pC, ln Λ is
+    12.76–18.63% low for muons and 86.64–95.11% low for custom antiprotons. Electrons and positrons
+    are unaffected.
 
     The script runs moments_output with two IBS iterations on a radiating, coupled ten-cell FODO ring at
     βγ = 1200 with a 1 pC bunch, once each for the electron, the muon and an antiproton (the manual's
     custom species of the proton mass and the electron's charge). From the first, radiation-only beam
     moments of the output it evaluates Kubo and Oide's minimum and maximum impact parameters in physical
     units for each species and compares the resulting Coulomb logarithm with Elegant's at every element
-    with length. The electron is the control and must agree to 10⁻¹²; the mixed-unit formula is also
-    evaluated to show it reproduces Elegant's heavy-species values.
+    with length. The electron serves as the control (agreement within 10⁻¹²); the mixed-unit formula is
+    also evaluated to show it reproduces Elegant's heavy-species values.
     """
 
     import numpy as np

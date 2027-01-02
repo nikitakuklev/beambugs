@@ -12,11 +12,11 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`trackRfCavityWithWakes`, simple_rfca.c:758](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L758)<br>[matrix expressions, simple_rfca.c:1035](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L1035)<br>[`trackingClockPhase`, simple_rfca.c:122](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L122)<br>[manual, rfca.tex:34–41](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/rfca.tex#L34-L41)<br>[`checkRFCAChangeTConflicts`, do_tracking.c:6799–6829](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L6799-L6829) |
+| Source | [`trackRfCavityWithWakes`, simple_rfca.c:1077](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1077)<br>[explicit reference, simple_rfca.c:1037–1038](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1037-L1038)<br>[clock-phase compensation, simple_rfca.c:1167–1174](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1167-L1174)<br>[kick phase, simple_rfca.c:1277](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1277)<br>[matrix phase, simple_rfca.c:1600](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1600)<br>[`mod_rf_cavity`, mod_rfca.c:178](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/mod_rfca.c#L178)<br>[`ramped_rf_cavity`, ramped_rfca.c:177](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ramped_rfca.c#L177)<br>[ramped_rfca.c:159–162](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ramped_rfca.c#L159-L162)<br>[line 200](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ramped_rfca.c#L200)<br>[gpu_stub.c:24676](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_stub.c#L24676)<br>[25971](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_stub.c#L25971)<br>[26166](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_stub.c#L26166)<br>[manual, rfca.tex:34–53](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/rfca.tex#L34-L53)<br>[`checkRFCAChangeTConflicts`, do_tracking.c:7026–7055](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L7026-L7055) |
 
-An RFCA with CHANGE_T = 1 removes whole periods of its own RF, a time T, from every particle's arrival time and banks it in a clock; the manual promises that cavities at non-harmonic frequencies f receive a compensating phase 2πfT. A downstream RFCA does not, so its energy kick is evaluated at the reduced time, and no warning is printed. With a 0.7 GHz cavity removing T = 15.71 ns and a 0.77 GHz, 180 kV cavity after it, an electron of p = 3.5 mₑc leaves with 3.605 mₑc instead of 3.382, a 36.00° phase error; harmonic frequencies are correct. With automatic fiducials a later pass is also wrong (15.63 mₑc instead of 15.00 on pass 3).
+An RFCA with CHANGE_T = 1 removes whole periods of its own RF, a time T, from every particle's arrival time and banks it in a clock, while the manual promises compensating phase 2πfT for non-harmonic frequencies f. A downstream RFCA with an absolute reference (explicit T_REFERENCE or FIDUCIAL=light) omits the phase of time removed before fiducialization and prints no warning. After a 0.7 GHz cavity removes T = 15.71 ns, a 0.77 GHz, 180 kV cavity leaves a 3.5 mₑc electron at 3.605 mₑc instead of 3.382 mₑc (a 36.00° error), and FIDUCIAL=light leaves a 15 mₑc electron at 15.14 mₑc instead of 14.85 mₑc. Harmonic frequencies and FIDUCIAL=tmean are correct.
 
 Run `python TRK-22.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -28,18 +28,19 @@ Run `python TRK-22.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     """TRK-22: Downstream RFCA omits the accumulated clock phase for non-harmonic frequencies
 
     An RFCA with CHANGE_T = 1 removes whole periods of its own RF, a time T, from every particle's
-    arrival time and banks it in a clock; the manual promises that cavities at non-harmonic frequencies
-    f receive a compensating phase 2πfT. A downstream RFCA does not, so its energy kick is evaluated at
-    the reduced time, and no warning is printed. With a 0.7 GHz cavity removing T = 15.71 ns and a 0.77
-    GHz, 180 kV cavity after it, an electron of p = 3.5 mₑc leaves with 3.605 mₑc instead of 3.382, a
-    36.00° phase error; harmonic frequencies are correct. With automatic fiducials a later pass is also
-    wrong (15.63 mₑc instead of 15.00 on pass 3).
+    arrival time and banks it in a clock, while the manual promises compensating phase 2πfT for
+    non-harmonic frequencies f. A downstream RFCA with an absolute reference (explicit T_REFERENCE or
+    FIDUCIAL=light) omits the phase of time removed before fiducialization and prints no warning. After
+    a 0.7 GHz cavity removes T = 15.71 ns, a 0.77 GHz, 180 kV cavity leaves a 3.5 mₑc electron at 3.605
+    mₑc instead of 3.382 mₑc (a 36.00° error), and FIDUCIAL=light leaves a 15 mₑc electron at 15.14 mₑc
+    instead of 14.85 mₑc. Harmonic frequencies and FIDUCIAL=tmean are correct.
 
     The script sends 24 electrons or positrons through a zero-length RFCA with and without CHANGE_T and
-    then through a second RFCA at 1 to 2.7 times its frequency, and compares the exit momentum with the
-    energy-kick formula in laboratory time. Controls are the unwrapped run, the harmonic ratios 1 and 2,
-    and the wrapped run with PHASE raised by 2πfT. It also tracks several passes with an automatic
-    fiducial against an absolute-time recurrence and reports whether a warning is printed.
+    then through a second RFCA with explicit T_REFERENCE at 1 to 2.7 times its frequency, comparing the
+    exit momentum with the energy-kick formula in laboratory time. Controls are the unwrapped run, the
+    harmonic ratios 1 and 2, and (when a discrepancy occurs) the wrapped run with PHASE raised by 2πfT.
+    It also tracks a downstream RFCA with FIDUCIAL=light (one pass) and with FIDUCIAL=tmean (1, 3 and 5
+    passes) against laboratory-time recurrences, and reports whether a conflict warning is printed.
     """
 
     import math
@@ -133,22 +134,23 @@ Run `python TRK-22.py` with [_elegant.py](../helpers/_elegant.py) in the same di
                     if name == "wrapped" and ratio == 1.1 and species == "electron":
                         warned = "CHANGE_T=1 conflicts" in log
                 label = f"{mode} {species} f2/f1={ratio:g} f2={f2:g}"
-                for name in ("plain", "compensated"):
+                wrapped = results["wrapped"]
+                bad = bool(np.any(np.abs(wrapped - expected) > P_ATOL))
+                # The hand-compensated run must be right when, and only when, Elegant omits the phase.
+                for name in ("plain", "compensated") if bad else ("plain",):
                     if np.any(np.abs(results[name] - expected) > P_ATOL):
                         sys.exit(f"{label}: the {name} run disagrees with the energy oracle")
-                wrapped = results["wrapped"]
                 print(
                     f"{label}: observed=[{float(wrapped[0])!r}] expected=[{float(expected[0])!r}] "
                     f"clock phase={clock_phase:.4g} deg"
                 )
-                bad = bool(np.any(np.abs(wrapped - expected) > P_ATOL))
                 if ratio == 1.0 or ratio == 2.0:
                     if bad:
                         sys.exit(f"{label}: the harmonic control is not invariant")
                     continue
                 # The wrapped result equals the impulse at the reduced time t - T.
                 reduced = impulse(first_p, times - removed, v2, f2, phase2, tref2, sign)
-                if np.any(np.abs(wrapped - reduced) > P_ATOL):
+                if bad and np.any(np.abs(wrapped - reduced) > P_ATOL):
                     sys.exit(f"{label}: the error is not explained by the reduced time")
                 defect |= bad
         # The code's own check for elements that do not handle CHANGE_T lists no RFCA, so the
@@ -189,6 +191,7 @@ Run `python TRK-22.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             if abs(observed[0] - p) > CHAIN_ATOL:
                 sys.exit(f"{label}: the unwrapped run disagrees with the recurrence")
             bad = abs(observed[1] - p) > CHAIN_ATOL
+            print(f"{label}: wrapped run wrong: {bad}")
             if passes == 1:
                 if bad:
                     sys.exit(f"{label}: the first pass is not invariant")
@@ -197,11 +200,42 @@ Run `python TRK-22.py` with [_elegant.py](../helpers/_elegant.py) in the same di
         return defect
 
 
+    def light(mode):
+        """CHANGE_T cavity at f1, drift, then a cavity at f2 with FIDUCIAL=light; True on defect.
+
+        Light fiducialization sets the downstream reference to s/c, an absolute laboratory time.
+        """
+        p0, f1, f2 = 15.0, 0.8e9, 1.08e9
+        t_in = 7 / f1 + 0.21e-9
+        length = 2.5e-9 * C * p0 / math.hypot(p0, 1)
+        p = impulse(p0, t_in, 12000.0, f1, 0.0)
+        expected = impulse(p, t_in + length / C * np.hypot(p, 1) / p, 110000.0, f2, 61.0, length / C)
+        observed = []
+        for wrap in (0, 1):
+            lattice = (
+                f"A: RFCA,L=0,VOLT=12000,FREQ={f1!r},PHASE=0,T_REFERENCE=0,CHANGE_T={wrap},N_KICKS=1\n"
+                f"D: EDRIFT,L={length!r}\n"
+                f"B: RFCA,L=0,VOLT=110000,FREQ={f2!r},PHASE=61,N_KICKS=1,FIDUCIAL=light\n"
+                "BL: LINE=(A,D,B)\n"
+            )
+            ((final, _),), _ = track(mode, "electron", p0, t_in, lattice)
+            observed.append(float(final[0]))
+        for name, value in zip(("unwrapped", "wrapped"), observed, strict=True):
+            print(f"{mode} light fiducial, {name}: observed=[{value!r}] expected=[{float(expected)!r}]")
+        if abs(observed[0] - expected) > CHAIN_ATOL:
+            sys.exit(f"{mode} light fiducial: the unwrapped run disagrees with the oracle")
+        return bool(abs(observed[1] - expected) > CHAIN_ATOL)
+
+
     def main():
         defect = False
         for mode in modes():
-            defect |= nonharmonic(mode)
-            defect |= multipass(mode)
+            explicit, automatic, absolute = nonharmonic(mode), multipass(mode), light(mode)
+            print(
+                f"{mode} wrong with explicit T_REFERENCE: {explicit}; with FIDUCIAL=tmean: {automatic}; "
+                f"with FIDUCIAL=light: {absolute}"
+            )
+            defect |= explicit or automatic or absolute
         print(f"comparison: atol one impulse={P_ATOL:g}, recurrence={CHAIN_ATOL:g}")
         verdict(defect)
 

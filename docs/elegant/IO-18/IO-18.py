@@ -2,7 +2,7 @@
 
 A CWIGGLER with FIELD_OUTPUT writes a field-sample file whose py column repeats the vertical position y instead of the vertical momentum normalized to the reference momentum. The px column correctly holds the horizontal momentum, so the two momentum columns disagree in meaning. For a ray entering a 2 m, 1 T planar wiggler at 300.0 MeV/c with y = 1 mm and y′ = 0.5 mrad, the first row reports py = 1.000×10⁻³ instead of 5.000×10⁻⁴, and the last 8.524×10⁻⁴ instead of −6.225×10⁻⁴; every row equals the y column. Tracked momenta at whole periods and the slope of the y column establish the correct values. Tracking itself is unaffected.
 
-Track a fixed off-axis ray through a 20-period sinusoidal wiggler and through each whole-period truncation in fresh processes. Compare FIELD_OUTPUT momenta with the particle output where the vector potential vanishes, and independently compare the y-column derivative with vertical momentum. Check both integration orders and momentum offsets 0 and +1%, with x, y and px as controls.
+The script tracks a fixed off-axis ray through a 20-period sinusoidal wiggler and through each whole-period truncation in fresh processes. It compares FIELD_OUTPUT momenta with particle output where the vector potential vanishes, and independently compares the y-column derivative with vertical momentum. Both integration orders and momentum offsets 0 and +1% are tested, with x, y and px as controls.
 """
 
 from _diagnostics import run

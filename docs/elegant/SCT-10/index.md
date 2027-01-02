@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [Klein–Nishina total, CBScat.c:447–456](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/CBScat.c#L447-L456)<br>[per-electron total, CBScat.c:217](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/CBScat.c#L217)<br>[scatter probability, CBScat.c:289–300](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/CBScat.c#L289-L300)<br>[cross-section choices, cbscat.tex:52–62](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/cbscat.tex#L52-L62)<br>[positive wavelength, CBScat.c:113–114](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/CBScat.c#L113-L114) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [Klein–Nishina total, CBScat.c:447–456](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/CBScat.c#L447-L456)<br>[per-electron total, CBScat.c:217](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/CBScat.c#L217)<br>[scatter probability, CBScat.c:289–300](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/CBScat.c#L289-L300)<br>[cross-section choices, cbscat.tex:52–62](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/cbscat.tex#L52-L62)<br>[positive wavelength, CBScat.c:113–114](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/CBScat.c#L113-L114) |
 
-When Elegant's CBSCAT element, which models laser Compton scattering, uses its default Klein–Nishina cross section, the total cross section it evaluates just above ε = 10⁻⁶ can be negative, where ε is the laser photon energy in the electron rest frame divided by mₑc². Cancellation between large terms destroys the result, and then no electron scatters. For 25 mₑc electrons, a head-on laser and a Thomson probability of 0.025, the code's total is −28.95 times the Thomson value at ε = 1.200×10⁻⁶ instead of 1.000, and none of 24000 electrons scatters instead of about 600; at ε = 5.000×10⁻⁶ the ratio is 0.6069 and 345 scatter.
+When CBSCAT, Elegant's laser Compton scattering element, uses its default Klein–Nishina cross section, the total cross section evaluated just above ε = 10⁻⁶ can be negative, where ε is the laser photon energy in the electron rest frame divided by mₑc². Cancellation between large terms corrupts the result and suppresses scattering. For 25 mₑc electrons, a head-on laser, and a Thomson probability of 0.025, the evaluated total is −28.95 times the Thomson cross section at ε = 1.200×10⁻⁶ instead of 1.000, and 0 of 24000 electrons scatter instead of about 600; at ε = 5.000×10⁻⁶ the ratio is 0.6069 and 345 scatter.
 
 Run `python SCT-10.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -26,13 +26,13 @@ Run `python SCT-10.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """SCT-10: CBSCAT computes a negative Klein–Nishina total cross section just above its Thomson cutoff
 
-    When Elegant's CBSCAT element, which models laser Compton scattering, uses its default Klein–Nishina
-    cross section, the total cross section it evaluates just above ε = 10⁻⁶ can be negative, where ε is
-    the laser photon energy in the electron rest frame divided by mₑc². Cancellation between large terms
-    destroys the result, and then no electron scatters. For 25 mₑc electrons, a head-on laser and a
-    Thomson probability of 0.025, the code's total is −28.95 times the Thomson value at ε = 1.200×10⁻⁶
-    instead of 1.000, and none of 24000 electrons scatters instead of about 600; at ε = 5.000×10⁻⁶ the
-    ratio is 0.6069 and 345 scatter.
+    When CBSCAT, Elegant's laser Compton scattering element, uses its default Klein–Nishina cross
+    section, the total cross section evaluated just above ε = 10⁻⁶ can be negative, where ε is the laser
+    photon energy in the electron rest frame divided by mₑc². Cancellation between large terms corrupts
+    the result and suppresses scattering. For 25 mₑc electrons, a head-on laser, and a Thomson
+    probability of 0.025, the evaluated total is −28.95 times the Thomson cross section at
+    ε = 1.200×10⁻⁶ instead of 1.000, and 0 of 24000 electrons scatter instead of about 600; at
+    ε = 5.000×10⁻⁶ the ratio is 0.6069 and 345 scatter.
 
     The script tracks 24000 electrons of momentum 25 mₑc through a CBSCAT element with a head-on laser
     whose wavelength sets ε to 1.2×10⁻⁶, 5×10⁻⁶ or 1×10⁻⁴, with the number of laser photons chosen so

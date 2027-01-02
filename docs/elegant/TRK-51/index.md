@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [src/compute_matrices.c:60–72](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L60-L72)<br>[src/multipole.c:1007–1071](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/multipole.c#L1007-L1071)<br>[src/quad_matrix.c:1429–1456](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/quad_matrix.c#L1429-L1456)<br>[src/compute_matrices.c:1687–1701](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L1687-L1701)<br>[src/gpu/gpu_stub.c:11232–11259](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/gpu/gpu_stub.c#L11232-L11259)<br>[src/gpu/gpu_cuda_runtime.cu:2692–2693](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/gpu/gpu_cuda_runtime.cu#L2692-L2693)<br>[src/track_data.c:4095–4128](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L4095-L4128)<br>[src/track_data.c:4161–4161](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L4161)<br>[src/track_data.c:4313–4313](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L4313) |
+| Source | [src/compute_matrices.c:62–74](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L62-L74)<br>[src/multipole.c:1007–1071](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/multipole.c#L1007-L1071)<br>[src/quad_matrix.c:1431–1458](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/quad_matrix.c#L1431-L1458)<br>[src/compute_matrices.c:1706–1720](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L1706-L1720)<br>[src/gpu/gpu_stub.c:11232–11259](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/gpu/gpu_stub.c#L11232-L11259)<br>[src/gpu/gpu_cuda_runtime.cu:2707–2708](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_cuda_runtime.cu#L2707-L2708)<br>[src/track_data.c:4097–4130](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L4097-L4130)<br>[src/track_data.c:4163](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L4163)<br>[src/track_data.c:4315](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L4315) |
 
 Tracking a DQCOR with nonunit calibration applies the factors before rotating the steering vector and again in the quadrupole frame. A zero-gradient element with a 230.0 µrad horizontal kick and calibration 1.080 gives horizontal momentum divided by reference momentum of 2.683×10⁻⁴ instead of 2.484×10⁻⁴, an 8.000% excess. With skew gradient, unequal factors can also create cross-plane steering: an input with zero vertical kick acquires a 17.39 µrad-equivalent vertical impulse. Analytic matrices apply calibration once, while tracking-derived matrices inherit the wrong orbit. Independent constant-field impulse calculations and numerical integration establish the discrepancy in serial and MPI tracking.
 
@@ -29,7 +29,7 @@ Run `python TRK-51.py` with [_elegant.py](../helpers/_elegant.py) and [_slicing.
 
     Tracking a DQCOR with nonunit calibration applies the factors before rotating the steering vector and again in the quadrupole frame. A zero-gradient element with a 230.0 µrad horizontal kick and calibration 1.080 gives horizontal momentum divided by reference momentum of 2.683×10⁻⁴ instead of 2.484×10⁻⁴, an 8.000% excess. With skew gradient, unequal factors can also create cross-plane steering: an input with zero vertical kick acquires a 17.39 µrad-equivalent vertical impulse. Analytic matrices apply calibration once, while tracking-derived matrices inherit the wrong orbit. Independent constant-field impulse calculations and numerical integration establish the discrepancy in serial and MPI tracking.
 
-    The script compares tracked impulses with a once-calibrated constant-field oracle and integrates forced normal/skew quadrupoles independently. It checks analytic and tracking-derived affine maps, calibrated-equivalent elements and fixed off-momentum rays; --mpi also runs three-rank Pelegant.
+    The script compares tracked impulses with a once-calibrated constant-field oracle and integrates forced normal/skew quadrupoles independently. It checks analytic and tracking-derived affine maps, calibrated-equivalent elements and fixed off-momentum rays.
     """
 
     import numpy as np
@@ -88,7 +88,7 @@ Run `python TRK-51.py` with [_elegant.py](../helpers/_elegant.py) and [_slicing.
     def ode(k1, j1, target, steps):
         # Independently solve the driven normal/skew quadrupole. The linear on-axis
         # response to a constant force fixes that force from the requested exit kick.
-        # This uses a matrix exponential, not elegant's trig steering helper.
+        # This uses a matrix exponential independently of Elegant's trigonometric steering helper.
         gradient = np.array([[-k1, -j1], [-j1, k1]])
         augmented = np.zeros((6, 6))
         augmented[:2, 2:4] = np.eye(2)

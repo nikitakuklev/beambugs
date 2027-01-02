@@ -12,11 +12,11 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [Gaussian call, do_tracking.c:6781](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L6781)<br>[uniform call, do_tracking.c:6791](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L6791)<br>[parabolic call, do_tracking.c:6794](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L6794)<br>[species setup, elegant.c:3289–3308](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.c#L3289-L3308)<br>[BEAMBEAM manual, beambeam.tex:1–2](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/beambeam.tex#L1-L2)<br>[CHARGE parameter, track_data.c:3986](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L3986) |
+| Source | [Gaussian call, do_tracking.c:6934](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L6934)<br>[uniform call, do_tracking.c:6944](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L6944)<br>[parabolic call, do_tracking.c:6947](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L6947)<br>[species setup, elegant.c:3293–3312](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.c#L3293-L3312)<br>[BEAMBEAM manual, beambeam.tex:1–2](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/beambeam.tex#L1-L2)<br>[CHARGE parameter, track_data.c:3988](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L3988) |
 
-Tracking positrons through BEAMBEAM after `change_particle name=positron` gives them the same kick as electrons from a fixed opposing bunch, deflecting them in the wrong direction. Reversing the tracked charge at fixed mass and source must reverse the kick; an independent enclosed-charge calculation verifies the electron control and predicts the opposite positron kick. For a positive 0.7000 nC uniform opposing bunch of radius 1.700 mm, a positron with momentum 1700 mₑc at horizontal position x = 0.2300 mm receives a horizontal slope change Δx′ = −1.153×10⁻⁶ instead of +1.153×10⁻⁶.
+Tracking positrons through BEAMBEAM after `change_particle name=positron` gives them the same kick as electrons from a fixed opposing bunch, deflecting them in the wrong direction. Reversing the tracked charge at fixed mass and source reverses the kick; an independent enclosed-charge calculation verifies the electron control and predicts the opposite positron kick. For a positive 0.7000 nC uniform opposing bunch of radius 1.700 mm, a positron with momentum 1700 mₑc at horizontal position x = 0.2300 mm receives a horizontal slope change Δx′ = −1.153×10⁻⁶ instead of +1.153×10⁻⁶.
 
 Run `python COL-12.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -29,7 +29,7 @@ Run `python COL-12.py` with [_elegant.py](../helpers/_elegant.py) in the same di
 
     Tracking positrons through BEAMBEAM after `change_particle name=positron` gives them the same kick
     as electrons from a fixed opposing bunch, deflecting them in the wrong direction. Reversing the
-    tracked charge at fixed mass and source must reverse the kick; an independent enclosed-charge
+    tracked charge at fixed mass and source reverses the kick; an independent enclosed-charge
     calculation verifies the electron control and predicts the opposite positron kick. For a positive
     0.7000 nC uniform opposing bunch of radius 1.700 mm, a positron with momentum 1700 mₑc at horizontal
     position x = 0.2300 mm receives a horizontal slope change Δx′ = −1.153×10⁻⁶ instead of +1.153×10⁻⁶.
@@ -37,8 +37,8 @@ Run `python COL-12.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     The script tracks 12 particles at x = ±0.23 mm through one BEAMBEAM element, as electrons and as
     positrons, for each distribution and for opposing charges of both signs. Expected kicks come from
     the enclosed-charge field of the manual's density, independent of Elegant's helper routines. The
-    electron kick is the control that fixes the oracle's sign and magnitude; the positron kick must
-    then be its negative.
+    electron kick is the control that fixes the oracle's sign and magnitude; the positron kick is its
+    negative.
     """
 
     import sys

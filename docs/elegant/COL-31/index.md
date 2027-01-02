@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [name check, insertSCeffects.cc:89–90](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L89-L90)<br>[namelist, elegant.tex:4466–4485](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4466-L4485)<br>[important notes, elegant.tex:4530–4531](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4530-L4531) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [name check, insertSCeffects.cc:143–144](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L143-L144)<br>[namelist, elegant.tex:4695–4714](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L4695-L4714)<br>[important notes, elegant.tex:4777–4778](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L4777-L4778) |
 
 insert_sceffects without a name stops with "no name given", even at the default skip = 0, for which the manual states that one SCMULT is inserted at the end of the beamline regardless of whether name or type is given; giving only a type stops the same way. The documented defaults leave name and type unset, so the minimal command the manual describes cannot run. Adding name = "*" inserts the SCMULT, and its slope kick of 2.379×10⁻⁴ in a one-segment ring with a 0.8000 nC bunch agrees with the manual's linear formula.
 

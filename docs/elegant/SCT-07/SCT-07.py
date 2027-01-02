@@ -1,18 +1,18 @@
 """SCT-07: Smooth IBS ignores the plane switches DO_X, DO_Y and DO_Z
 
-With the smooth method (SMOOTH=1), an IBSCATTER element applies the intrabeam-scattering growth to
-all three planes whatever the plane switches DO_X, DO_Y and DO_Z say. With all three switches at 0
-the beam should leave the element unchanged, as it does for FACTOR=0, and with one switch at 1 only
-that plane should change. In a closed ring of 16 identical bends and 256 particles, every switch
-setting gives the same output as the fully enabled element: the horizontal variance grows by 1.707%
-and the rms momentum deviation by 2.000%, where the all-off case should show 0%.
+With the smooth method (SMOOTH=1), an IBSCATTER element applies intrabeam-scattering growth to all
+three planes regardless of the plane switches DO_X, DO_Y, and DO_Z. By the documented parameter
+contract, setting all three switches to 0 leaves the beam unchanged (as with FACTOR=0), and enabling
+one switch modifies only that plane. In a closed ring of 16 identical bends and 256 particles, every
+switch combination reproduces the all-on output: horizontal variance grows by 1.707% and rms
+momentum deviation by 2.000%, where all-off is expected to give 0%.
 
 The script tracks a 256-particle beam once around a ring of sixteen identical sector bends, with
 constant matched beta functions, ending in an IBSCATTER with the smooth method and a growth-rate
 factor that makes the largest applied change 2%. It compares the beam's variances and momentum
 spread with those of a run with FACTOR=0, for all planes switched off and for each plane alone. A
-plane that is off must leave its spread equal to the FACTOR=0 value, and a plane that is on must
-change it exactly as in the run with all three planes on, which is the control.
+disabled plane is expected to keep its FACTOR=0 spread, and an enabled plane to match its spread in
+the all-planes control run.
 """
 
 import sys

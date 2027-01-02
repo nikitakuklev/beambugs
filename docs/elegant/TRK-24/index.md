@@ -12,11 +12,12 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`computeTotalErrorMultipoleFields`, multipole.c:1833–1840](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1833-L1840)<br>[row test, multipole.c:1836–1839](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1836-L1839)<br>[entrance edge consumer, multipole.c:1414–1424](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1414-L1424)<br>[exit edge consumer, multipole.c:1577–1587](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1577-L1587)<br>[KQUAD setup, multipole.c:818–846](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/multipole.c#L818-L846)<br>[KSEXT setup, multipole.c:894–922](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/multipole.c#L894-L922)<br>[edge arrays, multipole.c:1776–1789](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1776-L1789)<br>[KQUAD manual, kquad.tex:11](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/kquad.tex#L11)<br>[KSEXT manual, ksext.tex:11](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/ksext.tex#L11)<br>[cutoff metadata, track_data.c:1279](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L1279) |
+| Last reproduced | 2026-10-29 on Elegant commit [`75a2e1a`](https://github.com/rtsoliday/elegant/commit/75a2e1a1a58b), committed 2026-10-24 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/a105a57139738e8a0e49eb8588b5fa196a400250]], fix, opened by others from this evidence |
+| Source | [`computeTotalErrorMultipoleFields`, multipole.c:1833–1840](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1833-L1840)<br>[row test, multipole.c:1836–1839](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1836-L1839)<br>[entrance edge consumer, multipole.c:1418–1428](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L1418-L1428)<br>[exit edge consumer, multipole.c:1581–1591](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L1581-L1591)<br>[`setupKquadErrorMultipoles`, multipole.c:728–755](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L728-L755)<br>[`setupKsextErrorMultipoles`, multipole.c:757–784](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L757-L784)<br>[edge arrays, multipole.c:1780–1793](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L1780-L1793)<br>[KQUAD manual, kquad.tex:11](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/kquad.tex#L11)<br>[KSEXT manual, ksext.tex:11](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/ksext.tex#L11)<br>[cutoff metadata, track_data.c:1280](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L1280) |
 
-When KQUAD or KSEXT magnets use separate body and edge multipole files, minimum and maximum normal/skew order cutoffs incorrectly select edge rows using the body file's order labels. Relabelling zero-amplitude body rows must leave every physical field unchanged, but changes the edge kicks. In a 0.17 m KQUAD with K₁ = −0.7 m⁻², edge orders 2 and 4 and minimum normal and skew orders of 3, reversing body labels from [2, 4] to [4, 2] changes horizontal slope x′ from −1.754×10⁻³ to −1.637×10⁻³. The largest vertical-slope error is 5.084×10⁻⁴; independent edge impulses and body integration establish the expected result.
+When KQUAD or KSEXT magnets use separate body and edge multipole files, minimum and maximum normal/skew order cutoffs select edge rows using the body file's order labels instead of the edge file's own labels. Relabelling zero-amplitude body rows leaves every physical field unchanged, yet changes the edge kicks. In a 0.17 m KQUAD with quadrupole strength K₁ = −0.7 m⁻², edge orders 2 and 4 and minimum normal and skew orders of 3, reversing body labels from [2, 4] to [4, 2] changes horizontal slope x′ from −1.754×10⁻³ to −1.637×10⁻³. The largest vertical-slope error is 5.084×10⁻⁴; independent edge impulses and body integration establish the expected result.
 
 Run `python TRK-24.py` with [_elegant.py](../helpers/_elegant.py) and [_multipole.py](../helpers/_multipole.py) in the same directory.
 
@@ -28,19 +29,19 @@ Run `python TRK-24.py` with [_elegant.py](../helpers/_elegant.py) and [_multipol
     """TRK-24: KQUAD and KSEXT edge multipole cutoffs select rows by the body file's order labels
 
     When KQUAD or KSEXT magnets use separate body and edge multipole files, minimum and maximum
-    normal/skew order cutoffs incorrectly select edge rows using the body file's order labels.
-    Relabelling zero-amplitude body rows must leave every physical field unchanged, but changes the edge
-    kicks. In a 0.17 m KQUAD with K₁ = −0.7 m⁻², edge orders 2 and 4 and minimum normal and skew orders
-    of 3, reversing body labels from [2, 4] to [4, 2] changes horizontal slope x′ from −1.754×10⁻³ to
-    −1.637×10⁻³. The largest vertical-slope error is 5.084×10⁻⁴; independent edge impulses and body
-    integration establish the expected result.
+    normal/skew order cutoffs select edge rows using the body file's order labels instead of the edge
+    file's own labels. Relabelling zero-amplitude body rows leaves every physical field unchanged, yet
+    changes the edge kicks. In a 0.17 m KQUAD with quadrupole strength K₁ = −0.7 m⁻², edge orders 2 and
+    4 and minimum normal and skew orders of 3, reversing body labels from [2, 4] to [4, 2] changes
+    horizontal slope x′ from −1.754×10⁻³ to −1.637×10⁻³. The largest vertical-slope error is
+    5.084×10⁻⁴; independent edge impulses and body integration establish the expected result.
 
     The script tracks 12 electrons through a KQUAD or KSEXT with an edge file of orders 2 and 4 and a
     body file of zero amplitudes, with a minimum or a maximum order of 3, and varies only the body
     file's order labels. It compares each exit coordinate with an independent integration: the kept
     edge rows applied at entrance and exit around a straight magnet. The control is the body file with
-    the edge file's own labels; every relabelling must give the same result, since zero rows add no
-    field.
+    the edge file's own labels; every relabelling defines the same physical field, since zero rows add
+    no field.
     """
 
     import sys
@@ -161,13 +162,17 @@ Run `python TRK-24.py` with [_elegant.py](../helpers/_elegant.py) and [_multipol
                     # body file passes the cutoff.
                     by_body = {n for n, label in zip(EDGE_ORDERS, labels, strict=True) if passes(label)}
                     explained = edge_oracle(initial, m, strength, by_body)
-                    if not np.allclose(observed, explained, rtol=0, atol=ATOL, equal_nan=False):
+                    if error > ATOL and not np.allclose(
+                        observed, explained, rtol=0, atol=ATOL, equal_nan=False
+                    ):
                         sys.exit(f"{mode} {kind} {name}: result matches neither row selection")
                     if name.startswith("aligned"):
                         if error > ATOL:
                             sys.exit(f"{mode} {kind} {cutoff}: the aligned control disagrees")
-                    else:
-                        defect |= error > SPLIT
+                    elif error > ATOL:
+                        if error <= SPLIT:
+                            sys.exit(f"{mode} {kind} {cutoff} {name}: unresolved discrepancy")
+                        defect = True
     print(f"comparison: atol={ATOL:g} for agreement, {SPLIT:g} for disagreement")
     verdict(defect)
 

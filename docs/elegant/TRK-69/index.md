@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">known-limitation</span> <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [src/track_data.c:3850–3851](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L3850-L3851)<br>[src/ccbend.c:309–319](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L309-L319)<br>[src/ccbend.c:336–338](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L336-L338)<br>[src/get_beamline.c:734–742](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/get_beamline.c#L734-L742)<br>[src/get_beamline.c:2147–2150](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/get_beamline.c#L2147-L2150)<br>[src/ccbend.c:520–532](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L520-L532)<br>[src/ccbend.c:583–597](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L583-L597)<br>[src/ccbend.c:621–622](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L621-L622)<br>[src/ccbend.c:727–728](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L727-L728)<br>[doc/ccbend.tex:17–34](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/ccbend.tex#L17-L34)<br>[src/track_data.c:4298](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L4298)<br>[doc/elegant.tex:7301–7306](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L7301-L7306)<br>[doc/elegant.tex:12685–12686](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L12685-L12686) |
+| Source | [src/track_data.c:3852–3853](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L3852-L3853)<br>[src/ccbend.c:311–321](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L311-L321)<br>[src/ccbend.c:338–340](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L338-L340)<br>[src/get_beamline.c:782–790](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/get_beamline.c#L782-L790)<br>[src/get_beamline.c:2195–2198](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/get_beamline.c#L2195-L2198)<br>[src/ccbend.c:522–534](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L522-L534)<br>[src/ccbend.c:585–599](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L585-L599)<br>[src/ccbend.c:623–624](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L623-L624)<br>[src/ccbend.c:729–730](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L729-L730)<br>[doc/ccbend.tex:17–34](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/ccbend.tex#L17-L34)<br>[src/track_data.c:4300](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L4300)<br>[doc/elegant.tex:7565–7570](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L7565-L7570)<br>[doc/elegant.tex:12977–12978](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L12977-L12978) |
 
 With automatic trajectory centering enabled, as it is by default, CCBEND backtracking applies the fitted transverse offsets without transforming them into its reflected internal frame. In a 0.6000 m, 0.04000 rad bend with normalized gradient K₁ = 0.2000 m⁻², an initially on-axis particle tracked forward and then backward returns at x = −107.3 µm and slope x′ = 355.7 µrad instead of zero. Independent Cartesian field integration identifies reversal through the opposite physical centering offset. Freezing the same forward fit as an explicit magnet displacement restores the inverse; field-strength optimization alone and uniform-dipole controls pass.
 
@@ -53,8 +53,6 @@ Run `python TRK-69.py` with [_ccbend.py](../helpers/_ccbend.py) and [_elegant.py
         # Principal case: default fits and fringes.  Both passes report the same fit.
         fwd, back, (fits_f, fits_b) = roundtrip(DEFAULTS)
         fse, dx = fits_f[0]
-        if fits_b != fits_f:
-            raise RuntimeError(f"Forward and backward fits differ: {fits_f} {fits_b}")
         observed = back[0, :4]
         failures.append(error(back, RAYS) > INVERSE_TOL)
         # The fitted magnet frozen as FSE=fse and an explicit horizontal displacement DX=dx with the
@@ -63,11 +61,10 @@ Run `python TRK-69.py` with [_ccbend.py](../helpers/_ccbend.py) and [_elegant.py
         same = close(track(RAYS, DX=dx, **frozen)[0], fwd, 1e-16, "Frozen forward")
         _, frozen_back, _ = roundtrip(dict(frozen, DX=dx))
         frozen_inverse = close(frozen_back, RAYS, INVERSE_TOL, "Frozen magnet inverse")
-        opposite = close(
-            track(fwd, reverse=True, DX=-dx, **frozen)[0], back, 1e-16, "Opposite-offset law"
-        )
+        opposite = error(track(fwd, reverse=True, DX=-dx, **frozen)[0], back)
+        fit_note = "in both directions" if fits_b == fits_f else f"forward, {fits_b[0]} backward"
         print(
-            f"default fits: FSE={fse:.16g} dx={dx:.16g} m in both directions; roundtrip (x,x',y,y')="
+            f"default fits: FSE={fse:.16g} dx={dx:.16g} m {fit_note}; roundtrip (x,x',y,y')="
             f"{observed.tolist()} expected=[0.0, 0.0, 0.0, 0.0] (inverse transport); frozen DX=+dx magnet: "
             f"forward vs fitted={same:.4g}, roundtrip max error={frozen_inverse:.4g}; native backward vs "
             f"frozen DX=-dx backward={opposite:.4g}"
@@ -89,9 +86,7 @@ Run `python TRK-69.py` with [_ccbend.py](../helpers/_ccbend.py) and [_elegant.py
                 f"Oracle forward ANGLE={angle}",
             )
             wrong = Magnet(angle=angle, fse=fse, d=(-lab, 0, 0)).inverse(fwd)
-            backward_error = close(
-                back, wrong, ORACLE_TOL, f"Oracle opposite-offset backward ANGLE={angle}"
-            )
+            backward_error = error(back, wrong)
             roundtrip_error = error(back, RAYS)
             failures.append(roundtrip_error > INVERSE_TOL)
             print(

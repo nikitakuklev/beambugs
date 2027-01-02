@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [src/track_data.c:1010–1013](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L1010-L1013)<br>[src/do_tracking.c:2151–2169](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L2151-L2169)<br>[src/compute_matrices.c:1936–1943](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L1936-L1943)<br>[src/do_tracking.c:4218–4257](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L4218-L4257)<br>[src/multipole.c:929–933](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L929-L933) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [src/track_data.c:1011–1014](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L1011-L1014)<br>[src/do_tracking.c:2273–2291](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L2273-L2291)<br>[src/compute_matrices.c:1958–1965](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L1958-L1965)<br>[src/do_tracking.c:4352–4391](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L4352-L4391)<br>[src/multipole.c:929–933](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L929-L933) |
 
 Setting ENERGY.CENTRAL_ENERGY to a total Lorentz factor γ makes particle tracking select the reference momentum for γ + 1, while the parameter definition and optics use γ. For electrons at γ = 5.000, tracking selects 5.916 mc instead of 4.899 mc, a 20.76% excess. A later ENERGY with MATCH_PARTICLES = 1 transfers this error to the beam; a following 0.7000 m drift then takes 2.368 ns instead of 2.383 ns. Explicit CENTRAL_MOMENTUM gives the correct result, while rebasing alone preserves particle momentum and field-free flight time.
 
@@ -28,7 +28,7 @@ Run `python TRK-52.py` with [_diagnostics.py](../helpers/_diagnostics.py), [_ele
 
     Setting ENERGY.CENTRAL_ENERGY to a total Lorentz factor γ makes particle tracking select the reference momentum for γ + 1, while the parameter definition and optics use γ. For electrons at γ = 5.000, tracking selects 5.916 mc instead of 4.899 mc, a 20.76% excess. A later ENERGY with MATCH_PARTICLES = 1 transfers this error to the beam; a following 0.7000 m drift then takes 2.368 ns instead of 2.383 ns. Explicit CENTRAL_MOMENTUM gives the correct result, while rebasing alone preserves particle momentum and field-free flight time.
 
-    Inject six electrons at momentum 3 mc and compare ENERGY's gamma and momentum inputs against the mass shell, native optics and a 0.7 m drift, with and without a separate particle match. Symmetric quadrupole rays compare normalized and physical-field inputs against the linear Lorentz force. Pass --mpi to repeat the energy and matching checks in three-rank Pelegant.
+    Inject six electrons at momentum 3 mc and compare ENERGY's gamma and momentum inputs against the mass shell, native optics and a 0.7 m drift, with and without a separate particle match. Symmetric quadrupole rays compare normalized and physical-field inputs against the linear Lorentz force.
     """
 
     import math

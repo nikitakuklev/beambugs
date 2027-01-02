@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [WAKE manual, wake.tex:13–16](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/wake.tex#L13-L16)<br>[TRWAKE manual, trwake.tex:17–20](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/trwake.tex#L17-L20)<br>[WAKE check, wake.c:485–489](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L485-L489)<br>[TRWAKE check, trwake.c:511–514](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trwake.c#L511-L514)<br>[WAKE, track_data.c:2545](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2545)<br>[TRWAKE, track_data.c:2615](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2615)<br>[release notes, elegant.tex:13075–13076](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L13075-L13076) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [WAKE manual, wake.tex:13–16](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/wake.tex#L13-L16)<br>[TRWAKE manual, trwake.tex:17–20](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/trwake.tex#L17-L20)<br>[WAKE check, wake.c:538–542](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/wake.c#L538-L542)<br>[TRWAKE check, trwake.c:560–563](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/trwake.c#L560-L563)<br>[WAKE, track_data.c:2546](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2546)<br>[TRWAKE, track_data.c:2616](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2616)<br>[release notes, elegant.tex:13367–13368](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L13367-L13368) |
 
 The WAKE and TRWAKE manual pages state that acausal wakes, tabulated from negative times, are supported provided the user sets ACAUSAL_ALLOWED=0. Elegant does the opposite: with ACAUSAL_ALLOWED=0, the default, a table that does not start at t = 0 stops the run with an error asking for ACAUSAL_ALLOWED=1, as the parameter descriptions and the release note that introduced the feature say. With ACAUSAL_ALLOWED=1 both elements apply the acausal wake as tabulated: for two electron groups 3 ps apart and a wake that is nonzero only at negative times, the leading group loses 12.00 keV in WAKE and receives a 3.914×10⁻⁷ rad kick in TRWAKE, equal to the direct pair sums.
 
@@ -64,7 +64,7 @@ Run `python DOC-06.py` with [_elegant.py](../helpers/_elegant.py) and [_wake.py]
         "TRWAKE": np.r_[np.full(5, CHARGE / 2 * W_TRANS * X_TRAIL / (P0 * ME_EV)), np.zeros(5)],
     }
     RTOL = 1e-9
-    # What each setting should do: the manual's prose says 0 enables acausal wakes; the parameter
+    # Documented behavior of each setting: the manual's prose says 0 enables acausal wakes; the parameter
     # table (track_data.c) says "If non-zero, then an acausal wake is allowed".
     DOCUMENTED = {0: "acausal wake applied (manual prose)", 1: "acausal wake applied (parameter table)"}
 

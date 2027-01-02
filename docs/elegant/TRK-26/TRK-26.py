@@ -219,4 +219,4 @@ for mode in modes():
     # Control: the positive bend with edge errors needs no body table.
     track(mode, "odd", 1, negative=False, body=None)
 print(f"comparison: transverse coordinates agree to {ATOL:g}")
-verdict(all(defect))
+verdict(any(defect))

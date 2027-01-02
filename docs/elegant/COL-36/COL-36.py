@@ -1,13 +1,13 @@
 """COL-36: CSRCSBEND computes CSR with the nominal bend radius, ignoring the field error FSE
 
-CSRCSBEND computes the CSR strength, the transient slippage length and the argument of the integrated Green function (IGF=1) from the nominal radius ρ = L/ANGLE, although FSE, the documented field-strength error, bends the orbit on the radius ρ/(1 + FSE). Steady-state CSR scales as the field curvature to the power 2/3, so the wake should grow by (1 + FSE)^(2/3); in a 0.6 m, 0.3 rad bend whose FSE = 0 wake matches the analytic Gaussian wake within 0.1470%, the wake is instead identical for FSE = 0, 0.02 and 0.1. At FSE = 0.02 the wake should be 1.329% stronger and the slippage length 2.339 mm instead of 2.250 mm; the IGF wake is also unchanged.
+CSRCSBEND computes the CSR strength, the transient slippage length and the argument of the integrated Green function (IGF=1) from the nominal radius ρ = L/ANGLE, although FSE, the documented field-strength error, bends the orbit on the radius ρ/(1 + FSE). Steady-state CSR scales as the field curvature to the power 2/3, giving a factor of (1 + FSE)^(2/3); in a 0.6 m, 0.3 rad bend whose FSE = 0 wake matches the analytic Gaussian wake within 0.1470%, the wake is instead identical for FSE = 0, 0.02 and 0.1. At FSE = 0.02 the expected wake is 1.329% stronger with slippage length 2.339 mm instead of 2.250 mm; the IGF wake is also unchanged.
 
 The script tracks 240001 electrons (Gaussian quantiles, σ_ct = 35 μm, p = 4000 mₑc, 10⁻¹⁶ C)
 through a one-slice 0.6 m, 0.3 rad CSRCSBEND (400 bins) with FSE = 0, 0.02 and 0.1 and reads the
-exported wake. With STEADY_STATE=1 the wake must scale as the field curvature to the power 2/3,
-(1 + FSE)^(2/3), and the FSE = 0 control must match the analytic Gaussian wake. With
-STEADY_STATE=0 the reported slippage must follow the circle of the actual field radius to the
-fixed exit plane. With IGF=1 at p = 50 mₑc the script reports whether the wake changes with FSE.
+exported wake. With STEADY_STATE=1 the expected wake scales as the field curvature to the power
+2/3, (1 + FSE)^(2/3), with the FSE = 0 control checked against the analytic Gaussian wake. With
+STEADY_STATE=0 the expected slippage follows the circle of the actual field radius to the
+fixed exit plane. With IGF=1 at p = 50 mₑc the script records whether the wake changes with FSE.
 """
 
 import numpy as np
@@ -17,7 +17,7 @@ from scipy.optimize import brentq
 
 P0, SIGMA, CHARGE = 4000.0, 35e-6, 1e-16
 L, ANGLE = 0.6, 0.3
-RHO = L / ANGLE  # nominal radius; FSE changes the field, not the survey
+RHO = L / ANGLE  # nominal radius; FSE modifies the bending field at fixed survey
 BEND = f"L={L},ANGLE={ANGLE},N_SLICES=1,INTEGRATION_ORDER=6,BINS=400,SG_HALFWIDTH=1,SGDERIV_HALFWIDTH=3,SGDERIV_ORDER=3"
 FSES = (0.0, 0.02, 0.1)
 K = 2 * (CHARGE / E_CHARGE) * R_E * L / (3 * RHO**2) ** (1 / 3)  # see _csr.steady_state_wake
@@ -78,7 +78,7 @@ for fse in FSES:
         raise SystemExit("The FSE=0 slippage disagrees with rho angle^3/24.")
     defect |= fse != 0 and not np.isclose(info["SlippageLength"], expected, rtol=1e-4)
 # IGF: the integrated Green function depends on the curvature through mu = 3 gamma^3 z/(2 rho);
-# the script only reports whether its wake responds to FSE.
+# record whether the IGF wake changes with FSE.
 igf = {
     fse: wake(fse, "STEADY_STATE=1,IGF=1", p0=50.0, count=40001)[0]["DeltaGamma"] for fse in FSES
 }

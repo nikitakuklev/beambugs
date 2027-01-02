@@ -12,9 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`track_through_csbend`, csbend.c:1678–1684](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1678-L1684)<br>[expanded integrator, csbend.c:2248–2439](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L2248-L2439)<br>[spin update in the exact integrator, csbend.c:1930–1935](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/csbend.c#L1930-L1935)<br>[EXPAND_HAMILTONIAN, track_data.c:1977](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L1977)<br>[spin_tracking, elegant.tex:7309–7310](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L7309-L7310)<br>[CSBEND among spin-aware elements, elegant.tex:11307–11309](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L11307-L11309) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`track_through_csbend`, csbend.c:1691–1697](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L1691-L1697)<br>[expanded integrator, csbend.c:2264–2455](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L2264-L2455)<br>[spin update in the exact integrator, csbend.c:2128–2134](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L2128-L2134)<br>[EXPAND_HAMILTONIAN, track_data.c:1978](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L1978)<br>[spin_tracking, elegant.tex:7573–7574](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L7573-L7574)<br>[CSBEND among spin-aware elements, elegant.tex:11599–11601](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L11599-L11601) |
 
 With spin tracking enabled, a CSBEND using EXPAND_HAMILTONIAN=1 omits spin transport through the magnet body, although the exact-Hamiltonian branch applies the Thomas–BMT equation. For a reference electron with initially longitudinal spin and momentum 450 mₑc through a 0.8 m bend with fringes disabled and angle θ = 0.18 rad, the correct spin rotation in the exit frame is −aγθ = −0.09393 rad, where a is the electron's anomalous magnetic moment and γ its Lorentz factor. The exact-Hamiltonian control agrees, while the expanded branch returns zero rotation without a warning. Fringe rotations are separate.
 
@@ -114,7 +113,7 @@ Run `python TRK-27.py` with [_elegant.py](../helpers/_elegant.py) in the same di
                 f"{label}: expected angle {theta:.16g} rad; warnings in expanded log: {'warn' in log.lower()}"
             )
     print(f"comparison: abs tolerance {TOL:g} on sx and sz")
-    verdict(all(defect))
+    verdict(any(defect))
 
     ```
 

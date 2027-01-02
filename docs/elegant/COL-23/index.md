@@ -12,11 +12,11 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [tracking caller, do_tracking.c:2758–2761](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L2758-L2761)<br>[trwake.c:154–156](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trwake.c#L154-L156)<br>[binTransverseTimeDistribution, trwake.c:642–653](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trwake.c#L642-L653)<br>[gather call, trwake.c:251–255](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trwake.c#L251-L255)<br>[`applyTransverseWakeKicks`, trwake.c:325–328](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trwake.c#L325-L328)<br>[trwake.c:151–152](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trwake.c#L151-L152)<br>[quadrupole wake, trwake.tex:53–58](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/trwake.tex#L53-L58)<br>[misalignment parameters, track_data.c:2604–2605](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2604-L2605) |
+| Source | [tracking caller, do_tracking.c:2880–2883](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L2880-L2883)<br>[trwake.c:196–198](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/trwake.c#L196-L198)<br>[binTransverseTimeDistribution, trwake.c:691–702](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/trwake.c#L691-L702)<br>[gather call, trwake.c:293–297](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/trwake.c#L293-L297)<br>[`applyTransverseWakeKicks`, trwake.c:367–370](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/trwake.c#L367-L370)<br>[trwake.c:193–194](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/trwake.c#L193-L194)<br>[quadrupole wake, trwake.tex:53–58](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/trwake.tex#L53-L58)<br>[misalignment parameters, track_data.c:2605–2606](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2605-L2606) |
 
-TRWAKE quadrupole wakes (probe exponents 1, drive exponents 0) use each particle's global transverse coordinate even when the structure has misalignments DX and DY. The kick must use displacement from the structure, so translating beam and structure together must preserve the kicks, and a beam on the structure's axis must receive none. For a 0.6000 nC electron bunch represented by 18 macroparticles, a common shift of (3.100, −1.700) mm raises the trailing particle's horizontal slope kick from 1.498×10⁻⁵ to 6.660×10⁻⁵, and an on-axis beam receives 5.161×10⁻⁵ instead of zero. Dipole wakes, with probe factor 1, pass the translation controls.
+TRWAKE quadrupole wakes (probe exponents 1, drive exponents 0) use each particle's global transverse coordinate even when the structure has misalignments DX and DY. Because the wake force depends on displacement from the structure, translating beam and structure together preserves the kicks, and a beam on the structure's axis receives none. For a 0.6000 nC electron bunch represented by 18 macroparticles, a common shift of (3.100, −1.700) mm raises the trailing particle's horizontal slope kick from 1.498×10⁻⁵ to 6.660×10⁻⁵, and an on-axis beam receives 5.161×10⁻⁵ instead of zero. Dipole wakes, with probe factor 1, pass the translation controls.
 
 Run `python COL-23.py` with [_elegant.py](../helpers/_elegant.py) and [_trwake.py](../helpers/_trwake.py) in the same directory.
 
@@ -28,9 +28,9 @@ Run `python COL-23.py` with [_elegant.py](../helpers/_elegant.py) and [_trwake.p
     """COL-23: TRWAKE quadrupole probe coordinates omit element misalignment
 
     TRWAKE quadrupole wakes (probe exponents 1, drive exponents 0) use each particle's global transverse
-    coordinate even when the structure has misalignments DX and DY. The kick must use displacement from
-    the structure, so translating beam and structure together must preserve the kicks, and a beam on the
-    structure's axis must receive none. For a 0.6000 nC electron bunch represented by 18 macroparticles,
+    coordinate even when the structure has misalignments DX and DY. Because the wake force depends on
+    displacement from the structure, translating beam and structure together preserves the kicks, and
+    a beam on the structure's axis receives none. For a 0.6000 nC electron bunch represented by 18 macroparticles,
     a common shift of (3.100, −1.700) mm raises the trailing particle's horizontal slope kick from
     1.498×10⁻⁵ to 6.660×10⁻⁵, and an on-axis beam receives 5.161×10⁻⁵ instead of zero. Dipole wakes,
     with probe factor 1, pass the translation controls.
@@ -80,7 +80,7 @@ Run `python COL-23.py` with [_elegant.py](../helpers/_elegant.py) and [_trwake.p
             translated = shift != (0.0, 0.0)
             if translated and quadrupole:
                 if bad:
-                    # A mismatch must be explained by the global-frame probe to count as the defect.
+                    # Require the global-frame probe model to account for any mismatch before reporting the defect.
                     if not np.allclose(observed, global_probe, rtol=RTOL, atol=ATOL):
                         sys.exit(f"{mode} {label}: kick follows neither the pair sum nor global probe")
                 else:

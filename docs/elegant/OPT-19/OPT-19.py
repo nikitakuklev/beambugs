@@ -1,16 +1,15 @@
 """OPT-19: tracking_matrix_cleanup=1 crashes at second order
 
 Setting `global_settings tracking_matrix_cleanup=1`, which removes spurious path-coordinate terms
-from element maps that Elegant derives by tracking, makes Elegant crash with a segmentation fault
-when the matrix order is 2, the `run_setup` default. The clean-up writes third-order coefficients
-after the third-order storage of the map has been freed. A beamline of two CCBENDs, whose maps are
-derived by tracking, ends with "Terminated by SIGSEGV" when its second-order matrix is computed; the
-same input at order 3, or with the clean-up off, finishes and writes R56 = 0.05613 m.
+from tracking-derived element maps, causes a segmentation fault at matrix order 2 (the `run_setup`
+default). The cleanup routine writes third-order coefficients after the third-order map storage has
+been freed. Computing the second-order matrix of two CCBENDs exits with "Terminated by SIGSEGV"; the
+same input at order 3, or with cleanup disabled, completes and writes R56 = 0.05613 m.
 
 The script computes the second-order matrix of two CCBENDs, whose maps Elegant derives by tracking,
 in serial Elegant with `global_settings tracking_matrix_cleanup=1` and `default_order=2`, and
 reports whether the run ends with a segmentation fault. The controls are the same input with the
-cleanup off and the same input at order 3; both must finish and write the matrix.
+cleanup off and the same input at order 3; both finish and write the matrix.
 """
 
 from _elegant import RunFailure, run, verdict

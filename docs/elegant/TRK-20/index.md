@@ -12,11 +12,11 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`set_up_derivatives`, MAPSOLENOID rotations, motion.cc:598–599](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/motion.cc#L598-L599)<br>[`setupRotate3Matrix`, tilt_matrices.c:216–253](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/tilt_matrices.c#L216-L253)<br>[`derivatives_mapSolenoid` position rotation, motion.cc:1125](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/motion.cc#L1125)<br>[`derivatives_mapSolenoid` field rotation, motion.cc:1171](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/motion.cc#L1171)<br>[MAPSOLENOID dictionary, track_data.c:2781–2783](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2781-L2783) |
+| Source | [`set_up_derivatives`, MAPSOLENOID rotations, motion.cc:598–599](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/motion.cc#L598-L599)<br>[`setupRotate3Matrix`, tilt_matrices.c:216–253](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/tilt_matrices.c#L216-L253)<br>[`derivatives_mapSolenoid` position rotation, motion.cc:1125](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/motion.cc#L1125)<br>[`derivatives_mapSolenoid` field rotation, motion.cc:1171](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/motion.cc#L1171)<br>[MAPSOLENOID dictionary, track_data.c:2783–2785](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2783-L2785) |
 
-In Elegant's MAPSOLENOID, the misalignment angles ETILT, EYAW and EPITCH rotate the particle into the element frame with one matrix and rotate the field back with another that is not its inverse when more than one angle is nonzero. A particle travelling along the map's own axis, parallel to a uniform axial field, must feel no force, but the field points in a different direction. With a 0.7 m map of 1.200 mT, p = 13 mₑc, ETILT = 0.17, EYAW = −0.11 and EPITCH = 0.13 rad, the slopes change by −8.214×10⁻⁴ (x′) and −8.546×10⁻⁴ (y′) instead of zero; each angle alone is exact. The error is second order in the angles.
+In MAPSOLENOID, the misalignment angles ETILT, EYAW and EPITCH rotate the particle into the element frame with one matrix and rotate the field back with another that is not its inverse when more than one angle is nonzero. A particle travelling along the map's axis, parallel to a uniform axial field, feels no force, but the applied field points in a different direction. With a 0.7 m map of 1.200 mT, electron momentum p = 13 mₑc, ETILT = 0.17, EYAW = −0.11 and EPITCH = 0.13 rad, transverse slopes x′ and y′ change by −8.214×10⁻⁴ and −8.546×10⁻⁴ instead of zero; each angle alone is exact. The error is second order in the angles.
 
 Run `python TRK-20.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -27,17 +27,17 @@ Run `python TRK-20.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """TRK-20: MAPSOLENOID combined misalignment rotations are not mutual inverses
 
-    In Elegant's MAPSOLENOID, the misalignment angles ETILT, EYAW and EPITCH rotate the particle into
-    the element frame with one matrix and rotate the field back with another that is not its inverse
-    when more than one angle is nonzero. A particle travelling along the map's own axis, parallel to a
-    uniform axial field, must feel no force, but the field points in a different direction. With a 0.7 m
-    map of 1.200 mT, p = 13 mₑc, ETILT = 0.17, EYAW = −0.11 and EPITCH = 0.13 rad, the slopes change by
-    −8.214×10⁻⁴ (x′) and −8.546×10⁻⁴ (y′) instead of zero; each angle alone is exact. The error is
-    second order in the angles.
+    In MAPSOLENOID, the misalignment angles ETILT, EYAW and EPITCH rotate the particle into the element
+    frame with one matrix and rotate the field back with another that is not its inverse when more than
+    one angle is nonzero. A particle travelling along the map's axis, parallel to a uniform axial
+    field, feels no force, but the applied field points in a different direction. With a 0.7 m map of
+    1.200 mT, electron momentum p = 13 mₑc, ETILT = 0.17, EYAW = −0.11 and EPITCH = 0.13 rad,
+    transverse slopes x′ and y′ change by −8.214×10⁻⁴ and −8.546×10⁻⁴ instead of zero; each angle alone
+    is exact. The error is second order in the angles.
 
     The script tracks electrons along the axis of a MAPSOLENOID with a constant axial field map, for
     each single misalignment angle and for the three combined, and compares the exit slopes with the
-    entrance slopes, which must be equal in the absence of force. For the combined case it also compares
+    entrance slopes, which are equal in the absence of force. For the combined case it also compares
     them with an analytic helix around the field direction the code applies, R(angles)ez, which explains
     the observed slope change. The single-angle cases are the controls.
     """

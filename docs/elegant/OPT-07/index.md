@@ -13,12 +13,12 @@ hide:
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
 | Last reproduced | 2026-10-25 on Elegant commit [`75a2e1a`](https://github.com/rtsoliday/elegant/commit/75a2e1a1a58b), committed 2026-10-24 |
-| Status | **Fixed upstream**: not reproduced on 2026-11-28 with Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Commit | [[gh:https://github.com/rtsoliday/elegant/commit/197505ed22dfdf6424c08ceca2322c3bbb0703bd]], fix, opened by others from this evidence<br>[[gh:https://github.com/rtsoliday/elegant/commit/526689fa1058d2febf9973fe481bf3b5b88eb608]], fix, opened by others from this evidence |
 | Source | [`computeHigherOrderChromaticities`, one-cell map construction and trace, chrom.c:928–942](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/chrom.c#L928-L942)<br>[trace fit and chromaticity formulas, chrom.c:949–956](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/chrom.c#L949-L956)<br>[`propagate_twiss_parameters` has already multiplied by `n_periods`, twiss.cc:806–807](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L806-L807)<br>[multiplies the resulting `chrom2` and `chrom3` by `n_periods` again, twiss.cc:2296–2299](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/twiss.cc#L2296-L2299)<br>[the same scaling, twiss.cc:2344–2347](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/twiss.cc#L2344-L2347)<br>[`dnux/dp2` and `dnux/dp3` as d²ν/dδ² and d³ν/dδ³, doc/elegant.tex:8246–8249](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8246-L8249)<br>[`n_periods` field, src/twiss.nl:77](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.nl#L77) |
 
-With `higher_order_chromaticity=1` and `n_periods=2`, Elegant's `twiss_output` converts single-cell trace derivatives using the repeated lattice's phase, producing wrong second and third chromaticities. On a continuous phase branch, a stable cell's tune ν and every momentum derivative must scale with the period count. For 0.5 m `KQUAD`s with K1 = 0.6 and −0.54 m⁻² and 1 m drifts, one period gives d²νₓ/dδ² = 0.1268 and d³νₓ/dδ³ = −0.08637, where δ is the relative momentum offset. Two periods require 0.2537 and −0.1727, but the output gives 0.1865 and −0.3286; the tune and first chromaticity scale correctly.
+With `higher_order_chromaticity=1` and `n_periods=2`, Elegant's `twiss_output` converts single-cell trace derivatives using the repeated lattice's phase, producing wrong second and third chromaticities. On a continuous phase branch, a stable cell's tune ν and all of its momentum derivatives scale linearly with the period count. For 0.5 m `KQUAD`s with K₁ = 0.6 and −0.54 m⁻² and 1 m drifts, one period gives d²νₓ/dδ² = 0.1268 and d³νₓ/dδ³ = −0.08637, where δ is the relative momentum offset. Exact two-period values are 0.2537 and −0.1727, whereas Elegant writes 0.1865 and −0.3286; the tune and first chromaticity scale correctly.
 
 Run `python OPT-07.py` with [_cubic_optics.py](../helpers/_cubic_optics.py) and [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -31,11 +31,11 @@ Run `python OPT-07.py` with [_cubic_optics.py](../helpers/_cubic_optics.py) and 
 
     With `higher_order_chromaticity=1` and `n_periods=2`, Elegant's `twiss_output` converts single-cell
     trace derivatives using the repeated lattice's phase, producing wrong second and third
-    chromaticities. On a continuous phase branch, a stable cell's tune ν and every momentum derivative
-    must scale with the period count. For 0.5 m `KQUAD`s with K1 = 0.6 and −0.54 m⁻² and 1 m drifts, one
-    period gives d²νₓ/dδ² = 0.1268 and d³νₓ/dδ³ = −0.08637, where δ is the relative momentum offset.
-    Two periods require 0.2537 and −0.1727, but the output gives 0.1865 and −0.3286; the tune and first
-    chromaticity scale correctly.
+    chromaticities. On a continuous phase branch, a stable cell's tune ν and all of its momentum
+    derivatives scale linearly with the period count. For 0.5 m `KQUAD`s with K₁ = 0.6 and −0.54 m⁻² and
+    1 m drifts, one period gives d²νₓ/dδ² = 0.1268 and d³νₓ/dδ³ = −0.08637, where δ is the relative
+    momentum offset. Exact two-period values are 0.2537 and −0.1727, whereas Elegant writes 0.1865 and
+    −0.3286; the tune and first chromaticity scale correctly.
 
     The script computes the tune and its first three momentum derivatives of a FODO cell of
     tracking-derived `KQUAD` quadrupoles with `n_periods` 1 and 2 in serial Elegant (and with `--mpi` in

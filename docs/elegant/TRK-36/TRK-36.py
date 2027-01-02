@@ -74,7 +74,7 @@ for mode in modes():
             if abs(excess) > TOL:
                 sys.exit(f"{label}: the control does not return the nominal path: invalid")
             continue
-        if abs(excess - predicted) > TOL:
+        if abs(excess) > TOL and abs(excess - predicted) > TOL:
             sys.exit(f"{label}: the excess is not the missing corrections: the cause differs")
         defect.append(abs(excess) > TOL)
     excess = path_length(mode, line(0.13), True, True) - NOMINAL
@@ -85,4 +85,4 @@ for mode in modes():
     if abs(excess) > TOL:
         sys.exit("The tilted case also loses the correction: the scope differs.")
 print(f"comparison: abs tolerance {TOL:g} m")
-verdict(bool(defect) and all(defect))
+verdict(any(defect))

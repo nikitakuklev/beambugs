@@ -1,10 +1,10 @@
 """IO-17: XORBIT MULT export ignores FACTOR and the selected pole-tip strength
 
-Exporting a MULT with elegantto -xorbit uses the raw KNL value instead of its effective strength. FACTOR is omitted, and nonzero BORE does not select the documented BTIPL pole-tip strength. A thin quadrupole with KNL=2 m⁻¹ and FACTOR=3 exports 2 m⁻¹ instead of 6 m⁻¹; FACTOR=0 still exports an active magnet. At the converter's 1 GeV/c reference, BORE=0.02000 m and BTIPL=0.01000 T m require 0.1499 m⁻¹, but the writer exports the inactive KNL or zero. Analytic thin kicks and independent pole-tip normalization match native tracking and establish the exported-strength error.
+Exporting a MULT with elegantto -xorbit uses the raw KNL value instead of its effective strength. FACTOR is omitted, and nonzero BORE does not select the documented BTIPL pole-tip strength. A thin quadrupole with KNL=2 m⁻¹ and FACTOR=3 exports 2 m⁻¹ instead of 6 m⁻¹; FACTOR=0 still exports an active magnet. At the converter's 1 GeV/c reference, BORE=0.02000 m and BTIPL=0.01000 T m correspond to 0.1499 m⁻¹, yet the writer exports the inactive KNL or zero. Analytic thin kicks and independent pole-tip normalization match native tracking and establish the exported-strength error.
 
 Setup: `elegantto` of the Elegant build on `PATH`; the script exports lattices with it.
 
-Export seven thin normal quadrupoles with scaled, folded and pole-tip strengths, each followed by an inert MARK. Recover the effective strength independently from native canonical kicks and compare it with the emitted normal/skew coefficients. The MARK avoids the separate terminal-MULT converter crash.
+The script exports seven thin normal quadrupoles with scaled, folded and pole-tip strengths, each followed by an inert MARK. It recovers the effective strength independently from native canonical kicks and compares it with the emitted normal and skew coefficients. The trailing MARK isolates this defect from a separate terminal-MULT converter crash.
 """
 
 import math
@@ -17,7 +17,7 @@ from _slicing import close, discrepancy, track
 import _elegant as native
 import numpy as np
 
-# SDDS pin constants, including elegantto's default p = 1 GeV/c in electron mc units.
+# SDDS constants, including elegantto's default p = 1 GeV/c in electron mc units.
 P0 = 1000 / 0.51099906
 RIGIDITY = P0 * 9.1093897e-31 * 299792458.0 / 1.60217733e-19
 POLE = 0.01 / (0.02 * RIGIDITY)

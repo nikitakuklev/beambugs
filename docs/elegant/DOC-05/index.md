@@ -12,11 +12,11 @@ hide:
 | Priority | P4 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`computeCSBENDFieldCoefficients`, csbend.c:482–499](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L482-L499)<br>[evaluator, csbend.c:129–172](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L129-L172)<br>[`Kn` to `b[n]`, csbend.c:1201–1220](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1201-L1220)<br>[coefficient setup, csbend.c:1370](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1370)<br>[CSRCSBEND setup, csbend.c:3075](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3075)<br>[manual, csbend.tex:42–51](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/csbend.tex#L42-L51) |
+| Source | [`computeCSBENDFieldCoefficients`, csbend.c:482–499](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L482-L499)<br>[evaluator, csbend.c:129–172](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L129-L172)<br>[`Kn` to `b[n]`, csbend.c:1201–1220](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1201-L1220)<br>[coefficient setup, csbend.c:1383](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L1383)<br>[CSRCSBEND setup, csbend.c:3123](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3123)<br>[manual, csbend.tex:42–51](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/csbend.tex#L42-L51) |
 
-For a CSBEND with EXPANSION_ORDER=0, the manual promises field terms through total degree n+3 in transverse coordinates x and y, with a minimum degree of 4, where n is the highest nonzero multipole order. For normal sextupole (n = 2) and octupole (n = 3) components, tracking instead matches explicit order n+2. Independent vacuum-field integration validates the documented-order trajectories. In a 0.25 m bend of curvature 1 m⁻¹ with K₃ = 3000 m⁻⁴, particles starting at x = 15–30 mm and y = 20–40 mm with zero slopes acquire slope differences up to 2.823×10⁻⁷. The tested quadrupole-only and midplane controls are unaffected.
+For a CSBEND with EXPANSION_ORDER=0, the manual promises field terms through total degree n+3 in transverse coordinates x and y, with a minimum degree of 4, where n is the highest nonzero multipole order. For normal sextupole (n = 2) and octupole (n = 3) components, tracking instead matches explicit order n+2. Independent vacuum-field integration validates the documented-order trajectories. In a 0.25 m bend of curvature 1 m⁻¹ with K₃ = 3000 m⁻⁴, particles starting at x = 15–30 mm and y = 20–40 mm with zero slopes acquire slope differences up to 2.823×10⁻⁷. Quadrupole-only and midplane controls are unaffected.
 
 Run `python DOC-05.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -32,8 +32,8 @@ Run `python DOC-05.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     order. For normal sextupole (n = 2) and octupole (n = 3) components, tracking instead matches
     explicit order n+2. Independent vacuum-field integration validates the documented-order
     trajectories. In a 0.25 m bend of curvature 1 m⁻¹ with K₃ = 3000 m⁻⁴, particles starting at x =
-    15–30 mm and y = 20–40 mm with zero slopes acquire slope differences up to 2.823×10⁻⁷. The tested
-    quadrupole-only and midplane controls are unaffected.
+    15–30 mm and y = 20–40 mm with zero slopes acquire slope differences up to 2.823×10⁻⁷.
+    Quadrupole-only and midplane controls are unaffected.
 
     The script tracks particles through a CSBEND with a K2 or K3 term at the automatic expansion order
     and at explicit orders, and compares the automatic result with the documented order n+3 and with
@@ -124,7 +124,7 @@ Run `python DOC-05.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             solution = solve_ivp(
                 rhs, (0, LENGTH), [x0, 0, y0, 0], method="DOP853", rtol=3e-13, atol=2e-15
             )
-            # An unfinished or non-physical integration is an invalid run, not an exit trajectory.
+            # Reject unfinished or non-physical integrations.
             if not solution.success or solution.t[-1] != LENGTH or not np.all(np.isfinite(solution.y)):
                 sys.exit(f"integration for K{n}={kn:g}, degree {degree} failed: {solution.message}")
             x, qx, y, qy = solution.y[:, -1]

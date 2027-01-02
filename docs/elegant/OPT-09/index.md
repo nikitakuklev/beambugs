@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`compute_twiss_parameters`, `alpha3` accumulation, twiss.cc:2394–2398](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L2394-L2398)<br>[`x = x(0) + η δ + η2 δ² + η3 δ³`, twiss.cc:253–259](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L253-L259)<br>[`alphac3` is the third-order momentum compaction, doc/elegant.tex:8272–8273](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8272-L8273)<br>[`alphac3` as an optimization symbol, doc/elegant.tex:6202–6203](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L6202-L6203) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`compute_twiss_parameters`, `alpha3` accumulation, twiss.cc:2404–2408](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L2404-L2408)<br>[`x = x(0) + η δ + η2 δ² + η3 δ³`, twiss.cc:255–261](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L255-L261)<br>[`alphac3` is the third-order momentum compaction, doc/elegant.tex:8548–8551](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8548-L8551)<br>[`alphac3` as an optimization symbol, doc/elegant.tex:6465–6466](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L6465-L6466) |
 
-Elegant's `twiss_output` reports the third-order momentum compaction `alphac3`, the δ³ coefficient of the relative path length with δ the relative momentum offset, but adds a product of two second-order dispersions that belongs to δ⁴. For a prescribed stable 10 m cell with second-order term T166 = 0.2 m (closed orbit x = 0.1 m·δ²) and path term T511 = 0.3 m⁻¹ (path length ∝ x²), the path is 10 m + 0.003 m·δ⁴, so `alphac3` must be 0, but Elegant writes 3.000×10⁻⁴. Tracking 12 particles on the closed orbit reproduces the quartic path, and removing either term gives zero.
+Elegant's `twiss_output` reports the third-order momentum compaction `alphac3` (the δ³ coefficient of relative path length, where δ is the relative momentum offset) while including a product of two second-order dispersions that enters at order δ⁴. For a prescribed stable 10 m cell with second-order term T166 = 0.2 m (closed orbit x = 0.1 m·δ²) and path term T511 = 0.3 m⁻¹ (path length ∝ x²), the per-turn path is 10 m + 0.003 m·δ⁴, so `alphac3` is 0; Elegant reports 3.000×10⁻⁴. Tracking 12 particles on the closed orbit reproduces the quartic path, and removing either term restores zero.
 
 Run `python OPT-09.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -26,19 +26,20 @@ Run `python OPT-09.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """OPT-09: Quartic path term enters cubic momentum compaction
 
-    Elegant's `twiss_output` reports the third-order momentum compaction `alphac3`, the δ³ coefficient
-    of the relative path length with δ the relative momentum offset, but adds a product of two
-    second-order dispersions that belongs to δ⁴. For a prescribed stable 10 m cell with second-order
-    term T166 = 0.2 m (closed orbit x = 0.1 m·δ²) and path term T511 = 0.3 m⁻¹ (path length ∝ x²), the
-    path is 10 m + 0.003 m·δ⁴, so `alphac3` must be 0, but Elegant writes 3.000×10⁻⁴. Tracking 12
-    particles on the closed orbit reproduces the quartic path, and removing either term gives zero.
+    Elegant's `twiss_output` reports the third-order momentum compaction `alphac3` (the δ³ coefficient of
+    relative path length, where δ is the relative momentum offset) while including a product of two
+    second-order dispersions that enters at order δ⁴. For a prescribed stable 10 m cell with
+    second-order term T166 = 0.2 m (closed orbit x = 0.1 m·δ²) and path term T511 = 0.3 m⁻¹ (path
+    length ∝ x²), the per-turn path is 10 m + 0.003 m·δ⁴, so `alphac3` is 0; Elegant reports
+    3.000×10⁻⁴. Tracking 12 particles on the closed orbit reproduces the quartic path, and removing
+    either term restores zero.
 
     The script prescribes a stable 10 m cell as an explicit matrix with second-order dispersion and a
     quadratic path term, in serial Elegant (and with `--mpi` in 3-rank Pelegant). It compares the
     `alphac3` written by `twiss_output` with the analytic value zero, after checking that 12 particles
     on the exact closed orbit acquire the prescribed quartic path with no cubic term when tracked
     through the same cell. Two controls remove either the second-order dispersion or the path term,
-    which leaves no quartic path and must give `alphac3` = 0.
+    which leaves no quartic path and gives `alphac3` = 0.
     """
 
     import sys
@@ -147,7 +148,7 @@ Run `python OPT-09.py` with [_elegant.py](../helpers/_elegant.py) in the same di
         print(
             f"{mode} second-order dispersion: observed={float(twiss['etax2'][0])!r} expected={float(eta2[0])!r}"
         )
-        # Oracle gates: the tracked particles must realize the prescribed map on the closed orbit.
+        # Oracle gates: verify that tracked particles realize the prescribed map on the closed orbit.
         require(
             np.array_equal(out["particleID"], np.arange(1, len(DELTAS) + 1)),
             "the output particle IDs are incomplete",

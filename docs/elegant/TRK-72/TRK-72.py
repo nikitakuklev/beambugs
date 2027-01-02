@@ -2,7 +2,7 @@
 
 A nonzero-angle CSRCSBEND using symplectic integration aborts when active obstruction data trigger an internal global-coordinate check, even when every obstruction is far from the beam and global loss output is disabled. Both bend signs fail because the shared converter has no CSRCSBEND case. A 0.6000 m bend with 512 particles and 32 bins exits with an unsupported-global-coordinates error instead of retaining all particles; an independent circular-orbit calculation establishes zero obstruction hits. Internal aperture losses also abort when global loss coordinates are requested; zero-angle and LINEARIZE=1 controls complete normally. Three-rank tracking prints the error and hangs in collective error handling.
 
-Track 512 fixed particles through both bend signs with a distant obstruction, controls and internal MAXAMP losses. Compare unobstructed trajectories with exact circle intersections, and require the specific unsupported-conversion diagnostic for failed cases. With --mpi, check a three-rank control and terminate the failing process group after 290 seconds, requiring that diagnostic as well as the hang.
+The script tracks 512 fixed particles through both bend signs with a distant obstruction, controls and internal MAXAMP losses. It compares unobstructed trajectories with exact circle intersections and verifies the specific unsupported-conversion diagnostic on failed cases. With --mpi, it runs a three-rank control and terminates the failing process group after 290 seconds, verifying both that diagnostic and the hang.
 """
 
 import os

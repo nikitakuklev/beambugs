@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [src/get_beamline.c:2120–2211](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/get_beamline.c#L2120-L2211)<br>[src/multipole.c:942–943](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L942-L943)<br>[src/multipole.c:984–985](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L984-L985)<br>[src/multipole.c:1093–1100](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1093-L1100)<br>[src/multipole.c:1486–1489](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1486-L1489)<br>[src/quad_matrix.c:571–579](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/quad_matrix.c#L571-L579)<br>[src/csbend.c:1255–1256](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1255-L1256)<br>[doc/elegant.tex:7301–7305](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L7301-L7305)<br>[src/track_data.c:4313–4313](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L4313) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [src/get_beamline.c:2168–2268](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/get_beamline.c#L2168-L2268)<br>[2195–2198](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/get_beamline.c#L2195-L2198)<br>[src/chaosMap.c:61–95](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/chaosMap.c#L61-L95)<br>[src/multipole.c:947–948](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L947-L948)<br>[src/multipole.c:989–990](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L989-L990)<br>[src/multipole.c:1098–1105](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L1098-L1105)<br>[src/multipole.c:1490–1493](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L1490-L1493)<br>[src/quad_matrix.c:573–581](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/quad_matrix.c#L573-L581)<br>[src/csbend.c:1264–1265](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L1264-L1265)<br>[src/csbend.c:1300–1301](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L1300-L1301)<br>[src/ccbend.c:509](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L509)<br>[src/track_data.c:3830](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L3830)<br>[doc/elegant.tex:7565–7569](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L7565-L7569)<br>[src/track_data.c:4315](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L4315)<br>[src/track_data.c:4300](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L4300)<br>[doc/elegant.tex:1779–1786](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L1779-L1786) |
 
-Native backtracking through QUAD, KQUAD, KSEXT, DQCOR or CSBEND keeps the forward sign of integrated steering. A conservative forward traversal followed by its inverse must restore the input particle. Instead, a 0.6000 m zero-gradient KQUAD with normalized steering impulses of 1.700×10⁻⁴ and −1.100×10⁻⁴ adds another equal impulse on the backward traversal, giving round-trip momentum errors of 3.400×10⁻⁴ and −2.200×10⁻⁴. Negating the backward steering restores the input, while zero-steering and dedicated-corrector controls pass. The affine action of the analytic maps has the same sign error.
+Native backtracking through QUAD, KQUAD, KSEXT, DQCOR, CSBEND or CCBEND keeps the forward sign of integrated steering. A conservative forward traversal followed by its inverse restores the input particle. Instead, a 0.6000 m zero-gradient KQUAD with normalized steering impulses of 1.700×10⁻⁴ and −1.100×10⁻⁴ adds another equal impulse on the backward traversal, giving round-trip momentum errors of 3.400×10⁻⁴ and −2.200×10⁻⁴. Negating the backward steering restores the input, while zero-steering and dedicated-corrector controls pass. The affine action of the analytic maps has the same sign error.
 
 Run `python TRK-49.py` with [_elegant.py](../helpers/_elegant.py) and [_slicing.py](../helpers/_slicing.py) in the same directory.
 
@@ -26,7 +26,7 @@ Run `python TRK-49.py` with [_elegant.py](../helpers/_elegant.py) and [_slicing.
     ```python
     """TRK-49: Native backtracking repeats integrated magnetic steering
 
-    Native backtracking through QUAD, KQUAD, KSEXT, DQCOR or CSBEND keeps the forward sign of integrated steering. A conservative forward traversal followed by its inverse must restore the input particle. Instead, a 0.6000 m zero-gradient KQUAD with normalized steering impulses of 1.700×10⁻⁴ and −1.100×10⁻⁴ adds another equal impulse on the backward traversal, giving round-trip momentum errors of 3.400×10⁻⁴ and −2.200×10⁻⁴. Negating the backward steering restores the input, while zero-steering and dedicated-corrector controls pass. The affine action of the analytic maps has the same sign error.
+    Native backtracking through QUAD, KQUAD, KSEXT, DQCOR, CSBEND or CCBEND keeps the forward sign of integrated steering. A conservative forward traversal followed by its inverse restores the input particle. Instead, a 0.6000 m zero-gradient KQUAD with normalized steering impulses of 1.700×10⁻⁴ and −1.100×10⁻⁴ adds another equal impulse on the backward traversal, giving round-trip momentum errors of 3.400×10⁻⁴ and −2.200×10⁻⁴. Negating the backward steering restores the input, while zero-steering and dedicated-corrector controls pass. The affine action of the analytic maps has the same sign error.
 
     The script composes forward and native backward tracking, comparing with identity and opposite-steering inverse controls. Independent quadrature checks the forward constant-field trajectory, and analytic affine maps and a dedicated corrector provide additional controls.
     """
@@ -57,8 +57,8 @@ Run `python TRK-49.py` with [_elegant.py](../helpers/_elegant.py) and [_slicing.
                 if kind != "QUAD":
                     qi = canonical(initial)[0]
                     total = 1 + initial[0, 5]
-                    # A constant force makes q(u)=q_in+u*K; integrate exact slope
-                    # q/sqrt((1+delta)^2-|q|^2), rather than a paraxial trajectory.
+                    # A constant force makes q(u)=q_in+u*K; integrate the exact non-paraxial
+                    # slope q/sqrt((1+delta)^2-|q|^2).
                     displacement = np.array(
                         [
                             quad(
@@ -117,7 +117,8 @@ Run `python TRK-49.py` with [_elegant.py](../helpers/_elegant.py) and [_slicing.
                     f"{back['q'][0, [1, 3]].tolist()} expected=[0, 0] (inverse transport); inverse control max error={error:.4g}"
                 )
         for kind in ("QUAD", "KQUAD", "KSEXT", "DQCOR", "CSBEND"):
-            lat = bend() if kind == "CSBEND" else straight(kind, vk=0)
+            # The bend's affine composition omits T*C*C, about 1e-9 at 0.17 mrad; 0.17 urad makes it 1e-15.
+            lat = bend(hk=1.7e-7, vk=-1.1e-7) if kind == "CSBEND" else straight(kind, vk=0)
             fwd = track(kind, lat, np.zeros(6), matrix=True)
             rev = track(kind, lat, np.zeros(6), reverse=True, matrix=True)
             residual = rev["C"] + rev["R"] @ fwd["C"]

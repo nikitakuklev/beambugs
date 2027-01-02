@@ -12,8 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [DC coefficient, ztransverse.c:521–522](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ztransverse.c#L521-L522)<br>[interior coefficients, ztransverse.c:523–531](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ztransverse.c#L523-L531)<br>[impedance manual, ztransverse.tex:3–18](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/ztransverse.tex#L3-L18)<br>[spectrum product, ztransverse.c:314–324](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ztransverse.c#L314-L324)<br>[real FFT packing, fftpackC.c:133–156](https://github.com/rtsoliday/SDDS/blob/b756d7609e191b4fa2a649e5f9d6bc1e9c5b0100/fftpack/fftpackC.c#L133-L156)<br>[file DC convention, ztransverse.c:598–604](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ztransverse.c#L598-L604)<br>[manual note, ztransverse.tex:33–37](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/ztransverse.tex#L33-L37) |
+| Last reproduced | 2026-10-25 on Elegant commit [`75a2e1a`](https://github.com/rtsoliday/elegant/commit/75a2e1a1a58b), committed 2026-10-24 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/d67483e7887f14cefe78f2aab327086bc31641a4]], fix, opened by others from this evidence |
+| Source | [DC coefficient, ztransverse.c:521–522](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ztransverse.c#L521-L522)<br>[interior coefficients, ztransverse.c:550–558](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ztransverse.c#L550-L558)<br>[impedance manual, ztransverse.tex:3–18](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/ztransverse.tex#L3-L18)<br>[spectrum product, ztransverse.c:341–351](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ztransverse.c#L341-L351)<br>[real FFT packing, fftpackC.c:133–156](https://github.com/rtsoliday/SDDS/blob/49c8c828c60ed4ca5ff80848a8c944c052b7619f/fftpack/fftpackC.c#L133-L156)<br>[file DC convention, ztransverse.c:625–631](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ztransverse.c#L625-L631)<br>[manual note, ztransverse.tex:33–37](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/ztransverse.tex#L33-L37) |
 
 Broadband ZTRANSVERSE sets its zero-frequency impedance to 2Rₛ/Q instead of the documented Rₛ/Q, where Rₛ is the shunt impedance and Q the resonator quality factor. This adds a constant transverse wake over the finite Fourier-transform window for beams with a net transverse offset. For 12 electron macroparticles at 50 mₑc representing 2 nC total charge and 1 mm horizontal offset in adjacent 50 ps bins, with Rₛ = 1×10⁶ Ω/m, Q = 1, resonant frequency 1 GHz and 8192 bins, the leading group's kick is 6.960×10⁻⁶ rad instead of the independently summed 6.769×10⁻⁶ rad. The excess is 1.911×10⁻⁷ rad per particle and halves when the window doubles.
 
@@ -67,7 +69,10 @@ Run `python COL-08.py` with [_elegant.py](../helpers/_elegant.py) and [_ztransve
             predicted = CHARGE / COUNT * (RS / Q) * X.sum() / (n_bins * DT * P * ELECTRON_EV)
             excess = broadband - expected
             show(mode, f"N={n_bins} broadband excess", excess, np.full(2, predicted))
-            defect |= bool(np.all(np.abs(excess - predicted) < ATOL) and np.all(excess > MIN_ERROR))
+            matched = bool(np.all(np.abs(excess - predicted) < ATOL) and np.all(excess > MIN_ERROR))
+            if not matched and not np.allclose(broadband, expected, rtol=0, atol=ATOL):
+                sys.exit("broadband kick matches neither the series nor the DC prediction")
+            defect |= matched
     print(f"tolerance {ATOL:g} rad; defect if the excess exceeds {MIN_ERROR:g} rad")
     verdict(defect)
 

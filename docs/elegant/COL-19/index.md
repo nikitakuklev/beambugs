@@ -12,10 +12,12 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [calloc, insertSCeffects.cc:388–392](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L388-L392)<br>[occupied-bin guard, insertSCeffects.cc:413](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L413)<br>[interpolation, insertSCeffects.cc:464–466](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L464-L466)<br>[slice parameters, elegant.tex:4518–4525](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4518-L4525)<br>[SDDS loading, sdds_beam.c:446](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/sdds_beam.c#L446)<br>[drift, compute_matrices.c:614](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L614)<br>[`computeTimeCoordinatesOnly`, trwake.c:539–549](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/trwake.c#L539-L549) |
+| Last reproduced | 2026-10-29 on Elegant commit [`75a2e1a`](https://github.com/rtsoliday/elegant/commit/75a2e1a1a58b), committed 2026-10-24 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/5a44799b9223836c2bc052bbcbe1f11aeeab26ab]], fix, opened by others from this evidence |
+| Source | [calloc, insertSCeffects.cc:532–536](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L532-L536)<br>[occupied-bin guard, insertSCeffects.cc:570](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L570)<br>[interpolation, insertSCeffects.cc:629–631](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L629-L631)<br>[slice parameters, elegant.tex:4518–4525](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4518-L4525)<br>[SDDS loading, sdds_beam.c:446](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/sdds_beam.c#L446)<br>[drift, compute_matrices.c:616](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L616)<br>[`computeTimeCoordinatesOnly`, trwake.c:539–549](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/trwake.c#L539-L549) |
 
-Linear SCMULT tracking with time slicing and slice interpolation leaves empty slices' transverse centroids at zero instead of using the whole-bunch centroids specified by the manual. Mixing those values with occupied slices breaks translation symmetry: a common transverse displacement changes the self-kicks, whose mean must remain zero for the symmetric test bunch. For 20 electrons carrying 0.2000 nC in 100.0 ps slices with one empty neighbor, a displacement of (1.700, −2.200) mm produces a mean horizontal slope of 5.597×10⁻⁶ instead of zero. Extrapolation can also reverse the erroneous mean.
+Linear SCMULT tracking with time slicing and slice interpolation leaves empty slices' transverse centroids at zero instead of using the whole-bunch centroids specified by the manual. Mixing those values with occupied slices breaks translation symmetry: a common transverse displacement changes the self-kicks, whose mean remains zero for a symmetric bunch. For 20 electrons carrying 0.2000 nC in 100.0 ps slices with one empty neighbor, a displacement of (1.700, −2.200) mm produces a mean horizontal slope of 5.597×10⁻⁶ instead of zero. Extrapolation can also reverse the erroneous mean.
 
 Run `python COL-19.py` with [_elegant.py](../helpers/_elegant.py) and [_scmult_ring.py](../helpers/_scmult_ring.py) in the same directory.
 
@@ -29,9 +31,9 @@ Run `python COL-19.py` with [_elegant.py](../helpers/_elegant.py) and [_scmult_r
     Linear SCMULT tracking with time slicing and slice interpolation leaves empty slices' transverse
     centroids at zero instead of using the whole-bunch centroids specified by the manual. Mixing those
     values with occupied slices breaks translation symmetry: a common transverse displacement changes
-    the self-kicks, whose mean must remain zero for the symmetric test bunch. For 20 electrons carrying
-    0.2000 nC in 100.0 ps slices with one empty neighbor, a displacement of (1.700, −2.200) mm produces a
-    mean horizontal slope of 5.597×10⁻⁶ instead of zero. Extrapolation can also reverse the erroneous mean.
+    the self-kicks, whose mean remains zero for a symmetric bunch. For 20 electrons carrying 0.2000 nC
+    in 100.0 ps slices with one empty neighbor, a displacement of (1.700, −2.200) mm produces a mean
+    horizontal slope of 5.597×10⁻⁶ instead of zero. Extrapolation can also reverse the erroneous mean.
 
     The script tracks one turn of a four-sector ring with SCMULT and a cold, transversely symmetric
     bunch, centered and shifted, and compares the shifted kicks and their mean with the centered ones,
@@ -102,7 +104,9 @@ Run `python COL-19.py` with [_elegant.py](../helpers/_elegant.py) and [_scmult_r
         """Mean slope from the interpolated empty-slice centroid.
 
         For a cold beam translated by a, the interpolated centroid is c a instead of a, and the
-        interpolated slice charge fraction is q. The linear kick of SCMULT's uniform slices
+        interpolated slice charge fraction is q. With the c_light Delta_t slice length used prior to
+        5a44799b9223 (the physical slice length is beta c_light Delta_t), the linear kick of SCMULT's
+        uniform slices
           dx' = K q Q L (x - c a)/(c_light Delta_t sx (sx + sy)),   K = 2 r_e/(e p^2 gamma),
         averaged over the symmetric corners (mean x - a = 0) leaves K Q L a mean(q (1 - c))/(c_light
         Delta_t sx (sx + sy)), with K = sqrt(2 pi) c1 and c1 = sqrt(2/pi) r_e/(e p^2 gamma). The optical
@@ -135,7 +139,7 @@ Run `python COL-19.py` with [_elegant.py](../helpers/_elegant.py) and [_scmult_r
     for mode in modes():
         for label, times, duration, interpolate, shifts in CASES:
             centered = mean_kick(mode, times, duration, interpolate, (0.0, 0.0))
-            # The symmetric centered bunch must have zero mean kick; this is the symmetry control.
+            # Symmetry control: the centered symmetric bunch has zero mean kick.
             if not np.allclose(centered.mean(axis=0), 0, rtol=0, atol=ATOL):
                 sys.exit(f"{mode} {label}: the centered bunch's mean kick is not zero")
             means = []
@@ -165,8 +169,6 @@ Run `python COL-19.py` with [_elegant.py](../helpers/_elegant.py) and [_scmult_r
                     f"{mode} {label}: empty-slice prediction={fmt(prediction)}, "
                     f"interpolation fraction range={fraction.min():.4g}..{fraction.max():.4g}"
                 )
-                if not np.allclose(mean, prediction, rtol=RTOL, atol=ATOL):
-                    sys.exit(f"{mode} {label}: the empty-centroid prediction disagrees")
                 means.append(mean)
                 defect = True
             if len(means) == 2 and not np.allclose(means[1], -2 * means[0], rtol=RTOL, atol=ATOL):

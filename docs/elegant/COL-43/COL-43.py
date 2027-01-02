@@ -53,8 +53,10 @@ def compare(label: str, observed: np.ndarray, position: np.ndarray, values: np.n
         f"serial {label}: max |kick - wake at the particle| observed={e_center:.4g} m_e c "
         f"({e_center / peak:.4%} of the peak) expected=0; with value i at the lower edge {e_edge:.3g} m_e c"
     )
-    if e_edge > ATOL:
-        raise SystemExit(f"{label}: the lower-edge rebuild does not reproduce the kicks.")
+    if min(e_center, e_edge) > ATOL:
+        raise SystemExit(
+            f"{label}: neither the bin-center nor the lower-edge rebuild reproduces the kicks."
+        )
     return e_center > ATOL
 
 

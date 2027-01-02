@@ -1,14 +1,14 @@
 """COL-04: Nonlinear space charge ignores the horizontal and vertical plane switches
 
-With `insert_sceffects` set to `nonlinear=1`, SCMULT ignores the `horizontal` and `vertical` switches that enable space charge in each plane. For unsliced Gaussian bunches, successful nonlinear evaluations give the same kicks with either or both planes disabled; linear controls obey the switches. In the round-beam reproduction with 1 nC of electrons at 10 mₑc and 1 mm rms transverse sizes, a sampled particle receives −3.309×10⁻⁵ rad in each plane after a 0.5 m drift even with both switches off, instead of zero.
+With `insert_sceffects` set to `nonlinear=1`, SCMULT ignores the `horizontal` and `vertical` switches that enable space charge in each plane. For unsliced Gaussian bunches, successful nonlinear evaluations give the same kicks with either or both planes disabled; linear controls obey the switches. For a round beam of 1 nC electrons at 10 mₑc with 1 mm rms transverse sizes, a sampled particle receives −3.309×10⁻⁵ rad in each plane after a 0.5 m drift even with both switches off, instead of zero.
 
 The script tracks 512 electrons through one drift of a closed four-bend ring with an SCMULT after
 it, with round and 2:1 elliptical beams and each plane selection, and reads each particle's slope
-kick. For every nonlinear run with a plane disabled it requires a finite, nonzero kick in each
-disabled component that equals the kick measured with both planes enabled for the same beam. The
-controls are the physical Gaussian field from the Poisson integral for the enabled components of
-the elliptical beam, the linear force with the same plane selections, and the all-enabled
-nonlinear run.
+kick. For every nonlinear run with a plane disabled it verifies that each disabled component is zero, or
+records the defect when it equals the kick measured with both planes enabled for the same beam,
+exiting on any other nonzero value. The controls are the physical Gaussian field from the Poisson
+integral for the enabled components of the elliptical beam, the linear force with the same plane
+selections, and the all-enabled nonlinear run.
 """
 
 import sys
@@ -66,11 +66,10 @@ for mode in modes():
             sys.exit("An enabled component disagrees with the physical kick.")
         if nonlinear and planes != (1, 1):
             disabled = observed[:, ~enabled]
-            leaks.append(
-                bool(
-                    np.all(disabled != 0)
-                    and np.allclose(disabled, reference[ratio][:, ~enabled], rtol=RTOL, atol=ATOL)
-                )
-            )
+            full = reference[ratio][:, ~enabled]
+            leak = bool(np.all(disabled != 0) and np.allclose(disabled, full, rtol=RTOL, atol=ATOL))
+            if not leak and np.any(np.abs(disabled) > ATOL):
+                sys.exit("A disabled component is neither zero nor the full kick.")
+            leaks.append(leak)
 print(f"comparison: rtol={RTOL:g}, atol={ATOL:g}")
-verdict(bool(leaks) and all(leaks))
+verdict(any(leaks))

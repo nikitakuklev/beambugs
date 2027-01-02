@@ -12,8 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`trackKickMap`, kickmap.c:92–99](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/kickmap.c#L92-L99)<br>[`radCoef` and `isrCoef`, kickmap.c:60–61](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/kickmap.c#L60-L61)<br>[parameter dictionary, track_data.c:3469–3470](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L3469-L3470)<br>[UKICKMAP coefficients, ukickmap.c:56–59](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ukickmap.c#L56-L59)<br>[GKICKMAP manual, gkickmap.tex:1–22](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/gkickmap.tex#L1-L22) |
+| Last reproduced | 2026-10-28 on Elegant commit [`75a2e1a`](https://github.com/rtsoliday/elegant/commit/75a2e1a1a58b), committed 2026-10-24 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/fc0fba8e0021028667d56d5a8b59d8d15c32c51b]], fix, opened by others from this evidence |
+| Source | [`trackKickMap`, kickmap.c:96–103](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/kickmap.c#L96-L103)<br>[`radCoef` and `isrCoef`, kickmap.c:60–61](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/kickmap.c#L60-L61)<br>[parameter dictionary, track_data.c:3471–3472](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L3471-L3472)<br>[UKICKMAP coefficients, ukickmap.c:56–59](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ukickmap.c#L56-L59)<br>[GKICKMAP manual, gkickmap.tex:1–22](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/gkickmap.tex#L1-L22) |
 
 Selecting ISR = 1 with SYNCH_RAD = 0 in GKICKMAP also applies classical radiation loss, despite the switches independently selecting excitation and mean loss. In a one-slice, 0.6 m map at reference momentum p₀ = 4200 mₑc, with entrance slope x′ = 0.004 and horizontal slope kick 0.025, the unwanted relative-momentum loss is 1.450×10⁻⁷. A separate small-angle radiation calculation agrees with the classical-only control within 10⁻¹⁶, while the radiation-free control preserves momentum. With paired random seeds, the ISR-only and both-enabled runs give identical particle momenta instead of differing by that loss.
 
@@ -38,9 +40,9 @@ Run `python TRK-15.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     a 0.6 m GKICKMAP whose map is a constant kick of 0.025, for the four combinations of the
     SYNCH_RAD and ISR switches, all with the same random seed. It checks the classical-only case
     against a paraxial one-slice radiation model (curvature κ = KICK/L, path weighted by the post-kick
-    slope; not an exact constant-curvature arc), and the no-radiation case against zero loss; these
-    controls validate the oracle. It then compares the case with only ISR against the case with both
-    switches, which must differ by exactly that classical loss.
+    slope), and the no-radiation case against zero loss; these controls validate the oracle. It then
+    compares the case with only ISR against the case with both switches, which differ by that classical
+    loss when the switches act independently.
     """
 
     import sys
@@ -55,7 +57,7 @@ Run `python TRK-15.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     P0, LENGTH, SLOPE, KICK = 4200.0, 0.6, 0.004, 0.025  # m_e c, m, rad, rad
     COPIES = 24
     SEED = 24681357
-    ATOL = 2e-16  # delta is recovered from p/p0 - 1, which rounds at about 1e-16
+    ATOL = 1e-15  # delta = p/p0 - 1 rounds at ~1e-16 per run; paired differences span a few ulps
 
     # Constant kick (xpFactor) on a 5 x 5 grid, y outer and x inner as the manual documents.
     GRID = [-0.05, -0.025, 0.0, 0.025, 0.05]
@@ -77,8 +79,8 @@ Run `python TRK-15.py` with [_elegant.py](../helpers/_elegant.py) in the same di
         approximation (a slope change is not exactly an angular bend). An electron radiates classically
         d(delta) = -(2/3) r_e p0^3 (1 + delta)^2 kappa^2 ds per path length ds (p0 in units of
         m_e c; the power (2/3) r_e m c^3 gamma^4 kappa^2 divided by the energy gamma m c^2). The path
-        weight is L sqrt(1 + xp^2) with the slope xp = SLOPE + KICK after the kick, as for one slice
-        in the code, not the exact circular path integral.
+        weight is L sqrt(1 + xp^2) with the slope xp = SLOPE + KICK after the kick, matching the
+        single-slice path weighting.
         """
         kappa = KICK / LENGTH
         return 2 / 3 * RE * P0**3 * kappa**2 * LENGTH * np.sqrt(1 + (SLOPE + KICK) ** 2)

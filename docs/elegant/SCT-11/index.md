@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [approximate recoil, CBScat.c:313–326](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/CBScat.c#L313-L326)<br>[update of delta, CBScat.c:331–337](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/CBScat.c#L331-L337)<br>[exact recoil, CBScat.c:421](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/CBScat.c#L421)<br>[forced exact recoil, CBScat.c:104–110](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/CBScat.c#L104-L110)<br>[recoil equations, cbscat.tex:14–25](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/cbscat.tex#L14-L25) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [approximate recoil, CBScat.c:313–326](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/CBScat.c#L313-L326)<br>[update of delta, CBScat.c:331–337](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/CBScat.c#L331-L337)<br>[exact recoil, CBScat.c:421](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/CBScat.c#L421)<br>[forced exact recoil, CBScat.c:104–110](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/CBScat.c#L104-L110)<br>[recoil equations, cbscat.tex:14–25](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/cbscat.tex#L14-L25) |
 
-With the approximate recoil of Elegant's CBSCAT element (CROSS_SECTION="thomson", EXACT_RECOIL=0), the momentum an electron loses in a laser Compton scatter depends on the reference momentum P₀ the user chose, although the physics does not. The code computes the fractional change ΔP/P of the electron's momentum P and adds it to δ = P/P₀ − 1, which requires ΔP/P₀. For 12 mₑc electrons and a 30 µm laser, the same 454 scattered electrons lose a mean 2.303×10⁻⁵ mₑc at P₀ = 12 mₑc, 1.152×10⁻⁵ mₑc at P₀ = 6 mₑc and 4.607×10⁻⁵ mₑc at P₀ = 24 mₑc.
+With the approximate recoil of Elegant's CBSCAT element (CROSS_SECTION="thomson", EXACT_RECOIL=0), the momentum an electron loses in a laser Compton scatter depends on the chosen reference momentum P₀, violating reference-momentum invariance. The code computes the fractional change ΔP/P of the electron's own momentum P and adds it directly to δ = P/P₀ − 1, whereas δ changes by ΔP/P₀. For 12 mₑc electrons and a 30 µm laser, the same 454 scattered electrons lose a mean 2.303×10⁻⁵ mₑc at P₀ = 12 mₑc, 1.152×10⁻⁵ mₑc at P₀ = 6 mₑc, and 4.607×10⁻⁵ mₑc at P₀ = 24 mₑc.
 
 Run `python SCT-11.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -27,18 +27,18 @@ Run `python SCT-11.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     """SCT-11: Approximate CBSCAT recoil depends on the reference momentum
 
     With the approximate recoil of Elegant's CBSCAT element (CROSS_SECTION="thomson", EXACT_RECOIL=0),
-    the momentum an electron loses in a laser Compton scatter depends on the reference momentum P₀ the
-    user chose, although the physics does not. The code computes the fractional change ΔP/P of the
-    electron's momentum P and adds it to δ = P/P₀ − 1, which requires ΔP/P₀. For 12 mₑc electrons and a
-    30 µm laser, the same 454 scattered electrons lose a mean 2.303×10⁻⁵ mₑc at P₀ = 12 mₑc, 1.152×10⁻⁵
-    mₑc at P₀ = 6 mₑc and 4.607×10⁻⁵ mₑc at P₀ = 24 mₑc.
+    the momentum an electron loses in a laser Compton scatter depends on the chosen reference momentum
+    P₀, violating reference-momentum invariance. The code computes the fractional change ΔP/P of the
+    electron's own momentum P and adds it directly to δ = P/P₀ − 1, whereas δ changes by ΔP/P₀. For
+    12 mₑc electrons and a 30 µm laser, the same 454 scattered electrons lose a mean 2.303×10⁻⁵ mₑc at
+    P₀ = 12 mₑc, 1.152×10⁻⁵ mₑc at P₀ = 6 mₑc, and 4.607×10⁻⁵ mₑc at P₀ = 24 mₑc.
 
     The script scatters 16000 electrons of momentum 12 mₑc off a head-on laser with the Thomson cross
     section, with the same random seed so that the same 454 electrons scatter, changing only the
     reference momentum p_central from 6 to 24 mₑc. The mean and maximum losses are compared with the
     Thomson angular-distribution expectation, and losses are compared event by event with the run whose
-    reference equals the electrons' momentum. The same runs with the exact-recoil option, which does not
-    use the faulty expression, are the control.
+    reference equals the electrons' momentum. The same runs with the exact-recoil option, which computes
+    the exact momentum ratio directly, are the control.
     """
 
     import math

@@ -1,6 +1,6 @@
 """IO-03: SDDS complete elliptic integral E(k) returns π/4 at the endpoints k = ±1
 
-Evaluating the complete elliptic integral of the second kind, E(k) = ∫₀^{π/2} √(1 − k² sin²θ) dθ, with `sddsprocess` (rpn `cei2`) or the SDDS routines `E_cei` and `KE_cei` returns π/4 = 0.7854 at k = ±1. At those endpoints the integrand is cos θ and E = 1, so the result is 21.46% too small, without a utility warning. At the six tested interior moduli, results agree with an independent implementation within 2×10⁻¹⁵; at k = 0.8, E = 1.276.
+Evaluating the complete elliptic integral of the second kind, E(k) = ∫₀^{π/2} √(1 − k² sin²θ) dθ, with `sddsprocess` (rpn `cei2`) or the SDDS routines `E_cei` and `KE_cei` returns π/4 = 0.7854 at k = ±1. At those endpoints the integrand is cos θ and E = 1, so the result is 21.46% too small, without a utility warning. At the six interior moduli from 0 to 1 − 2⁻⁵³, results agree with an independent implementation within 2×10⁻¹⁵; at k = 0.8, E = 1.276.
 
 Setup: `gcc`, and `sddsprocess` on `PATH` from an SDDS build tree, because the script compiles small C programs against that tree's `lib/Linux-x86_64/libmdbmth.a` and `libmdblib.a`.
 

@@ -12,10 +12,12 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`trackRfCavityWithWakes`, simple_rfca.c:1074–1093](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L1074-L1093)<br>[`rf_cavity_matrix`, compute_matrices.c:2552–2554](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L2552-L2554)<br>[simple_rfca.c:552–556](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L552-L556)<br>[parameter table, track_data.c:612](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L612)<br>[rfca.tex:5–6](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/rfca.tex#L5-L6) |
+| Last reproduced | 2026-11-04 on Elegant commit [`7514db3`](https://github.com/rtsoliday/elegant/commit/7514db36f764), committed 2026-11-04 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/108e3d9ed23a08abb695fe7c1d99c474c6bdfed4]], fix<br>[[gh:https://github.com/rtsoliday/elegant/commit/07072b973cbcd64f9c5959891688d12735f81a0a]], fix |
+| Source | [`trackRfCavityWithWakes`, simple_rfca.c:1074–1093](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L1074-L1093)<br>[`rf_cavity_matrix`, compute_matrices.c:2552–2554](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L2552-L2554)<br>[simple_rfca.c:995–999](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L995-L999)<br>[parameter table, track_data.c:612](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L612)<br>[rfca.tex:8–9](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/rfca.tex#L8-L9) |
 
-An RFCA tracked with the default matrix method (N_KICKS = 0) and no body focusing computes R12 for momentum growing linearly along the cavity, while its own transfer matrix takes a uniform gradient, under which energy grows linearly. Conserved transverse momentum then gives R12 = L p₀(arcosh γ₁ − arcosh γ₀)/(γ₁ − γ₀), with γ₀, γ₁ the entrance and exit Lorentz factors and p₀ the entrance βγ; 1024-kick tracking has a relative difference of 1.568×10⁻⁶. For electrons entering a 0.7 m cavity that adds 12 MeV at 1.5 MeV kinetic energy, tracking gives R12 = 0.2229 m instead of 0.2221 m, 0.3685% too large; the error is 0.03247% at 5 MeV and 7.003×10⁻⁶ at 20 MeV.
+An RFCA tracked with the default matrix method (N_KICKS = 0) and no body focusing computes R12 for momentum growing linearly along the cavity, while its transfer matrix assumes a uniform gradient, under which energy grows linearly. Conserved transverse momentum then gives R12 = L p₀(arcosh γ₁ − arcosh γ₀)/(γ₁ − γ₀), where L is cavity length, γ₀ and γ₁ are entrance and exit Lorentz factors, and p₀ is entrance βγ; 1024-kick tracking agrees within 1.568×10⁻⁶. For electrons entering a 0.7 m cavity that adds 12 MeV at 1.5 MeV kinetic energy, tracking gives R12 = 0.2229 m instead of 0.2221 m, 0.3685% too large; the error is 0.03247% at 5 MeV and 7.003×10⁻⁶ at 20 MeV.
 
 Run `python TRK-43.py` with [_elegant.py](../helpers/_elegant.py) and [_rfca_lens.py](../helpers/_rfca_lens.py) in the same directory.
 
@@ -27,10 +29,10 @@ Run `python TRK-43.py` with [_elegant.py](../helpers/_elegant.py) and [_rfca_len
     """TRK-43: Matrix-method RFCA tracking uses a different R12 from its own transfer matrix
 
     An RFCA tracked with the default matrix method (N_KICKS = 0) and no body focusing computes R12
-    for momentum growing linearly along the cavity, while its own transfer matrix takes a uniform
+    for momentum growing linearly along the cavity, while its transfer matrix assumes a uniform
     gradient, under which energy grows linearly. Conserved transverse momentum then gives R12 = L
-    p₀(arcosh γ₁ − arcosh γ₀)/(γ₁ − γ₀), with γ₀, γ₁ the entrance and exit Lorentz factors and p₀
-    the entrance βγ; 1024-kick tracking has a relative difference of 1.568×10⁻⁶. For electrons
+    p₀(arcosh γ₁ − arcosh γ₀)/(γ₁ − γ₀), where L is cavity length, γ₀ and γ₁ are entrance and exit
+    Lorentz factors, and p₀ is entrance βγ; 1024-kick tracking agrees within 1.568×10⁻⁶. For electrons
     entering a 0.7 m cavity that adds 12 MeV at 1.5 MeV kinetic energy, tracking gives R12 = 0.2229
     m instead of 0.2221 m, 0.3685% too large; the error is 0.03247% at 5 MeV and 7.003×10⁻⁶ at 20
     MeV.

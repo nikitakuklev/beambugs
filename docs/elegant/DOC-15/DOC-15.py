@@ -24,7 +24,7 @@ from _elegant import modes, run, verdict
 
 GAIN = 0.25  # steering_Kp and rf_phase_Kp
 PHASE_SCALE = -60_000.0  # rf_phase_response_scale, degrees per unit relative momentum offset
-CONDITIONING = 60_000.0  # rf_response_scale, the column conditioning factor
+CONDITIONING = 60_000.0  # frequency_response_scale, the column conditioning factor
 P0 = 1000.0  # m_e c
 FREQUENCY = 24 * 299_792_458 * P0 / math.hypot(P0, 1) / 22.4  # harmonic 24 of the revolution
 RTOL = 5e-12
@@ -86,7 +86,7 @@ def feedback(mode, phase):
         "centroid[0]=1e-4,centroid[1]=2e-5 &end\n"
         "&fast_orbit_feedback passes_between_updates=1,fixed_length_matrix=1,"
         f"include_rf_phase={phase},rf_phase_response_scale={PHASE_SCALE!r},"
-        f"rf_response_scale={CONDITIONING!r},steering_Kp={GAIN!r},steering_Ki=0,"
+        f"frequency_response_scale={CONDITIONING!r},steering_Kp={GAIN!r},steering_Ki=0,"
         f'rf_phase_Kp={GAIN!r},response_output[0]="response.sdds",'
         'svd_value_output[0]="svd.sdds",output="fofb.sdds" &end\n'
     )

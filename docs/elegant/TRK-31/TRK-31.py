@@ -4,15 +4,15 @@ Selecting a custom particle with change_particle sets its mass and charge but no
 magnetic moment a, which keeps the value of the species selected before, or the electron's in a
 fresh run. Spin tracking of the same custom particle therefore depends on earlier change_particle
 commands. For a custom particle with the electron's mass and charge at momentum 200 mₑc, an on-axis
-spin (1, 0, 0) through a 0.65 m SOLE with KS = 0.9000 m⁻¹ ends at sᵧ = −0.5528 when custom is the
-only selection, but at −0.9980 after a proton selection, the Thomas–BMT result for the proton's a =
-1.793. No input sets a for a custom particle.
+spin (1, 0, 0) through a 0.65 m SOLE with KS = 0.9000 m⁻¹ ends at y-component sᵧ = −0.5528 when
+custom is the only selection, but at −0.9980 after a proton selection, the Thomas–BMT result for
+the proton's a = 1.793. No input sets a for a custom particle.
 
 The script runs the same custom particle, lattice and beam after four selection histories (none,
-proton, muon, and proton then electron) and requires identical exit spins, with the custom-only run
-as the reference. The reference must equal the analytic precession with the electron moment and the
-proton-electron-custom history must restore it (controls); each departure is matched to the
-analytic precession with the earlier species' moment.
+proton, muon, and proton then electron) and checks whether the exit spins agree, with the
+custom-only run as the reference. The reference is checked against the analytic precession with the
+electron moment and the proton-electron-custom history checks restoration (controls); each
+departure is matched to the analytic precession with the earlier species' moment.
 """
 
 import sys
@@ -52,7 +52,7 @@ for mode in modes():
     spins = {label: final_spin(mode, earlier) for label, earlier in HISTORIES.items()}
     baseline = spins["custom only"]
     # The final inputs (species definition, lattice, beam) are identical in every history, so the
-    # spin must be the same; the custom-only run is the reference.
+    # exit spin is expected to match; the custom-only run is the reference.
     if not compare(
         f"{mode} custom only (reference) vs BMT with the electron a",
         baseline,

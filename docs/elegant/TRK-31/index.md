@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`process_particle_command`, elegant.c:3289–3334](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.c#L3289-L3334)<br>[custom branch, elegant.c:3317–3323](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.c#L3317-L3323)<br>[anomalous moments, elegant.c:3274–3275](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.c#L3274-L3275)<br>[initial value, track_data.c:27](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L27)<br>[spinUpdate.c:205](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/spinUpdate.c#L205)<br>[namelist, elegant.nl:66–70](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.nl#L66-L70)<br>[change_particle, elegant.tex:1497–1517](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L1497-L1517) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`process_particle_command`, elegant.c:3293–3338](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.c#L3293-L3338)<br>[custom branch, elegant.c:3321–3327](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.c#L3321-L3327)<br>[anomalous moments, elegant.c:3278–3279](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.c#L3278-L3279)<br>[initial value, track_data.c:27](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L27)<br>[spinUpdate.c:215](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/spinUpdate.c#L215)<br>[namelist, elegant.nl:66–70](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.nl#L66-L70)<br>[change_particle, elegant.tex:1675–1695](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L1675-L1695) |
 
-Selecting a custom particle with change_particle sets its mass and charge but not its anomalous magnetic moment a, which keeps the value of the species selected before, or the electron's in a fresh run. Spin tracking of the same custom particle therefore depends on earlier change_particle commands. For a custom particle with the electron's mass and charge at momentum 200 mₑc, an on-axis spin (1, 0, 0) through a 0.65 m SOLE with KS = 0.9000 m⁻¹ ends at sᵧ = −0.5528 when custom is the only selection, but at −0.9980 after a proton selection, the Thomas–BMT result for the proton's a = 1.793. No input sets a for a custom particle.
+Selecting a custom particle with change_particle sets its mass and charge but not its anomalous magnetic moment a, which keeps the value of the species selected before, or the electron's in a fresh run. Spin tracking of the same custom particle therefore depends on earlier change_particle commands. For a custom particle with the electron's mass and charge at momentum 200 mₑc, an on-axis spin (1, 0, 0) through a 0.65 m SOLE with KS = 0.9000 m⁻¹ ends at y-component sᵧ = −0.5528 when custom is the only selection, but at −0.9980 after a proton selection, the Thomas–BMT result for the proton's a = 1.793. No input sets a for a custom particle.
 
 Run `python TRK-31.py` with [_elegant.py](../helpers/_elegant.py) and [_sole.py](../helpers/_sole.py) in the same directory.
 
@@ -30,15 +30,15 @@ Run `python TRK-31.py` with [_elegant.py](../helpers/_elegant.py) and [_sole.py]
     magnetic moment a, which keeps the value of the species selected before, or the electron's in a
     fresh run. Spin tracking of the same custom particle therefore depends on earlier change_particle
     commands. For a custom particle with the electron's mass and charge at momentum 200 mₑc, an on-axis
-    spin (1, 0, 0) through a 0.65 m SOLE with KS = 0.9000 m⁻¹ ends at sᵧ = −0.5528 when custom is the
-    only selection, but at −0.9980 after a proton selection, the Thomas–BMT result for the proton's a =
-    1.793. No input sets a for a custom particle.
+    spin (1, 0, 0) through a 0.65 m SOLE with KS = 0.9000 m⁻¹ ends at y-component sᵧ = −0.5528 when
+    custom is the only selection, but at −0.9980 after a proton selection, the Thomas–BMT result for
+    the proton's a = 1.793. No input sets a for a custom particle.
 
     The script runs the same custom particle, lattice and beam after four selection histories (none,
-    proton, muon, and proton then electron) and requires identical exit spins, with the custom-only run
-    as the reference. The reference must equal the analytic precession with the electron moment and the
-    proton-electron-custom history must restore it (controls); each departure is matched to the
-    analytic precession with the earlier species' moment.
+    proton, muon, and proton then electron) and checks whether the exit spins agree, with the
+    custom-only run as the reference. The reference is checked against the analytic precession with the
+    electron moment and the proton-electron-custom history checks restoration (controls); each
+    departure is matched to the analytic precession with the earlier species' moment.
     """
 
     import sys
@@ -78,7 +78,7 @@ Run `python TRK-31.py` with [_elegant.py](../helpers/_elegant.py) and [_sole.py]
         spins = {label: final_spin(mode, earlier) for label, earlier in HISTORIES.items()}
         baseline = spins["custom only"]
         # The final inputs (species definition, lattice, beam) are identical in every history, so the
-        # spin must be the same; the custom-only run is the reference.
+        # exit spin is expected to match; the custom-only run is the reference.
         if not compare(
             f"{mode} custom only (reference) vs BMT with the electron a",
             baseline,

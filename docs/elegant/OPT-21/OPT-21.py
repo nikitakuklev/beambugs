@@ -1,25 +1,24 @@
-"""OPT-21: Tracking tune shift with amplitude ignores nuy_roi_width and the amplitude scaling factors
+"""OPT-21: Tracking tune shift with amplitude ignores nuy_roi_width
 
 In tracking mode, Elegant's `tune_shift_with_amplitude` searches the vertical tune peak within
-`nux_roi_width` and never reads `nuy_roi_width`, `scale_down_factor`, `scale_up_factor` or
-`scale_up_limit`, all documented in the manual. When the tune change exceeds `scale_down_limit`, it
-sets the largest amplitude to one third of itself plus two thirds of the smallest, whatever factor
-was requested, and it never scales amplitudes up. For eight FODO cells with a thin octupole,
-changing any of these controls (vertical window 0.02 to 10⁻¹⁰, scale-up factor 2 to 5, scale-up
-limit 0.1 to 10⁻¹⁰, scale-down factor 2 to 10) leaves every tracked tune and fitted coefficient
-bit-identical; both scale-down factors reduce the largest amplitude from 1.999 mm to 0.6657 mm.
+`nux_roi_width` and never reads the documented `nuy_roi_width`. For eight FODO cells with a thin
+octupole on a 4×4 amplitude grid up to 2 mm, where the vertical tune νy varies by 2.115×10⁻⁵ across
+the grid, changing `nuy_roi_width` from 0.02 to 10⁻¹⁰ leaves every tracked tune and fitted
+coefficient bit-identical. On a 3×3 grid reaching 60 mm horizontally (y₁ = 10⁻⁵ m), setting
+`nux_roi_width` = 2×10⁻³ with `nuy_roi_width` = 0.02 excludes the true vertical peaks without a NAFF
+failure message and flips the tune-shift coefficient dνy/dAx (where Ax is horizontal action) from
+−8.014 m⁻¹ to +0.8991 m⁻¹. Independent map tracking confirms the −8.014 m⁻¹ tunes.
 
-The script runs serial Elegant `tune_shift_with_amplitude` in tracking mode (4096 turns, a 4×4 grid
-from 1 μm to 2 mm, `tune_output`) on eight FODO cells with one thin octupole, changing one
-documented control at a time: `nuy_roi_width` from 0.02 to 10⁻¹⁰, `scale_up_factor` from 2 to 5,
-`scale_up_limit` from 0.1 to 10⁻¹⁰, and, with `scale_down_limit` = 10⁻⁵, `scale_down_factor` from
-2 to 10. It compares the tracked grids (x, y, νx, νy) and the fitted coefficients bit for bit. The
-largest tune change on the grid is printed as a control: it exceeds the narrow vertical window by
-five orders of magnitude and stays far below the scale-up limit of 0.1.
+The script runs serial Elegant (and with `--mpi`, 3-rank Pelegant) `tune_shift_with_amplitude` in
+tracking mode on eight FODO cells with one thin octupole. It compares `nuy_roi_width` = 0.02 and
+10⁻¹⁰ on a 4×4 grid up to 2 mm, tests a 3×3 large-amplitude grid (x₁ = 60 mm, y₁ = 10⁻⁵ m) where
+`nux_roi_width` = 2×10⁻³ with `nuy_roi_width` = 0.02 flips the sign of dνy/dAx, and verifies the
+amplitude-scaling controls (`scale_up_factor`, `scale_up_limit`, `scale_down_factor`) with valid
+`scale_up_limit < scale_down_limit` settings.
 """
 
 import numpy as np
-from _elegant import run, verdict
+from _elegant import modes, run, verdict
 
 LATTICE = """F: QUAD,L=0.25,K1=1.1,ORDER=1
 G: QUAD,L=0.25,K1=-1.0,ORDER=1
@@ -31,68 +30,92 @@ A: LINE=(O,8*C)
 """
 COMMON = "turns=4096, x0=1e-6, y0=1e-6, x1=0.002, y1=0.002, grid_size=4, order=1"
 COEFFICIENTS = ["dnux/dAx", "dnux/dAy", "dnuy/dAx", "dnuy/dAy"]
+X0, X1 = 1e-6, 2e-3
 
 
-def tswa(options):
-    """Tracked grid (x, y, nux, nuy) and fitted coefficients for one set of options."""
+def tswa(options, mode, common=COMMON):
+    """Tracked grid (x, y, nux, nuy), fitted coefficients, and log for one set of options."""
     commands = (
         "&run_setup lattice=lattice.lte, use_beamline=A, p_central_mev=2400, default_order=3 &end\n"
-        f"&tune_shift_with_amplitude {COMMON}, tune_output=tunes.sdds, {options} &end\n"
+        f"&tune_shift_with_amplitude {common}, tune_output=tunes.sdds, {options} &end\n"
         "&twiss_output filename=twiss.sdds, matched=1, output_at_each_step=1, concat_order=3 &end\n"
         "&run_control &end\n&bunched_beam &end\n&track &end\n"
     )
     result = run(
-        {"lattice.lte": LATTICE, "run.ele": commands}, outputs=("tunes.sdds", "twiss.sdds")
+        {"lattice.lte": LATTICE, "run.ele": commands}, mode, outputs=("tunes.sdds", "twiss.sdds")
     )
     grid = np.array(
         [np.asarray(result["tunes.sdds"][0, c], float) for c in ("x", "y", "nux", "nuy")]
     )
     coefficients = np.array([float(result["twiss.sdds"][name][0]) for name in COEFFICIENTS])
-    return grid, coefficients
+    return grid, coefficients, result["log"]
 
 
 def identical(a, b):
     return a[0].shape == b[0].shape and np.array_equal(a[0], b[0]) and np.array_equal(a[1], b[1])
 
 
+def largest(x1):
+    """Largest grid amplitude on a square grid, sqrt((x1 - x0)^2 + x0^2)."""
+    return float(np.hypot(x1 - X0, X0))
+
+
+OFF = "scale_up_factor=1"
+# Above both planes' tune changes at 2 mm (1.16e-5, 2.11e-5) and below those at 4 mm.
+UP = "scale_up_limit=2e-5"
+# Below both planes' tune changes at 2 mm and above those at 1 mm.
+DOWN = "scale_up_factor=1, scale_down_limit=5e-6"
+
 defect = False
-up = "nuy_roi_width=0.02, scale_up_limit=0.1, scale_up_factor=2"
-base = tswa(up)
-spread = np.ptp(base[0][3])
-print(
-    f"control: vertical tune range on the grid = {spread:.4g}, largest tune change = "
-    f"{max(np.ptp(base[0][2]), spread):.4g}; amplitude range x = {base[0][0].min():.4g} to "
-    f"{base[0][0].max():.10g} m"
-)
-print(f"base coefficients {', '.join(COEFFICIENTS)} (1/m): {np.array2string(base[1], precision=8)}")
-# Each pair differs in one documented control; the manual says each changes the algorithm here.
-pairs = [
-    (
-        "nuy_roi_width 0.02 -> 1e-10 (vertical peak search window narrower than the tune change)",
-        up.replace("nuy_roi_width=0.02", "nuy_roi_width=1e-10"),
-    ),
-    (
-        "scale_up_factor 2 -> 5 (tune change below scale_up_limit=0.1: amplitudes scaled up)",
-        up.replace("scale_up_factor=2", "scale_up_factor=5"),
-    ),
-    (
-        "scale_up_limit 0.1 -> 1e-10 (scale-up no longer triggered)",
-        up.replace("scale_up_limit=0.1", "scale_up_limit=1e-10"),
-    ),
-]
-for label, options in pairs:
-    same = identical(base, tswa(options))
-    print(f"{label}: observed={'identical' if same else 'different'} expected=different")
+for mode in modes():
+    base = tswa(f"{OFF}, nuy_roi_width=0.02", mode)
+    dx, dy = np.ptp(base[0][2]), np.ptp(base[0][3])
+    print(
+        f"{mode} control: tune ranges on the grid nux={dx:.4g}, nuy={dy:.4g}; "
+        f"largest x={base[0][0].max():.10g} m; coefficients {', '.join(COEFFICIENTS)} (1/m)="
+        f"{np.array2string(base[1], precision=8)}"
+    )
+    narrow = tswa(f"{OFF}, nuy_roi_width=1e-10", mode)
+    same = identical(base, narrow)
+    print(
+        f"{mode} nuy_roi_width 0.02 -> 1e-10: observed={'identical' if same else 'different'} "
+        "expected=different"
+    )
     defect |= same
-down2 = tswa("scale_down_limit=1e-5, scale_down_factor=2")
-down10 = tswa("scale_down_limit=1e-5, scale_down_factor=10")
-# The manual: a tune change above scale_down_limit decreases the amplitude by scale_down_factor.
-# The source instead sets x1 = (x1 + 2 x0)/3 on every retry, whatever the factor.
-print(f"scale_down_factor=2: largest x on the grid = {down2[0][0].max():.10g} m")
-print(f"scale_down_factor=10: largest x on the grid = {down10[0][0].max():.10g} m")
-same = identical(down2, down10)
-print(
-    f"scale_down_factor 2 -> 10: observed={'identical' if same else 'different'} expected=different"
-)
-defect |= same
+
+    # Horizontal amplitudes to 60 mm move nux by 6.7e-4 per grid step and nuy by 3.8e-3, so a
+    # 2e-3 horizontal window keeps the horizontal peak and a 0.02 vertical window keeps the
+    # vertical peak when nuy_roi_width is honored.
+    large = (
+        "turns=4096, x0=1e-6, y0=1e-6, x1=0.06, y1=1e-5, grid_size=3, order=1, scale_down_limit=0.4"
+    )
+    wide = tswa(f"{OFF}, nux_roi_width=0.02, nuy_roi_width=0.02", mode, large)
+    shared = tswa(f"{OFF}, nux_roi_width=2e-3, nuy_roi_width=0.02", mode, large)
+    ok = np.allclose(shared[0][2:], wide[0][2:], rtol=0, atol=1e-6)
+    print(
+        f"{mode} nux_roi_width=2e-3, nuy_roi_width=0.02: nuy observed={np.round(shared[0][3], 6)} "
+        f"expected={np.round(wide[0][3], 6)}; dnuy/dAx observed={shared[1][2]:.4g} "
+        f"expected={wide[1][2]:.4g} 1/m; NAFF failures={shared[2].count('NAFF failed')}"
+    )
+    defect |= not ok
+
+    # Amplitude scaling checks (valid scale_up_limit < scale_down_limit).
+    for label, options, expected in (
+        ("no scaling", OFF, X1),
+        ("scale_up_factor=2", f"{UP}, scale_up_factor=2", 2 * X1),
+        ("scale_up_factor=5", f"{UP}, scale_up_factor=5", 5 * X1),
+        ("scale_up_factor=2, scale_up_limit=1e-10", "scale_up_limit=1e-10, scale_up_factor=2", X1),
+        ("scale_down_factor=2", f"{DOWN}, scale_down_factor=2", X1 / 2),
+        ("scale_down_factor=10", f"{DOWN}, scale_down_factor=10", X1 / 10),
+    ):
+        grid, _, _ = tswa(options, mode)
+        scale_ok = np.allclose(
+            [grid[0].max(), grid[1].max()], largest(expected), rtol=1e-12, atol=0
+        )
+        print(
+            f"{mode} {label}: largest x, y observed=[{grid[0].max():.10g}, {grid[1].max():.10g}] m "
+            f"expected={largest(expected):.10g} m; tune ranges=[{np.ptp(grid[2]):.4g}, "
+            f"{np.ptp(grid[3]):.4g}]"
+        )
+        defect |= not scale_ok
 verdict(defect)

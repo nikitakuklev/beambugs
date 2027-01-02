@@ -5,8 +5,8 @@ Nonlinear SCMULT kicks for elliptical Gaussian beams lose accuracy when the SDDS
 The script tracks 16 electrons through one drift of a closed four-bend ring, with an SCMULT after
 the drift, and compares each slope kick with the Gaussian field from the Poisson integral. The
 cause is isolated by a scalar model of the power series of `wofz` that divides in binary32 or in
-binary64: the binary32 model must reproduce the native kicks, and the binary64 model the Poisson
-integral.
+binary64: the binary32 model reproduces the native kicks, and the binary64 model reproduces the
+Poisson integral.
 """
 
 import sys
@@ -33,8 +33,8 @@ def f32(value: float) -> float:
 def faddeeva(z: complex, single: bool) -> complex:
     """w(z) for Im z > 0, with the power-series branch of mdbmth/wofz.c reproduced operation by
     operation. Its reciprocals are `(float)1./j`: a binary32 division of the integer j, promoted to
-    double afterwards. single=False divides in binary64 instead. The model covers only the
-    power-series region; the native continued-fraction branch is not modelled.
+    double afterwards. single=False divides in binary64 instead. Models the power-series region
+    where (xa/6.3)^2 + (ya/4.4)^2 < 0.085264.
     """
     xa, ya = abs(z.real), abs(z.imag)
     qrho = (xa / f32(6.3)) ** 2 + (ya / f32(4.4)) ** 2

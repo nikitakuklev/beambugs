@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`determineMatrixHigherOrder`, src/analyze.c:1528–1531](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/analyze.c#L1528-L1531)<br>[frees Q and sets `M->Q = NULL`, src/matrix.c:439–443](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matrix.c#L439-L443)<br>[`remove_s_dependent_matrix_elements`, src/matrix.c:1271–1290](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matrix.c#L1271-L1290)<br>[`global_settings`, src/global_settings.nl:29](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/global_settings.nl#L29) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`determineMatrixHigherOrder`, src/analyze.c:1528–1531](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/analyze.c#L1528-L1531)<br>[frees Q and sets `M->Q = NULL`, src/matrix.c:439–443](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matrix.c#L439-L443)<br>[`remove_s_dependent_matrix_elements`, src/matrix.c:1271–1290](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matrix.c#L1271-L1290)<br>[`global_settings`, src/global_settings.nl:29](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/global_settings.nl#L29) |
 
-Setting `global_settings tracking_matrix_cleanup=1`, which removes spurious path-coordinate terms from element maps that Elegant derives by tracking, makes Elegant crash with a segmentation fault when the matrix order is 2, the `run_setup` default. The clean-up writes third-order coefficients after the third-order storage of the map has been freed. A beamline of two CCBENDs, whose maps are derived by tracking, ends with "Terminated by SIGSEGV" when its second-order matrix is computed; the same input at order 3, or with the clean-up off, finishes and writes R56 = 0.05613 m.
+Setting `global_settings tracking_matrix_cleanup=1`, which removes spurious path-coordinate terms from tracking-derived element maps, causes a segmentation fault at matrix order 2 (the `run_setup` default). The cleanup routine writes third-order coefficients after the third-order map storage has been freed. Computing the second-order matrix of two CCBENDs exits with "Terminated by SIGSEGV"; the same input at order 3, or with cleanup disabled, completes and writes R56 = 0.05613 m.
 
 Run `python OPT-19.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -27,16 +27,15 @@ Run `python OPT-19.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     """OPT-19: tracking_matrix_cleanup=1 crashes at second order
 
     Setting `global_settings tracking_matrix_cleanup=1`, which removes spurious path-coordinate terms
-    from element maps that Elegant derives by tracking, makes Elegant crash with a segmentation fault
-    when the matrix order is 2, the `run_setup` default. The clean-up writes third-order coefficients
-    after the third-order storage of the map has been freed. A beamline of two CCBENDs, whose maps are
-    derived by tracking, ends with "Terminated by SIGSEGV" when its second-order matrix is computed; the
-    same input at order 3, or with the clean-up off, finishes and writes R56 = 0.05613 m.
+    from tracking-derived element maps, causes a segmentation fault at matrix order 2 (the `run_setup`
+    default). The cleanup routine writes third-order coefficients after the third-order map storage has
+    been freed. Computing the second-order matrix of two CCBENDs exits with "Terminated by SIGSEGV"; the
+    same input at order 3, or with cleanup disabled, completes and writes R56 = 0.05613 m.
 
     The script computes the second-order matrix of two CCBENDs, whose maps Elegant derives by tracking,
     in serial Elegant with `global_settings tracking_matrix_cleanup=1` and `default_order=2`, and
     reports whether the run ends with a segmentation fault. The controls are the same input with the
-    cleanup off and the same input at order 3; both must finish and write the matrix.
+    cleanup off and the same input at order 3; both finish and write the matrix.
     """
 
     from _elegant import RunFailure, run, verdict

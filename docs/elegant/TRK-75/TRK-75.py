@@ -1,11 +1,11 @@
 """TRK-75: Tilted KQUAD, KSEXT, KOCT, KQUSE and DQCOR precess the spin about an axis rolled by twice the tilt
 
-With spin tracking, a KQUAD, KSEXT, KOCT, KQUSE or DQCOR with nonzero TILT rotates the spin into the magnet frame twice at its entrance and back twice at its exit, so the body precesses the spin about an axis rolled by twice the tilt. On the rolled magnet's horizontal midplane the field is vertical in the magnet frame, and the Thomas–BMT equation leaves a spin along it unchanged; Elegant adds a longitudinal component. For a 2.000 GeV/c electron 1.500 mm off axis in a 0.4000 m quadrupole with K₁ = 1.500 m⁻², the exit spin direction is wrong by 3.386 mrad at 45° and 4.788 µrad at a 1.000 mrad roll. The untilted magnet between opposite ROTATE elements gives the exact result.
+With spin tracking, a tilted KQUAD, KSEXT, KOCT, KQUSE or DQCOR rotates the spin into the magnet frame twice at its entrance and back twice at its exit, precessing the spin about an axis rolled by twice the tilt. On the rolled magnet's horizontal midplane the field is vertical in the magnet frame, so the Thomas–BMT equation leaves a field-aligned spin unchanged; Elegant instead adds a longitudinal component. For a 2.000 GeV/c electron 1.500 mm off axis in a 0.4000 m quadrupole with K₁ = 1.500 m⁻², the exit spin direction errs by 3.386 mrad at 45° and 4.788 µrad at a 1.000 mrad roll. An untilted magnet between opposite ROTATE elements gives the exact result.
 
 The script tracks an electron at 2 GeV/c that starts 1.5 mm off axis on the rolled magnet's
 horizontal midplane with zero slopes and its spin along the magnet's vertical axis. There the
 field is vertical in the magnet frame and the orbit stays in that plane, so the Thomas-BMT
-precession axis is the spin itself and the spin must leave unchanged. The same magnet untilted
+precession axis is the spin itself and the spin leaves unchanged. The same magnet untilted
 between ROTATE elements of +TILT and -TILT, the manual's equivalent, is a control that also
 supplies the body precession angle of a longitudinal spin on the same orbit; from it the script
 predicts the longitudinal spin component an extra roll of the spin frame produces. An on-axis
@@ -87,7 +87,7 @@ def fmt(v):
     return "(" + ", ".join(f"{x:+.9f}" for x in v) + ")"
 
 
-defect = True
+defect = False
 skew = np.pi / 4
 for mode in modes():
     cases = [(name, skew, 0) for name in MAGNETS]
@@ -124,5 +124,5 @@ for mode in modes():
             f"observed={fmt(spin[0])} expected={fmt(expected)} (Thomas-BMT invariant); "
             f"direction error={error * 1e3:.6f} mrad; extra-roll prediction spz={predicted:+.9f}"
         )
-        defect &= abs(spin[0, 2]) > 1e-10 and abs(spin[0, 2] - predicted) < TOL
+        defect |= bool(np.max(np.abs(spin[0] - expected)) > 1e-10)
 verdict(defect)

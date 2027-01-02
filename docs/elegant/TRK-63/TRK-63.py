@@ -2,7 +2,7 @@
 
 Cancelling CCBEND's dipole field with a fractional strength error leaves a force from its nominal-radius fringe. A horizontal ray 1.500 mm above the midplane of a 0.6500 m, 0.04500 rad magnet acquires y′ = −4.674 µrad in the default fringe model, although field-free Cartesian transport requires zero vertical slope. The default-order integral-based fringe also fails with zero fringe integrals. Both bend signs and total-field or dipole-only cancellation reproduce; disabling fringes restores the straight-ray result.
 
-Intersect fixed Cartesian rays with independently surveyed exit planes at zero physical dipole field. Compare both fringe models, cancellation paths, bend signs and integration refinements, with disabled-fringe and inactive-order controls.
+The script intersects fixed Cartesian rays with independently surveyed exit planes at zero physical dipole field. It compares both fringe models, cancellation paths, bend signs and integration refinements, with disabled-fringe and inactive-order controls.
 """
 
 from _slicing import close, track

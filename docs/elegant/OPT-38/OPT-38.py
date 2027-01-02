@@ -1,19 +1,18 @@
 """OPT-38: LGBEND I3pos and I3neg omit repeated periods
 
 With `twiss_output`, `radiation_integrals=1` and `n_periods` = N > 1, Elegant adds each LGBEND's
-(multi-segment straight-pole bend) third radiation integral I₃ once, not N times, to `I3pos` and
-`I3neg`, its parts from positive and negative bend angles, while the I₃ total and other elements'
-parts are multiplied by N. The equilibrium polarization Peq = (8/(5√3))(I3pos − I3neg)/(I3pos +
-I3neg) then depends on N whenever another element bends opposite to an LGBEND. For a cell of two
-1 m, 0.1 rad LGBENDs and a 0.25 m, −0.01 rad reverse bend at 6000 mₑc, Peq must be 0.9091 for
-every N; Elegant writes 0.8947 for N = 2 and 0.6689 for N = 20. SBEN main bends, or the cell
-written out N times, give the correct value.
+(multi-segment straight-pole bend) third radiation integral I₃ unscaled to `I3pos` and `I3neg` (its
+positive- and negative-angle parts), while multiplying total I₃ and other elements' parts by N.
+Equilibrium polarization Peq = (8/(5√3))(I3pos − I3neg)/(I3pos + I3neg) then depends on N whenever
+another element bends opposite to an LGBEND. For a cell of two 1 m, 0.1 rad LGBENDs and a 0.25 m,
+−0.01 rad reverse bend at 6000 mₑc, Peq is 0.9091 for every N; Elegant writes 0.8947 for N = 2 and
+0.6689 for N = 20. SBEN main bends, or the cell written out N times, give the correct value.
 
 The script runs the cell (two quadrupoles, two main bends and a reverse SBEN, 6000 mₑc) in serial
 Elegant (and with `--mpi` in 3-rank Pelegant), with the main bends as a two-segment uniform-field
 LGBEND whose configuration it writes inline and, as control, as SBEN. One period is checked against
-the closed-form I₃ parts and Peq; with N = 2 and 20 periods I₃ and its parts must be N times larger
-and Peq unchanged. The cell written out N times with one period is the second control.
+the closed-form I₃ parts and Peq; with N = 2 and 20 periods I₃ and its parts are expected to be N
+times larger and Peq unchanged. The cell written out N times with one period is the second control.
 """
 
 import sys

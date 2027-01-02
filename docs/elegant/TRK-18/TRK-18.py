@@ -73,7 +73,7 @@ def orbit_grid():
     In the planar field B_y = B0 cos(ku z) the transverse momentum is P_x = A sin(ku z) with
     A = eB0/(m c ku), so dz/d(ct) = sqrt(p^2 - P_x^2)/gamma. The non-adaptive integrator advances
     by h = 1.5*L*gamma/(p*STEPS) in c*dt and drops the last fractional step that brackets z = L,
-    so the sum over its grid, not the continuum integral, is what the code can be compared with.
+    so the sum over its grid provides the exact discrete comparison.
     """
     h = 1.5 * LENGTH * GAMMA / P / STEPS
     orbit = solve_ivp(

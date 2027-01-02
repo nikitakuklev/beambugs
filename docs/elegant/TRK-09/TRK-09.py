@@ -3,10 +3,10 @@
 CCBEND's entrance and exit plane changes add each straight flight's axial projection to the path
 instead of its signed length. For positive-angle uniform dipoles without radiation, an independent
 helix construction shows a timing error that survives increased slicing and reference correction.
-With L = 1.300 m, bend angle 0.2400 rad and reference momentum 10 mₑc, a particle at x = 12.00 mm,
-horizontal slope x′ = −0.02500 and 12% higher momentum has a path 2.635 μm too long, or 8.826 fs
-late. At x = 0.1000 mm and x′ = 0.1000 mrad on momentum, the error is −0.1980 μm. The on-axis,
-on-momentum reference particle is unaffected.
+With arc length L = 1.300 m, bend angle 0.2400 rad and reference momentum 10 mₑc, a particle at
+horizontal offset x = 12.00 mm, horizontal slope x′ = −0.02500 and 12% higher momentum has a path
+2.635 μm too long, or 8.826 fs late. At x = 0.1000 mm and x′ = 0.1000 mrad on momentum, the error
+is −0.1980 μm. Without yaw, the on-axis, on-momentum reference particle is unaffected.
 
 The script tracks particles with transverse offsets and slopes through a CCBEND, each time with an
 on-axis reference particle: a large horizontal offset and slope, a beam-sized one, and one with
@@ -52,8 +52,8 @@ def construct(x, xp, y, yp, w):
     the vertical axis, so its tangent after path l is (-sin(l/rho), 0, cos(l/rho)) with
     rho = L/ANGLE. The magnet's end faces are parallel, with normal n at ANGLE/2 from z. A
     uniform vertical field conserves |p| and the vertical direction cosine, so a particle of
-    momentum w*p0 with unit velocity v moves on a helix with velocity rotation rate per unit physical path k = 1/(rho*w):
-    dv_x/dl = -k v_z, dv_z/dl = k v_x, dv_y/dl = 0. The particle starts in the plane z = 0, flies
+    momentum w*p0 with unit velocity v moves on a helix with velocity rotation rate per unit
+    physical path k = 1/(rho*w): dv_x/dl = -k v_z, dv_z/dl = k v_x, dv_y/dl = 0. The particle starts in the plane z = 0, flies
     straight to the entrance face, follows the helix to the exit face, and flies straight to the
     plane through the reference exit point normal to the reference tangent. The physical path is
     the sum of the three signed lengths, the quantity the tracking coordinate s = beta*c*t counts.

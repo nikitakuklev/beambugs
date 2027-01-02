@@ -12,11 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`setStartingMoments`, src/moments.c:681–703](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/moments.c#L681-L703)<br>[the `matched=0` branch of `moments_output`, src/moments.c:573–578](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/moments.c#L573-L578)<br>[`matched=0`: `emit`, `beta`, `alpha`, `eta`, `etap` specify the starting beam ellipses in all three planes, manual, doc/elegant.tex:5646–5647](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L5646-L5647) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`setStartingMoments`, src/moments.c:681–703](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/moments.c#L681-L703)<br>[`moments_output`, src/moments.c:564–578](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/moments.c#L564-L578)<br>[`matched=0`: `emit`, `beta`, `alpha`, `eta`, `etap` specify the starting beam ellipses in all three planes, manual, doc/elegant.tex:5909–5910](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L5909-L5910) |
 
-With moments_output matched=0, equilibrium=0, explicit Twiss, dispersion and longitudinal inputs produce a covariance matrix Σ for (x, x′, y, y′, s, δ) missing eight terms, where s is longitudinal position and δ is relative momentum offset. For independent betatron motion, dispersion η requires cross-plane covariances ηᵢηⱼΣ₆₆ and transverse–longitudinal covariances ηᵢΣ₆₅. For longitudinal emittance ε_z = 1 μm, β_z = 4 m, α_z = 0.2, η_x = 0.1 m and η_y = −0.03 m, Σ₁₃ must be −7.800×10⁻¹⁰ m² and Σ₁₅ −2.000×10⁻⁸ m², but both are zero. Propagated covariance matrices inherit the error.
+With `moments_output equilibrium=0` (`matched=0` or `matched=1`), Elegant initializes the beam covariance matrix Σ for (x, x′, y, y′, s, δ) without eight dispersion-induced terms, where s is longitudinal position and δ is relative momentum offset. For independent betatron motion, dispersion η contributes cross-plane covariances ηᵢηⱼΣ₆₆ and transverse–longitudinal covariances ηᵢΣ₆₅, which `bunched_beam` generates from the same inputs. With longitudinal emittance ε_z = 1 μm, β_z = 4 m, α_z = 0.2, η_x = 0.1 m and η_y = −0.03 m, Σ₁₃ is −7.800×10⁻¹⁰ m² and Σ₁₅ is −2.000×10⁻⁸ m²; Elegant sets both to zero, and propagated rows inherit the error. In a flat lattice with α_z = 0, all eight terms vanish and initialization is exact.
 
 Run `python OPT-04.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -27,13 +26,14 @@ Run `python OPT-04.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """OPT-04: Initial moments omit shared-dispersion covariance terms
 
-    With moments_output matched=0, equilibrium=0, explicit Twiss, dispersion and longitudinal inputs
-    produce a covariance matrix Σ for (x, x′, y, y′, s, δ) missing eight terms, where s is
-    longitudinal position and δ is relative momentum offset. For independent betatron motion,
-    dispersion η requires cross-plane covariances ηᵢηⱼΣ₆₆ and transverse–longitudinal covariances
-    ηᵢΣ₆₅. For longitudinal emittance ε_z = 1 μm, β_z = 4 m, α_z = 0.2, η_x = 0.1 m and η_y = −0.03
-    m, Σ₁₃ must be −7.800×10⁻¹⁰ m² and Σ₁₅ −2.000×10⁻⁸ m², but both are zero. Propagated covariance
-    matrices inherit the error.
+    With `moments_output equilibrium=0` (`matched=0` or `matched=1`), Elegant initializes the beam
+    covariance matrix Σ for (x, x′, y, y′, s, δ) without eight dispersion-induced terms, where s is
+    longitudinal position and δ is relative momentum offset. For independent betatron motion, dispersion
+    η contributes cross-plane covariances ηᵢηⱼΣ₆₆ and transverse–longitudinal covariances ηᵢΣ₆₅, which
+    `bunched_beam` generates from the same inputs. With longitudinal emittance ε_z = 1 μm, β_z = 4 m,
+    α_z = 0.2, η_x = 0.1 m and η_y = −0.03 m, Σ₁₃ is −7.800×10⁻¹⁰ m² and Σ₁₅ is −2.000×10⁻⁸ m²; Elegant
+    sets both to zero, and propagated rows inherit the error. In a flat lattice with α_z = 0, all eight
+    terms vanish and initialization is exact.
 
     The script starts a tilted quadrupole and a drift from those parameters in serial Elegant (and with
     `--mpi` in 3-rank Pelegant), and compares the written covariance matrix at the start and after each

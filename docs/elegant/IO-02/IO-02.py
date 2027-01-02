@@ -1,6 +1,6 @@
 """IO-02: SDDS Gill–Miller integral of a three-sample table is zero and leaves a result unset
 
-When `sddsprocess` computes a `gmintegral` from three samples, or a program calls the SDDS routine `GillMillerIntegration` with three samples, the final integral silently becomes zero. For f = 1 at x = 0, 1, 2 the correct integral is 2; for f = x at x = 0.2, 0.7, 2.3 it is 2.625, yet the utility returns 0 for both without warning. Direct library calls also leave the middle cumulative result unwritten, while four-sample constant and nonuniform cubic controls agree with exact antiderivatives to double precision roundoff.
+When `sddsprocess` computes a `gmintegral` from three samples, or a program calls the SDDS routine `GillMillerIntegration` with three samples, the final integral silently becomes zero. For f = 1 at x = 0, 1, 2 the correct integral is 2; for f = x at x = 0.2, 0.7, 2.3 it is 2.625, yet the utility returns 0 for both without warning. Direct library calls also leave the middle cumulative result unwritten, while four-sample constant and nonuniform cubic controls agree with exact antiderivatives to double-precision roundoff.
 
 Setup: `gcc`, and `sddsprocess` on `PATH` from an SDDS build tree, because the script compiles small C programs against that tree's `lib/Linux-x86_64/libmdbmth.a` and `libmdblib.a`.
 

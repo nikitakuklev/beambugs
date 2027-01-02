@@ -2,11 +2,11 @@
 
 A TMCF cavity using a particle fiducial, including the serial default t,median, estimates transit
 time using transverse positions instead of slopes. Translating a parallel beam through a
-transversely uniform field must leave its energy unchanged. For electrons of momentum p = 17 mₑc in
-a 0.16 m, 0.9 GHz, 250 kV/m cavity, translation by (0.12, −0.08) m produces a 0.01597 rad phase
-error and increases exit momentum by 7.643×10⁻⁴ mₑc; adding the analytic phase correction restores
-the on-axis result. For small offsets, the leading error is quadratic: 1.512 μrad at x = y = 1 mm.
-Bare average and light-speed fiducials remain invariant.
+transversely uniform field leaves its energy unchanged. For electrons of momentum p = 17 mₑc in a
+0.16 m, 0.9 GHz, 250 kV/m cavity, translation by (0.12, −0.08) m produces a 0.01597 rad phase error
+and increases exit momentum by 7.643×10⁻⁴ mₑc; adding the analytic phase correction restores the
+on-axis result. For small offsets, the leading error is quadratic: 1.512 μrad at transverse offsets
+x = y = 1 mm. Bare average and light-speed fiducials remain invariant.
 
 The script sends twelve identical electrons parallel to the axis through a TMCF with a uniform
 longitudinal field, on the axis and translated by (0.12, −0.08) m, and compares the exit momentum,

@@ -2,7 +2,7 @@
 
 Enabling radiation in a CWIGGLER gives particles an artificial transverse recoil when their momentum differs from the reference. For a reference-normalized momentum change Δδ, the code multiplies transverse momentum by 1 + Δδ instead of 1 + Δδ/(1 + δ), where δ is the incoming fractional momentum deviation. In a 6.000 m, 1.600 T sinusoidal wiggler at 3.066 GeV/c, a +1% momentum offset produces 0.2976 ppm artificial damping of the transverse angular response. Collinear recoil requires that response to remain unchanged. Initially on-reference particles acquire a second-order error as radiation changes their momentum inside the element.
 
-The script tracks opposite horizontal slopes at fixed physical momentum through a planar wiggler with radiation on and off, changing only the reference momentum. Collinear recoil must preserve their angular separation, and a continuum integration of the faulty normalization predicts its observed change. Both integrator orders, step refinement and initially on-reference particles are checked in fresh serial processes.
+The script tracks opposite horizontal slopes at fixed physical momentum through a planar wiggler with radiation on and off, changing only the reference momentum. Collinear recoil preserves their angular separation, and a continuum integration of the faulty normalization predicts its observed change. Both integrator orders, step refinement and initially on-reference particles are checked in fresh serial processes.
 """
 
 import numpy as np
@@ -26,7 +26,7 @@ def main():
                 out = track(lattice, p0, beam)
                 # On y=py=0, magnetic impulses and scalar radiation losses are
                 # independent of x and px. Antisymmetry cancels common impulses;
-                # every collinear recoil must preserve the difference in Px/P.
+                # collinear recoil preserves the difference in Px/P.
                 direction = out["xp"] / np.sqrt(1 + out["xp"] ** 2 + out["yp"] ** 2)
                 ratio = float((direction[1] - direction[0]) / (2 * slope / np.hypot(1, slope)))
                 close(out["p"][0], out["p"][1], 3e-11, "symmetric scalar loss")

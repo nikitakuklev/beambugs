@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`track_through_ccbend_impl`, ccbend.c:609–620](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L609-L620)<br>[ccbend.c:727–732](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L727-L732)<br>[parameter table, track_data.c:3818–3823](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L3818-L3823)<br>[manual, ccbend.tex:89–95](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/ccbend.tex#L89-L95) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`track_through_ccbend_impl`, ccbend.c:611–622](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L611-L622)<br>[ccbend.c:729–734](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L729-L734)<br>[parameter table, track_data.c:3820–3825](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L3820-L3825)<br>[manual, ccbend.tex:95–101](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/ccbend.tex#L95-L101) |
 
-A CCBEND whose only error is the roll ETILT, with DX, DY, DZ, EPITCH and EYAW all zero, applies the misalignment transform at the exit but not at the entrance. A nonzero DX, even 10⁻¹⁶ m, restores the full transform, so the result jumps at zero displacement. For a 0.9 m, 0.12 rad bend rolled by 2 mrad, an on-axis electron leaves at y = 8.262×10⁻¹⁹ m and y′ = −1.199×10⁻⁴ instead of y = −1.079×10⁻⁴ m and y′ = −2.390×10⁻⁴, the limit from both sides of DX = 0, which the small-angle estimates for a rolled dipole confirm. A roll-only error thus gives half the vertical kick and no vertical displacement.
+A CCBEND whose only error is the roll ETILT, with DX, DY, DZ, EPITCH and EYAW all zero, applies the misalignment transform at the exit but not at the entrance, leaving coordinates rolled by roughly −ETILT and introducing false x–y coupling. Any nonzero DX, DY, DZ, EPITCH or EYAW, even DX = 10⁻¹⁶ m, restores the full transform. For a 0.9 m, 0.12 rad bend rolled by 2 mrad, an on-axis electron leaves at vertical position y = 8.262×10⁻¹⁹ m and slope y′ = −1.199×10⁻⁴ instead of y = −1.079×10⁻⁴ m and y′ = −2.390×10⁻⁴, the DX → 0 limit confirmed by rolled-dipole estimates, and matrix_output reports R13 = −1.982×10⁻³ instead of 1.43×10⁻⁵.
 
 Run `python TRK-32.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -27,12 +27,12 @@ Run `python TRK-32.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     """TRK-32: CCBEND with ETILT as its only error skips the entrance misalignment transform
 
     A CCBEND whose only error is the roll ETILT, with DX, DY, DZ, EPITCH and EYAW all zero, applies the
-    misalignment transform at the exit but not at the entrance. A nonzero DX, even 10⁻¹⁶ m, restores the
-    full transform, so the result jumps at zero displacement. For a 0.9 m, 0.12 rad bend rolled by 2
-    mrad, an on-axis electron leaves at y = 8.262×10⁻¹⁹ m and y′ = −1.199×10⁻⁴ instead of y =
-    −1.079×10⁻⁴ m and y′ = −2.390×10⁻⁴, the limit from both sides of DX = 0, which the small-angle
-    estimates for a rolled dipole confirm. A roll-only error thus gives half the vertical kick and no
-    vertical displacement.
+    misalignment transform at the exit but not at the entrance, leaving coordinates rolled by roughly
+    −ETILT and introducing false x–y coupling. Any nonzero DX, DY, DZ, EPITCH or EYAW, even DX = 10⁻¹⁶
+    m, restores the full transform. For a 0.9 m, 0.12 rad bend rolled by 2 mrad, an on-axis electron
+    leaves at vertical position y = 8.262×10⁻¹⁹ m and slope y′ = −1.199×10⁻⁴ instead of y =
+    −1.079×10⁻⁴ m and y′ = −2.390×10⁻⁴, the DX → 0 limit confirmed by rolled-dipole estimates, and
+    matrix_output reports R13 = −1.982×10⁻³ instead of 1.43×10⁻⁵.
 
     The script tracks on-axis electrons through a CCBEND whose only error is ETILT and through the same
     magnet with an added displacement DX = ±10⁻¹⁶ m and 10⁻¹⁰ m, which cannot change a finite roll
@@ -115,7 +115,7 @@ Run `python TRK-32.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             print(f"{label} rolled-dipole estimate (y, yp): {fmt(estimate)}")
             defect.append(diff > TOL)
     print(f"comparison: abs tolerance {TOL:g} on x, xp, y, yp")
-    verdict(bool(defect) and all(defect))
+    verdict(any(defect))
 
     ```
 

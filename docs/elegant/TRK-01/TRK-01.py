@@ -14,7 +14,7 @@ EHKICK with KICK = 1 mrad, and compares each exit position, slope and path lengt
 closed-form helix of a uniform vertical field. It also reconstructs the vertical momentum before
 and after the element, which the field must conserve. A particle with zero vertical slope is the
 control: it stays in the horizontal plane, where all its momentum is perpendicular to the field,
-and must agree with the helix.
+and agrees with the helix.
 """
 
 import sys

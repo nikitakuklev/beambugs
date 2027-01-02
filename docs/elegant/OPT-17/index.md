@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [shifts the particles by `dxOffset`, src/ccbend.c:621–622](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L621-L622)<br>[saves that x as `lastX`, src/ccbend.c:1289–1292](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L1289-L1292)<br>[`lastX` is flipped to the lab sign, src/ccbend.c:785–789](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L785-L789)<br>[`addCcbendRadiationIntegrals`, src/ccbend.c:1885–1886](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L1885-L1886)<br>[CCBEND multipole terms are defined in Cartesian coordinates, doc/ccbend.tex:3](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/ccbend.tex#L3)<br>[`In` is the nth radiation integral, doc/elegant.tex:8280](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8280)<br>[`OPTIMIZE_DX` defaults to 1, src/track_data.c:3851](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L3851) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [shifts the particles by `dxOffset`, src/ccbend.c:623–624](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L623-L624)<br>[saves that x as `lastX`, src/ccbend.c:1294–1297](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L1294-L1297)<br>[`lastX` is flipped to the lab sign, src/ccbend.c:787–791](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L787-L791)<br>[`addCcbendRadiationIntegrals`, src/ccbend.c:1892–1893](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L1892-L1893)<br>[CCBEND multipole terms are defined in Cartesian coordinates, doc/ccbend.tex:3](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/ccbend.tex#L3)<br>[`In` is the nth radiation integral, doc/elegant.tex:8556](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8556)<br>[`OPTIMIZE_DX` defaults to 1, src/track_data.c:3853](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L3853) |
 
-With a sextupole component K2, Elegant's CCBEND I4 radiation integral in `twiss_output` evaluates the gradient as K1 + K2(x − Δx), where x is already measured from the magnet axis that the default optimization (OPTIMIZE_DX) shifts by Δx; for a negative bend the offset enters with the opposite sign. A magnet and its mirror image (opposite angle and K2) therefore get different I4. In a 73.60 m, 3 GeV ring of 32 one-meter CCBENDs with K2 = 3 m⁻³ (Δx = 12.26 mm), Elegant gives a horizontal damping partition of 1.035 and a natural emittance of 351.5 nm, and for the mirrored ring 0.5606 and 648.8 nm. The two I4 differ by 0.5850 m⁻¹, close to 4K2·Δx·I1 = 0.5859 m⁻¹.
+With sextupole component K₂ and default `OPTIMIZE_DX=1`, Elegant's `twiss_output` evaluates CCBEND radiation integral I₄ with gradient K₁ + K₂(x − Δx) (K₁ is quadrupole gradient), although x is already measured from the axis shifted by Δx, and reverses Δx for negative bends. Both a bend and its mirror image (opposite angle and K₂) get wrong, unequal I₄. In a 73.60 m, 3 GeV ring of 32 one-meter CCBENDs with K₂ = 3 m⁻³ (Δx = 12.26 mm), Elegant writes horizontal damping partitions Jₓ = 1.035 and 0.5606 and emittances 351.5 and 648.8 nm, against Jₓ = 0.9251 and 393.2 nm (with rectangular faces). Their I₄ differ by 0.5850 m⁻¹ (4K₂ΔxI₁ = 0.5859 m⁻¹).
 
 Run `python OPT-17.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -26,30 +26,34 @@ Run `python OPT-17.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """OPT-17: CCBEND radiation integral I4 subtracts the sextupole-centering offset twice
 
-    With a sextupole component K2, Elegant's CCBEND I4 radiation integral in `twiss_output` evaluates
-    the gradient as K1 + K2(x − Δx), where x is already measured from the magnet axis that the default
-    optimization (OPTIMIZE_DX) shifts by Δx; for a negative bend the offset enters with the opposite
-    sign. A magnet and its mirror image (opposite angle and K2) therefore get different I4. In a 73.60
-    m, 3 GeV ring of 32 one-meter CCBENDs with K2 = 3 m⁻³ (Δx = 12.26 mm), Elegant gives a horizontal
-    damping partition of 1.035 and a natural emittance of 351.5 nm, and for the mirrored ring 0.5606 and
-    648.8 nm. The two I4 differ by 0.5850 m⁻¹, close to 4K2·Δx·I1 = 0.5859 m⁻¹.
+    With sextupole component K₂ and default `OPTIMIZE_DX=1`, Elegant's `twiss_output` evaluates CCBEND
+    radiation integral I₄ with gradient K₁ + K₂(x − Δx) (K₁ is quadrupole gradient), although x is
+    already measured from the axis shifted by Δx, and reverses Δx for negative bends. Both a bend and
+    its mirror image (opposite angle and K₂) get wrong, unequal I₄. In a 73.60 m, 3 GeV ring of 32
+    one-meter CCBENDs with K₂ = 3 m⁻³ (Δx = 12.26 mm), Elegant writes horizontal damping partitions
+    Jₓ = 1.035 and 0.5606 and emittances 351.5 and 648.8 nm, against Jₓ = 0.9251 and 393.2 nm (with
+    rectangular faces). Their I₄ differ by 0.5850 m⁻¹ (4K₂ΔxI₁ = 0.5859 m⁻¹).
 
     The script runs serial Elegant `twiss_output` with radiation integrals on a CCBEND with K2 and on
     its mirror image (negative angle and K2, mirrored entrance dispersion), then on a ring of such
     CCBENDs and the mirrored ring. A mirrored magnet with mirrored dispersion has the same radiation
     integrals; the other integrals, the tunes and the optimized offset printed with VERBOSE=1 are equal
-    in each pair and serve as controls. With OPTIMIZE_DX=0, which sets the offset to zero, the
-    single-magnet pair must agree again; the script also compares the pair difference with
-    4·K2·Δx·I1, the size the doubled subtraction predicts.
+    in each pair and serve as controls. Because a mirror-symmetric wrong subtraction could satisfy
+    mirror equality while keeping both signs wrong, the script also checks each single-magnet I4 against
+    classical synchrotron-radiation loss tracked along the dispersion orbit, using a tolerance of
+    0.25·(2K₂ΔxI₁) above the separate rectangular-face contribution. With OPTIMIZE_DX=0, which sets the
+    offset to zero, the single-magnet pair agrees.
     """
 
     import re
     import sys
 
     import numpy as np
-    from _elegant import run, verdict
+    from _elegant import particles, run, verdict
 
     P_MEV = 3000.0  # reference momentum, MeV/c
+    P0 = P_MEV / 0.51099906  # reference momentum, units of m_e c
+    OFFSETS = np.linspace(-2e-3, 2e-3, 5)  # momentum offsets of the tracked dispersion orbit
     RTOL = 1e-10
 
     # Single magnet: entered with fixed optics; mirroring flips the sign of eta and eta'.
@@ -94,6 +98,34 @@ Run `python OPT-17.py` with [_elegant.py](../helpers/_elegant.py) in the same di
         return {k: float(table[k][0]) for k in names}, dx
 
 
+    def tracked_i4(p, sign, i2):
+        """I4 from classical synchrotron-radiation loss tracked along the dispersion orbit.
+
+        A particle launched at (eta, eta') * delta loses momentum proportional to (1 + delta)^2 times
+        the integral of h^2 along its trajectory, whose logarithmic derivative is I4 / I2. Hence
+        I4 = I2 * (d ln(loss) / d delta - 2), independent of the Twiss radiation-integral routine.
+        """
+        lattice = f"{bend(p, sign, 1)},SYNCH_RAD=1\nBL: LINE=(B)\n"
+        commands = (
+            f"&run_setup lattice=lattice.lte, use_beamline=BL, p_central_mev={P_MEV!r},"
+            " output=out.sdds &end\n&run_control &end\n&sdds_beam input=beam.sdds &end\n&track &end\n"
+        )
+        beam = {
+            "x": sign * ETA0 * OFFSETS,
+            "xp": sign * ETAP0 * OFFSETS,
+            "p": P0 * (1 + OFFSETS),
+            "particleID": np.arange(1, len(OFFSETS) + 1),
+        }
+        out = particles(
+            run({"lattice.lte": lattice, "run.ele": commands}, beams={"beam.sdds": beam})["out.sdds"]
+        )
+        loss = 1 + OFFSETS - out["p"] / P0
+        slope = np.polynomial.polynomial.polyfit(
+            OFFSETS, np.log(loss / loss[len(OFFSETS) // 2]), 4
+        )[1]
+        return float(i2 * (slope - 2))
+
+
     def fmt(values):
         return "[" + ", ".join(f"{v:.10g}" for v in values) + "]"
 
@@ -113,7 +145,7 @@ Run `python OPT-17.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             sys.exit(
                 f"{label}: the mirror pair differs in geometry or linear optics: invalid comparison."
             )
-        # The mirror image must have the same I4; the doubled subtraction gives the positive bend
+        # The mirror image has the same I4; the doubled subtraction gives the positive bend
         # K1 + K2 (x - dx) and the mirror K1 + K2 (x + dx), so the I4 pair differs by
         # 4 K2 dx sum(ds eta h cos(atan x')) ~ 4 K2 dx I1 (cos(atan x') is within 0.2% of 1 here).
         print(f"{label} I4 (1/m): bend={pos['I4']:.12g} mirror={neg['I4']:.12g}")
@@ -124,6 +156,17 @@ Run `python OPT-17.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             print(f"{label} Jx: bend={pos['Jx']:.10g} mirror={neg['Jx']:.10g}")
             print(f"{label} ex0 (m): bend={pos['ex0']:.10g} mirror={neg['ex0']:.10g}")
         else:
+            # Mirror equality alone also holds if both signs subtract dxOffset, so compare each
+            # single-magnet I4 with tracked classical radiation loss. The tolerance, 0.25 * (2 K2 dx I1),
+            # exceeds the separate missing rectangular-face term (4.7e-4 1/m here).
+            tol = 0.25 * 2 * p["K2"] * dx_pos * pos["I1"]
+            for name, sign, value in (("bend", 1, pos), ("mirror", -1, neg)):
+                wanted = tracked_i4(p, sign, value["I2"])
+                print(
+                    f"{label} {name} I4 (1/m): observed={value['I4']:.10g}"
+                    f" tracked loss={wanted:.10g} tolerance={tol:.3g}"
+                )
+                defect |= abs(value["I4"] - wanted) > tol
             # Control: OPTIMIZE_DX=0 leaves dx = 0, and the mirror pair agrees again.
             pos0, _ = twiss(p, 1, 0, ring)
             neg0, _ = twiss(p, -1, 0, ring)

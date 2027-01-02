@@ -12,8 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`accumulateSCMULT` entrance optics, insertSCeffects.cc:761](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L761)<br>[entrance weights, insertSCeffects.cc:836–838](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L836-L838)<br>[exit-optics assignment, insertSCeffects.cc:848](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L848)<br>[bunch-mode section, elegant.tex:484](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L484)<br>[SCMULT's model, scmult.tex:10–24](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/scmult.tex#L10-L24) |
+| Last reproduced | 2026-10-29 on Elegant commit [`75a2e1a`](https://github.com/rtsoliday/elegant/commit/75a2e1a1a58b), committed 2026-10-24 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/5a44799b9223836c2bc052bbcbe1f11aeeab26ab]], fix, opened by others from this evidence |
+| Source | [`accumulateSCMULT` entrance optics, insertSCeffects.cc:761](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L761)<br>[entrance weights, insertSCeffects.cc:1065–1067](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L1065-L1067)<br>[exit-optics assignment, insertSCeffects.cc:1077](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L1077)<br>[bunch-mode section, elegant.tex:662](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L662)<br>[SCMULT's model, scmult.tex:10–24](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/scmult.tex#L10-L24) |
 
 When Elegant tracks a bunch train with SCMULT space-charge kicks (`insert_sceffects` in bunch mode), every bunch after the first integrates the space-charge strength over each element with the element's exit beta function β in place of its entrance value, so identical bunches receive different kicks. A bunch's kick depends only on its own charge distribution and the optics; the manual's linear force integrated with independently computed matched optics reproduces the first bunch's kick. Where β falls from 0.9141 m to 0.8018 m along a 0.3 m drift, the second and third of three identical bunches receive 6.542% less kick than the first, with linear and nonlinear forces alike.
 
@@ -173,13 +175,13 @@ Run `python COL-17.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             alone = kicks(mode, length, nonlinear, 1)[0]
             train = kicks(mode, length, nonlinear, NB)
             if nonlinear:
-                # Identical bunches in the same optics must receive the isolated bunch's kicks.
+                # Identical bunches in the same optics receive the isolated bunch's kicks.
                 expected = alone
             else:
                 expected = linear_kick(length)
                 if compare(f"{name}, single bunch", alone, expected):
                     sys.exit("The single-bunch kick disagrees with the analytic force.")
-            # The first bunch is unaffected by the faulty pointer: it must match the isolated bunch.
+            # The first bunch is unaffected by the faulty pointer and matches the isolated bunch.
             if compare(f"{name}, bunch 1 against isolated bunch (control)", train[0], alone):
                 sys.exit("The first bunch of the train disagrees with the isolated bunch.")
             # The faulty pointer gives later bunches beta_out at both ends of the trapezoid.
@@ -200,8 +202,8 @@ Run `python COL-17.py` with [_elegant.py](../helpers/_elegant.py) in the same di
                     if bad:
                         sys.exit("An equal-endpoint control bunch disagrees with the expected kick.")
                 elif bad:
-                    # A failing 0.3 m bunch must follow the faulty-pointer ratio, or the diagnosis
-                    # of the cause fails. A ratio of one (a correct map) is accepted unflagged.
+                    # Verify any failing 0.3 m bunch follows the faulty-pointer ratio; a ratio of one
+                    # (a correct map) is accepted unflagged.
                     if not np.allclose(ratio, prediction, rtol=RTOL, atol=0):
                         sys.exit("The error of a later bunch does not follow the beta_out weight.")
                     defect = True

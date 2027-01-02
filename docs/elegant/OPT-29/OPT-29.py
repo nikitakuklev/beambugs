@@ -43,7 +43,7 @@ ALL_TERMS += [t for t in TERMS[4] if t not in ALL_TERMS]
 TRACKED = {"x": [1.3e-3, -0.8e-3, 0.5e-3], "y": [-0.7e-3, 1.1e-3, 0.9e-3]}
 ANGLE = 0.006  # bend angle (rad) of the bend cases
 # Extra parameters of the elements with a quadrupole and sextupole field (KQUSE, bends); the
-# ANGLE placeholder takes the bend angle. RBEN shares the SBEN case of the source but is not run.
+# ANGLE placeholder takes the bend angle.
 QUSE_FAMILIES = {
     "KQUSE": ",N_SLICES=12",
     "SBEN": ",ANGLE={a!r}",

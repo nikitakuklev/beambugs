@@ -1,18 +1,18 @@
 """OPT-01: Unmatched alpha derivatives report phase derivatives
 
-Elegant's `twiss_output` with `matched=0` propagates user-given entrance optics through a
-non-periodic beamline and writes the momentum derivatives of the Twiss alpha functions, `dalphax/dp`
-and `dalphay/dp`. These columns instead hold the derivatives of the betatron phase, 2π times the
-chromaticities. For a 0.5 m quadrupole with K1 = 0.6 m⁻² followed by a 1 m drift, entering with βx =
-3 m, αx = 0.4, βy = 2 m and αy = −0.3, the exact hard-edge map gives dαx/dδ = 0.004523 and dαy/dδ =
+Elegant's `twiss_output` with `matched=0` propagates supplied entrance optics through a non-periodic
+beamline and writes the momentum derivatives of the Twiss alpha functions, `dalphax/dp` and
+`dalphay/dp`. These columns instead contain the betatron-phase derivatives, 2π times the
+chromaticities. For a 0.5 m quadrupole with K₁ = 0.6 m⁻² followed by a 1 m drift, entered with βₓ =
+3 m, αₓ = 0.4, βᵧ = 2 m and αᵧ = −0.3, the exact hard-edge map gives dαₓ/dδ = 0.004523 and dαᵧ/dδ =
 1.549, where δ is the relative momentum offset; Elegant writes −0.3591 and 0.07649. The tune and
-beta derivatives are correct.
+beta derivatives agree with the exact map.
 
 The script transports fixed entrance optics through the quadrupole and drift in serial Elegant (and
 with `--mpi` in 3-rank Pelegant), and compares the written alpha derivatives with a complex-step
 derivative of the exact hard-edge map with respect to the momentum offset. The written tune and beta
-derivatives are the control: they must agree with the same oracle, and the alpha derivatives are
-shown to equal 2π times the tune derivatives.
+derivatives serve as controls against the same oracle, and the script prints 2π times the tune
+derivatives beside the written alpha derivatives.
 """
 
 import sys

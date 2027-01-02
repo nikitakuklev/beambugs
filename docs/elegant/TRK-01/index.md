@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`trackThroughExactCorrector`, exactCorrector.c:244–257](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/exactCorrector.c#L244-L257)<br>[element description, track_data.c:333](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L333) |
+| Source | [`trackThroughExactCorrector`, exactCorrector.c:244–257](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/exactCorrector.c#L244-L257)<br>[element description, track_data.c:333](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L333) |
 
 A finite-length EHKICK with a nonzero kick mistracks particles with nonzero vertical slope y′: it uses total momentum to set the projected bend radius and changes horizontal slope x′ while keeping y′ fixed. A uniform vertical field conserves total and vertical momentum, requiring a helix whose radius depends on momentum perpendicular to the field, as independent Lorentz-force integrations confirm. For a 0.7 m magnet with a 0.09 rad kick, a particle 20% above reference momentum entering with x′ = 0.08 and y′ = 0.06 leaves with y′ = 0.06000 instead of 0.06054, losing 0.8842% of its vertical momentum. At 1 mrad kick and slopes, y′ is 1.500 nrad too small; particles without vertical slope are unaffected.
 
@@ -41,7 +41,7 @@ Run `python TRK-01.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     closed-form helix of a uniform vertical field. It also reconstructs the vertical momentum before
     and after the element, which the field must conserve. A particle with zero vertical slope is the
     control: it stays in the horizontal plane, where all its momentum is perpendicular to the field,
-    and must agree with the helix.
+    and agrees with the helix.
     """
 
     import sys

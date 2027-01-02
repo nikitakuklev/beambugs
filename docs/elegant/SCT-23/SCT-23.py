@@ -1,18 +1,18 @@
 """SCT-23: moments_output IBS rotates the coupled diffusion tensor with transposed eigenvectors
 
-With ibs_iterations, moments_output rotates each element's intrabeam-scattering (IBS) diffusion out
-of the principal axes of the beam-frame momentum covariance with the transposed eigenvector matrix,
-so a momentum ellipsoid tilted by φ gets diffusion tilted by −φ. A ROTATE pair around a drift
-changes no physics, and the Kubo–Oide diffusion turns with the beam, so the equilibrium must not
-change. In a 524.8 m ring at 1.5 GeV/c with 1 nC, wrapping every drift in ±45° ROTATE pairs changes
-the IBS mode emittance e₂ from 21.00 to 20.77 pm (−1.086%) and e₁ by +0.1601%. Without rotated
-frames this weakly coupled ring is off by under 10⁻⁵, and beams with a diagonal momentum covariance
-are unaffected.
+With ibs_iterations, moments_output transforms each element's intrabeam-scattering (IBS) diffusion
+out of the beam-frame momentum covariance principal axes with the transposed eigenvector matrix,
+mapping a momentum ellipsoid tilted by angle φ to diffusion tilted by −φ. Because a ROTATE pair
+around a drift is the identity map and Kubo–Oide diffusion transforms covariantly with the beam,
+equilibrium moments are frame-invariant. In a 524.8 m ring at 1.5 GeV/c with 1 nC, wrapping every
+drift in ±45° ROTATE pairs shifts IBS mode emittance e₂ from 21.00 to 20.77 pm (−1.086%) and e₁ by
++0.1601%. Without rotated frames this weakly coupled ring differs by under 10⁻⁵, and diagonal
+momentum covariances are unaffected.
 
 The script runs moments_output with radiation and IBS (automatic Coulomb logarithm, 30 iterations)
 on a 128-cell, 524.8 m FODO ring at 1.5 GeV/c with a 1 nC bunch and a 1 mrad quadrupole roll, in
 three equivalent descriptions: plain, and with every drift wrapped in a ROTATE pair of ±45° and of
-±90°. Since a ROTATE pair around a drift is the identity map, every description must give the plain
+±90°. Since a ROTATE pair around a drift is the identity map, every description has the plain
 ring's equilibrium mode emittances and rms sizes at the ring end, outside the rotated frames. The
 controls are the radiation-only emittances of all descriptions and the ±90° wrap, which the
 transposition leaves exact because the eigenvectors of a beam turned by 90° are still the

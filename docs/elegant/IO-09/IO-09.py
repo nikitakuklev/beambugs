@@ -1,10 +1,10 @@
 """IO-09: MAD8 and SAD export ignore field-selected KQUAD and KSEXT strengths
 
-Translating a KQUAD or KSEXT specified by pole-tip field B and bore radius BORE with elegantto's MAD8 or SAD output writes the inactive stored normalized strength instead of the selected field. With the default stored zero, the exported magnet has no quadrupole focusing or sextupole strength; a stale nonzero value can reverse the quadrupole's focusing sign. For electrons at momentum 1500 mc, B = 0.09000 T and BORE = 0.01200 m require normalized gradient K₁ = 2.933 m⁻², but MAD8 writes zero and changes R₂₁, the slope response to position, from −0.8418 m⁻¹ to zero. Native tracking and an independent rigidity calculation agree; equivalent explicit-strength controls export correctly.
+Translating a KQUAD or KSEXT specified by pole-tip field B and bore radius BORE with elegantto's MAD8 or SAD output writes the inactive stored normalized strength instead of the selected field. With the default stored zero, the exported magnet has no quadrupole focusing or sextupole strength; a stale nonzero value can reverse the quadrupole's focusing sign. For electrons at momentum 1500 mc, B = 0.09000 T and BORE = 0.01200 m correspond to normalized gradient K₁ = 2.933 m⁻², but MAD8 writes zero and changes R₂₁, the slope response to position, from −0.8418 m⁻¹ to zero. Native tracking and an independent rigidity calculation agree; equivalent explicit-strength controls export correctly.
 
 Setup: `elegantto` of the Elegant build on `PATH`; the script exports lattices with it.
 
-Derive quadrupole and sextupole strengths from electron magnetic rigidity at momentum 1500 mc, then compare native small-ray responses with MAD8 and SAD serialization. Track the MAD8 quadrupole representation and check equivalent explicit strengths, stale strengths and zero-field controls in fresh native processes.
+The script derives quadrupole and sextupole strengths from electron magnetic rigidity at momentum 1500 mc, then compares native small-ray responses with MAD8 and SAD serialization at that reference momentum. It tracks the MAD8 quadrupole representation and checks equivalent explicit strengths, stale strengths and zero-field controls in fresh native processes.
 """
 
 import re
@@ -16,13 +16,15 @@ from _diagnostics import conversion_defect
 from _elegant import verdict
 from _refmomentum import CHARGE, MASS, RAYS, C, close, quadrupole_slope, response, track
 
+MASS_MEV = 0.51099906  # electron rest energy in the executable's SDDS constants, MeV
 
-def export(lattice, mode, order):
+
+def export(lattice, mode, order, p0):
     with tempfile.TemporaryDirectory(prefix="elegant-export-repro-") as tmp:
         work = Path(tmp)
         (work / "lattice.lte").write_text(lattice + "\nUSE,BL\n")
         result = subprocess.run(
-            ["elegantto", "lattice.lte", "output.txt", f"-{mode}"],
+            ["elegantto", "lattice.lte", "output.txt", f"-{mode}={p0 * MASS_MEV * 1e-3!r}"],
             cwd=work,
             capture_output=True,
             text=True,
@@ -61,8 +63,8 @@ def main():
         native = response(track(lattice, p0, rays=RAYS)["particles"])
         expected = quadrupole_slope(physical, length)
         close(native, expected, rtol=2e-12, atol=1e-18)
-        mad_k, text = export(lattice, "mad8", 1)
-        sad_kl, _ = export(lattice, "sad", 1)
+        mad_k, text = export(lattice, "mad8", 1, p0)
+        sad_kl, _ = export(lattice, "sad", 1, p0)
         defect |= conversion_defect(mad_k, physical, stored, rtol=4e-15)
         defect |= conversion_defect(sad_kl, physical * length, stored * length, rtol=4e-15)
         target = response(track(text, p0, rays=RAYS)["particles"])
@@ -80,13 +82,14 @@ def main():
     k2 = 2 * b2 / (a2**2 * rigidity)
     for label, specification, stored in (
         ("sextupole/field", f"B={b2},BORE={a2}", 0.0),
+        ("sextupole/field/stale", f"B={b2},BORE={a2},K2=-7", -7.0),
         ("sextupole/explicit control", f"K2={k2:.17g}", k2),
     ):
         lattice = f"S: KSEXT,L={l2},{specification},N_SLICES=96,INTEGRATION_ORDER=6,SYNCH_RAD=0,ISR=0\nBL: LINE=(S)\n"
         native = response(track(lattice, p0, rays=RAYS)["particles"], order=2)
         close(native, -k2 * l2 / 2, rtol=2e-12)
         for mode, factor in (("mad8", 1), ("sad", l2)):
-            observed, _ = export(lattice, mode, 2)
+            observed, _ = export(lattice, mode, 2, p0)
             defect |= conversion_defect(observed, k2 * factor, stored * factor, rtol=4e-15)
             print(
                 f"{label}/{mode}: K2{'L' if mode == 'sad' else ''}={observed:.16g} "

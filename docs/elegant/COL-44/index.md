@@ -13,11 +13,11 @@ hide:
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-11-04 on Elegant commit [`7514db3`](https://github.com/rtsoliday/elegant/commit/7514db36f764), committed 2026-11-04 |
-| Status | **Fixed upstream**: not reproduced on 2026-11-28 with Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
 | Commit | [[gh:https://github.com/rtsoliday/elegant/commit/cbf3f37437e954f56e606ed283b5c4baaf1729ce]], fix, opened by others from this evidence |
 | Source | [kick split, simple_rfca.c:552–559](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L552-L559)<br>[LSC call, simple_rfca.c:819–820](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L819-L820)<br>[impedance, lsc.c:625–628](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/lsc.c#L625-L628)<br>[lsc.c:502](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/lsc.c#L502)<br>[reference update, simple_rfca.c:1143–1144](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L1143-L1144)<br>[simple_rfca.c:1237](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L1237)<br>[1308](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L1308)<br>[wake.c:317–318](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L317-L318)<br>[RFCW manual, rfcw.tex:14–19](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/rfcw.tex#L14-L19) |
 
-An RFCW with LSC=1 computes every longitudinal space-charge kick with the beam momentum at the cavity entrance, whatever N_KICKS is, while the method the manual cites uses the local momentum. For an electron bunch of 160 μm rms length and 240 μm rms transverse size accelerated from γ = 6 to 30 in one 0.8 m cavity, the energy kick at +1σ is 3.590 times the correct value. At high energy the factor is somewhat below the element's energy ratio: 1.611 for a 15 μm modulation accelerated from 135 to 250 MeV kinetic energy. One-kick RFCWs with CHANGE_P0=1, or a longitudinal wake (even all zero) with CHANGE_P0=1, give the correct kick within 0.35%.
+An RFCW with LSC=1 computes every longitudinal space-charge kick with the beam momentum at the cavity entrance, whatever N_KICKS is, while the method the manual cites uses the local momentum. For an electron bunch of 160 μm rms length and 240 μm rms transverse size accelerated from Lorentz factor γ = 6 to 30 in one 0.8 m cavity, the energy kick at +1σ is 3.590 times the correct value. At high energy the factor is somewhat below the element's energy ratio: 1.611 for a 15 μm modulation accelerated from 135 to 250 MeV kinetic energy. One-kick RFCWs with CHANGE_P0=1, or a longitudinal wake (even all zero) with CHANGE_P0=1, give the correct kick within 0.35%.
 
 Run `python COL-44.py` with [_elegant.py](../helpers/_elegant.py) and [_lsc.py](../helpers/_lsc.py) in the same directory.
 
@@ -30,9 +30,9 @@ Run `python COL-44.py` with [_elegant.py](../helpers/_elegant.py) and [_lsc.py](
 
     An RFCW with LSC=1 computes every longitudinal space-charge kick with the beam momentum at the
     cavity entrance, whatever N_KICKS is, while the method the manual cites uses the local momentum.
-    For an electron bunch of 160 μm rms length and 240 μm rms transverse size accelerated from γ = 6
-    to 30 in one 0.8 m cavity, the energy kick at +1σ is 3.590 times the correct value. At high
-    energy the factor is somewhat below the element's energy ratio: 1.611 for a 15 μm modulation
+    For an electron bunch of 160 μm rms length and 240 μm rms transverse size accelerated from Lorentz
+    factor γ = 6 to 30 in one 0.8 m cavity, the energy kick at +1σ is 3.590 times the correct value. At
+    high energy the factor is somewhat below the element's energy ratio: 1.611 for a 15 μm modulation
     accelerated from 135 to 250 MeV kinetic energy. One-kick RFCWs with CHANGE_P0=1, or a
     longitudinal wake (even all zero) with CHANGE_P0=1, give the correct kick within 0.35%.
 

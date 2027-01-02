@@ -132,7 +132,7 @@ def main() -> None:
             "expected=0 for both if gamma is used instead of p0"
         )
         # The deliberately wrong inputs identify the defect; they are not physical controls.
-        # Their failure on a corrected executable should give NOT REPRODUCED, not a run failure.
+        # Their failure on a fixed executable produces NOT REPRODUCED without failing the run.
         defect &= abs(gamma_residual) < 2e-14 and abs(beta_residual) < 2e-14
         defect &= abs(relative_error) > (1e-3 if p0 < 100 else 1e-6)
 

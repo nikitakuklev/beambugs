@@ -1,21 +1,22 @@
-"""OPT-18: Third-order concatenation multiplies spurious path-origin terms of tracking-derived maps by the accumulated path length
+"""OPT-18: Tracking-derived maps drop cubic path coefficients and carry path-origin terms multiplied by accumulated path length
 
-Elegant derives CCBEND maps by tracking, and those maps carry spurious terms that depend on the
-incoming path coordinate s. Third-order concatenation (`concat_order=3` in `twiss_output`, order-3
-`matrix_output`) multiplies these terms by the path length accumulated before the element, so T566
-and the second-order momentum compaction αc2 depend on where the element sits. In a 73.60 m, 3 GeV
-ring of 32 CCBENDs, Twiss gives αc2 = 0.1868 or 0.2117 depending on the starting point, while the
-path length of off-momentum closed orbits found by tracking gives 0.09547, which second-order
-concatenation reproduces. Two CCBENDs give T566 = −0.06916, −1.227 and −11.65 m after upstream
-drifts of 0, 40 and 400 m, while tracking gives −0.01417 m in every case.
+At `default_order=3`, Elegant's tracking-derived map fitter zeroes genuine cubic path-length
+coefficients below its error threshold and pushes their residue into spurious terms in the incoming
+path coordinate s, which third-order concatenation multiplies by accumulated upstream path length.
+For a 1.1 m CCBEND at the default probe step, cubic path terms such as U₅₂₂₂ drop to 0 (tracked
+−0.1174). In a 73.60 m, 3 GeV ring of 32 CCBENDs, `twiss_output` gives second-order momentum
+compaction αc2 = 0.03003 or 0.02606 depending on the starting element versus tracked 0.09519; two
+CCBENDs give T₅₆₆ = −0.04721, −0.7208 and −6.783 m after 0, 40 and 400 m drifts versus −0.01521 m.
+Analytic maps and `default_order=2` are unaffected, and `tracking_matrix_step_factor=10` restores
+αc2.
 
 The script runs serial Elegant on a ring of 32 CCBENDs, whose maps Elegant derives by tracking.
-`twiss_output` gives αc2 at concat_order 3 from two starting points and at concat_order 2 as a
-control; the expected value is fitted to the one-turn path length of the off-momentum closed
-orbits, found by Newton iteration on single-turn tracking at nine momentum offsets. A second case
-puts a drift of 0, 40 or 400 m before two CCBENDs and compares the third-order T566 that
-`matrix_output` writes with T566 fitted to the tracked path length of 21 on-axis particles, after
-subtracting the drift length.
+`twiss_output` gives αc2 at `default_order=3` (`concat_order=3`) from two starting points and at
+`default_order=2` (`concat_order=2`) as a control; the expected value is fitted to the one-turn path
+length of the off-momentum closed orbits, found by Newton iteration on single-turn tracking at nine
+momentum offsets. A second case puts a drift of 0, 40 or 400 m before two CCBENDs and compares the
+third-order T566 that `matrix_output` writes with T566 fitted to the tracked path length of 21
+on-axis particles, after subtracting the drift length.
 """
 
 import sys

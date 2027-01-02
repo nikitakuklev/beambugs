@@ -1,11 +1,10 @@
 """OPT-15: Individual matrix output keeps nonlinear coefficients of preceding elements
 
-Elegant's `matrix_output` with `individual_matrices=1` should write the map of each element on its
-own trajectory, but the second- and third-order coefficients of an element carry leftover values
-from earlier elements. A 1 m drift after a 0.4 m quadrupole with K1 = 0.7 m⁻² is written with T161 =
-0.3243, T262 = 0.05496, U1661 = −0.3204 and U2662 = −0.05457, while a drift does not depend on the
-relative momentum offset δ and all four are 0. Putting the drift first or switching the quadrupole
-off gives zeros.
+Elegant's `matrix_output` with `individual_matrices=1` writes per-element maps on each element's
+trajectory, but second- and third-order coefficients retain leftover values from earlier elements. A
+1 m drift after a 0.4 m quadrupole with K₁ = 0.7 m⁻² is written with T161 = 0.3243, T262 = 0.05496,
+U1661 = −0.3204 and U2662 = −0.05457, whereas a drift has no dependence on the relative momentum
+offset δ and all four are 0. Placing the drift first or setting K₁ = 0 gives zeros.
 
 The script writes the individual-element matrices of a quadrupole followed by a drift to an SDDS
 file, in serial Elegant (and with `--mpi` in 3-rank Pelegant), and compares the drift's
@@ -80,8 +79,8 @@ for mode in modes():
             ):
                 sys.exit("A control has nonzero coefficients: the comparison is not valid.")
         observed = drift_row(mode, 0.7, True, order)
-        # The target row must be the drift (finite, R11 = 1, R12 = L) before the verdict, which
-        # then rests on the nonlinear coefficients alone.
+        # Verify the target row is the drift (finite, R11 = 1, R12 = L) before taking the verdict
+        # from the nonlinear coefficients alone.
         if not np.isfinite(observed).all() or np.any(np.abs(observed[:2] - expected[:2]) > ATOL):
             sys.exit("The drift row is not finite with R11 = 1 and R12 = L: invalid comparison.")
         compare(f"{mode} order={order} K1=0.7, drift after quadrupole", observed, expected)

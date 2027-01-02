@@ -4,7 +4,7 @@ Exporting a QUAD or KQUAD with transverse offsets DX and DY using elegantto's MA
 
 Setup: `elegantto` of the Elegant build on `PATH`; the script exports lattices with it.
 
-Track an initially axial electron through displaced QUAD and KQUAD elements for all five alignment methods and both displacement signs. Compare QUAD with the independent affine map (I−M)d, KQUAD with exact canonical Lorentz-force integration, and the MAD8 export with its own nominal map and EALIGN contract. Check zero-offset controls and literal EALIGN inclusion through -ender.
+The script tracks an initially axial electron through displaced QUAD and KQUAD elements for all five alignment methods and both displacement signs. It compares QUAD with the independent affine map (I−M)d, KQUAD with exact canonical Lorentz-force integration, and the MAD8 export with its nominal map and EALIGN contract, while checking zero-offset controls and literal EALIGN inclusion through -ender.
 """
 
 import re

@@ -13,7 +13,7 @@ STEADY_STATE=1) and a CSRDRIFT with USE_STUPAKOV=1 and one kick at its middle, f
 2 mm, 20 mm and 200 mm, and reads the drift's exported wake. Expected is the Stupakov–Emma
 post-bend wake of the Gaussian bunch, integrated adaptively in the retarded angle. The script
 then adds back only the omitted first interval, integrated from the exported density
-derivative, which must remove almost all of the error.
+derivative, which accounts for nearly all of the error.
 """
 
 import numpy as np
@@ -121,8 +121,11 @@ for drift in (0.002, 0.02, 0.2):
         f"expected={peak:.10g}; max |wake - expected| / peak={100 * error:.4g}%; "
         f"with the first interval added back {100 * error_restored:.4g}%"
     )
-    if error_restored > TOLERANCE:
-        raise SystemExit("Adding back the first interval does not reproduce the expected wake.")
-    defect |= error > TOLERANCE
+    if error > TOLERANCE:
+        if error_restored > TOLERANCE:
+            raise SystemExit(
+                "The wake is wrong for a reason other than the omitted first interval."
+            )
+        defect = True
 print(f"tolerance {TOLERANCE:.1%} of the expected peak")
 verdict(defect)

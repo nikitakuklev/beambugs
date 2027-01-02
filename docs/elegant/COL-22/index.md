@@ -12,11 +12,12 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [binned tracking, rfmode.cc:712–717](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/rfmode.cc#L712-L717)<br>[binless tracking, rfmode.cc:1630–1635](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/rfmode.cc#L1630-L1635)<br>[caller, do_tracking.c:2610–2618](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L2610-L2618)<br>[setup, rfmode.cc:1229](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/rfmode.cc#L1229)<br>[loads the frequency table, rfmode.cc:1410–1428](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/rfmode.cc#L1410-L1428)<br>[waveforms, rfmode.tex:87–99](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/rfmode.tex#L87-L99)<br>[parameter metadata, track_data.c:2187](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2187) |
+| Last reproduced | 2026-10-29 on Elegant commit [`75a2e1a`](https://github.com/rtsoliday/elegant/commit/75a2e1a1a58b), committed 2026-10-24 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/ea16143391c2be32f8cf3584bee6ec8333ec50b8]], fix, opened by others from this evidence<br>[[gh:https://github.com/rtsoliday/elegant/commit/9c212b90f7d4c942cc79a357ef5e16c7b0603902]], fix, opened by others from this evidence |
+| Source | [binned tracking, rfmode.cc:712–717](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/rfmode.cc#L712-L717)<br>[binless tracking, rfmode.cc:1630–1635](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/rfmode.cc#L1630-L1635)<br>[caller, do_tracking.c:2732–2740](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L2732-L2740)<br>[setup, rfmode.cc:1264](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/rfmode.cc#L1264)<br>[loads the frequency table, rfmode.cc:1410–1428](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/rfmode.cc#L1410-L1428)<br>[waveforms, rfmode.tex:87–99](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/rfmode.tex#L87-L99)<br>[parameter metadata, track_data.c:2188](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2188) |
 
-In single-bunch RFMODE tracking, a constant frequency multiplier a supplied through FREQ_WAVEFORM, with FREQ divided by a to preserve the resonant frequency, scales the stored beam-induced voltage by √a on every traversal. A stationary passive cavity should follow the same damped response as the direct-frequency setting, which agrees with an independent parallel-RLC circuit calculation. For quality factor Q = 11.00, shunt impedance RA = 200.0 kΩ, frequency 0.8300 GHz and a 0.3000 nC electron bunch represented by 18 macroparticles, the fifth-traversal tail energy loss is 9366 eV for a = 1.440 or 1.247×10⁴ eV for a = 0.2500, instead of 1.015×10⁴ eV.
+In single-bunch RFMODE tracking, a constant frequency multiplier a supplied through FREQ_WAVEFORM, with FREQ divided by a to preserve the resonant frequency, scales the stored beam-induced voltage by √a on every traversal. A stationary passive cavity follows the same damped response as the direct-frequency setting, which agrees with an independent parallel-RLC circuit calculation. For quality factor Q = 11.00, shunt impedance RA = 200.0 kΩ, frequency 0.8300 GHz and a 0.3000 nC electron bunch represented by 18 macroparticles, the fifth-traversal tail energy loss is 9366 eV for a = 1.440 or 1.247×10⁴ eV for a = 0.2500, instead of 1.015×10⁴ eV.
 
 Run `python COL-22.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -29,7 +30,7 @@ Run `python COL-22.py` with [_elegant.py](../helpers/_elegant.py) in the same di
 
     In single-bunch RFMODE tracking, a constant frequency multiplier a supplied through FREQ_WAVEFORM,
     with FREQ divided by a to preserve the resonant frequency, scales the stored beam-induced voltage by
-    √a on every traversal. A stationary passive cavity should follow the same damped response as the
+    √a on every traversal. A stationary passive cavity follows the same damped response as the
     direct-frequency setting, which agrees with an independent parallel-RLC circuit calculation. For
     quality factor Q = 11.00, shunt impedance RA = 200.0 kΩ, frequency 0.8300 GHz and a 0.3000 nC
     electron bunch represented by 18 macroparticles, the fifth-traversal tail energy loss is 9366 eV for
@@ -189,7 +190,7 @@ Run `python COL-22.py` with [_elegant.py](../helpers/_elegant.py) in the same di
                 )
                 physical = np.allclose(observed, expected, rtol=RTOL, atol=ATOL)
                 if fault and not physical:
-                    # A mismatch must be explained by the sqrt(a) scaling to count as the defect.
+                    # Require the sqrt(a) scaling to account for any mismatch before reporting the defect.
                     if not np.allclose(observed, predicted, rtol=RTOL, atol=ATOL):
                         sys.exit(f"{name}: losses follow neither the circuit nor the sqrt(a) scaling")
                     defect |= error > 100  # eV; the physical circuit differs by under 1e-7

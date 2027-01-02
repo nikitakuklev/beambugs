@@ -38,7 +38,7 @@ EXPECTED = {
     "TRWAKE": np.r_[np.full(5, CHARGE / 2 * W_TRANS * X_TRAIL / (P0 * ME_EV)), np.zeros(5)],
 }
 RTOL = 1e-9
-# What each setting should do: the manual's prose says 0 enables acausal wakes; the parameter
+# Documented behavior of each setting: the manual's prose says 0 enables acausal wakes; the parameter
 # table (track_data.c) says "If non-zero, then an acausal wake is allowed".
 DOCUMENTED = {0: "acausal wake applied (manual prose)", 1: "acausal wake applied (parameter table)"}
 

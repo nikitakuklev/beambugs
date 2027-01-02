@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [src/limit_amplitudes.c:1854–1860](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/limit_amplitudes.c#L1854-L1860)<br>[src/limit_amplitudes.c:1873–1933](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/limit_amplitudes.c#L1873-L1933)<br>[src/track_data.c:3941–3949](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L3941-L3949) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [src/limit_amplitudes.c:1854–1860](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/limit_amplitudes.c#L1854-L1860)<br>[src/limit_amplitudes.c:1873–1933](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/limit_amplitudes.c#L1873-L1933)<br>[src/track_data.c:3943–3951](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L3943-L3951) |
 
 TAPERAPR with zero or omitted length rejects particles strictly inside both openings when either active transverse plane has unequal positive endpoint half-widths. An aperture tapering from 14.00 to 9.000 mm removes the centred ray and rays at ±6.000 mm, although all remain inside both endpoints. Direct endpoint inequalities establish survival without choosing a collapsed-taper convention. Both taper directions, both planes, reflection and displaced/rolled placement reproduce; positive-length and equal-width controls preserve the correct survivors.
 
@@ -28,7 +28,7 @@ Run `python TRK-64.py` with [_slicing.py](../helpers/_slicing.py) and [_elegant.
 
     TAPERAPR with zero or omitted length rejects particles strictly inside both openings when either active transverse plane has unequal positive endpoint half-widths. An aperture tapering from 14.00 to 9.000 mm removes the centred ray and rays at ±6.000 mm, although all remain inside both endpoints. Direct endpoint inequalities establish survival without choosing a collapsed-taper convention. Both taper directions, both planes, reflection and displaced/rolled placement reproduce; positive-length and equal-width controls preserve the correct survivors.
 
-    Classify five fixed rays with affine endpoint inequalities in both transverse planes. Compare zero/omitted and positive lengths, equal and unequal openings, reflection, disabled-plane and placed-aperture controls using exact particle IDs.
+    The script classifies five fixed rays with affine endpoint inequalities in both transverse planes. It compares zero/omitted and positive lengths, equal and unequal openings, reflection, disabled-plane and placed-aperture controls using exact particle IDs.
     """
 
     from _slicing import close

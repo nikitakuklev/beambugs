@@ -12,10 +12,12 @@ hide:
 | Priority | P1 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`performSliceAnalysis`, whole-beam values, sliceAnalysis.c:606–609](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/sliceAnalysis.c#L606-L609)<br>[the per-slice values, sliceAnalysis.c:670–677](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/sliceAnalysis.c#L670-L677)<br>[`exact_normalized_emittance` states that the approximate normalized emittance is ε⟨βγ⟩, elegant.tex:4157–4158](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4157-L4158)<br>[slice analysis always uses that approximate computation, elegant.tex:7590–7591](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L7590-L7591) |
+| Last reproduced | 2026-10-28 on Elegant commit [`75a2e1a`](https://github.com/rtsoliday/elegant/commit/75a2e1a1a58b), committed 2026-10-24 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/7ee9456c11176e11573ebfba0821f87039ef1256]], fix, opened by others from this evidence |
+| Source | [`performSliceAnalysis`, whole-beam values, sliceAnalysis.c:619–622](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/sliceAnalysis.c#L619-L622)<br>[the per-slice values, sliceAnalysis.c:670–677](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/sliceAnalysis.c#L670-L677)<br>[`exact_normalized_emittance` states that the approximate normalized emittance is ε⟨βγ⟩, elegant.tex:4386–4387](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L4386-L4387)<br>[slice analysis always uses that approximate computation, elegant.tex:7854–7855](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L7854-L7855) |
 
-Elegant's `slice_analysis` normalizes each longitudinal slice's geometric emittance with the reference momentum instead of the slice's mean momentum, while the whole-beam normalization includes the mean momentum offset. For three monoenergetic slices at 900 mₑc with geometric emittance 2.400×10⁻⁷ m, the physical normalized emittance is 2.160×10⁻⁴ m in both planes. Reference momenta of 450 and 1350 mₑc produce 1.080×10⁻⁴ and 3.240×10⁻⁴ m; even references 1% below or above the slice momentum give −1% or +1% errors, and the dispersion-corrected values behave identically.
+Elegant's `slice_analysis` normalizes each longitudinal slice's geometric emittance by the reference momentum instead of the slice's mean momentum, while whole-beam normalization includes the mean momentum offset. For three monoenergetic slices at 900 mₑc with geometric emittance 2.400×10⁻⁷ m, the physical normalized emittance is 2.160×10⁻⁴ m in both planes. Reference momenta of 450 and 1350 mₑc produce 1.080×10⁻⁴ and 3.240×10⁻⁴ m; references 1% below or above the slice momentum give −1% or +1% errors, and the dispersion-corrected values behave identically.
 
 Run `python OPT-14.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -26,12 +28,12 @@ Run `python OPT-14.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """OPT-14: Slice normalized emittances omit the mean momentum offset
 
-    Elegant's `slice_analysis` normalizes each longitudinal slice's geometric emittance with the
-    reference momentum instead of the slice's mean momentum, while the whole-beam normalization includes
-    the mean momentum offset. For three monoenergetic slices at 900 mₑc with geometric emittance
-    2.400×10⁻⁷ m, the physical normalized emittance is 2.160×10⁻⁴ m in both planes. Reference momenta of
-    450 and 1350 mₑc produce 1.080×10⁻⁴ and 3.240×10⁻⁴ m; even references 1% below or above the slice
-    momentum give −1% or +1% errors, and the dispersion-corrected values behave identically.
+    Elegant's `slice_analysis` normalizes each longitudinal slice's geometric emittance by the reference
+    momentum instead of the slice's mean momentum, while whole-beam normalization includes the mean
+    momentum offset. For three monoenergetic slices at 900 mₑc with geometric emittance 2.400×10⁻⁷ m,
+    the physical normalized emittance is 2.160×10⁻⁴ m in both planes. Reference momenta of 450 and
+    1350 mₑc produce 1.080×10⁻⁴ and 3.240×10⁻⁴ m; references 1% below or above the slice momentum give
+    −1% or +1% errors, and the dispersion-corrected values behave identically.
 
     The script tracks 24 particles through a zero-length drift in serial Elegant and runs
     `slice_analysis` with three slices, for reference momenta of 450, 891, 900, 909 and 1350 mₑc. The
@@ -44,7 +46,7 @@ Run `python OPT-14.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     import sys
 
     import numpy as np
-    from _elegant import modes, run, verdict
+    from _elegant import run, verdict
 
     P = 900.0  # momentum of every particle, units of m_e c
     A, B = 8e-4, 3e-4  # m, rad: the phase-space quartet is x = +-A, xp = +-B in all four combinations
@@ -95,7 +97,7 @@ Run `python OPT-14.py` with [_elegant.py](../helpers/_elegant.py) in the same di
 
     defect = False
     print("columns: enx, eny, ecnx, ecny (m) of slice 1; the slices are identical by construction")
-    for mode in modes():
+    for mode in ("serial",):  # Pelegant compiles out slice_analysis ("not supported for parallel version")
         for reference in REFERENCES:
             result = run(
                 {"lattice.lte": LATTICE, "run.ele": commands(reference)},
@@ -127,7 +129,7 @@ Run `python OPT-14.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             mismatch = compare(f"{mode} reference={reference:g} slice 1", per_slice[0], [expected] * 4)
             if reference == P:
                 # Control: with the reference equal to the beam momentum, every slice, plane and
-                # emittance (twelve values) must equal the physical value.
+                # emittance (twelve values) equals the physical value.
                 if not np.allclose(per_slice, expected, rtol=RTOL, atol=0):
                     sys.exit("The reference = beam momentum control disagrees: invalid comparison.")
             else:

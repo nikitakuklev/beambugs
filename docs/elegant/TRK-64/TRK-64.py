@@ -2,7 +2,7 @@
 
 TAPERAPR with zero or omitted length rejects particles strictly inside both openings when either active transverse plane has unequal positive endpoint half-widths. An aperture tapering from 14.00 to 9.000 mm removes the centred ray and rays at ±6.000 mm, although all remain inside both endpoints. Direct endpoint inequalities establish survival without choosing a collapsed-taper convention. Both taper directions, both planes, reflection and displaced/rolled placement reproduce; positive-length and equal-width controls preserve the correct survivors.
 
-Classify five fixed rays with affine endpoint inequalities in both transverse planes. Compare zero/omitted and positive lengths, equal and unequal openings, reflection, disabled-plane and placed-aperture controls using exact particle IDs.
+The script classifies five fixed rays with affine endpoint inequalities in both transverse planes. It compares zero/omitted and positive lengths, equal and unequal openings, reflection, disabled-plane and placed-aperture controls using exact particle IDs.
 """
 
 from _slicing import close

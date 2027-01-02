@@ -25,6 +25,10 @@ K1, LENGTH = 0.6, 0.5
 CONTROL_RTOL = 1e-12  # analytic R and T coefficients agree with the oracle to rounding
 TRACKING_RTOL, TRACKING_ATOL = 1e-5, 1e-6  # tracking-derived matrix: finite-difference accuracy
 RTOL, ATOL = 1e-9, 1e-12
+# Elegant fits the trace at higher_order_chromaticity_points values of delta; round-off in the
+# polynomial fit limits d2nu/dp2 and d3nu/dp3 at this delta range regardless of the maps.
+FODO_D2_RTOL, FODO_D2_ATOL = 2e-7, 2e-8
+FODO_D3_RTOL, FODO_D3_ATOL = 2e-5, 2e-6
 
 COMMANDS = (
     "&run_setup lattice=lattice.lte, use_beamline=BL, p_central=1000, default_order=3 &end\n"
@@ -128,8 +132,12 @@ for mode in modes():
     for plane in "xy":
         observed = [twiss[f"dnu{plane}/dp{order}"][0] for order in (2, 3)]
         expected = fodo_tune_derivatives(plane, thin=False)
-        defect |= compare(
-            f"{mode} FODO dnu{plane}/dp2, dnu{plane}/dp3", observed, expected, 1e-9, 1e-12
-        )
-print(f"comparison: rtol={RTOL:g}, atol={ATOL:g}")
+        print(f"{mode} FODO dnu{plane}/dp2, dnu{plane}/dp3: observed={fmt(observed)} expected={fmt(expected)}")
+        defect |= not np.isclose(observed[0], expected[0], rtol=FODO_D2_RTOL, atol=FODO_D2_ATOL)
+        defect |= not np.isclose(observed[1], expected[1], rtol=FODO_D3_RTOL, atol=FODO_D3_ATOL)
+print(
+    f"comparison: matrix rtol={RTOL:g}, atol={ATOL:g}; "
+    f"FODO d2 rtol={FODO_D2_RTOL:g}, atol={FODO_D2_ATOL:g}; "
+    f"FODO d3 rtol={FODO_D3_RTOL:g}, atol={FODO_D3_ATOL:g}"
+)
 verdict(defect)

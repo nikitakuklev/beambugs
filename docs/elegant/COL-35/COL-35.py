@@ -27,7 +27,7 @@ def delta(kind: str, isr1part: int) -> float:
 observed = {(k, f): delta(k, f) for k in ("CSBEND", "CSRCSBEND") for f in (1, 0)}
 # With SYNCH_RAD=0 and the particle on axis, only quantum excitation changes the momentum. The
 # parameter text of both elements: "Include ISR for single-particle beam only if ISR=1 and
-# ISR1PART=1". CSBEND (control) must give a nonzero excitation with ISR1PART=1 and none with 0.
+# ISR1PART=1". CSBEND (control) gives a nonzero excitation with ISR1PART=1 and none with 0.
 control = observed[("CSBEND", 1)] != 0 and observed[("CSBEND", 0)] == 0
 for (kind, flag), value in observed.items():
     expected = "nonzero" if flag == 1 else "0"

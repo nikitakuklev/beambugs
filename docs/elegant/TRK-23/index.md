@@ -12,11 +12,12 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`track_through_csbend`, csbend.c:1201–1253](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1201-L1253)<br>[curvature radius, csbend.c:1283–1288](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1283-L1288)<br>[body kicks, csbend.c:2103–2109](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L2103-L2109)<br>[`computeCSBENDFieldCoefficients`, csbend.c:524–528](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L524-L528)<br>[parameter metadata, track_data.c:1961–1962](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L1961-L1962)<br>[manual, csbend.tex:26–32](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/csbend.tex#L26-L32) |
+| Last reproduced | 2026-10-29 on Elegant commit [`75a2e1a`](https://github.com/rtsoliday/elegant/commit/75a2e1a1a58b), committed 2026-10-24 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/172bb9b0eb095ddc4555a3e44a18132a3f3c0b70]], fix, opened by others from this evidence |
+| Source | [`track_through_csbend`, csbend.c:1201–1253](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1201-L1253)<br>[curvature radius, csbend.c:1292–1297](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L1292-L1297)<br>[body kicks, csbend.c:2119–2125](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L2119-L2125)<br>[`computeCSBENDFieldCoefficients`, csbend.c:524–528](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L524-L528)<br>[parameter metadata, track_data.c:1962–1963](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L1962-L1963)<br>[manual, csbend.tex:26–32](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/csbend.tex#L26-L32) |
 
-A CSBEND using FSE_DIPOLE to change only the dipole field should leave higher multipole strengths scaled solely by the common error FSE. Orders 3–8 instead receive an extra factor 1 + FSE_DIPOLE/(1 + FSE), while quadrupole and sextupole terms are compensated. For a 0.6 m, 0.09 rad bend with octupole strength K₃ = −3000 m⁻⁴, FSE = 0.07 and FSE_DIPOLE = 0.04, an electron of momentum 49 mₑc exits with horizontal slope x′ = −3.610×10⁻³ instead of −3.700×10⁻³, an error of 8.984×10⁻⁵. Independent Lorentz integration and an equivalent common-error configuration establish the expected trajectory.
+In a CSBEND, the dipole-only fractional error FSE_DIPOLE is documented to change only the dipole field while higher multipole strengths scale solely by the common error FSE. Orders 3–8 instead receive an extra factor 1 + FSE_DIPOLE/(1 + FSE), while quadrupole and sextupole terms are compensated. For a 0.6 m, 0.09 rad bend with octupole strength K₃ = −3000 m⁻⁴, FSE = 0.07 and FSE_DIPOLE = 0.04, an electron of momentum 49 mₑc exits with horizontal slope x′ = −3.610×10⁻³ instead of −3.700×10⁻³, an error of 8.984×10⁻⁵. Independent Lorentz integration and an equivalent common-error configuration establish the expected trajectory.
 
 Run `python TRK-23.py` with [_elegant.py](../helpers/_elegant.py) and [_multipole.py](../helpers/_multipole.py) in the same directory.
 
@@ -27,13 +28,13 @@ Run `python TRK-23.py` with [_elegant.py](../helpers/_elegant.py) and [_multipol
     ```python
     """TRK-23: CSBEND dipole-only strength error rescales its octupole and higher multipoles
 
-    A CSBEND using FSE_DIPOLE to change only the dipole field should leave higher multipole strengths
-    scaled solely by the common error FSE. Orders 3–8 instead receive an extra factor 1 + FSE_DIPOLE/(1
-    + FSE), while quadrupole and sextupole terms are compensated. For a 0.6 m, 0.09 rad bend with
-    octupole strength K₃ = −3000 m⁻⁴, FSE = 0.07 and FSE_DIPOLE = 0.04, an electron of momentum 49 mₑc
-    exits with horizontal slope x′ = −3.610×10⁻³ instead of −3.700×10⁻³, an error of 8.984×10⁻⁵.
-    Independent Lorentz integration and an equivalent common-error configuration establish the expected
-    trajectory.
+    In a CSBEND, the dipole-only fractional error FSE_DIPOLE is documented to change only the dipole
+    field while higher multipole strengths scale solely by the common error FSE. Orders 3–8 instead
+    receive an extra factor 1 + FSE_DIPOLE/(1 + FSE), while quadrupole and sextupole terms are
+    compensated. For a 0.6 m, 0.09 rad bend with octupole strength K₃ = −3000 m⁻⁴, FSE = 0.07 and
+    FSE_DIPOLE = 0.04, an electron of momentum 49 mₑc exits with horizontal slope x′ = −3.610×10⁻³
+    instead of −3.700×10⁻³, an error of 8.984×10⁻⁵. Independent Lorentz integration and an equivalent
+    common-error configuration establish the expected trajectory.
 
     The script tracks 12 electrons through the bend, once with the dipole error as FSE_DIPOLE and once
     with the same physical field written as FSE alone and a rescaled multipole strength, and compares
@@ -184,9 +185,13 @@ Run `python TRK-23.py` with [_elegant.py](../helpers/_elegant.py) and [_multipol
             excess = oracle(initial, n, k * (1 + fse + dipole) / (1 + fse), fse, dipole)
             if not np.all(np.isfinite(excess)):
                 sys.exit(f"{label}: the excess-field oracle is not finite")
+            if error <= ATOL:
+                continue
             if not np.allclose(component, excess, rtol=0, atol=ATOL, equal_nan=False):
-                sys.exit(f"{label}: the result is not the excess-field prediction")
-            defect |= error > SPLIT
+                sys.exit(f"{label}: neither the specified field nor the excess-field prediction")
+            if error <= SPLIT:
+                sys.exit(f"{label}: the discrepancy does not exceed the resolution")
+            defect = True
     print(f"comparison: atol={ATOL:g} for agreement, {SPLIT:g} for disagreement")
     verdict(defect)
 

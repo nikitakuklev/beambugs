@@ -73,7 +73,7 @@ def main():
             for h in (2e-5, 1e-5):
                 maps = {}
                 # Measure the two separate factors through forward tracking.
-                # The full inverse must reverse their order. No native reverse
+                # The full inverse reverses their order. No native reverse
                 # fringe formula is used to compute the expected result.
                 for part in ("body", "inner", "outer", "both"):
                     values = {

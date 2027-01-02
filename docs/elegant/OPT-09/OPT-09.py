@@ -1,18 +1,19 @@
 """OPT-09: Quartic path term enters cubic momentum compaction
 
-Elegant's `twiss_output` reports the third-order momentum compaction `alphac3`, the δ³ coefficient
-of the relative path length with δ the relative momentum offset, but adds a product of two
-second-order dispersions that belongs to δ⁴. For a prescribed stable 10 m cell with second-order
-term T166 = 0.2 m (closed orbit x = 0.1 m·δ²) and path term T511 = 0.3 m⁻¹ (path length ∝ x²), the
-path is 10 m + 0.003 m·δ⁴, so `alphac3` must be 0, but Elegant writes 3.000×10⁻⁴. Tracking 12
-particles on the closed orbit reproduces the quartic path, and removing either term gives zero.
+Elegant's `twiss_output` reports the third-order momentum compaction `alphac3` (the δ³ coefficient of
+relative path length, where δ is the relative momentum offset) while including a product of two
+second-order dispersions that enters at order δ⁴. For a prescribed stable 10 m cell with
+second-order term T166 = 0.2 m (closed orbit x = 0.1 m·δ²) and path term T511 = 0.3 m⁻¹ (path
+length ∝ x²), the per-turn path is 10 m + 0.003 m·δ⁴, so `alphac3` is 0; Elegant reports
+3.000×10⁻⁴. Tracking 12 particles on the closed orbit reproduces the quartic path, and removing
+either term restores zero.
 
 The script prescribes a stable 10 m cell as an explicit matrix with second-order dispersion and a
 quadratic path term, in serial Elegant (and with `--mpi` in 3-rank Pelegant). It compares the
 `alphac3` written by `twiss_output` with the analytic value zero, after checking that 12 particles
 on the exact closed orbit acquire the prescribed quartic path with no cubic term when tracked
 through the same cell. Two controls remove either the second-order dispersion or the path term,
-which leaves no quartic path and must give `alphac3` = 0.
+which leaves no quartic path and gives `alphac3` = 0.
 """
 
 import sys
@@ -121,7 +122,7 @@ for mode in modes():
     print(
         f"{mode} second-order dispersion: observed={float(twiss['etax2'][0])!r} expected={float(eta2[0])!r}"
     )
-    # Oracle gates: the tracked particles must realize the prescribed map on the closed orbit.
+    # Oracle gates: verify that tracked particles realize the prescribed map on the closed orbit.
     require(
         np.array_equal(out["particleID"], np.arange(1, len(DELTAS) + 1)),
         "the output particle IDs are incomplete",

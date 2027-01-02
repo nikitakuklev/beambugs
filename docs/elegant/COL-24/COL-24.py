@@ -69,15 +69,18 @@ for mode in modes():
             continue
         # Cause: particles outside the grid are skipped as sources and as probes.
         predicted = pair_sum(columns, spacing=spacing, binned=inside)
-        bad = compare(f"{mode} {label}, {inside.sum()} of {N} in the grid", observed, expected)
+        bad = compare(
+            f"{mode} {label}, {inside.sum()} of {N} in a zero-centred grid", observed, expected
+        )
         if inside.any():
             middle = np.flatnonzero(inside)[-1]
             print(
-                f"{mode} {label}: last particle in the grid (t={arrival[middle] * 1e12:g} ps): "
+                f"{mode} {label}: last particle in a zero-centred grid "
+                f"(t={arrival[middle] * 1e12:g} ps): "
                 f"observed={fmt(observed[middle])} expected={fmt(expected[middle])}"
             )
         if bad:
-            # A mismatch must be explained by the restricted pair sum and the warning to count.
+            # Require the restricted pair sum and unbinned warning to account for any mismatch.
             if not np.allclose(observed, predicted, rtol=RTOL, atol=ATOL):
                 sys.exit(f"{mode} {label}: kicks differ from the pair sum restricted to the grid")
             if not warned:
@@ -87,5 +90,9 @@ for mode in modes():
             if mode == "serial" and (count is None or int(count[1]) != inside.sum()):
                 sys.exit(f"{mode} {label}: Elegant bins a different number of particles")
             defect = True
+        elif warned:
+            sys.exit(
+                f"{mode} {label}: kicks agree with the pair sum but an unbinned warning appeared"
+            )
 print(f"comparison: rtol={RTOL:g}, atol={ATOL:g} on the slopes of all {N} particles")
 verdict(defect)

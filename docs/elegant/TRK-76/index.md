@@ -12,11 +12,11 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [src/multipole.c:439–441](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L439-L441)<br>[src/multipole.c:1455–1459](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1455-L1459)<br>[src/multipole.c:1525–1531](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1525-L1531)<br>[src/track_data.c:1252](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L1252)<br>[doc/fmult.tex:8–16](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/fmult.tex#L8-L16)<br>[doc/elegant.tex:7309–7310](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L7309-L7310)<br>[doc/elegant.tex:11307–11308](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L11307-L11308) |
+| Source | [src/multipole.c:439–441](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L439-L441)<br>[src/multipole.c:1459–1463](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L1459-L1463)<br>[src/multipole.c:1529–1535](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L1529-L1535)<br>[src/track_data.c:1253](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L1253)<br>[doc/fmult.tex:8–16](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/fmult.tex#L8-L16)<br>[doc/elegant.tex:7573–7574](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L7573-L7574)<br>[doc/elegant.tex:11599–11600](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L11599-L11600) |
 
-With spin tracking, a KQUAD or FMULT of zero length returns NaN in all three spin components of every particle, even with no strength or kick. A zero kick must leave every spin unchanged, and a vertical field on the horizontal midplane must leave a vertical spin unchanged; the orbit itself follows the thin kick correctly. At 2.000 GeV/c, a zero-length KQUAD without strength, the same with a 1.000 mrad HKICK and a zero-length FMULT of integrated quadrupole strength 0.5000 m⁻¹ each give NaN spins for all four test particles, while 0.3000 m versions of the KQUAD and FMULT leave the expected spins unchanged.
+With spin tracking, a KQUAD or FMULT of zero length returns NaN in all three spin components of every particle, even with no strength or kick. A zero kick leaves every spin unchanged, and a vertical field on the horizontal midplane leaves a vertical spin unchanged; the orbit itself follows the thin kick correctly. At 2.000 GeV/c, a zero-length KQUAD without strength, the same with a 1.000 mrad HKICK and a zero-length FMULT of integrated quadrupole strength 0.5000 m⁻¹ each give NaN spins for all four test particles, while 0.3000 m versions of the KQUAD and FMULT leave the expected spins unchanged.
 
 Run `python TRK-76.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -27,12 +27,12 @@ Run `python TRK-76.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """TRK-76: Zero-length KQUAD and FMULT turn every spin into NaN
 
-    With spin tracking, a KQUAD or FMULT of zero length returns NaN in all three spin components of every particle, even with no strength or kick. A zero kick must leave every spin unchanged, and a vertical field on the horizontal midplane must leave a vertical spin unchanged; the orbit itself follows the thin kick correctly. At 2.000 GeV/c, a zero-length KQUAD without strength, the same with a 1.000 mrad HKICK and a zero-length FMULT of integrated quadrupole strength 0.5000 m⁻¹ each give NaN spins for all four test particles, while 0.3000 m versions of the KQUAD and FMULT leave the expected spins unchanged.
+    With spin tracking, a KQUAD or FMULT of zero length returns NaN in all three spin components of every particle, even with no strength or kick. A zero kick leaves every spin unchanged, and a vertical field on the horizontal midplane leaves a vertical spin unchanged; the orbit itself follows the thin kick correctly. At 2.000 GeV/c, a zero-length KQUAD without strength, the same with a 1.000 mrad HKICK and a zero-length FMULT of integrated quadrupole strength 0.5000 m⁻¹ each give NaN spins for all four test particles, while 0.3000 m versions of the KQUAD and FMULT leave the expected spins unchanged.
 
     The script tracks four electrons at 2 GeV/c with spin tracking on: two on the horizontal
     midplane with vertical spins, one on axis with a mixed spin and one on axis with a
-    longitudinal spin. A zero kick must leave every spin unchanged, and a vertical field on the
-    midplane must leave a vertical spin unchanged whatever the kick, so the expected exit spins
+    longitudinal spin. A zero kick leaves every spin unchanged, and a vertical field on the
+    midplane leaves a vertical spin unchanged whatever the kick, so the expected exit spins
     follow without integrating Thomas-BMT. The thin cases are a KQUAD of zero length without
     strength, the same with a 1 mrad HKICK, and an FMULT of zero length with an integrated
     quadrupole strength; a 0.3 m KQUAD with the same HKICK and a 0.3 m FMULT are controls. The

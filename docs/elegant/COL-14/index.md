@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [Gaussian branch update, do_tracking.c:6787](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L6787)<br>[helper update, ionEffects.cc:3661](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ionEffects.cc#L3661)<br>[coordinate definition, elegant.tex:372–379](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L372-L379) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [Gaussian branch update, do_tracking.c:6940](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L6940)<br>[helper update, ionEffects.cc:3661](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ionEffects.cc#L3661)<br>[coordinate definition, elegant.tex:550–557](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L550-L557) |
 
-A BEAMBEAM kick changes momentum but leaves the stored longitudinal coordinate s = βct unchanged, where t is arrival time, c is the speed of light and β is speed divided by c. The output time therefore changes by the ratio of incoming to outgoing speed, although the zero-length element must preserve time and rescale s. For an electron of momentum 1 mₑc at horizontal position x = 0.2300 mm, a 1.300 nC uniform opposing bunch of radius 1.300 mm changes an input time of 1 µs by −1.936×10⁻¹¹ s, a relative error of −1.936×10⁻⁵. Zero input time masks the error.
+A BEAMBEAM kick changes momentum but leaves the stored longitudinal coordinate s = βct unchanged, where t is arrival time, c is the speed of light and β is speed divided by c. The output time therefore changes by the ratio of incoming to outgoing speed, contradicting Elegant's coordinate contract that a zero-length impulse preserves arrival time. For an electron of momentum 1 mₑc at horizontal position x = 0.2300 mm, a 1.300 nC uniform opposing bunch of radius 1.300 mm changes an input time of 1 µs by −1.936×10⁻¹¹ s, a relative error of −1.936×10⁻⁵. Zero input time masks the error.
 
 Run `python COL-14.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -28,16 +28,17 @@ Run `python COL-14.py` with [_elegant.py](../helpers/_elegant.py) in the same di
 
     A BEAMBEAM kick changes momentum but leaves the stored longitudinal coordinate s = βct unchanged,
     where t is arrival time, c is the speed of light and β is speed divided by c. The output time
-    therefore changes by the ratio of incoming to outgoing speed, although the zero-length element must
-    preserve time and rescale s. For an electron of momentum 1 mₑc at horizontal position x = 0.2300 mm,
-    a 1.300 nC uniform opposing bunch of radius 1.300 mm changes an input time of 1 µs by −1.936×10⁻¹¹
-    s, a relative error of −1.936×10⁻⁵. Zero input time masks the error.
+    therefore changes by the ratio of incoming to outgoing speed, contradicting Elegant's coordinate
+    contract that a zero-length impulse preserves arrival time. For an electron of momentum 1 mₑc at
+    horizontal position x = 0.2300 mm, a 1.300 nC uniform opposing bunch of radius 1.300 mm changes an
+    input time of 1 µs by −1.936×10⁻¹¹ s, a relative error of −1.936×10⁻⁵. Zero input time masks the
+    error.
 
     The script sends electrons at x = 0.23 mm with six arrival times (zero, positive and negative,
     from 1 ns to 0.25 s) through one BEAMBEAM element of each distribution at p = 1, 100 and 1000 mₑc.
     It compares the output time with the input time and with the prediction for an unchanged s,
     t_in β_old/β_new, where β is taken from the momentum Elegant returns. The control is zero
-    opposing charge, which must leave both momentum and time unchanged.
+    opposing charge, which leaves both momentum and time unchanged.
     """
 
     import sys

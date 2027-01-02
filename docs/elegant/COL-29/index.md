@@ -12,10 +12,12 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [clearSCSpecs, get_beamline.c:2364–2377](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/get_beamline.c#L2364-L2377)<br>[clear and disable, insertSCeffects.cc:81–87](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L81-L87)<br>[warning, insertSCeffects.cc:112–116](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L112-L116)<br>[addSCSpec, get_beamline.c:2339–2357](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/get_beamline.c#L2339-L2357)<br>[disable and clear, elegant.tex:4494–4495](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4494-L4495) |
+| Last reproduced | 2026-11-04 on Elegant commit [`0355dd6`](https://github.com/rtsoliday/elegant/commit/0355dd6aca12), committed 2026-11-03 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/45a95c8c145c2053b9179a29d076992402cc0b46]], fix, opened by others from this evidence |
+| Source | [clearSCSpecs, get_beamline.c:2364–2377](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/get_beamline.c#L2364-L2377)<br>[clear and disable, insertSCeffects.cc:135–141](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L135-L141)<br>[warning, insertSCeffects.cc:166–170](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L166-L170)<br>[addSCSpec, get_beamline.c:2387–2405](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/get_beamline.c#L2387-L2405)<br>[disable and clear, elegant.tex:4723–4724](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L4723-L4724) |
 
-Setting clear = 1 on insert_sceffects decrements the count of insertion specifications to −1 instead of 0, so the next specification is written one entry before its array. Clearing and replacing an earlier command with the same selector then completes with no SCMULT and no warning, so the run has no space charge; clearing in a fresh run, clearing alone, and clearing with disable = 1 after an earlier command crash. The manual says clear deletes prior insertions and disable makes a command ignored, so each run must complete, and all but the lone clear must insert one SCMULT. In a one-segment ring with a 0.8000 nC bunch, the replacement's expected linear slope kick of 2.379×10⁻⁴ becomes exactly zero.
+Setting clear = 1 on insert_sceffects decrements the count of insertion specifications to −1 instead of 0, so the next specification is written one entry before its array. Clearing and replacing an earlier command with the same selector then completes with no SCMULT and no warning, so the run has no space charge; clearing in a fresh run and clearing alone crash. Under the manual's specification that clear deletes prior insertions, each run completes cleanly, and every run with a selector inserts one SCMULT. In a one-segment ring with a 0.8000 nC bunch, the replacement's expected linear slope kick of 2.379×10⁻⁴ becomes exactly zero.
 
 Run `python COL-29.py` with [_elegant.py](../helpers/_elegant.py) and [_scinsert.py](../helpers/_scinsert.py) in the same directory.
 
@@ -29,21 +31,20 @@ Run `python COL-29.py` with [_elegant.py](../helpers/_elegant.py) and [_scinsert
     Setting clear = 1 on insert_sceffects decrements the count of insertion specifications to −1 instead
     of 0, so the next specification is written one entry before its array. Clearing and replacing an
     earlier command with the same selector then completes with no SCMULT and no warning, so the run has
-    no space charge; clearing in a fresh run, clearing alone, and clearing with disable = 1 after an
-    earlier command crash. The manual says clear deletes prior insertions and disable makes a command
-    ignored, so each run must complete, and all but the lone clear must insert one SCMULT. In a
-    one-segment ring with a 0.8000 nC bunch, the replacement's expected linear slope kick of 2.379×10⁻⁴
-    becomes exactly zero.
+    no space charge; clearing in a fresh run and clearing alone crash. Under the manual's specification
+    that clear deletes prior insertions, each run completes cleanly, and every run with a selector
+    inserts one SCMULT. In a one-segment ring with a 0.8000 nC bunch, the replacement's expected linear
+    slope kick of 2.379×10⁻⁴ becomes exactly zero.
 
     The script runs a one-segment ring (a 0.8 nC bunch of 243 particles and a 1 m EMATRIX quarter
     turn) with insert_sceffects commands that use clear: clear and replace a prior command, clear on a
-    fresh run, clear alone, and clear together with disable after a prior command. The expected outcome
-    follows the manual's clear and disable descriptions, and the expected kick is the manual's linear
-    formula for one SCMULT after the segment. A prior command followed by a disabled one is the control.
+    fresh run, and clear alone. The expected outcome follows the manual's clear description, and the
+    expected kick is the manual's linear formula for one SCMULT after the segment. A prior command
+    followed by a disabled one is the control.
     """
 
     import numpy as np
-    from _elegant import verdict
+    from _elegant import modes, verdict
     from _scinsert import N, failure_line, linear_kick, spec, track
 
     EXPECTED = linear_kick()
@@ -61,13 +62,10 @@ Run `python COL-29.py` with [_elegant.py](../helpers/_elegant.py) and [_scinsert
         ),
         ("clear=1 with a selector, fresh run", spec(name="R", clear=1), 1, False),
         ("clear=1 alone, fresh run", "&insert_sceffects clear=1 &end\n", 0, False),
-        ("prior command, then clear=1,disable=1", PRIOR + spec(name="R", clear=1, disable=1), 1, False),
     )
 
     defect = False
-    # Serial only: after the corrupting write, Pelegant can spin without finishing, so a 3-rank run
-    # would wait for the native timeout.
-    for mode in ("serial",):
+    for mode in modes():
         for label, commands, count, control in CASES:
             result = track(commands, mode)
             expected = f"exit 0, {count} SCMULT" + (

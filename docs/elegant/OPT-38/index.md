@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`incrementRadIntegrals`, LGBEND branch, src/twiss.cc:3097–3118](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L3097-L3118)<br>[sign bins, src/twiss.cc:3111–3117](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L3111-L3117)<br>[CCBEND branch above it, src/twiss.cc:3085–3096](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L3085-L3096)<br>[the generic bend branch, src/twiss.cc:3325–3337](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L3325-L3337)<br>[`addLgbendRadiationIntegrals`, src/lgbend.c:847–945](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lgbend.c#L847-L945)<br>[`completeRadiationIntegralComputation`, Sokolov–Ternov block, src/twiss.cc:3387–3401](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L3387-L3401)<br>[`I3pos`, `I3neg` and `Peq`, doc/elegant.tex:8122–8140](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8122-L8140)<br>[src/twiss.nl:77](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.nl#L77)<br>[`MRADINTEGRALS` rescaling, src/twiss.cc:636–644](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L636-L644) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`incrementRadIntegrals`, LGBEND branch, src/twiss.cc:3107–3128](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L3107-L3128)<br>[sign bins, src/twiss.cc:3121–3127](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L3121-L3127)<br>[CCBEND branch above it, src/twiss.cc:3095–3106](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L3095-L3106)<br>[the generic bend branch, src/twiss.cc:3339–3351](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L3339-L3351)<br>[`addLgbendRadiationIntegrals`, src/lgbend.c:847–945](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/lgbend.c#L847-L945)<br>[`completeRadiationIntegralComputation`, Sokolov–Ternov block, src/twiss.cc:3401–3415](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L3401-L3415)<br>[`I3pos`, `I3neg` and `Peq`, doc/elegant.tex:8398–8416](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8398-L8416)<br>[src/twiss.nl:77](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.nl#L77)<br>[`MRADINTEGRALS` rescaling, src/twiss.cc:637–645](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L637-L645) |
 
-With `twiss_output`, `radiation_integrals=1` and `n_periods` = N > 1, Elegant adds each LGBEND's (multi-segment straight-pole bend) third radiation integral I₃ once, not N times, to `I3pos` and `I3neg`, its parts from positive and negative bend angles, while the I₃ total and other elements' parts are multiplied by N. The equilibrium polarization Peq = (8/(5√3))(I3pos − I3neg)/(I3pos + I3neg) then depends on N whenever another element bends opposite to an LGBEND. For a cell of two 1 m, 0.1 rad LGBENDs and a 0.25 m, −0.01 rad reverse bend at 6000 mₑc, Peq must be 0.9091 for every N; Elegant writes 0.8947 for N = 2 and 0.6689 for N = 20. SBEN main bends, or the cell written out N times, give the correct value.
+With `twiss_output`, `radiation_integrals=1` and `n_periods` = N > 1, Elegant adds each LGBEND's (multi-segment straight-pole bend) third radiation integral I₃ unscaled to `I3pos` and `I3neg` (its positive- and negative-angle parts), while multiplying total I₃ and other elements' parts by N. Equilibrium polarization Peq = (8/(5√3))(I3pos − I3neg)/(I3pos + I3neg) then depends on N whenever another element bends opposite to an LGBEND. For a cell of two 1 m, 0.1 rad LGBENDs and a 0.25 m, −0.01 rad reverse bend at 6000 mₑc, Peq is 0.9091 for every N; Elegant writes 0.8947 for N = 2 and 0.6689 for N = 20. SBEN main bends, or the cell written out N times, give the correct value.
 
 Run `python OPT-38.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -27,19 +27,18 @@ Run `python OPT-38.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     """OPT-38: LGBEND I3pos and I3neg omit repeated periods
 
     With `twiss_output`, `radiation_integrals=1` and `n_periods` = N > 1, Elegant adds each LGBEND's
-    (multi-segment straight-pole bend) third radiation integral I₃ once, not N times, to `I3pos` and
-    `I3neg`, its parts from positive and negative bend angles, while the I₃ total and other elements'
-    parts are multiplied by N. The equilibrium polarization Peq = (8/(5√3))(I3pos − I3neg)/(I3pos +
-    I3neg) then depends on N whenever another element bends opposite to an LGBEND. For a cell of two
-    1 m, 0.1 rad LGBENDs and a 0.25 m, −0.01 rad reverse bend at 6000 mₑc, Peq must be 0.9091 for
-    every N; Elegant writes 0.8947 for N = 2 and 0.6689 for N = 20. SBEN main bends, or the cell
-    written out N times, give the correct value.
+    (multi-segment straight-pole bend) third radiation integral I₃ unscaled to `I3pos` and `I3neg` (its
+    positive- and negative-angle parts), while multiplying total I₃ and other elements' parts by N.
+    Equilibrium polarization Peq = (8/(5√3))(I3pos − I3neg)/(I3pos + I3neg) then depends on N whenever
+    another element bends opposite to an LGBEND. For a cell of two 1 m, 0.1 rad LGBENDs and a 0.25 m,
+    −0.01 rad reverse bend at 6000 mₑc, Peq is 0.9091 for every N; Elegant writes 0.8947 for N = 2 and
+    0.6689 for N = 20. SBEN main bends, or the cell written out N times, give the correct value.
 
     The script runs the cell (two quadrupoles, two main bends and a reverse SBEN, 6000 mₑc) in serial
     Elegant (and with `--mpi` in 3-rank Pelegant), with the main bends as a two-segment uniform-field
     LGBEND whose configuration it writes inline and, as control, as SBEN. One period is checked against
-    the closed-form I₃ parts and Peq; with N = 2 and 20 periods I₃ and its parts must be N times larger
-    and Peq unchanged. The cell written out N times with one period is the second control.
+    the closed-form I₃ parts and Peq; with N = 2 and 20 periods I₃ and its parts are expected to be N
+    times larger and Peq unchanged. The cell written out N times with one period is the second control.
     """
 
     import sys

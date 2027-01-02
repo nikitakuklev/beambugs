@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`computeAverageGasPressures` coverage check, pressureData.c:207–218](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/physics/pressureData.c#L207-L218)<br>[interval limits, ionEffects.cc:596–619](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ionEffects.cc#L596-L619)<br>[averaging call, ionEffects.cc:636–637](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ionEffects.cc#L636-L637)<br>[default, ionEffects.nl:53](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ionEffects.nl#L53)<br>[call at the start of tracking, elegant.c:1322–1323](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.c#L1322-L1323)<br>[spacing checks, pressureData.c:179–191](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/physics/pressureData.c#L179-L191) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`computeAverageGasPressures` coverage check, pressureData.c:207–218](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/physics/pressureData.c#L207-L218)<br>[interval limits, ionEffects.cc:596–619](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ionEffects.cc#L596-L619)<br>[averaging call, ionEffects.cc:636–637](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ionEffects.cc#L636-L637)<br>[default, ionEffects.nl:53](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ionEffects.nl#L53)<br>[call at the start of tracking, elegant.c:1326–1327](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.c#L1326-L1327)<br>[spacing checks, pressureData.c:179–191](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/physics/pressureData.c#L179-L191) |
 
-With IONEFFECTS' default pressure averaging, a lattice interval lying entirely before or after the gas-pressure samples triggers an error diagnostic that reads position index −1. Evaluating the message reads 8 bytes before the position array instead of safely reporting the coverage problem. With samples at 2 m and 3 m and an interval from 0 to 1 m, the run stops with a value that is not a sample position in the message, and a memory checker confirms an invalid read of size 8.
+With IONEFFECTS' default pressure averaging, a lattice interval lying entirely before or after the gas-pressure samples triggers an error diagnostic that reads position index −1. Evaluating the call arguments reads 8 bytes before the allocated position array, whereas the diagnostic is expected to report the coverage error using only valid sample indices. With samples at 2 m and 3 m and an interval from 0 to 1 m, the run stops with an out-of-array value in the message, and a memory checker reports an invalid read of size 8.
 
 Run `python SCT-01.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -27,19 +27,19 @@ Run `python SCT-01.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     """SCT-01: Pressure-region diagnostic reads an invalid sample index
 
     With IONEFFECTS' default pressure averaging, a lattice interval lying entirely before or after the
-    gas-pressure samples triggers an error diagnostic that reads position index −1. Evaluating the
-    message reads 8 bytes before the position array instead of safely reporting the coverage problem.
-    With samples at 2 m and 3 m and an interval from 0 to 1 m, the run stops with a value that is not a
-    sample position in the message, and a memory checker confirms an invalid read of size 8.
+    gas-pressure samples triggers an error diagnostic that reads position index −1. Evaluating the call
+    arguments reads 8 bytes before the allocated position array, whereas the diagnostic is expected to
+    report the coverage error using only valid sample indices. With samples at 2 m and 3 m and an
+    interval from 0 to 1 m, the run stops with an out-of-array value in the message, and a memory
+    checker reports an invalid read of size 8.
 
     Setup: `valgrind` on `PATH`; the script runs serial Elegant under Memcheck.
 
     The script writes a one-element IONEFFECTS lattice spanning 0 to 1 m and runs serial Elegant under
-    Valgrind with four pressure profiles: two that reach the interval (samples at 0, 0.5 and 1 m, and
-    only at 0.2 and 0.8 m), which are controls that must complete without an invalid read, one sampled
-    only beyond the interval at 2 m and 3 m, and one sampled only before it at −3 m to −1 m. The verdict
-    is an invalid read in computeAverageGasPressures during a run that ends with the pressure-region
-    coverage error.
+    Valgrind with four pressure profiles: two controls reaching the interval (samples at 0, 0.5 and 1 m,
+    and at 0.2 and 0.8 m), one sampled beyond the interval at 2 m and 3 m, and one sampled before it at
+    −3 m to −1 m. The verdict is an invalid read in computeAverageGasPressures during a run that ends
+    with the pressure-region coverage error.
     """
 
     import os

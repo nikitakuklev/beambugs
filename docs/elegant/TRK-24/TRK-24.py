@@ -1,19 +1,19 @@
 """TRK-24: KQUAD and KSEXT edge multipole cutoffs select rows by the body file's order labels
 
 When KQUAD or KSEXT magnets use separate body and edge multipole files, minimum and maximum
-normal/skew order cutoffs incorrectly select edge rows using the body file's order labels.
-Relabelling zero-amplitude body rows must leave every physical field unchanged, but changes the edge
-kicks. In a 0.17 m KQUAD with K₁ = −0.7 m⁻², edge orders 2 and 4 and minimum normal and skew orders
-of 3, reversing body labels from [2, 4] to [4, 2] changes horizontal slope x′ from −1.754×10⁻³ to
-−1.637×10⁻³. The largest vertical-slope error is 5.084×10⁻⁴; independent edge impulses and body
-integration establish the expected result.
+normal/skew order cutoffs select edge rows using the body file's order labels instead of the edge
+file's own labels. Relabelling zero-amplitude body rows leaves every physical field unchanged, yet
+changes the edge kicks. In a 0.17 m KQUAD with quadrupole strength K₁ = −0.7 m⁻², edge orders 2 and
+4 and minimum normal and skew orders of 3, reversing body labels from [2, 4] to [4, 2] changes
+horizontal slope x′ from −1.754×10⁻³ to −1.637×10⁻³. The largest vertical-slope error is
+5.084×10⁻⁴; independent edge impulses and body integration establish the expected result.
 
 The script tracks 12 electrons through a KQUAD or KSEXT with an edge file of orders 2 and 4 and a
 body file of zero amplitudes, with a minimum or a maximum order of 3, and varies only the body
 file's order labels. It compares each exit coordinate with an independent integration: the kept
 edge rows applied at entrance and exit around a straight magnet. The control is the body file with
-the edge file's own labels; every relabelling must give the same result, since zero rows add no
-field.
+the edge file's own labels; every relabelling defines the same physical field, since zero rows add
+no field.
 """
 
 import sys
@@ -134,12 +134,16 @@ for mode in modes():
                 # body file passes the cutoff.
                 by_body = {n for n, label in zip(EDGE_ORDERS, labels, strict=True) if passes(label)}
                 explained = edge_oracle(initial, m, strength, by_body)
-                if not np.allclose(observed, explained, rtol=0, atol=ATOL, equal_nan=False):
+                if error > ATOL and not np.allclose(
+                    observed, explained, rtol=0, atol=ATOL, equal_nan=False
+                ):
                     sys.exit(f"{mode} {kind} {name}: result matches neither row selection")
                 if name.startswith("aligned"):
                     if error > ATOL:
                         sys.exit(f"{mode} {kind} {cutoff}: the aligned control disagrees")
-                else:
-                    defect |= error > SPLIT
+                elif error > ATOL:
+                    if error <= SPLIT:
+                        sys.exit(f"{mode} {kind} {cutoff} {name}: unresolved discrepancy")
+                    defect = True
 print(f"comparison: atol={ATOL:g} for agreement, {SPLIT:g} for disagreement")
 verdict(defect)

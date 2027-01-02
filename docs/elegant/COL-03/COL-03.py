@@ -48,6 +48,8 @@ for mode in modes():
             f"{name} round: observed/expected={ratio.min():.10f}..{ratio.max():.10f}, "
             f"1/L_eff={1 / leff[0]:.10f}, {1 / leff[1]:.10f}"
         )
-        defect |= wrong and omits_length
+        if wrong and not omits_length:
+            sys.exit("The round kick is wrong, but not by the omitted effective length.")
+        defect |= wrong
 print(f"comparison: rtol={RTOL:g}")
 verdict(defect)

@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`lostParticle` declaration, touschekScatter.c:345](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/touschekScatter.c#L345)<br>[tracking branch, touschekScatter.c:735–797](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/touschekScatter.c#L735-L797)<br>[cleanup, touschekScatter.c:886–889](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/touschekScatter.c#L886-L889)<br>[`free_czarray_2d`, mdblib/array.c:420–424](https://github.com/rtsoliday/SDDS/blob/b756d7609e191b4fa2a649e5f9d6bc1e9c5b0100/mdblib/array.c#L420-L424)<br>[namelist default, touschekScatter.nl:37](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/touschekScatter.nl#L37)<br>[touschek_scatter, elegant.tex:7717](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L7717)<br>[`do_track`, elegant.tex:7827–7831](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L7827-L7831) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`lostParticle` declaration, touschekScatter.c:397](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/touschekScatter.c#L397)<br>[tracking branch, touschekScatter.c:787–849](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/touschekScatter.c#L787-L849)<br>[cleanup, touschekScatter.c:938–941](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/touschekScatter.c#L938-L941)<br>[`free_czarray_2d`, mdblib/array.c:420–424](https://github.com/rtsoliday/SDDS/blob/49c8c828c60ed4ca5ff80848a8c944c052b7619f/mdblib/array.c#L420-L424)<br>[namelist default, touschekScatter.nl:37](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/touschekScatter.nl#L37)<br>[touschek_scatter, elegant.tex:7717](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L7717)<br>[`do_track`, elegant.tex:8103–8107](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8103-L8107) |
 
-When Pelegant, Elegant's MPI version, runs the touschek_scatter command with its default do_track = 0, which generates the scattered particles without tracking them, it crashes with a segmentation fault after generating the particles at the first TSCATTER element. Serial Elegant completes the same input. The cleanup frees the array of lost particles on the master rank, but that array exists only when tracking is enabled, and the freeing routine dereferences it. For three TSCATTER elements and 40 generated particles per element, serial Elegant writes three pages of 40 particles, and Pelegant with do_track = 1 does too, but Pelegant with do_track = 0 aborts.
+When Pelegant, Elegant's MPI version, runs the touschek_scatter command with its default do_track = 0, which generates the scattered particles without tracking them, it crashes with a segmentation fault after generating the particles at the first TSCATTER element. Serial Elegant completes the same input. The cleanup frees the array of lost particles on the master rank, but that array exists only when tracking is enabled, and the freeing routine dereferences it. For three TSCATTER elements and 40 generated particles per element, serial Elegant writes three pages of 40 particles, as does Pelegant with do_track = 1, whereas Pelegant with do_track = 0 aborts.
 
 Run `python SCT-03.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -31,8 +31,8 @@ Run `python SCT-03.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     fault after generating the particles at the first TSCATTER element. Serial Elegant completes the
     same input. The cleanup frees the array of lost particles on the master rank, but that array exists
     only when tracking is enabled, and the freeing routine dereferences it. For three TSCATTER elements
-    and 40 generated particles per element, serial Elegant writes three pages of 40 particles, and
-    Pelegant with do_track = 1 does too, but Pelegant with do_track = 0 aborts.
+    and 40 generated particles per element, serial Elegant writes three pages of 40 particles, as does
+    Pelegant with do_track = 1, whereas Pelegant with do_track = 0 aborts.
 
     Setup: always runs 3-rank Pelegant (Open MPI `mpirun` on `PATH`) beside serial Elegant, because the
     defect occurs only under MPI.

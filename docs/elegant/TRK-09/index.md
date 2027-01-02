@@ -12,10 +12,12 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`switchRbendPlane`, ccbend.c:1463–1467](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L1463-L1467)<br>[entrance call, ccbend.c:614](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L614)<br>[exit call, ccbend.c:733](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L733)<br>[`USE_NEW_SWITCH_CODE 0`, ccbend.c:1428](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L1428)<br>[disabled branch with the factor, ccbend.c:1447](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L1447)<br>[manual, elegant.tex:374](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L374)<br>[internals, elegantInternals.tex:37](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegantInternals.tex#L37)<br>[CCBEND model, ccbend.tex:1–15](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/ccbend.tex#L1-L15)<br>[parameter L, track_data.c:3786](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L3786) |
+| Last reproduced | 2026-10-25 on Elegant commit [`75a2e1a`](https://github.com/rtsoliday/elegant/commit/75a2e1a1a58b), committed 2026-10-24 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/2ca82d4cf80105aab1b5d56ead67d931c641bd76]], fix, opened by others from this evidence<br>[[gh:https://github.com/rtsoliday/elegant/commit/987a9ea8f5f3a94bbf34b71fcee91b2a0245baa9]], fix, opened by others from this evidence |
+| Source | [`switchRbendPlane`, ccbend.c:1463–1467](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L1463-L1467)<br>[entrance call, ccbend.c:616](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L616)<br>[exit call, ccbend.c:735](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L735)<br>[`USE_NEW_SWITCH_CODE 0`, ccbend.c:1433](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L1433)<br>[disabled branch with the factor, ccbend.c:1452](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L1452)<br>[manual, elegant.tex:552](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L552)<br>[internals, elegantInternals.tex:37](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegantInternals.tex#L37)<br>[CCBEND model, ccbend.tex:1–15](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/ccbend.tex#L1-L15)<br>[parameter L, track_data.c:3788](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L3788) |
 
-CCBEND's entrance and exit plane changes add each straight flight's axial projection to the path instead of its signed length. For positive-angle uniform dipoles without radiation, an independent helix construction shows a timing error that survives increased slicing and reference correction. With L = 1.300 m, bend angle 0.2400 rad and reference momentum 10 mₑc, a particle at x = 12.00 mm, horizontal slope x′ = −0.02500 and 12% higher momentum has a path 2.635 μm too long, or 8.826 fs late. At x = 0.1000 mm and x′ = 0.1000 mrad on momentum, the error is −0.1980 μm. The on-axis, on-momentum reference particle is unaffected.
+CCBEND's entrance and exit plane changes add each straight flight's axial projection to the path instead of its signed length. For positive-angle uniform dipoles without radiation, an independent helix construction shows a timing error that survives increased slicing and reference correction. With arc length L = 1.300 m, bend angle 0.2400 rad and reference momentum 10 mₑc, a particle at horizontal offset x = 12.00 mm, horizontal slope x′ = −0.02500 and 12% higher momentum has a path 2.635 μm too long, or 8.826 fs late. At x = 0.1000 mm and x′ = 0.1000 mrad on momentum, the error is −0.1980 μm. Without yaw, the on-axis, on-momentum reference particle is unaffected.
 
 Run `python TRK-09.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -29,10 +31,10 @@ Run `python TRK-09.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     CCBEND's entrance and exit plane changes add each straight flight's axial projection to the path
     instead of its signed length. For positive-angle uniform dipoles without radiation, an independent
     helix construction shows a timing error that survives increased slicing and reference correction.
-    With L = 1.300 m, bend angle 0.2400 rad and reference momentum 10 mₑc, a particle at x = 12.00 mm,
-    horizontal slope x′ = −0.02500 and 12% higher momentum has a path 2.635 μm too long, or 8.826 fs
-    late. At x = 0.1000 mm and x′ = 0.1000 mrad on momentum, the error is −0.1980 μm. The on-axis,
-    on-momentum reference particle is unaffected.
+    With arc length L = 1.300 m, bend angle 0.2400 rad and reference momentum 10 mₑc, a particle at
+    horizontal offset x = 12.00 mm, horizontal slope x′ = −0.02500 and 12% higher momentum has a path
+    2.635 μm too long, or 8.826 fs late. At x = 0.1000 mm and x′ = 0.1000 mrad on momentum, the error
+    is −0.1980 μm. Without yaw, the on-axis, on-momentum reference particle is unaffected.
 
     The script tracks particles with transverse offsets and slopes through a CCBEND, each time with an
     on-axis reference particle: a large horizontal offset and slope, a beam-sized one, and one with
@@ -78,8 +80,8 @@ Run `python TRK-09.py` with [_elegant.py](../helpers/_elegant.py) in the same di
         the vertical axis, so its tangent after path l is (-sin(l/rho), 0, cos(l/rho)) with
         rho = L/ANGLE. The magnet's end faces are parallel, with normal n at ANGLE/2 from z. A
         uniform vertical field conserves |p| and the vertical direction cosine, so a particle of
-        momentum w*p0 with unit velocity v moves on a helix with velocity rotation rate per unit physical path k = 1/(rho*w):
-        dv_x/dl = -k v_z, dv_z/dl = k v_x, dv_y/dl = 0. The particle starts in the plane z = 0, flies
+        momentum w*p0 with unit velocity v moves on a helix with velocity rotation rate per unit
+        physical path k = 1/(rho*w): dv_x/dl = -k v_z, dv_z/dl = k v_x, dv_y/dl = 0. The particle starts in the plane z = 0, flies
         straight to the entrance face, follows the helix to the exit face, and flies straight to the
         plane through the reference exit point normal to the reference tangent. The physical path is
         the sum of the three signed lengths, the quantity the tracking coordinate s = beta*c*t counts.

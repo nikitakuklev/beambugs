@@ -12,10 +12,12 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`run_closed_orbit`, src/closed_orbit.c:302–313](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/closed_orbit.c#L302-L313)<br>[src/elegant.c:1377](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.c#L1377)<br>[src/elegant.c:1528](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.c#L1528)<br>[the namelist defaults, doc/elegant.tex:1728–1729](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L1728-L1729)<br>[`start_from_centroid` forces the computation to start from the beam centroids, `start_from_dp_centroid` uses the momentum centroid and can allow computing the closed orbit for an off-momentum beam, doc/elegant.tex:1754–1764](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L1754-L1764) |
+| Last reproduced | 2026-11-04 on Elegant commit [`7514db3`](https://github.com/rtsoliday/elegant/commit/7514db36f764), committed 2026-11-04 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/e7ec3d11cb48952c6d25fce077a600dc061c607d]], fix, opened by others from this evidence<br>[[gh:https://github.com/rtsoliday/elegant/commit/96bcb9fa5afeb77d3e1095da0c7c3709ca96e0b1]], fix, opened by others from this evidence |
+| Source | [`run_closed_orbit`, src/closed_orbit.c:309–320](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/closed_orbit.c#L309-L320)<br>[src/elegant.c:1381](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.c#L1381)<br>[src/elegant.c:1532](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.c#L1532)<br>[the namelist defaults, doc/elegant.tex:1728–1729](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L1728-L1729)<br>[`start_from_centroid` forces the computation to start from the beam centroids, `start_from_dp_centroid` uses the momentum centroid and can allow computing the closed orbit for an off-momentum beam, doc/elegant.tex:1754–1764](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L1754-L1764) |
 
-With `closed_orbit` in its default `fixed_length=0` mode, `start_from_centroid` and `start_from_dp_centroid` are ignored, so an off-momentum beam gets the on-momentum orbit. The manual promises to use the beam's momentum centroid for either option; `start_from_centroid` also supplies the transverse starting point. For a 2.4 GeV, 70.00 m ring and beam momentum offset δ = 0.001, independent tracking gives x = 2.458 mm and x′ = 0.4474 mrad at the orbit start. Either option instead returns δ = 0 and x = 2.799 nm. Fixed-length modes can vary δ, although they also ignore these centroid flags.
+With `closed_orbit` in its default `fixed_length=0` mode, `start_from_centroid` and `start_from_dp_centroid` are ignored, so an off-momentum beam gets the on-momentum orbit. The manual states that either option uses the beam's momentum centroid; `start_from_centroid` also supplies the transverse starting point. For a 2.4 GeV, 70.00 m ring and beam momentum offset δ = 0.001, independent tracking gives x = 2.458 mm and x′ = 0.4474 mrad at the orbit start. Either option instead returns δ = 0 and x = 2.799 nm. Fixed-length modes can vary δ, although they also ignore these centroid flags.
 
 Run `python OPT-24.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -28,18 +30,20 @@ Run `python OPT-24.py` with [_elegant.py](../helpers/_elegant.py) in the same di
 
     With `closed_orbit` in its default `fixed_length=0` mode, `start_from_centroid` and
     `start_from_dp_centroid` are ignored, so an off-momentum beam gets the on-momentum orbit. The
-    manual promises to use the beam's momentum centroid for either option; `start_from_centroid`
-    also supplies the transverse starting point. For a 2.4 GeV, 70.00 m ring and beam momentum
-    offset δ = 0.001, independent tracking gives x = 2.458 mm and x′ = 0.4474 mrad at the orbit
-    start. Either option instead returns δ = 0 and x = 2.799 nm. Fixed-length modes can vary δ,
-    although they also ignore these centroid flags.
+    manual states that either option uses the beam's momentum centroid; `start_from_centroid` also
+    supplies the transverse starting point. For a 2.4 GeV, 70.00 m ring and beam momentum offset
+    δ = 0.001, independent tracking gives x = 2.458 mm and x′ = 0.4474 mrad at the orbit start. Either
+    option instead returns δ = 0 and x = 2.799 nm. Fixed-length modes can vary δ, although they also
+    ignore these centroid flags.
 
     The script runs serial Elegant `closed_orbit` before tracking a one-particle beam with x = 0.3 mm,
     x′ = 0.1 mrad and δ = 0.001 through a 2.4 GeV, 70 m ring of 20 FODO cells with CSBENDs, with the
     flags (start_from_centroid, start_from_dp_centroid) set to (0, 0), (1, 0) and (0, 1), and reads
     the orbit at the ring start. The expected orbits for δ = 0.001 and, as a control, δ = 0 come from
     Newton iteration on single-turn tracking without `closed_orbit`; the (0, 0) run must give the
-    on-momentum orbit.
+    on-momentum orbit. For the nonzero flag cases, either the δ = 0.001 orbit or the explicit warning
+    `closed_orbit: <flag> is ignored.` together with the on-momentum orbit passes, while silent
+    ignoring reproduces the defect.
     """
 
     import sys
@@ -109,7 +113,7 @@ Run `python OPT-24.py` with [_elegant.py](../helpers/_elegant.py) in the same di
         eta = float(result["twiss.sdds"][0, "etax"][0])
         start = [float(orbit[0, "x"][0]), float(orbit[0, "xp"][0])]
         beam = [float(bunch["x"][0]), float(bunch["xp"][0]), float(bunch["p"][0]) / P0 - 1]
-        return start, float(orbit["delta"][0]), beam, eta
+        return start, float(orbit["delta"][0]), beam, eta, result["log"]
 
 
     on = shoot(0.0)
@@ -119,7 +123,7 @@ Run `python OPT-24.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     )
     defect = False
     for centroid, dp_centroid in ((0, 0), (1, 0), (0, 1)):
-        start, delta, beam, eta = closed_orbit(centroid, dp_centroid)
+        start, delta, beam, eta, log = closed_orbit(centroid, dp_centroid)
         label = f"start_from_centroid={centroid} start_from_dp_centroid={dp_centroid}"
         if not np.allclose(beam, [CENTROID["x"], CENTROID["xp"], DELTA], rtol=1e-9, atol=1e-15):
             sys.exit(f"{label}: the beam centroid is not the requested one: {beam}")
@@ -140,7 +144,16 @@ Run `python OPT-24.py` with [_elegant.py](../helpers/_elegant.py) in the same di
                 )
             print(f"control: dispersion at the start {eta:.10g} m; eta*delta = {eta * DELTA:.10g} m")
         else:
-            defect |= bad
+            # Either the flag works, or Elegant explicitly warns that it is ignored and returns the
+            # on-momentum orbit. Silent ignoring remains a defect.
+            flag = "start_from_centroid" if centroid else "start_from_dp_centroid"
+            warned = f"closed_orbit: {flag} is ignored." in log
+            on_momentum = np.allclose(start, on, rtol=1e-6, atol=1e-11) and abs(delta) <= 1e-12
+            print(
+                f"{label}: warning that the flag is ignored: {warned}; "
+                f"on-momentum orbit: {on_momentum}"
+            )
+            defect |= bad and not (warned and on_momentum)
     verdict(defect)
 
     ```

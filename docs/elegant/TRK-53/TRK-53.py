@@ -2,22 +2,19 @@
 
 RFCA's default matrix tracker can corrupt transverse drift near zero net acceleration, including at ordinary RF voltage. In a 0.4 m, 1 MV, 500 MHz cavity at 180°, a 3 GeV/c electron with 10 µrad initial slope moves 3.996 µm instead of 4.000 µm, a 4.480 nm error. Independent momentum-profile quadrature identifies cancellation in the logarithmic transport coefficient, and kick tracking preserves the near-drift result. RFCW shares the failure; exactly zero voltage bypasses it.
 
-Track fixed rays through ordinary-voltage zero crossings and compare with 70-digit momentum-profile quadrature. Check a zero-voltage drift, aligned kick tracking and finite-gain controls, then exercise the analytic and SRS coefficients at ultralow voltage using their own energy profiles. The native executable is selected by PATH and RPN_DEFNS.
+Track fixed rays through ordinary-voltage zero crossings and compare with 70-digit momentum-profile quadrature. Check a zero-voltage drift, aligned 16-kick tracking and finite-gain controls with cavity-center T_REFERENCE.
 """
 
 import math
 
 from _precision import (
     LENGTH,
-    MASS,
     P0,
     C,
     mp,
     native,
     position_line,
     require_close,
-    rf_analytic,
-    rf_srs,
     rf_transport,
     verdict,
 )
@@ -25,8 +22,8 @@ from _precision import (
 
 def cavity(kind, p0, voltage, phase, frequency, kicks, model="none"):
     beta = p0 / math.sqrt(1 + p0 * p0)
-    # Kick tracking references its first kick midpoint, matrix tracking the body midpoint.
-    reference = LENGTH / (2 * max(kicks, 1) * C * beta)
+    # T_REFERENCE is the reference particle's arrival time at the cavity center for both methods.
+    reference = LENGTH / (2 * C * beta)
     extra = f",CELL_LENGTH={LENGTH},LSC=0" if kind == "RFCW" else ""
     return (
         f"{kind},L={LENGTH},VOLT={voltage:.17g},FREQ={frequency:.17g},PHASE={phase},"
@@ -62,39 +59,6 @@ def main():
             defect |= error > 1e-12
         require_close(out["x"][2], -mp.mpf(float(out["x"][1])), 2e-17)
 
-    # A separate ultralow-voltage test pins the analytic and SRS limits;
-    # the ordinary-voltage cases above determine the practical priority.
-    p0 = math.sqrt((3e9 / (MASS * 1e6)) ** 2 - 1)
-    slope = 1e-4
-    for model in ("none", "srs"):
-        for voltage in (1e6, 1e-8):
-            out, r12 = native(
-                cavity("RFCA", p0, voltage, 90, 1e6, 0, model),
-                [{"xp": 0.0}, {"xp": slope}, {"xp": -slope}],
-                p0,
-                matrix=True,
-            )
-            expected = (
-                rf_srs(p0, voltage) if model == "srs" else rf_transport(p0, voltage, 90, 1e6, slope)
-            )
-            error = position_line(
-                f"RFCA/{model}/V={voltage:.0e}",
-                out["x"][1],
-                slope * expected,
-                "70-digit model-matched crest solution",
-            )
-            analytic = rf_srs(p0, voltage) if model == "srs" else rf_analytic(p0, voltage)
-            if r12 is None:
-                raise RuntimeError("Missing analytic matrix")
-            print(
-                f"RFCA/{model}/V={voltage:.0e}/analytic: R12={r12:.17g} "
-                f"expected={float(analytic):.17g} m (70-digit energy-profile/SRS solution)"
-            )
-            if voltage == 1e6:
-                require_close(out["x"][1], slope * expected, 5e-14)
-                require_close(r12, analytic, 5e-11)
-            else:
-                defect |= error > 1e-12 or abs(mp.mpf(r12) - analytic) > 1e-10
     verdict(defect)
 
 

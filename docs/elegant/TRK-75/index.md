@@ -13,9 +13,11 @@ hide:
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [src/multipole.c:1163–1166](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1163-L1166)<br>[src/multipole.c:1280–1283](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1280-L1283)<br>[src/malign_mat.c:563–576](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/malign_mat.c#L563-L576)<br>[src/tilt_matrices.c:169–211](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/tilt_matrices.c#L169-L211)<br>[src/spinUpdate.c:174–188](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/spinUpdate.c#L174-L188)<br>[src/multipole.c:1525–1531](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1525-L1531)<br>[src/multipole.c:1046–1059](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1046-L1059)<br>[src/multipole.c:416–422](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L416-L422)<br>[doc/elegant.tex:7309–7310](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L7309-L7310)<br>[doc/elegant.tex:11307–11308](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L11307-L11308)<br>[src/track_data.c:4282](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L4282)<br>[doc/rotate.tex:1–14](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/rotate.tex#L1-L14) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/a105a57139738e8a0e49eb8588b5fa196a400250]], fix, opened by others from this evidence |
+| Source | [src/multipole.c:1163–1166](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1163-L1166)<br>[src/multipole.c:1280–1283](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1280-L1283)<br>[src/malign_mat.c:563–576](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/malign_mat.c#L563-L576)<br>[src/tilt_matrices.c:169–211](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/tilt_matrices.c#L169-L211)<br>[src/spinUpdate.c:181–195](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/spinUpdate.c#L181-L195)<br>[src/multipole.c:1529–1535](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L1529-L1535)<br>[src/multipole.c:1051–1064](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L1051-L1064)<br>[src/multipole.c:416–422](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L416-L422)<br>[doc/elegant.tex:7573–7574](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L7573-L7574)<br>[doc/elegant.tex:11599–11600](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L11599-L11600)<br>[src/track_data.c:4284](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L4284)<br>[doc/rotate.tex:1–14](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/rotate.tex#L1-L14) |
 
-With spin tracking, a KQUAD, KSEXT, KOCT, KQUSE or DQCOR with nonzero TILT rotates the spin into the magnet frame twice at its entrance and back twice at its exit, so the body precesses the spin about an axis rolled by twice the tilt. On the rolled magnet's horizontal midplane the field is vertical in the magnet frame, and the Thomas–BMT equation leaves a spin along it unchanged; Elegant adds a longitudinal component. For a 2.000 GeV/c electron 1.500 mm off axis in a 0.4000 m quadrupole with K₁ = 1.500 m⁻², the exit spin direction is wrong by 3.386 mrad at 45° and 4.788 µrad at a 1.000 mrad roll. The untilted magnet between opposite ROTATE elements gives the exact result.
+With spin tracking, a tilted KQUAD, KSEXT, KOCT, KQUSE or DQCOR rotates the spin into the magnet frame twice at its entrance and back twice at its exit, precessing the spin about an axis rolled by twice the tilt. On the rolled magnet's horizontal midplane the field is vertical in the magnet frame, so the Thomas–BMT equation leaves a field-aligned spin unchanged; Elegant instead adds a longitudinal component. For a 2.000 GeV/c electron 1.500 mm off axis in a 0.4000 m quadrupole with K₁ = 1.500 m⁻², the exit spin direction errs by 3.386 mrad at 45° and 4.788 µrad at a 1.000 mrad roll. An untilted magnet between opposite ROTATE elements gives the exact result.
 
 Run `python TRK-75.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -26,12 +28,12 @@ Run `python TRK-75.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """TRK-75: Tilted KQUAD, KSEXT, KOCT, KQUSE and DQCOR precess the spin about an axis rolled by twice the tilt
 
-    With spin tracking, a KQUAD, KSEXT, KOCT, KQUSE or DQCOR with nonzero TILT rotates the spin into the magnet frame twice at its entrance and back twice at its exit, so the body precesses the spin about an axis rolled by twice the tilt. On the rolled magnet's horizontal midplane the field is vertical in the magnet frame, and the Thomas–BMT equation leaves a spin along it unchanged; Elegant adds a longitudinal component. For a 2.000 GeV/c electron 1.500 mm off axis in a 0.4000 m quadrupole with K₁ = 1.500 m⁻², the exit spin direction is wrong by 3.386 mrad at 45° and 4.788 µrad at a 1.000 mrad roll. The untilted magnet between opposite ROTATE elements gives the exact result.
+    With spin tracking, a tilted KQUAD, KSEXT, KOCT, KQUSE or DQCOR rotates the spin into the magnet frame twice at its entrance and back twice at its exit, precessing the spin about an axis rolled by twice the tilt. On the rolled magnet's horizontal midplane the field is vertical in the magnet frame, so the Thomas–BMT equation leaves a field-aligned spin unchanged; Elegant instead adds a longitudinal component. For a 2.000 GeV/c electron 1.500 mm off axis in a 0.4000 m quadrupole with K₁ = 1.500 m⁻², the exit spin direction errs by 3.386 mrad at 45° and 4.788 µrad at a 1.000 mrad roll. An untilted magnet between opposite ROTATE elements gives the exact result.
 
     The script tracks an electron at 2 GeV/c that starts 1.5 mm off axis on the rolled magnet's
     horizontal midplane with zero slopes and its spin along the magnet's vertical axis. There the
     field is vertical in the magnet frame and the orbit stays in that plane, so the Thomas-BMT
-    precession axis is the spin itself and the spin must leave unchanged. The same magnet untilted
+    precession axis is the spin itself and the spin leaves unchanged. The same magnet untilted
     between ROTATE elements of +TILT and -TILT, the manual's equivalent, is a control that also
     supplies the body precession angle of a longitudinal spin on the same orbit; from it the script
     predicts the longitudinal spin component an extra roll of the spin frame produces. An on-axis
@@ -113,7 +115,7 @@ Run `python TRK-75.py` with [_elegant.py](../helpers/_elegant.py) in the same di
         return "(" + ", ".join(f"{x:+.9f}" for x in v) + ")"
 
 
-    defect = True
+    defect = False
     skew = np.pi / 4
     for mode in modes():
         cases = [(name, skew, 0) for name in MAGNETS]
@@ -150,7 +152,7 @@ Run `python TRK-75.py` with [_elegant.py](../helpers/_elegant.py) in the same di
                 f"observed={fmt(spin[0])} expected={fmt(expected)} (Thomas-BMT invariant); "
                 f"direction error={error * 1e3:.6f} mrad; extra-roll prediction spz={predicted:+.9f}"
             )
-            defect &= abs(spin[0, 2]) > 1e-10 and abs(spin[0, 2] - predicted) < TOL
+            defect |= bool(np.max(np.abs(spin[0] - expected)) > 1e-10)
     verdict(defect)
 
     ```

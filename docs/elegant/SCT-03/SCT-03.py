@@ -5,8 +5,8 @@ When Pelegant, Elegant's MPI version, runs the touschek_scatter command with its
 fault after generating the particles at the first TSCATTER element. Serial Elegant completes the
 same input. The cleanup frees the array of lost particles on the master rank, but that array exists
 only when tracking is enabled, and the freeing routine dereferences it. For three TSCATTER elements
-and 40 generated particles per element, serial Elegant writes three pages of 40 particles, and
-Pelegant with do_track = 1 does too, but Pelegant with do_track = 0 aborts.
+and 40 generated particles per element, serial Elegant writes three pages of 40 particles, as does
+Pelegant with do_track = 1, whereas Pelegant with do_track = 0 aborts.
 
 Setup: always runs 3-rank Pelegant (Open MPI `mpirun` on `PATH`) beside serial Elegant, because the
 defect occurs only under MPI.

@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-12-03 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [doc/elegant.tex:3672–3678](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L3672-L3678)<br>[doc/elegant.tex:3420–3429](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L3420-L3429)<br>[doc/elegant.tex:3779–3785](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L3779-L3785)<br>[src/fast_orbit_feedback.c:1442–1448](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/fast_orbit_feedback.c#L1442-L1448)<br>[src/fast_orbit_feedback.c:2078–2179](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/fast_orbit_feedback.c#L2078-L2179)<br>[src/fast_orbit_feedback.c:122–128](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/fast_orbit_feedback.c#L122-L128) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [doc/elegant.tex:3862–3868](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L3862-L3868)<br>[doc/elegant.tex:3606–3615](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L3606-L3615)<br>[doc/elegant.tex:4008–4014](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L4008-L4014)<br>[src/fast_orbit_feedback.c:1493–1499](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/fast_orbit_feedback.c#L1493-L1499)<br>[src/fast_orbit_feedback.c:2354–2490](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/fast_orbit_feedback.c#L2354-L2490)<br>[src/fast_orbit_feedback.c:125–131](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/fast_orbit_feedback.c#L125-L131) |
 
 The `fast_orbit_feedback` manual's parameter list says that `include_rf_phase` runs a fast scalar loop on the momentum offset projected from the orbit onto the dispersion, δ_est = Σxᵢηᵢ/Σηᵢ², and is not a response-matrix column. Elegant, as the manual's own RF-phase section says, adds a phase column to the fast horizontal response matrix, solves it jointly with the steering correctors and only reports δ_est. In a 22.40 m ring with one corrector and two monitors, the first phase command is −2.466°, as the joint solve predicts, while the parameter's scalar loop gives −0.2222°, 11.10 times less; enabling the phase also raises the first steering command from 3.359 to 119.0 µrad.
 
@@ -50,7 +50,7 @@ Run `python DOC-15.py` with [_elegant.py](../helpers/_elegant.py) in the same di
 
     GAIN = 0.25  # steering_Kp and rf_phase_Kp
     PHASE_SCALE = -60_000.0  # rf_phase_response_scale, degrees per unit relative momentum offset
-    CONDITIONING = 60_000.0  # rf_response_scale, the column conditioning factor
+    CONDITIONING = 60_000.0  # frequency_response_scale, the column conditioning factor
     P0 = 1000.0  # m_e c
     FREQUENCY = 24 * 299_792_458 * P0 / math.hypot(P0, 1) / 22.4  # harmonic 24 of the revolution
     RTOL = 5e-12
@@ -112,7 +112,7 @@ Run `python DOC-15.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             "centroid[0]=1e-4,centroid[1]=2e-5 &end\n"
             "&fast_orbit_feedback passes_between_updates=1,fixed_length_matrix=1,"
             f"include_rf_phase={phase},rf_phase_response_scale={PHASE_SCALE!r},"
-            f"rf_response_scale={CONDITIONING!r},steering_Kp={GAIN!r},steering_Ki=0,"
+            f"frequency_response_scale={CONDITIONING!r},steering_Kp={GAIN!r},steering_Ki=0,"
             f'rf_phase_Kp={GAIN!r},response_output[0]="response.sdds",'
             'svd_value_output[0]="svd.sdds",output="fofb.sdds" &end\n'
         )

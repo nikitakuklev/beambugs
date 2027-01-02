@@ -1,19 +1,19 @@
 """OPT-12: Unmatched chromatic derivatives use exit dispersion instead of entrance dispersion
 
-With `twiss_output matched=0`, Elegant uses exit dispersion where the chain rule requires entrance
-dispersion to compute chromatic beta functions and phase advances. For a thin sextupole of
-integrated strength 1 m⁻² followed by a 1 m drift, take entrance beta functions βₓ = 3 m and
-βᵧ = 2 m, alpha αₓ = 0.4, horizontal dispersion ηₓ = 0 and slope ηₓ′ = 0.2. The analytic drift
-Jacobian and tracking give zero derivatives with respect to relative momentum offset δ, but the
-output gives dβₓ/dδ = −1.040 m, dβᵧ/dδ = 0.8000 m, dνₓ/dδ = 0.01231 and dνᵧ/dδ = −0.01273, where ν
-is phase advance in cycles.
+With `twiss_output matched=0` or `analyze_map periodic=0`, Elegant contracts the second-order map
+with exit dispersion η instead of entrance dispersion for chromatic beta functions β and phase
+advances ν (cycles). Even from zero entrance dispersion, a 1 m, 0.1 rad `CSBEND` and 1 m drift give
+dβₓ/dδ = 0.1394 m and dνₓ/dδ = −0.002468 against tracked 0.08985 m and −0.001929, where δ is
+relative momentum offset. A thin 1 m⁻² sextupole and 1 m drift (entrance βₓ = 3 m, βᵧ = 2 m, αₓ =
+0.4, ηₓ = 0, ηₓ′ = 0.2) have zero derivatives, yet both commands report dβₓ/dδ = −1.040 m, dβᵧ/dδ =
+0.8000 m, dνₓ/dδ = 0.01231 and dνᵧ/dδ = −0.01273.
 
 The script transports the entrance optics through the sextupole and drift in serial Elegant (and
 with `--mpi` in 3-rank Pelegant), and compares the four written derivatives with those of the beta
 functions and phase advances reconstructed from tracked particle pairs around the dispersive
 reference orbit at δ = -0.01, 0 and 0.01. Two controls, a zero-strength sextupole and a zero
 entrance dispersion slope, remove the product of dispersion and quadratic focusing that the
-contraction needs; both must give zero.
+contraction needs; both give zero.
 """
 
 import sys

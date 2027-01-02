@@ -6,8 +6,7 @@ slice has no bound. When it exceeds one, every electron receives exactly one rec
 instead of a Poisson-distributed number. For electrons of momentum 20 mₑc crossing 1 m of dilute
 hydrogen with 2.500 expected recoils each, the model's own rates leave exp(−2.500) = 8.208% of
 electrons without energy loss; Elegant leaves none at the default PLIMIT, and the expected fraction
-once PLIMIT forces 377 slices. At the default PLIMIT, saturation needs momenta below 66.55 mₑc in
-hydrogen.
+once PLIMIT forces 377 slices. At the default PLIMIT = 0.05, saturation occurs only below 66.55 mₑc in hydrogen.
 
 The script tracks 20000 on-axis electrons through one hydrogen MATTER element whose density makes the
 recoil rate of the source 2.5 events per electron, once with the default PLIMIT (one slice) and once

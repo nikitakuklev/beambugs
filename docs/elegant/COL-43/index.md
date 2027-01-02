@@ -12,9 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [binParticleCoordinate, csbend.c:4378–4379](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L4378-L4379)<br>[second binning routine, csbend.c:4434–4435](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L4434-L4435)<br>[bend output, csbend.c:3917–3921](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3917-L3921)<br>[Stupakov output, csbend.c:5683–5686](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L5683-L5686)<br>[bend kick, csbend.c:3807–3811](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3807-L3811)<br>[drift kick, csbend.c:4794–4799](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L4794-L4799)<br>[Stupakov kick, csbend.c:5480–5485](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L5480-L5485)<br>[CSRCSBEND manual, csrcsbend.tex:6–18](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/csrcsbend.tex#L6-L18) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [binParticleCoordinate, csbend.c:4463–4464](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L4463-L4464)<br>[second binning routine, csbend.c:4547–4548](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L4547-L4548)<br>[bend output, csbend.c:3992–3996](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3992-L3996)<br>[Stupakov output, csbend.c:5845–5848](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L5845-L5848)<br>[bend kick, csbend.c:3882–3886](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3882-L3886)<br>[drift kick, csbend.c:4945–4950](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L4945-L4950)<br>[Stupakov kick, csbend.c:5642–5647](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L5642-L5647)<br>[GPU bend kick, gpu_cuda_runtime.cu:10148–10154](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_cuda_runtime.cu#L10148-L10154)<br>[GPU drift kick, gpu_cuda_runtime.cu:10260–10269](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_cuda_runtime.cu#L10260-L10269)<br>[CSRCSBEND manual, csrcsbend.tex:6–18](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/csrcsbend.tex#L6-L18) |
 
 CSRCSBEND, and CSRDRIFT in the default and Stupakov models, interpolate the CSR wake as if each value sat at its bin's lower edge, although the histogram and the wake output place it at the bin center, so every particle receives the wake half a bin toward the bunch tail. For a 10 pC, 35 μm rms Gaussian bunch in a 0.6 m, 0.3 rad bend with 400 bins, the kicks deviate from the wake at the particles by up to 1.262% of its peak, and the mean energy loss is 0.5104% above the closed-form Gaussian value, whereas the wake sampled at the particles is within 0.03107%. The half-bin displacement decreases in proportion to the bin width.
 
@@ -80,8 +79,10 @@ Run `python COL-43.py` with [_csr.py](../helpers/_csr.py) and [_elegant.py](../h
             f"serial {label}: max |kick - wake at the particle| observed={e_center:.4g} m_e c "
             f"({e_center / peak:.4%} of the peak) expected=0; with value i at the lower edge {e_edge:.3g} m_e c"
         )
-        if e_edge > ATOL:
-            raise SystemExit(f"{label}: the lower-edge rebuild does not reproduce the kicks.")
+        if min(e_center, e_edge) > ATOL:
+            raise SystemExit(
+                f"{label}: neither the bin-center nor the lower-edge rebuild reproduces the kicks."
+            )
         return e_center > ATOL
 
 

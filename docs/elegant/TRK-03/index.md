@@ -12,11 +12,13 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2026-10-25 on Elegant commit [`75a2e1a`](https://github.com/rtsoliday/elegant/commit/75a2e1a1a58b), committed 2026-10-24 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [stored-K1 overwrite, compute_matrices.c:1649–1650](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L1649-L1650)<br>[body strength, multipole.c:929–933](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L929-L933)<br>[entrance fringe, multipole.c:1176–1177](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1176-L1177)<br>[exit fringe, multipole.c:1269–1270](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1269-L1270)<br>[nonlinear fringe coefficient, fringe.c:110](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/fringe.c#L110)<br>[K1, BORE and B definitions, track_data.c:1253–1258](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L1253-L1258)<br>[nonlinear fringe coefficient, fringe.c:110](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/fringe.c#L110)<br>[linear fringe matrices, fringe.c:53–54](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/fringe.c#L53-L54)<br>[K1 scaling, quad_matrix.c:40](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/quad_matrix.c#L40)<br>[entrance, quad_matrix.c:364](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/quad_matrix.c#L364)<br>[exit, quad_matrix.c:374](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/quad_matrix.c#L374)<br>[FSE definition, track_data.c:1262](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L1262)<br>[fringe definition, kquad.tex:84–95](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/kquad.tex#L84-L95) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/a105a57139738e8a0e49eb8588b5fa196a400250]], fix, opened by others from this evidence<br>[[gh:https://github.com/rtsoliday/elegant/commit/e40b6a3e1a150ce1c390e796a7c2b75704027016]], fix, opened by others from this evidence<br>[[gh:https://github.com/rtsoliday/elegant/commit/5d648129cb915734b5da1aac6b6712368646506e]], fix, opened by others from this evidence<br>[[gh:https://github.com/rtsoliday/elegant/commit/9c212b90f7d4c942cc79a357ef5e16c7b0603902]], fix, opened by others from this evidence |
+| Source | [stored-K1 overwrite, compute_matrices.c:1649–1650](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L1649-L1650)<br>[body strength, multipole.c:929–933](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L929-L933)<br>[entrance fringe, multipole.c:1176–1177](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1176-L1177)<br>[exit fringe, multipole.c:1269–1270](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1269-L1270)<br>[nonlinear fringe coefficient, fringe.c:110](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/fringe.c#L110)<br>[K1, BORE and B definitions, track_data.c:1253–1258](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L1253-L1258)<br>[nonlinear fringe coefficient, fringe.c:110](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/fringe.c#L110)<br>[linear fringe matrices, fringe.c:53–54](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/fringe.c#L53-L54)<br>[K1 scaling, quad_matrix.c:40](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/quad_matrix.c#L40)<br>[entrance, quad_matrix.c:366](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/quad_matrix.c#L366)<br>[exit, quad_matrix.c:376](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/quad_matrix.c#L376)<br>[FSE definition, track_data.c:1263](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L1263)<br>[fringe definition, kquad.tex:84–95](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/kquad.tex#L84-L95) |
 
-When KQUAD is specified by pole-tip field B and bore radius BORE, or has fractional strength error FSE, its body resolves the effective gradient but both fringes use the stored K₁. With B/BORE and default K₁ = 0, a matrix or Twiss request changes tracking by populating that stored value; FSE is still omitted. For a 0.4 m magnet at electron momentum 2000 mₑc, the field-input error reaches 1.749 µrad, while K₁ = 5 m⁻² with FSE = 0.2 differs from the equivalent K₁ = 6 m⁻² magnet by 419.4 nrad. Equivalent-field and zero-field controls establish that both fringes must use the same effective gradient as the body.
+When KQUAD is specified by pole-tip field B and bore radius BORE, or has fractional strength error FSE, its body resolves the effective gradient while both fringes use the stored K₁. With B/BORE and default K₁ = 0, a matrix or Twiss request changes tracking by populating that stored value; FSE is still omitted. For a 0.4 m magnet at electron momentum 2000 mₑc, the field-input error reaches 1.749 µrad, and K₁ = 5 m⁻² with FSE = 0.2 differs from the equivalent K₁ = 6 m⁻² magnet by 419.4 nrad. Equivalent explicit-K₁ and zero-field drift controls establish the expected trajectories and isolate the discrepancy to the fringes.
 
 Run `python TRK-03.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -27,18 +29,18 @@ Run `python TRK-03.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """TRK-03: KQUAD fringes use the stored gradient instead of the effective body gradient
 
-    When KQUAD is specified by pole-tip field B and bore radius BORE, or has fractional strength
-    error FSE, its body resolves the effective gradient but both fringes use the stored K₁. With
-    B/BORE and default K₁ = 0, a matrix or Twiss request changes tracking by populating that stored
-    value; FSE is still omitted. For a 0.4 m magnet at electron momentum 2000 mₑc, the field-input
-    error reaches 1.749 µrad, while K₁ = 5 m⁻² with FSE = 0.2 differs from the equivalent K₁ = 6 m⁻²
-    magnet by 419.4 nrad. Equivalent-field and zero-field controls establish that both fringes must
-    use the same effective gradient as the body.
+    When KQUAD is specified by pole-tip field B and bore radius BORE, or has fractional strength error
+    FSE, its body resolves the effective gradient while both fringes use the stored K₁. With B/BORE
+    and default K₁ = 0, a matrix or Twiss request changes tracking by populating that stored value; FSE
+    is still omitted. For a 0.4 m magnet at electron momentum 2000 mₑc, the field-input error reaches
+    1.749 µrad, and K₁ = 5 m⁻² with FSE = 0.2 differs from the equivalent K₁ = 6 m⁻² magnet by 419.4
+    nrad. Equivalent explicit-K₁ and zero-field drift controls establish the expected trajectories and
+    isolate the discrepancy to the fringes.
 
     The script tracks twelve particles through the magnet described by B and BORE, with and without a
     matrix or Twiss request, and compares each result with the same magnet described by the equivalent
-    explicit K1, which no request changes. Controls: the explicit-K1 magnet with a matrix request, and
-    the pole-tip magnet with the fringes disabled, must be unaffected by the request.
+    explicit K1, which no request changes. Controls verify that a matrix request leaves an explicit-K1
+    magnet and a fringe-free pole-tip magnet unchanged.
     """
 
     import sys

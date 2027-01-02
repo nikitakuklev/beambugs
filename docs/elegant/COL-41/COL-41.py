@@ -6,9 +6,9 @@ Setup: `valgrind` on `PATH`; the script runs some cases of serial Elegant under 
 
 The script tracks 5001 electrons (Gaussian quantiles, σ_ct = 12 μm, p = 1500 mₑc, 10⁻¹⁸ C) through a
 0.8 m, 0.4 rad, 24-slice CSRCSBEND with STEADY_STATE=1, IGF=1 and BINS=128. One step through one
-bend is the control and must complete. The cases are two steps, two passes, a second IGF bend and a
-following IGF=0 bend; each must complete like the control. For each, the script prints the exit of a
-plain run and the first invalid heap operation Valgrind reports.
+bend serves as the control. The test cases cover two steps, two passes, a second IGF bend and a
+following IGF=0 bend, each expected to complete cleanly like the control. For each, the script
+prints the exit of a plain run and the first invalid heap operation Valgrind reports.
 """
 
 import re

@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`TouschekEffect`, touschekScatter.c:97–102](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/touschekScatter.c#L97-L102)<br>[`TouschekRate`, touschekScatter.c:203–225](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/touschekScatter.c#L203-L225)<br>[`TouschekRate`, touschekScatter.c:238–242](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/touschekScatter.c#L238-L242)<br>[`touschek_scatter`, elegant.tex:7781–7783](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L7781-L7783)<br>[`exact_normalized_emittance`, elegant.tex:4157–4159](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4157-L4159)<br>[`touschek_scatter`, elegant.tex:7711–7715](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L7711-L7715) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`TouschekEffect`, touschekScatter.c:149–154](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/touschekScatter.c#L149-L154)<br>[`TouschekRate`, touschekScatter.c:255–277](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/touschekScatter.c#L255-L277)<br>[`TouschekRate`, touschekScatter.c:290–294](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/touschekScatter.c#L290-L294)<br>[`touschek_scatter`, elegant.tex:8057–8059](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8057-L8059)<br>[`exact_normalized_emittance`, elegant.tex:4386–4388](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L4386-L4388)<br>[`touschek_scatter`, elegant.tex:7987–7991](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L7987-L7991) |
 
 When normalized transverse emittances are supplied to touschek_scatter at constant energy, their conversion uses the Lorentz factor γ instead of βγ, where β is speed divided by the speed of light. The inferred geometric emittances are therefore too small by a factor β, so equivalent input descriptions give different Piwinski rates. For a 1 pC electron bunch at momentum p = 3mc, where m is the electron mass and c is the speed of light, the rate is 6.561×10¹⁰ s⁻¹ instead of 6.295×10¹⁰ s⁻¹, a 4.223% excess. Independent integration validates the geometric-input rate. The emittance error falls below 0.1% for p > 22.34mc.
 
@@ -158,7 +158,7 @@ Run `python SCT-25.py` with [_elegant.py](../helpers/_elegant.py) in the same di
                 "expected=0 for both if gamma is used instead of p0"
             )
             # The deliberately wrong inputs identify the defect; they are not physical controls.
-            # Their failure on a corrected executable should give NOT REPRODUCED, not a run failure.
+            # Their failure on a fixed executable produces NOT REPRODUCED without failing the run.
             defect &= abs(gamma_residual) < 2e-14 and abs(beta_residual) < 2e-14
             defect &= abs(relative_error) > (1e-3 if p0 < 100 else 1e-6)
 

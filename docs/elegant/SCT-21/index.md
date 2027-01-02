@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [Coulomb log, moments.c:1551–1582](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/moments.c#L1551-L1582)<br>[moments.c:1592–1597](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/moments.c#L1592-L1597)<br>[elegant.c:3289–3316](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.c#L3289-L3316)<br>[charge table, elegant.c:3269–3270](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.c#L3269-L3270)<br>[elegant.c:3317–3323](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.c#L3317-L3323)<br>[do_tracking.c:927–930](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L927-L930)<br>[elegant.tex:5562–5564](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L5562-L5564)<br>[`ibs_iterations`, elegant.tex:5631–5638](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L5631-L5638)<br>[change_particle, elegant.tex:1497–1517](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L1497-L1517) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [Coulomb log, moments.c:1551–1582](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/moments.c#L1551-L1582)<br>[moments.c:1592–1597](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/moments.c#L1592-L1597)<br>[elegant.c:3293–3320](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.c#L3293-L3320)<br>[charge table, elegant.c:3273–3274](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.c#L3273-L3274)<br>[elegant.c:3321–3327](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.c#L3321-L3327)<br>[do_tracking.c:1037–1040](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L1037-L1040)<br>[elegant.tex:5825–5827](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L5825-L5827)<br>[`ibs_iterations`, elegant.tex:5894–5901](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L5894-L5901)<br>[change_particle, elegant.tex:1675–1695](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L1675-L1695) |
 
-After change_particle selects positrons or protons, moments_output with ibs_iterations divides the bunch charge by Elegant's internal particle charge, negative for these species, so its intrabeam-scattering (IBS) calculation uses a negative particle count. With the default automatic Coulomb logarithm ln Λ, the beam density is negative, and ln Λ and every moment are NaN from the first IBS update, without warning. A prescribed ln Λ reverses the IBS diffusion. By charge conjugation, a positron ring with the RF phase shifted by 180° must reproduce the electron result: in a 524.8 m ring at 1.5 GeV/c with 1 nC and ln Λ = 10, IBS raises the mode emittance e₁ from 6.604 to 8.742 nm for electrons, but positrons get 6.599 nm.
+After change_particle selects positrons or protons, moments_output with ibs_iterations divides the bunch charge by Elegant's internal particle charge—negative for positive species—yielding a negative particle count in its intrabeam-scattering (IBS) calculation. With the default automatic Coulomb logarithm ln Λ, the beam-frame density turns negative, producing NaN for ln Λ and all beam moments from the first IBS update without warning; a prescribed ln Λ reverses the IBS diffusion. By charge conjugation, shifting the RF phase by 180° reproduces the electron equilibrium. In a 524.8 m ring at 1.5 GeV/c with 1 nC and ln Λ = 10, IBS raises mode emittance e₁ from 6.604 to 8.742 nm for electrons, whereas positrons drop to 6.599 nm.
 
 Run `python SCT-21.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -27,22 +27,24 @@ Run `python SCT-21.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     """SCT-21: moments_output IBS uses a negative particle count for positrons and protons
 
     After change_particle selects positrons or protons, moments_output with ibs_iterations divides the
-    bunch charge by Elegant's internal particle charge, negative for these species, so its
-    intrabeam-scattering (IBS) calculation uses a negative particle count. With the default automatic
-    Coulomb logarithm ln Λ, the beam density is negative, and ln Λ and every moment are NaN from the
-    first IBS update, without warning. A prescribed ln Λ reverses the IBS diffusion. By charge
-    conjugation, a positron ring with the RF phase shifted by 180° must reproduce the electron result:
-    in a 524.8 m ring at 1.5 GeV/c with 1 nC and ln Λ = 10, IBS raises the mode emittance e₁ from 6.604
-    to 8.742 nm for electrons, but positrons get 6.599 nm.
+    bunch charge by Elegant's internal particle charge—negative for positive species—yielding a
+    negative particle count in its intrabeam-scattering (IBS) calculation. With the default automatic
+    Coulomb logarithm ln Λ, the beam-frame density turns negative, producing NaN for ln Λ and all beam
+    moments from the first IBS update without warning; a prescribed ln Λ reverses the IBS diffusion. By
+    charge conjugation, shifting the RF phase by 180° reproduces the electron equilibrium. In a 524.8 m
+    ring at 1.5 GeV/c with 1 nC and ln Λ = 10, IBS raises mode emittance e₁ from 6.604 to 8.742 nm for
+    electrons, whereas positrons drop to 6.599 nm.
 
     The script runs moments_output with radiation and IBS on a 128-cell, 524.8 m FODO ring at 1.5 GeV/c
     with a 1 nC bunch, for the electron and for the positron with the RF phase shifted by 180°, with two
     and with thirty IBS iterations, each with the automatic and with a prescribed (ln Λ = 10) Coulomb
     logarithm. It evaluates Kubo and Oide's Coulomb logarithm independently from the radiation-only
     moments, positive for either charge, and takes the electron's results as the positron's expected
-    values by charge conjugation. The electron is the control: its logarithm must equal the independent
-    value to 10⁻¹² and IBS must raise its emittances.
+    values by charge conjugation. The electron serves as the control: its logarithm agrees with the
+    independent value within 10⁻¹² and IBS raises its emittances.
     """
+
+    from typing import Any
 
     import numpy as np
     from _elegant import run, verdict
@@ -141,7 +143,7 @@ Run `python SCT-21.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     print(f"ring: U0={u0 / 1e3:.6f} keV/turn, electron RF phase {phase_e:.10f} deg, "
           f"largest damping time {tau * 1e3:.4f} ms")  # fmt: skip
 
-    results = {}
+    results: dict[str, dict[str, Any]] = {}
     for species, phase in (("electron", phase_e), ("positron", phase_e - 180)):
         auto2 = moments(species, phase, 2, 0.0)  # page 0: radiation-only moments, log of first update
         fixed2 = moments(species, phase, 2, CLOG)  # page 1: moments after one full-charge IBS update
@@ -172,7 +174,7 @@ Run `python SCT-21.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     # Charge conjugation: at the same mass and normalized optics, with the RF phase shifted by 180 deg,
     # radiation damping and quantum excitation (both quadratic in the charge) and the Coulomb
     # scattering rate (quadratic in the charge, linear in the particle count) equal the electron's, so
-    # the positron must reproduce the electron's radiation-only moments, Coulomb log and IBS results.
+    # the positron reproduces the electron's radiation-only moments, Coulomb log and IBS results.
     el, po = results["electron"], results["positron"]
     if not np.isclose(*el["log"], rtol=1e-12, atol=0):
         raise SystemExit("control: electron Coulomb log differs from the independent value")

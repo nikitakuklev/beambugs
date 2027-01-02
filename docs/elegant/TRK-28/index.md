@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [SOLE tracking, do_tracking.c:2603–2605](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L2603-L2605)<br>[`updateSpinForSolenoid`, spinUpdate.c:190–206](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/spinUpdate.c#L190-L206)<br>[`updateSpinQuaternionLocalFS`, spinUpdate.c:47–125](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/spinUpdate.c#L47-L125)<br>[kernel contract, spinUpdate.c:4–29](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/spinUpdate.c#L4-L29)<br>[`solenoid_matrix`, compute_matrices.c:1144–1183](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L1144-L1183)<br>[CSBEND edge spin rotation, csbend.c:1646–1654](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1646-L1654)<br>[SOLE parameters, track_data.c:553–561](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L553-L561)<br>[spin_tracking, elegant.tex:7309–7310](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L7309-L7310)<br>[spin-aware elements, elegant.tex:11307–11308](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L11307-L11308) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [SOLE tracking, do_tracking.c:2725–2727](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L2725-L2727)<br>[`updateSpinForSolenoid`, spinUpdate.c:190–206](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/spinUpdate.c#L190-L206)<br>[`updateSpinQuaternionLocalFS`, spinUpdate.c:54–132](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/spinUpdate.c#L54-L132)<br>[kernel contract, spinUpdate.c:4–29](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/spinUpdate.c#L4-L29)<br>[`solenoid_matrix`, compute_matrices.c:1146–1185](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L1146-L1185)<br>[CSBEND edge spin rotation, csbend.c:1646–1654](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1646-L1654)<br>[SOLE parameters, track_data.c:553–561](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L553-L561)<br>[spin_tracking, elegant.tex:7573–7574](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L7573-L7574)<br>[spin-aware elements, elegant.tex:11599–11600](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L11599-L11600) |
 
-With spin tracking enabled, a SOLE solenoid rotates each spin once about its longitudinal field at the exit slopes, so off-axis or sloped particles miss both the precession along their rotating trajectory in the body and the spin rotations by the radial edge fields that the orbital matrix includes. For an electron of momentum 1000 mₑc, 1 mm off axis in a 1 m, 0.8523 T solenoid with longitudinal spin, Thomas–BMT along the same hard-edge trajectory gives transverse spin (sₓ, sᵧ) = (−2.568×10⁻⁴, 1.027×10⁻⁴); Elegant gives (1.701×10⁻⁵, 3.111×10⁻⁵), an error of 2.830×10⁻⁴ rad. The error is first order in offset and slope, and dividing the element does not remove it. The on-axis rotation of a KS-specified solenoid is exact.
+With spin tracking enabled, a SOLE solenoid rotates each spin once about its longitudinal field using the exit slopes, so off-axis or sloped particles omit both body precession along the rotating trajectory and radial edge-field rotations included in the orbital matrix. For an electron of momentum 1000 mₑc, 1 mm off axis in a 1 m, 0.8523 T solenoid with longitudinal spin, Thomas–BMT along the same hard-edge trajectory gives transverse spin (sₓ, sᵧ) = (−2.568×10⁻⁴, 1.027×10⁻⁴); Elegant gives (1.701×10⁻⁵, 3.111×10⁻⁵), an error of 2.830×10⁻⁴ rad. The error is first order in offset and slope, and dividing the element does not remove it. The on-axis rotation of a KS-specified solenoid is exact.
 
 Run `python TRK-28.py` with [_elegant.py](../helpers/_elegant.py) and [_sole.py](../helpers/_sole.py) in the same directory.
 
@@ -26,14 +26,14 @@ Run `python TRK-28.py` with [_elegant.py](../helpers/_elegant.py) and [_sole.py]
     ```python
     """TRK-28: SOLE spin transport misses the precession along off-axis trajectories and the edge-field rotations
 
-    With spin tracking enabled, a SOLE solenoid rotates each spin once about its longitudinal field at
-    the exit slopes, so off-axis or sloped particles miss both the precession along their rotating
-    trajectory in the body and the spin rotations by the radial edge fields that the orbital matrix
-    includes. For an electron of momentum 1000 mₑc, 1 mm off axis in a 1 m, 0.8523 T solenoid with
-    longitudinal spin, Thomas–BMT along the same hard-edge trajectory gives transverse spin (sₓ, sᵧ) =
-    (−2.568×10⁻⁴, 1.027×10⁻⁴); Elegant gives (1.701×10⁻⁵, 3.111×10⁻⁵), an error of 2.830×10⁻⁴ rad. The
-    error is first order in offset and slope, and dividing the element does not remove it. The on-axis
-    rotation of a KS-specified solenoid is exact.
+    With spin tracking enabled, a SOLE solenoid rotates each spin once about its longitudinal field
+    using the exit slopes, so off-axis or sloped particles omit both body precession along the rotating
+    trajectory and radial edge-field rotations included in the orbital matrix. For an electron of
+    momentum 1000 mₑc, 1 mm off axis in a 1 m, 0.8523 T solenoid with longitudinal spin, Thomas–BMT
+    along the same hard-edge trajectory gives transverse spin (sₓ, sᵧ) = (−2.568×10⁻⁴, 1.027×10⁻⁴);
+    Elegant gives (1.701×10⁻⁵, 3.111×10⁻⁵), an error of 2.830×10⁻⁴ rad. The error is first order in
+    offset and slope, and dividing the element does not remove it. The on-axis rotation of a
+    KS-specified solenoid is exact.
 
     The script tracks electrons with longitudinal spin through KS-specified SOLE elements and compares
     the exit spin with the first-order solution of the Lorentz and Thomas–BMT equations for the
@@ -41,7 +41,7 @@ Run `python TRK-28.py` with [_elegant.py](../helpers/_elegant.py) and [_sole.py]
     edge kicks implied by div B = 0. A full cyclotron turn isolates the body precession (also with 100
     element divisions), a low-momentum offset case isolates the edge rotations, and a 1 mm offset at
     511.0 MeV/c gives a typical size. Every off-axis case first checks that the tracked orbit equals
-    the oracle's orbit, and an on-axis control must match the exact precession.
+    the oracle's orbit, and an on-axis control checks the exact precession.
     """
 
     import sys

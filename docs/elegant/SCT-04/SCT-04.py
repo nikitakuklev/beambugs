@@ -1,17 +1,18 @@
-"""SCT-04: MATTER collision slices omit incoming transverse drift
+"""SCT-04: MATTER and material SCRAPER collision slices omit incoming transverse drift
 
-When MATTER uses single scattering in a finite-length target, each slice containing a collision
-omits the transverse drift from the slope entering that slice. Correct transport must include that
-slope times the slice length, in addition to the displacement from the scattering kick. In a
-one-slice, 0.01 m helium target, shifting the incoming horizontal and vertical slopes by 0.002 and
-−0.003 leaves all scattered electrons' exit positions unchanged, instead of shifting them by 20.00
-µm and −30.00 µm; unscattered electrons drift correctly. Earlier kicks can also expose the error in later slices.
+When MATTER or a finite-length material SCRAPER uses single scattering, each slice containing a
+collision omits the transverse drift from the slope entering that slice. This branch runs for thin
+targets and, unless FORCE_MCS=1, at any thickness with NUCLEAR_BREMSSTRAHLUNG=1 or
+ELECTRON_RECOIL=1. Geometric transport across a slice adds the incoming slope times the slice
+length to the displacement from the scattering kick. In a one-slice, 0.01 m helium target, shifting
+the incoming horizontal and vertical slopes by 0.002 and −0.003 leaves all scattered electrons'
+exit positions unchanged, instead of shifting them by 20.00 µm and −30.00 µm; unscattered electrons
+drift correctly.
 
 The script tracks 2400 electrons through the target twice with the same random seed, once on axis
 and once with the incoming slopes shifted, so that both runs draw identical collisions and kicks. It
 compares the shift of the exit positions with the geometric requirement L·(a, b), separately for the
-electrons that scattered and for those that did not; the unscattered electrons are the control and
-must drift correctly.
+electrons that scattered and for those that did not; the unscattered electrons serve as the control.
 """
 
 import sys

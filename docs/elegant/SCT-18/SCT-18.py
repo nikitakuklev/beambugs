@@ -1,13 +1,13 @@
 """SCT-18: IBSCATTER uses the electron's classical radius and mass for every species
 
-After change_particle selects a muon, a proton or a custom species, IBSCATTER computes its
-intrabeam-scattering growth rates with the electron's classical radius and mass, and so reports and
-applies the electron rates of the same beam. At fixed velocity, geometric phase space and particle
-count, the Bjorken–Mtingwa rate scales as r_c² ln Λ, with r_c the classical radius and ln Λ the
-Coulomb logarithm; for protons this is 4.106×10⁻⁷ of the electron rate. For a 1 nC beam at βγ = 30,
-the element gives protons a longitudinal rate of 8.067 s⁻¹, 2.436×10⁶ times the correct
-3.312×10⁻⁶ s⁻¹. The IBS computed by moments_output is a separate calculation that uses the species'
-classical radius.
+After change_particle selects a muon, a proton, or a custom species, IBSCATTER computes
+intrabeam-scattering (IBS) growth rates with the electron's classical radius and mass, reporting
+and applying electron rates for the same beam. At fixed velocity, geometric phase space, and
+particle count, the Bjorken–Mtingwa rate scales as r_c² ln Λ, with r_c the classical radius and
+ln Λ the Coulomb logarithm; for protons this is 4.106×10⁻⁷ of the electron rate. For a 1 nC beam
+at normalized momentum βγ = 30, IBSCATTER reports a proton longitudinal rate of 8.067 s⁻¹ instead
+of 3.312×10⁻⁶ s⁻¹ (2.436×10⁶ times too large). moments_output computes IBS separately using the
+species' classical radius.
 
 The script tracks one fixed 4096-particle beam at βγ = 30 through a 0.5 m drift line ending in an
 IBSCATTER, as electron, positron, muon and proton, first with the updates switched off to read the

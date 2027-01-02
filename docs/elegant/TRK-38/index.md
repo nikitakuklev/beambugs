@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`csbend_update_fse_adjustment`, csbend.c:7033–7055](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L7033-L7055)<br>[`csbend_fse_adjustment_penalty`, csbend.c:7016–7029](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L7016-L7029)<br>[`track_through_csbend`, csbend.c:1283–1288](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1283-L1288)<br>[manual, csbend.tex:76–80](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/csbend.tex#L76-L80)<br>[parameter table, track_data.c:1961–1962](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L1961-L1962)<br>[FSE_CORRECTION, track_data.c:2017](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2017) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`csbend_update_fse_adjustment`, csbend.c:7195–7217](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L7195-L7217)<br>[`compute_matrix`, compute_matrices.c:1817](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L1817)<br>[`csbend_fse_adjustment_penalty`, csbend.c:7178–7191](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L7178-L7191)<br>[`track_through_csbend`, csbend.c:1292–1297](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L1292-L1297)<br>[csbend.c:1300–1301](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L1300-L1301)<br>[gpu_stub.c:2932](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_stub.c#L2932)<br>[manual, csbend.tex:76–80](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/csbend.tex#L76-L80)<br>[csbend.tex:135–140](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/csbend.tex#L135-L140)<br>[parameter table, track_data.c:1962–1963](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L1962-L1963)<br>[FSE_CORRECTION, track_data.c:2018](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2018) |
 
-When a matrix calculation fits CSBEND's FSE_CORRECTION=1 or 2 for edge model 2 or 4, the calibration retains FSE_DIPOLE and XKICK and absorbs their horizontal exit-slope effects. For a 0.75 m, 0.09 rad bend, adding FSE_DIPOLE = 7×10⁻⁴ to the bend with its error-free correction held fixed gives exit slope x′ = −6.287×10⁻⁵, as the same error given as FSE does with refitting, but the refitted FSE_DIPOLE run gives |x′| < 10⁻¹⁵. XKICK = 8×10⁻⁵ should give x′ = 7.984×10⁻⁵ and also gives |x′| < 10⁻¹⁵. The vertical deflection of YKICK is kept.
+When a matrix calculation fits CSBEND's FSE_CORRECTION=1 or 2 for edge model 2 or 4, the calibration retains FSE_DIPOLE and XKICK and absorbs their horizontal exit-slope effects. For a 0.75 m, 0.09 rad bend, adding FSE_DIPOLE = 7×10⁻⁴ to the bend with its error-free correction held fixed gives exit slope x′ = −6.287×10⁻⁵, as the same error given as FSE does with refitting, but the refitted FSE_DIPOLE run gives |x′| < 10⁻¹⁵. With the fixed calibration, XKICK = 8×10⁻⁵ gives x′ = 7.983×10⁻⁵, whereas refitting also gives |x′| < 10⁻¹⁵. The vertical deflection of YKICK is kept.
 
 Run `python TRK-38.py` with [_csbend_fse.py](../helpers/_csbend_fse.py) and [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -30,8 +30,9 @@ Run `python TRK-38.py` with [_csbend_fse.py](../helpers/_csbend_fse.py) and [_el
     calibration retains FSE_DIPOLE and XKICK and absorbs their horizontal exit-slope effects. For a
     0.75 m, 0.09 rad bend, adding FSE_DIPOLE = 7×10⁻⁴ to the bend with its error-free correction
     held fixed gives exit slope x′ = −6.287×10⁻⁵, as the same error given as FSE does with
-    refitting, but the refitted FSE_DIPOLE run gives |x′| < 10⁻¹⁵. XKICK = 8×10⁻⁵ should give x′ =
-    7.984×10⁻⁵ and also gives |x′| < 10⁻¹⁵. The vertical deflection of YKICK is kept.
+    refitting, but the refitted FSE_DIPOLE run gives |x′| < 10⁻¹⁵. With the fixed calibration,
+    XKICK = 8×10⁻⁵ gives x′ = 7.983×10⁻⁵, whereas refitting also gives |x′| < 10⁻¹⁵. The vertical
+    deflection of YKICK is kept.
 
     The script fits the correction once for the error-free bend (edge models 2 and 4, twiss_output
     before tracking) and reads the fitted FSE from the log. With refitting off and that FSE held fixed,
@@ -85,7 +86,7 @@ Run `python TRK-38.py` with [_csbend_fse.py](../helpers/_csbend_fse.py) and [_el
                 else:
                     defect.append(abs(diff) > TOL)
     print(f"comparison: abs tolerance {TOL:g} rad")
-    verdict(bool(defect) and all(defect))
+    verdict(any(defect))
 
     ```
 

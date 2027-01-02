@@ -12,9 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [round-beam branch, insertSCeffects.cc:551–562](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L551-L562)<br>[elliptical weights, insertSCeffects.cc:591–598](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L591-L598)<br>[weight accumulation, insertSCeffects.cc:836–855](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L836-L855)<br>[prefactor, insertSCeffects.cc:735–736](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L735-L736)<br>[nonlinear force, scmult.tex:24–39](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/scmult.tex#L24-L39)<br>[round limit, scmult.tex:44–47](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/scmult.tex#L44-L47) |
+| Last reproduced | 2026-11-04 on Elegant commit [`0355dd6`](https://github.com/rtsoliday/elegant/commit/0355dd6aca12), committed 2026-11-03 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/5a44799b9223836c2bc052bbcbe1f11aeeab26ab]], fix, opened by others from this evidence |
+| Source | [round-beam branch, insertSCeffects.cc:551–562](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L551-L562)<br>[elliptical weights, insertSCeffects.cc:780–787](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L780-L787)<br>[weight accumulation, insertSCeffects.cc:1065–1084](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L1065-L1084)<br>[prefactor, insertSCeffects.cc:942–943](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L942-L943)<br>[nonlinear force, scmult.tex:24–39](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/scmult.tex#L24-L39)<br>[scmult.tex:44–47](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/scmult.tex#L44-L47) |
 
 With `insert_sceffects` and `nonlinear=1`, SCMULT omits the integrating length and optical weights from the kick of a round Gaussian beam. The branch is selected when the rms sizes σₓ and σᵧ satisfy |σₓ − σᵧ|/σₓ < 10⁻⁶; an unsliced Gaussian control with σᵧ/σₓ = 1 + 10⁻⁵ agrees with an independent integrated-field calculation. In a symmetric ring with 1 nC of electrons at 10 mₑc and σₓ = σᵧ = 1 mm, the round kick is 4.000 times the correct value after a 0.25 m drift and 1.333 times it after a 0.75 m drift.
 
@@ -75,7 +76,9 @@ Run `python COL-03.py` with [_elegant.py](../helpers/_elegant.py) and [_scring.p
                 f"{name} round: observed/expected={ratio.min():.10f}..{ratio.max():.10f}, "
                 f"1/L_eff={1 / leff[0]:.10f}, {1 / leff[1]:.10f}"
             )
-            defect |= wrong and omits_length
+            if wrong and not omits_length:
+                sys.exit("The round kick is wrong, but not by the omitted effective length.")
+            defect |= wrong
     print(f"comparison: rtol={RTOL:g}")
     verdict(defect)
 

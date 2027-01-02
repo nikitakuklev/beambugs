@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on SDDS commit [`b756d76`](https://github.com/rtsoliday/SDDS/commit/b756d7609e19), committed 2026-11-20 |
-| Source | [`K * (1 - sum / 2)`, elliptic.c:72–98](https://github.com/rtsoliday/SDDS/blob/b756d7609e191b4fa2a649e5f9d6bc1e9c5b0100/mdbmth/elliptic.c#L72-L98)<br>[`KE_cei`, elliptic.c:100–130](https://github.com/rtsoliday/SDDS/blob/b756d7609e191b4fa2a649e5f9d6bc1e9c5b0100/mdbmth/elliptic.c#L100-L130)<br>[rpn_cei2, rpns/code/math.c:744–756](https://github.com/rtsoliday/SDDS/blob/b756d7609e191b4fa2a649e5f9d6bc1e9c5b0100/rpns/code/math.c#L744-L756)<br>[cei1 and cei2, SDDSaps/doc/rpn.tex:110–113](https://github.com/rtsoliday/SDDS/blob/b756d7609e191b4fa2a649e5f9d6bc1e9c5b0100/SDDSaps/doc/rpn.tex#L110-L113) |
+| Last reproduced | 2027-01-01 on SDDS commit [`49c8c82`](https://github.com/rtsoliday/SDDS/commit/49c8c828c60e), committed 2026-12-26 |
+| Source | [`K * (1 - sum / 2)`, elliptic.c:72–98](https://github.com/rtsoliday/SDDS/blob/49c8c828c60ed4ca5ff80848a8c944c052b7619f/mdbmth/elliptic.c#L72-L98)<br>[`KE_cei`, elliptic.c:100–130](https://github.com/rtsoliday/SDDS/blob/49c8c828c60ed4ca5ff80848a8c944c052b7619f/mdbmth/elliptic.c#L100-L130)<br>[rpn_cei2, rpns/code/math.c:744–756](https://github.com/rtsoliday/SDDS/blob/49c8c828c60ed4ca5ff80848a8c944c052b7619f/rpns/code/math.c#L744-L756)<br>[cei1 and cei2, SDDSaps/doc/rpn.tex:110–113](https://github.com/rtsoliday/SDDS/blob/49c8c828c60ed4ca5ff80848a8c944c052b7619f/SDDSaps/doc/rpn.tex#L110-L113) |
 
-Evaluating the complete elliptic integral of the second kind, E(k) = ∫₀^{π/2} √(1 − k² sin²θ) dθ, with `sddsprocess` (rpn `cei2`) or the SDDS routines `E_cei` and `KE_cei` returns π/4 = 0.7854 at k = ±1. At those endpoints the integrand is cos θ and E = 1, so the result is 21.46% too small, without a utility warning. At the six tested interior moduli, results agree with an independent implementation within 2×10⁻¹⁵; at k = 0.8, E = 1.276.
+Evaluating the complete elliptic integral of the second kind, E(k) = ∫₀^{π/2} √(1 − k² sin²θ) dθ, with `sddsprocess` (rpn `cei2`) or the SDDS routines `E_cei` and `KE_cei` returns π/4 = 0.7854 at k = ±1. At those endpoints the integrand is cos θ and E = 1, so the result is 21.46% too small, without a utility warning. At the six interior moduli from 0 to 1 − 2⁻⁵³, results agree with an independent implementation within 2×10⁻¹⁵; at k = 0.8, E = 1.276.
 
 Run `python IO-03.py` with [_elegant.py](../helpers/_elegant.py) and [_sdds.py](../helpers/_sdds.py) in the same directory.
 
@@ -26,7 +26,7 @@ Run `python IO-03.py` with [_elegant.py](../helpers/_elegant.py) and [_sdds.py](
     ```python
     """IO-03: SDDS complete elliptic integral E(k) returns π/4 at the endpoints k = ±1
 
-    Evaluating the complete elliptic integral of the second kind, E(k) = ∫₀^{π/2} √(1 − k² sin²θ) dθ, with `sddsprocess` (rpn `cei2`) or the SDDS routines `E_cei` and `KE_cei` returns π/4 = 0.7854 at k = ±1. At those endpoints the integrand is cos θ and E = 1, so the result is 21.46% too small, without a utility warning. At the six tested interior moduli, results agree with an independent implementation within 2×10⁻¹⁵; at k = 0.8, E = 1.276.
+    Evaluating the complete elliptic integral of the second kind, E(k) = ∫₀^{π/2} √(1 − k² sin²θ) dθ, with `sddsprocess` (rpn `cei2`) or the SDDS routines `E_cei` and `KE_cei` returns π/4 = 0.7854 at k = ±1. At those endpoints the integrand is cos θ and E = 1, so the result is 21.46% too small, without a utility warning. At the six interior moduli from 0 to 1 − 2⁻⁵³, results agree with an independent implementation within 2×10⁻¹⁵; at k = 0.8, E = 1.276.
 
     Setup: `gcc`, and `sddsprocess` on `PATH` from an SDDS build tree, because the script compiles small C programs against that tree's `lib/Linux-x86_64/libmdbmth.a` and `libmdblib.a`.
 

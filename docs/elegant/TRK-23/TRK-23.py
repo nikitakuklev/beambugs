@@ -1,12 +1,12 @@
 """TRK-23: CSBEND dipole-only strength error rescales its octupole and higher multipoles
 
-A CSBEND using FSE_DIPOLE to change only the dipole field should leave higher multipole strengths
-scaled solely by the common error FSE. Orders 3–8 instead receive an extra factor 1 + FSE_DIPOLE/(1
-+ FSE), while quadrupole and sextupole terms are compensated. For a 0.6 m, 0.09 rad bend with
-octupole strength K₃ = −3000 m⁻⁴, FSE = 0.07 and FSE_DIPOLE = 0.04, an electron of momentum 49 mₑc
-exits with horizontal slope x′ = −3.610×10⁻³ instead of −3.700×10⁻³, an error of 8.984×10⁻⁵.
-Independent Lorentz integration and an equivalent common-error configuration establish the expected
-trajectory.
+In a CSBEND, the dipole-only fractional error FSE_DIPOLE is documented to change only the dipole
+field while higher multipole strengths scale solely by the common error FSE. Orders 3–8 instead
+receive an extra factor 1 + FSE_DIPOLE/(1 + FSE), while quadrupole and sextupole terms are
+compensated. For a 0.6 m, 0.09 rad bend with octupole strength K₃ = −3000 m⁻⁴, FSE = 0.07 and
+FSE_DIPOLE = 0.04, an electron of momentum 49 mₑc exits with horizontal slope x′ = −3.610×10⁻³
+instead of −3.700×10⁻³, an error of 8.984×10⁻⁵. Independent Lorentz integration and an equivalent
+common-error configuration establish the expected trajectory.
 
 The script tracks 12 electrons through the bend, once with the dipole error as FSE_DIPOLE and once
 with the same physical field written as FSE alone and a rescaled multipole strength, and compares
@@ -157,8 +157,12 @@ for mode in modes():
         excess = oracle(initial, n, k * (1 + fse + dipole) / (1 + fse), fse, dipole)
         if not np.all(np.isfinite(excess)):
             sys.exit(f"{label}: the excess-field oracle is not finite")
+        if error <= ATOL:
+            continue
         if not np.allclose(component, excess, rtol=0, atol=ATOL, equal_nan=False):
-            sys.exit(f"{label}: the result is not the excess-field prediction")
-        defect |= error > SPLIT
+            sys.exit(f"{label}: neither the specified field nor the excess-field prediction")
+        if error <= SPLIT:
+            sys.exit(f"{label}: the discrepancy does not exceed the resolution")
+        defect = True
 print(f"comparison: atol={ATOL:g} for agreement, {SPLIT:g} for disagreement")
 verdict(defect)

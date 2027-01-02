@@ -288,6 +288,12 @@
   }
  },
  "rtsoliday/SDDS": {
+  "49c8c828c60e": {
+   "committed": "2026-12-26",
+   "sha": "49c8c828c60ed4ca5ff80848a8c944c052b7619f",
+   "superseded": false,
+   "tip_seen": null
+  },
   "a3f730a14c49": {
    "committed": "2026-10-31",
    "sha": "a3f730a14c49ddd4f4d6347b42d60d34aa7cadc6",
@@ -311,7 +317,7 @@
   "5643c5b1344e": {
    "committed": "2026-11-16",
    "sha": "5643c5b1344e035aaab0967daf4b5600f0a73b81",
-   "superseded": false,
+   "superseded": true,
    "tip_seen": null
   },
   "7514db36f764": {
@@ -324,6 +330,12 @@
    "committed": "2026-10-24",
    "sha": "75a2e1a1a58b2a640f4c6d748b1901fa11c11790",
    "superseded": true,
+   "tip_seen": null
+  },
+  "d67483e7887f": {
+   "committed": "2026-12-22",
+   "sha": "d67483e7887f14cefe78f2aab327086bc31641a4",
+   "superseded": false,
    "tip_seen": null
   }
  },

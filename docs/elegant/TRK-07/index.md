@@ -12,9 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">contract-unsettled</span> [?](../../methodology.md#tags) |
-| Source | [phase and local frequency, mod_rfca.c:222–227](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/mod_rfca.c#L222-L227)<br>[energy kick, mod_rfca.c:304](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/mod_rfca.c#L304)<br>[manual phase model, modrf.tex:23–37](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/modrf.tex#L23-L37) |
+| Source | [phase and local frequency, mod_rfca.c:222–227](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/mod_rfca.c#L222-L227)<br>[energy kick, mod_rfca.c:335](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/mod_rfca.c#L335)<br>[manual phase model, modrf.tex:23–37](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/modrf.tex#L23-L37) |
 
 With damped phase modulation, MODRF uses a local angular frequency that is not the derivative of its bunch-centroid phase. The frequency omits both exponential attenuation and the derivative of the damping envelope, so the energy variation within the bunch disagrees with the specified phase waveform. For a 200 MHz, 10 kV cavity with 25° phase modulation at 90 MHz, decay rate α = 4 × 10⁸ s⁻¹ and bunch-centre time T = 2 ns, the slope dγ/dt is −2.383 × 10⁷ s⁻¹ instead of −2.255 × 10⁷ s⁻¹, 5.711% too steep; γ is the Lorentz factor. The manual specifies the same local-frequency formula.
 
@@ -79,8 +79,8 @@ Run `python TRK-07.py` with [_elegant.py](../helpers/_elegant.py) in the same di
         )
         if len(out["t"]) != 12:
             sys.exit(f"{mode}: {12 - len(out['t'])} particles lost")
-        # The element has L = 0 and must leave arrival times unchanged (they do to within two floating-point steps of a 2 ns time, 8.3e-25 s); a changed
-        # time separation would invalidate the slope.
+        # The element has L = 0 and leaves arrival times unchanged (within two floating-point steps
+        # of a 2 ns time, 8.3e-25 s); a changed time separation would invalidate the slope.
         if not np.allclose(out["t"], beam["t"], rtol=0, atol=1e-24):
             sys.exit(f"{mode}: the element changed the arrival times: comparison not valid.")
         gamma = np.sqrt(1 + out["p"] ** 2)

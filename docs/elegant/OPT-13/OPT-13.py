@@ -1,10 +1,10 @@
 """OPT-13: Quick second chromaticity translates a supplied closed orbit twice
 
-With `quick_higher_order_chromaticity=1`, Elegant shifts a one-turn map by the closed orbit after it
-has already been expanded about that orbit, corrupting the second chromaticity d²ν/dδ², where ν is
-tune and δ is relative momentum offset. For a prescribed cubic map with a closed orbit 10 mm off axis
-and a momentum-independent Jacobian there, the exact horizontal derivative is 0; quick mode gives
-−0.08750 and full mode −3.198×10⁻¹⁰. In this map, halving the displacement reduces the error
+With `quick_higher_order_chromaticity=1`, Elegant translates a one-turn map by the closed orbit
+after it has already been expanded about that orbit, biasing the second chromaticity d²ν/dδ², where
+ν is tune and δ is relative momentum offset. For a prescribed cubic map with a closed orbit 10 mm
+off axis and a momentum-independent Jacobian there, the exact horizontal derivative is 0; quick mode
+gives −0.08750 and full mode −3.198×10⁻¹⁰. In this map, halving the displacement reduces the error
 fourfold, while an on-axis orbit or removal of the cubic term leaves only fitting noise.
 
 The script prescribes a stable cubic one-turn map with a fixed point at x = b for every δ and a
@@ -78,7 +78,7 @@ def probe_beam(b):
 def case(mode, b, a, quick):
     """(written d2nu_x/ddelta2, closed-orbit x, largest tracked Jacobian error)."""
     text, jacobian = prescribed_map(b, a)
-    # Elegant upper-cases names in the lattice, so the map file must have an upper-case name.
+    # Elegant upper-cases names in the lattice, so the map file uses an upper-case name.
     result = run(
         {
             "lattice.lte": "E: MATR,L=10,FILENAME=MAP.TXT,ORDER=3\nBL: LINE=(E)\n",
@@ -153,7 +153,7 @@ for mode in modes():
             defect |= bad
             print(f"{label}: double translation predicts {shifted:.16g}")
             # A value that agrees with the exact zero is not this defect; only a nonzero value
-            # must follow the double translation.
+            # is checked against the double-translation formula.
             if bad and abs(written - shifted) > PREDICTION_ATOL:
                 sys.exit("The written value does not follow the double translation.")
 print(f"comparison: absolute tolerance {ATOL:g}")

@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [warning, fast_orbit_feedback.c:1669–1672](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/fast_orbit_feedback.c#L1669-L1672)<br>[monitor hook, do_tracking.c:1386–1399](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L1386-L1399)<br>[storeBPMReading, do_tracking.c:4738–4821](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L4738-L4821)<br>[distributed sums, compute_centroids.c:805–837](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_centroids.c#L805-L837)<br>[FAST_ORBIT_FEEDBACK, elegant.c:1880–1913](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.c#L1880-L1913)<br>[fast_orbit_feedback manual, elegant.tex:3323–3324](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L3323-L3324) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [warning, fast_orbit_feedback.c:1793–1796](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/fast_orbit_feedback.c#L1793-L1796)<br>[monitor hook, do_tracking.c:1498–1511](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L1498-L1511)<br>[storeBPMReading, do_tracking.c:4879–4962](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L4879-L4962)<br>[distributed sums, compute_centroids.c:901–933](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_centroids.c#L901-L933)<br>[FAST_ORBIT_FEEDBACK, elegant.c:1884–1917](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.c#L1884-L1917)<br>[fast_orbit_feedback manual, elegant.tex:3500–3501](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L3500-L3501) |
 
-When a user runs the fast orbit feedback command under MPI (Pelegant), Elegant warns that beam-position-monitor (BPM) readings are not reduced across ranks, which would leave each rank's monitor reading only its own particles. With 24 particles split between two tracking ranks whose local means differ, the monitor instead reads the whole beam's mean, as products of lens and drift matrices predict, for one and three turns per readout and feedback gain 0 or 0.2500: 3.474×10⁻⁴ m horizontally and 3.150×10⁻³ m vertically after one turn. The warning is therefore false for these readings, although the manual says Pelegant results are identical to serial for a deterministic beam.
+When a user runs the fast orbit feedback command under MPI (Pelegant), Elegant warns that beam-position-monitor (BPM) readings are not reduced across ranks, which would leave each rank's monitor reading only its own particles. With 24 particles split between two tracking ranks whose local means differ, the monitor instead reads the whole beam's mean, as products of lens and drift matrices predict, for one and three turns per readout and feedback gain 0 or 0.2500: 3.474×10⁻⁴ m horizontally and 3.150×10⁻³ m vertically after one turn. The warning therefore contradicts both the observed readings and the manual, which states that Pelegant matches serial Elegant for a deterministic beam.
 
 Run `python COL-02.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -31,9 +31,8 @@ Run `python COL-02.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     monitor reading only its own particles. With 24 particles split between two tracking ranks whose
     local means differ, the monitor instead reads the whole beam's mean, as products of lens and drift
     matrices predict, for one and three turns per readout and feedback gain 0 or 0.2500: 3.474×10⁻⁴ m
-    horizontally and 3.150×10⁻³ m vertically after one turn. The warning is therefore false for these
-    readings, although the manual says Pelegant
-    results are identical to serial for a deterministic beam.
+    horizontally and 3.150×10⁻³ m vertically after one turn. The warning therefore contradicts both the observed readings and the manual, which states that
+    Pelegant matches serial Elegant for a deterministic beam.
 
     Setup: always runs 3-rank Pelegant (Open MPI `mpirun` on `PATH`) beside serial Elegant, because the
     defect occurs only under MPI.

@@ -12,9 +12,11 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2026-11-04 on Elegant commit [`7514db3`](https://github.com/rtsoliday/elegant/commit/7514db36f764), committed 2026-11-04 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
 | Tags | <span class="bb-tag">extreme-regime</span> [?](../../methodology.md#tags) |
-| Source | [`computeTuneShiftWithAmplitude`, src/twiss.cc:3576–3579](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L3576-L3579)<br>[src/twiss.cc:3618–3623](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L3618-L3623)<br>[the retry, src/twiss.cc:3660–3678](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L3660-L3678)<br>[`computeTunesFromTracking`, src/twiss.cc:4098–4111](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L4098-L4111)<br>[`PerformNAFF`, fftpack/naff.c:169](https://github.com/rtsoliday/SDDS/blob/b756d7609e191b4fa2a649e5f9d6bc1e9c5b0100/fftpack/naff.c#L169)<br>[skips every line outside the window and stops without a frequency when none is left, fftpack/naff.c:197–208](https://github.com/rtsoliday/SDDS/blob/b756d7609e191b4fa2a649e5f9d6bc1e9c5b0100/fftpack/naff.c#L197-L208)<br>[src/twiss.cc:3477–3478](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L3477-L3478)<br>[successive tunes are looked for in the region of the given width around the previous tune, doc/elegant.tex:8486–8491](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8486-L8491)<br>[`scaling_iterations` and the scale factors control automatic scaling of the amplitudes, doc/elegant.tex:8492–8499](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8492-L8499)<br>[the command is deprecated and it is the user's responsibility to optimize its parameters, doc/elegant.tex:8407–8420](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8407-L8420) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/dc382f9dd32aeee947e5c3afa71abc0773b76087]], fix |
+| Source | [`computeTuneShiftWithAmplitude`, src/twiss.cc:3576–3579](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L3576-L3579)<br>[src/twiss.cc:3652–3657](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L3652-L3657)<br>[the pre-fix retry, src/twiss.cc:3660–3678](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L3660-L3678)<br>[`computeTunesFromTracking`, src/twiss.cc:4188–4201](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L4188-L4201)<br>[`PerformNAFF`, fftpack/naff.c:169](https://github.com/rtsoliday/SDDS/blob/49c8c828c60ed4ca5ff80848a8c944c052b7619f/fftpack/naff.c#L169)<br>[skips every line outside the window and stops without a frequency when none is left, fftpack/naff.c:197–208](https://github.com/rtsoliday/SDDS/blob/49c8c828c60ed4ca5ff80848a8c944c052b7619f/fftpack/naff.c#L197-L208)<br>[src/twiss.cc:3491–3492](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L3491-L3492)<br>[successive tunes are looked for in the region of the given width around the previous tune, doc/elegant.tex:8763–8768](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8763-L8768)<br>[`scaling_iterations` and the scale factors control automatic scaling of the amplitudes, doc/elegant.tex:8492–8499](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8492-L8499)<br>[the command is deprecated and it is the user's responsibility to optimize its parameters, doc/elegant.tex:8680–8693](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8680-L8693) |
 
 In tracking mode, Elegant's `tune_shift_with_amplitude` treats a failed NAFF tune analysis as a lost particle, shrinks the amplitudes and retries, resetting its retry counter each time, so an analysis that fails at every amplitude never ends the run. A tune window `nux_roi_width` that is narrower than the FFT line spacing 1/turns and contains no line causes this. For four linear FODO cells with tune νx = 0.1444, 256 turns and `nux_roi_width` = 10⁻¹⁰, the nearest line is 1.727×10⁻⁴ from the tune; with `scaling_iterations` = 2 the run retried over 4000 times in 30 s, repeating one state. With `spread_only=1` it finishes, and the default width 0.02 always contains a line, since at least 100 turns are required.
 
@@ -153,15 +155,27 @@ Run `python OPT-27.py` with [_elegant.py](../helpers/_elegant.py) in the same di
 
     finished, status, elapsed, log = run_limited(1e-10, 0, HANG_TIMEOUT)
     retries = log.count("All tunes computed for TSWA")
-    # x on the grid is sqrt(ix (x1 - x0)^2/(n - 1) + x0^2); each retry sets x1 to a third of itself
-    # (the source's (upper + 2 lower)/3 with lower = 0), so x1 underflows to 0 after about 680 retries
-    # and the largest grid amplitude becomes x0 sqrt(2). From then on every retry is identical.
+    # x on the grid is sqrt(ix (x1 - x0)^2/(n - 1) + x0^2); in the unbounded loop each retry sets x1
+    # to a third of itself (the source's (upper + 2 lower)/3 with lower = 0), so x1 underflows to 0
+    # after about 680 retries and the largest grid amplitude becomes x0 sqrt(2).
     amplitudes = [float(v) for v in re.findall(r"Tunes for TSWA: x=([0-9.eE+-]+)", log)]
     largest = max(amplitudes[-2 * GRID + 1 :]) if amplitudes else float("nan")
+    if finished and status != 0 and "error:" not in log.lower():
+        sys.exit(
+            f"The narrow-window run exited with status {status} without an Elegant error message: invalid."
+        )
+    outcome = (
+        f"finished after {elapsed:.1f} s, status={status}"
+        if finished
+        else f"killed after {elapsed:.1f} s"
+    )
+    retry_text = f"{retries} completed retries" if finished else f"at least {retries} completed retries"
+    limit_note = (
+        f" (x0 = {X0:.6e})" if finished else f" (x0 sqrt(2) = {X0 * np.sqrt(2):.6e}: x1 = 0)"
+    )
     print(
-        f"nux_roi_width=1e-10 spread_only=0: observed=finished={finished}, killed after "
-        f"{elapsed:.1f} s, at least {retries} completed retries, largest x in the last retry "
-        f"{largest:.6e} m (x0 sqrt(2) = {X0 * np.sqrt(2):.6e}: x1 = 0) "
+        f"nux_roi_width=1e-10 spread_only=0: observed=finished={finished}, {outcome}, "
+        f"{retry_text}, largest x in the last retry {largest:.6e} m{limit_note} "
         f"expected=finished, with a result or an error (scaling_iterations={ITERATIONS})"
     )
     verdict(not finished and retries > 100 * ITERATIONS)

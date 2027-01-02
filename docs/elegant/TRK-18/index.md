@@ -12,8 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`stochastic_laserModulator`, motion.cc:2483–2493](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/motion.cc#L2483-L2493)<br>[`radCoef`, motion.cc:213](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/motion.cc#L213)<br>[LSRMDLTR manual, lsrmdltr.tex:1–6](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/lsrmdltr.tex#L1-L6)<br>[`SYNCH_RAD` dictionary entry, track_data.c:3328](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L3328) |
+| Last reproduced | 2026-10-28 on Elegant commit [`75a2e1a`](https://github.com/rtsoliday/elegant/commit/75a2e1a1a58b), committed 2026-10-24 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/64176c803eff97e811b0dd4dae002fafb30a74d3]], fix, opened by others from this evidence |
+| Source | [`stochastic_laserModulator`, motion.cc:2483–2493](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/motion.cc#L2483-L2493)<br>[`radCoef`, motion.cc:213](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/motion.cc#L213)<br>[LSRMDLTR manual, lsrmdltr.tex:1–6](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/lsrmdltr.tex#L1-L6)<br>[`SYNCH_RAD` dictionary entry, track_data.c:3330](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L3330) |
 
 With classical radiation enabled in the LSRMDLTR laser modulator, an electron's calculated momentum loss changes when only the reference momentum changes. For particle momentum p and reference momentum p₀ in units of mₑc, the implemented local loss rate is (p₀/γ)³ times the classical rate, where γ = √(1 + p²) is the Lorentz factor. At p = 1200 in a 0.8 m, eight-period, 0.8 T undulator, classical loss on the same integration grid is 2.383×10⁻⁴ mₑc; tracking gives 2.979×10⁻⁵ at p₀ = 600, 2.312×10⁻⁴ at 1188 and 1.906×10⁻³ at 2400.
 
@@ -99,7 +101,7 @@ Run `python TRK-18.py` with [_elegant.py](../helpers/_elegant.py) in the same di
         In the planar field B_y = B0 cos(ku z) the transverse momentum is P_x = A sin(ku z) with
         A = eB0/(m c ku), so dz/d(ct) = sqrt(p^2 - P_x^2)/gamma. The non-adaptive integrator advances
         by h = 1.5*L*gamma/(p*STEPS) in c*dt and drops the last fractional step that brackets z = L,
-        so the sum over its grid, not the continuum integral, is what the code can be compared with.
+        so the sum over its grid provides the exact discrete comparison.
         """
         h = 1.5 * LENGTH * GAMMA / P / STEPS
         orbit = solve_ivp(

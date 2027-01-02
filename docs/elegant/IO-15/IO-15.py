@@ -4,7 +4,7 @@ With EXPAND_HAMILTONIAN=1 and global loss coordinates enabled, CSBEND aperture r
 
 Setup: `valgrind` on `PATH`; the script runs serial Elegant under Memcheck.
 
-Run positive-angle expanded and exact CSBEND aperture losses under Valgrind, projecting the reported ordinary loss state into the floor frame. Check that disabling global output preserves ordinary records and removes undefined-byte reports, and that genuine obstruction returns initialize their fields. The verdict uses Memcheck rather than an arbitrary unwritten byte pattern.
+The script runs positive-angle expanded and exact CSBEND aperture losses under Valgrind and projects the reported ordinary loss state into the floor frame. It verifies that disabling global output preserves ordinary records with zero Memcheck errors, and that genuine obstruction returns initialize their global fields. Memcheck definedness determines the verdict.
 """
 
 from _loss_geometry import close, ids, obstruction, projection, same_physics, shown, track

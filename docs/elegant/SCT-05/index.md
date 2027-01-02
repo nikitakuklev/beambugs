@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [event probability, matter.c:119–120](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matter.c#L119-L120)<br>[matter.c:179](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matter.c#L179)<br>[matter.c:238–243](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matter.c#L238-L243)<br>[matter.c:250–275](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matter.c#L250-L275)<br>[`ELECTRON_RECOIL`, track_data.c:2143](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2143)<br>[matter.c:76–77](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matter.c#L76-L77) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [event probability, matter.c:119–120](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matter.c#L119-L120)<br>[matter.c:179](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matter.c#L179)<br>[matter.c:238–243](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matter.c#L238-L243)<br>[matter.c:250–275](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matter.c#L250-L275)<br>[material SCRAPER calls, limit_amplitudes.c:688–727](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/limit_amplitudes.c#L688-L727)<br>[`SCRAPER` `ELECTRON_RECOIL`, track_data.c:1085](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L1085)<br>[GPU fallback, gpu_ports_host.h:2674–2677](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_ports_host.h#L2674-L2677)<br>[`ELECTRON_RECOIL`, track_data.c:2144](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2144)<br>[matter.c:76–77](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matter.c#L76-L77) |
 
-In MATTER, enabling ELECTRON_RECOIL while ENERGY_DECAY and NUCLEAR_BREMSSTRAHLUNG are disabled omits the documented recoil energy loss. The energy-processing gates ignore standalone recoil, although collisions with target electrons must transfer positive energy. For 20000 electrons of momentum 1000 mₑc crossing 0.01 m of dilute helium, a Poisson approximation to the option's event rate predicts 6894 ± 67.21 electrons losing energy, but recoil-only output is bit-identical to all-off output. Enabling bremsstrahlung activates thousands of recoil losses, isolating the activation failure.
+In MATTER and finite-length material SCRAPER elements, enabling ELECTRON_RECOIL while ENERGY_DECAY and NUCLEAR_BREMSSTRAHLUNG are disabled omits the documented recoil energy loss. The energy-processing gates omit standalone recoil, although collisions with target electrons transfer positive energy. For 20000 electrons of momentum 1000 mₑc crossing 0.01 m of dilute helium, a Poisson approximation to the option's event rate predicts 6894 ± 67.21 electrons losing energy, but recoil-only output is bit-identical to all-off output. Enabling bremsstrahlung activates thousands of recoil losses, isolating the activation failure.
 
 Run `python SCT-05.py` with [_elegant.py](../helpers/_elegant.py) and [_matter.py](../helpers/_matter.py) in the same directory.
 
@@ -26,12 +26,13 @@ Run `python SCT-05.py` with [_elegant.py](../helpers/_elegant.py) and [_matter.p
     ```python
     """SCT-05: Standalone electron recoil omits energy loss
 
-    In MATTER, enabling ELECTRON_RECOIL while ENERGY_DECAY and NUCLEAR_BREMSSTRAHLUNG are disabled omits
-    the documented recoil energy loss. The energy-processing gates ignore standalone recoil, although
-    collisions with target electrons must transfer positive energy. For 20000 electrons of momentum 1000
-    mₑc crossing 0.01 m of dilute helium, a Poisson approximation to the option's event rate predicts
-    6894 ± 67.21 electrons losing energy, but recoil-only output is bit-identical to all-off output.
-    Enabling bremsstrahlung activates thousands of recoil losses, isolating the activation failure.
+    In MATTER and finite-length material SCRAPER elements, enabling ELECTRON_RECOIL while ENERGY_DECAY
+    and NUCLEAR_BREMSSTRAHLUNG are disabled omits the documented recoil energy loss. The
+    energy-processing gates omit standalone recoil, although collisions with target electrons transfer
+    positive energy. For 20000 electrons of momentum 1000 mₑc crossing 0.01 m of dilute helium, a
+    Poisson approximation to the option's event rate predicts 6894 ± 67.21 electrons losing energy, but
+    recoil-only output is bit-identical to all-off output. Enabling bremsstrahlung activates thousands
+    of recoil losses, isolating the activation failure.
 
     The script tracks 20000 electrons through the target with every combination of ELECTRON_RECOIL and
     NUCLEAR_BREMSSTRAHLUNG and counts the electrons whose momentum drops. It compares each count with
@@ -55,12 +56,11 @@ Run `python SCT-05.py` with [_elegant.py](../helpers/_elegant.py) and [_matter.p
     )
     COLUMNS = ("x", "xp", "y", "yp", "t", "p")
 
-    # Mean recoil events per electron in the model's own process (matter.c:128): the collision rate
+    # Mean recoil events per electron in the model's own process (matter.c:120): the collision rate
     # n_atom 2 pi Z r_e^2 L / P (1/y0 - 1), with y0 the sampler's lower cutoff. It only sizes the
     # expected number of electrons that suffer a recoil, in a Poisson approximation (at least one
-    # event); that a recoil must lower the momentum follows from the option's documented contract and
-    # the positive Moller cross section. The element actually has 61 independent Bernoulli sections of
-    # probability MEAN_RECOIL/61 each, whose exact at-least-one expectation is 6913.18 with binomial
+    # event); a recoil lowers the momentum by the option's documented contract and the positive Moller
+    # cross section. The element uses 61 independent Bernoulli sections of probability MEAN_RECOIL/61 each, whose exact at-least-one expectation is 6913.18 with binomial
     # sigma 67.26; the recorded serial and MPI counts, 6910 and 6956, pass either 5-sigma comparison.
     MEAN_RECOIL = LENGTH * RHO / (AMU * A) * 2 * np.pi * Z * RE**2 / P0 * (1 / BS_Y0 - 1)
     RECOIL_EXPECTED = COUNT * -np.expm1(-MEAN_RECOIL)

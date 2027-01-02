@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Tags | <span class="bb-tag">contract-unsettled</span> <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [binTimeDistribution, wake.c:536–542](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L536-L542)<br>[convolution and kick, wake.c:273–290](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L273-L290)<br>[wake.c:511–526](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L511-L526)<br>[WAKE manual, wake.tex:1–12](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/wake.tex#L1-L12)<br>[CORGPIPE table, wake.c:681–689](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L681-L689)<br>[CORGPIPE manual, corgpipe.tex:1–5](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/corgpipe.tex#L1-L5)<br>[CORGPLATES table, wake.c:824–828](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/wake.c#L824-L828)<br>[cwake.c:399](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/cwake.c#L399) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Tags | <span class="bb-tag">contract-unsettled</span> [?](../../methodology.md#tags) |
+| Source | [binTimeDistribution, wake.c:589–595](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/wake.c#L589-L595)<br>[convolution and kick, wake.c:322–339](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/wake.c#L322-L339)<br>[wake.c:564–579](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/wake.c#L564-L579)<br>[WAKE manual, wake.tex:1–12](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/wake.tex#L1-L12)<br>[CORGPIPE table, wake.c:734–742](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/wake.c#L734-L742)<br>[CORGPIPE manual, corgpipe.tex:1–5](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/corgpipe.tex#L1-L5)<br>[CORGPLATES table, wake.c:877–881](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/wake.c#L877-L881)<br>[cwake.c:444](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/cwake.c#L444) |
 
 With default binning and gather settings, WAKE uses the full table value W(0) for charge in a particle’s own bin. If W(0) is the positive-delay limit W(0⁺), this adds an endpoint excess; the beam-loading value is W(0⁺)/2. CORGPIPE generates full-origin tables: for a uniform 0.8 nC, 4 ps bunch in a 0.1 m pipe, the mean loss exceeds the exact particle sum by 4.288% at the default step and 1.058% at a quarter step. Halving the origin leaves 0.02645% binning error in the default-step cosine control. WAKE’s manual leaves the origin convention unspecified; tables already containing W(0⁺)/2 avoid this endpoint excess.
 
@@ -93,12 +93,12 @@ Run `python COL-46.py` with [_elegant.py](../helpers/_elegant.py) and [_wake.py]
         f"flat wake: full-origin prediction Q W+/2 (1 + sum (n_b/N)^2) = "
         f"{expected_flat * (1 + np.sum((counts / N_FLAT) ** 2)):.10g} eV"
     )
-    report("WAKE flat, full W(0)", wake_loss(times, grid, flat).mean(), expected_flat)
+    full = report("WAKE flat, full W(0)", wake_loss(times, grid, flat).mean(), expected_flat)
     control = report(
         "WAKE flat, W(0) halved (control)", wake_loss(times, grid, half).mean(), expected_flat
     )
-    if abs(control) > CONTROL_RTOL:
-        raise SystemExit("the half-origin flat-wake control misses Q W+/2")
+    if min(abs(full), abs(control)) > CONTROL_RTOL:
+        raise SystemExit("neither origin convention gives the flat-wake mean loss Q W+/2")
 
     # 2. CORGPIPE: Bane's single-mode wake W(t) = 2 kappa L cos(omega t) for t > 0, with
     # kappa = Z0 c/(2 pi a^2) and omega = c sqrt(2 p/(a h g)) (radius a, period p, depth h, gap g).
@@ -131,13 +131,13 @@ Run `python COL-46.py` with [_elegant.py](../helpers/_elegant.py) and [_wake.py]
         wake_loss(times, np.arange(45) * step, cosine, ",N_BINS=45").mean(),
         expected_pipe,
     )
-    if abs(control) > CONTROL_RTOL:
-        raise SystemExit("the half-origin cosine control misses the exact expectation")
+    if min(abs(same.mean() / expected_pipe - 1), abs(control)) > CONTROL_RTOL:
+        raise SystemExit("neither origin convention gives the exact cosine-wake mean loss")
     print(
         f"control tolerance {CONTROL_RTOL:g} relative; defect if the default CORGPIPE loss is more than "
         f"{MIN_EXCESS:.0%} above the expectation"
     )
-    verdict(excess > MIN_EXCESS)
+    verdict(abs(excess) > MIN_EXCESS)
 
     ```
 

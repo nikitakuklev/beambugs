@@ -147,13 +147,13 @@ for mode in modes():
         alone = kicks(mode, length, nonlinear, 1)[0]
         train = kicks(mode, length, nonlinear, NB)
         if nonlinear:
-            # Identical bunches in the same optics must receive the isolated bunch's kicks.
+            # Identical bunches in the same optics receive the isolated bunch's kicks.
             expected = alone
         else:
             expected = linear_kick(length)
             if compare(f"{name}, single bunch", alone, expected):
                 sys.exit("The single-bunch kick disagrees with the analytic force.")
-        # The first bunch is unaffected by the faulty pointer: it must match the isolated bunch.
+        # The first bunch is unaffected by the faulty pointer and matches the isolated bunch.
         if compare(f"{name}, bunch 1 against isolated bunch (control)", train[0], alone):
             sys.exit("The first bunch of the train disagrees with the isolated bunch.")
         # The faulty pointer gives later bunches beta_out at both ends of the trapezoid.
@@ -174,8 +174,8 @@ for mode in modes():
                 if bad:
                     sys.exit("An equal-endpoint control bunch disagrees with the expected kick.")
             elif bad:
-                # A failing 0.3 m bunch must follow the faulty-pointer ratio, or the diagnosis
-                # of the cause fails. A ratio of one (a correct map) is accepted unflagged.
+                # Verify any failing 0.3 m bunch follows the faulty-pointer ratio; a ratio of one
+                # (a correct map) is accepted unflagged.
                 if not np.allclose(ratio, prediction, rtol=RTOL, atol=0):
                     sys.exit("The error of a later bunch does not follow the beta_out weight.")
                 defect = True

@@ -9,13 +9,13 @@ hide:
 | | |
 |---|---|
 | Code | [Elegant](../index.md) · Scattering and pressure |
-| Priority | P2 |
+| Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [smooth update, ibs_tracking.c:559–561](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ibs_tracking.c#L559-L561)<br>[centroid and scaling origin, ibs_tracking.c:714–740](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ibs_tracking.c#L714-L740) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [smooth update, ibs_tracking.c:559–561](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ibs_tracking.c#L559-L561)<br>[centroid and scaling origin, ibs_tracking.c:714–740](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ibs_tracking.c#L714-L740)<br>[GPU inflation kernel, gpu_cuda_runtime.cu:21686–21693](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_cuda_runtime.cu#L21686-L21693) |
 
-With the smooth method (SMOOTH=1), IBSCATTER measures the beam centroid c and scales the transverse coordinates about c + ημ, where η is the dispersion and μ the beam's mean fractional momentum offset δ. The centroid already contains the dispersive displacement ημ, so the origin is displaced twice and the centroid moves by (1−a)ημ, where a is the amplitude growth factor, instead of staying fixed. In a closed ring with η = 14.29 m and μ = 1×10⁻⁴, an amplitude growth of 0.8501% moves the mean horizontal position by −12.14 µm instead of 0; with μ = 0 it stays put.
+With the smooth method (SMOOTH=1), IBSCATTER measures the beam centroid c and scales transverse coordinates about c + ημ, where η is the dispersion and μ is the mean of the fractional momentum offset δ. Because c already includes ημ, the scaling origin is displaced twice and the centroid shifts by (1−a)ημ, where a is the amplitude growth factor, whereas internal scattering conserves the centroid. In a closed ring with η = 14.29 m and μ = 1×10⁻⁴, an amplitude growth of 0.8501% shifts the mean horizontal position by −12.14 µm instead of 0. At rms spread σδ = 10⁻³ with FACTOR=1, the shift is −95.6 nm; with μ = 0 the centroid is unchanged.
 
 Run `python SCT-08.py` with [_elegant.py](../helpers/_elegant.py) and [_ibs_ring.py](../helpers/_ibs_ring.py) in the same directory.
 
@@ -26,12 +26,13 @@ Run `python SCT-08.py` with [_elegant.py](../helpers/_elegant.py) and [_ibs_ring
     ```python
     """SCT-08: Smooth IBS shifts the beam centroid when there is dispersion and a momentum offset
 
-    With the smooth method (SMOOTH=1), IBSCATTER measures the beam centroid c and scales the transverse
-    coordinates about c + ημ, where η is the dispersion and μ the beam's mean fractional momentum offset
-    δ. The centroid already contains the dispersive displacement ημ, so the origin is displaced twice
-    and the centroid moves by (1−a)ημ, where a is the amplitude growth factor, instead of staying fixed.
-    In a closed ring with η = 14.29 m and μ = 1×10⁻⁴, an amplitude growth of 0.8501% moves the mean
-    horizontal position by −12.14 µm instead of 0; with μ = 0 it stays put.
+    With the smooth method (SMOOTH=1), IBSCATTER measures the beam centroid c and scales transverse
+    coordinates about c + ημ, where η is the dispersion and μ is the mean of the fractional momentum
+    offset δ. Because c already includes ημ, the scaling origin is displaced twice and the centroid
+    shifts by (1−a)ημ, where a is the amplitude growth factor, whereas internal scattering conserves the
+    centroid. In a closed ring with η = 14.29 m and μ = 1×10⁻⁴, an amplitude growth of 0.8501% shifts
+    the mean horizontal position by −12.14 µm instead of 0. At rms spread σδ = 10⁻³ with FACTOR=1, the
+    shift is −95.6 nm; with μ = 0 the centroid is unchanged.
 
     The script tracks a 256-particle beam once around a ring of sixteen identical sector bends, with
     horizontal dispersion η = 14.29 m, ending in an IBSCATTER with the smooth method. It compares the
@@ -78,13 +79,14 @@ Run `python SCT-08.py` with [_elegant.py](../helpers/_elegant.py) and [_ibs_ring
             # so the centroid moves by (1 - a) eta mu, with a**2 the variance ratio of x.
             a = np.sqrt(np.var(out["x"]) / np.var(reference["x"]))
             bad = compare(f"{mode} {label}", shift, 0.0)
-            if compare(
+            follows = not compare(
                 f"{mode} {label}, displaced-origin prediction",
                 shift,
                 (1 - a) * ETA_X * mu + 0.0,
                 FORMULA_RTOL,
                 FORMULA_ATOL,
-            ):
+            )
+            if bad and not follows:
                 sys.exit(f"{mode}: the shift does not follow (1-a)*eta*mu")
             if mean_delta == 0.0 and bad:
                 sys.exit(f"{mode}: the control moved the centroid: the comparison is not valid")

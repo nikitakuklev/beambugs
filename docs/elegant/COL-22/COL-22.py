@@ -2,7 +2,7 @@
 
 In single-bunch RFMODE tracking, a constant frequency multiplier a supplied through FREQ_WAVEFORM,
 with FREQ divided by a to preserve the resonant frequency, scales the stored beam-induced voltage by
-√a on every traversal. A stationary passive cavity should follow the same damped response as the
+√a on every traversal. A stationary passive cavity follows the same damped response as the
 direct-frequency setting, which agrees with an independent parallel-RLC circuit calculation. For
 quality factor Q = 11.00, shunt impedance RA = 200.0 kΩ, frequency 0.8300 GHz and a 0.3000 nC
 electron bunch represented by 18 macroparticles, the fifth-traversal tail energy loss is 9366 eV for
@@ -162,7 +162,7 @@ for mode in modes():
             )
             physical = np.allclose(observed, expected, rtol=RTOL, atol=ATOL)
             if fault and not physical:
-                # A mismatch must be explained by the sqrt(a) scaling to count as the defect.
+                # Require the sqrt(a) scaling to account for any mismatch before reporting the defect.
                 if not np.allclose(observed, predicted, rtol=RTOL, atol=ATOL):
                     sys.exit(f"{name}: losses follow neither the circuit nor the sqrt(a) scaling")
                 defect |= error > 100  # eV; the physical circuit differs by under 1e-7

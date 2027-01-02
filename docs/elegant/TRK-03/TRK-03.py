@@ -1,17 +1,17 @@
 """TRK-03: KQUAD fringes use the stored gradient instead of the effective body gradient
 
-When KQUAD is specified by pole-tip field B and bore radius BORE, or has fractional strength
-error FSE, its body resolves the effective gradient but both fringes use the stored K₁. With
-B/BORE and default K₁ = 0, a matrix or Twiss request changes tracking by populating that stored
-value; FSE is still omitted. For a 0.4 m magnet at electron momentum 2000 mₑc, the field-input
-error reaches 1.749 µrad, while K₁ = 5 m⁻² with FSE = 0.2 differs from the equivalent K₁ = 6 m⁻²
-magnet by 419.4 nrad. Equivalent-field and zero-field controls establish that both fringes must
-use the same effective gradient as the body.
+When KQUAD is specified by pole-tip field B and bore radius BORE, or has fractional strength error
+FSE, its body resolves the effective gradient while both fringes use the stored K₁. With B/BORE
+and default K₁ = 0, a matrix or Twiss request changes tracking by populating that stored value; FSE
+is still omitted. For a 0.4 m magnet at electron momentum 2000 mₑc, the field-input error reaches
+1.749 µrad, and K₁ = 5 m⁻² with FSE = 0.2 differs from the equivalent K₁ = 6 m⁻² magnet by 419.4
+nrad. Equivalent explicit-K₁ and zero-field drift controls establish the expected trajectories and
+isolate the discrepancy to the fringes.
 
 The script tracks twelve particles through the magnet described by B and BORE, with and without a
 matrix or Twiss request, and compares each result with the same magnet described by the equivalent
-explicit K1, which no request changes. Controls: the explicit-K1 magnet with a matrix request, and
-the pole-tip magnet with the fringes disabled, must be unaffected by the request.
+explicit K1, which no request changes. Controls verify that a matrix request leaves an explicit-K1
+magnet and a fringe-free pole-tip magnet unchanged.
 """
 
 import sys

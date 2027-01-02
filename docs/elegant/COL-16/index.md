@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [binned kick, trfmode.c:559–561](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trfmode.c#L559-L561)<br>[binless kick, trfmode.c:898–900](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trfmode.c#L898-L900)<br>[FTRFMODE kick, ftrfmode.c:554–556](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ftrfmode.c#L554-L556)<br>[transverse-momentum convention, simple_rfca.c:1166–1171](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L1166-L1171)<br>[TRFMODE manual, trfmode.tex:1](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/trfmode.tex#L1)<br>[FTRFMODE manual, ftrfmode.tex:1](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/ftrfmode.tex#L1) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [binned kick, trfmode.c:582–584](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/trfmode.c#L582-L584)<br>[binless kick, trfmode.c:921–923](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/trfmode.c#L921-L923)<br>[FTRFMODE kick, ftrfmode.c:577–579](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ftrfmode.c#L577-L579)<br>[transverse-momentum convention, simple_rfca.c:1731–1736](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1731-L1736)<br>[TRFMODE manual, trfmode.tex:1](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/trfmode.tex#L1)<br>[FTRFMODE manual, ftrfmode.tex:1](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/ftrfmode.tex#L1) |
 
-When TRFMODE or FTRFMODE tracks a dipole mode in one plane only, its longitudinal kick creates momentum in the other plane in proportion to the incoming slope there. The code updates longitudinal momentum p∥ before recovering incoming transverse momenta from slopes. For a horizontal mode the voltage is independent of vertical position, so vertical momentum pᵧ must be conserved. For 16 electrons with momentum 750 mₑc, horizontal and vertical slopes (0.01200, 0.02400), horizontal offset 8.000 mm and charge 0.7000 nC, the last particle's vertical momentum instead changes by Δpᵧ = −7.165×10⁻⁴ mₑc, matching vertical slope times Δp∥ within 10⁻¹⁴ mₑc.
+When TRFMODE or FTRFMODE tracks a dipole mode in one plane only, its longitudinal kick creates momentum in the other plane in proportion to the incoming slope there. The code updates longitudinal momentum p∥ before recovering incoming transverse momenta from slopes. For a horizontal mode the voltage is independent of vertical position, so vertical momentum pᵧ is conserved. For 16 electrons with momentum 750 mₑc, horizontal and vertical slopes (0.01200, 0.02400), horizontal offset 8.000 mm and charge 0.7000 nC, the last particle's vertical momentum instead changes by Δpᵧ = −7.165×10⁻⁴ mₑc, matching vertical slope times Δp∥ within 10⁻¹⁴ mₑc.
 
 Run `python COL-16.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -29,7 +29,7 @@ Run `python COL-16.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     When TRFMODE or FTRFMODE tracks a dipole mode in one plane only, its longitudinal kick creates
     momentum in the other plane in proportion to the incoming slope there. The code updates longitudinal
     momentum p∥ before recovering incoming transverse momenta from slopes. For a horizontal mode the
-    voltage is independent of vertical position, so vertical momentum pᵧ must be conserved. For 16
+    voltage is independent of vertical position, so vertical momentum pᵧ is conserved. For 16
     electrons with momentum 750 mₑc, horizontal and vertical slopes (0.01200, 0.02400), horizontal
     offset 8.000 mm and charge 0.7000 nC, the last particle's vertical momentum instead changes by
     Δpᵧ = −7.165×10⁻⁴ mₑc, matching vertical slope times Δp∥ within 10⁻¹⁴ mₑc.
@@ -37,7 +37,7 @@ Run `python COL-16.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     The script tracks 16 electrons, one per time bin, through each of the three resonator paths with
     only the horizontal or only the vertical mode enabled and with both signs of the incoming slopes.
     A pairwise causal Green-function sum, independent of Elegant's amplitude and phase recurrence,
-    gives the longitudinal and transverse impulses; the disabled-plane momentum change must be zero.
+    gives the longitudinal and transverse impulses; the disabled-plane momentum change is zero.
     Controls are the agreement of the predicted and tracked p_z and a run with zero incoming slopes,
     for which the error vanishes.
     """
@@ -164,7 +164,7 @@ Run `python COL-16.py` with [_elegant.py](../helpers/_elegant.py) in the same di
                     physical[2] += longitudinal
                     physical[0 if plane == "x" else 1] += transverse
                     actual = momenta(out)
-                    # The oracle must reproduce the tracked p_z before the disabled plane is judged.
+                    # Verify the oracle reproduces the tracked p_z before evaluating the disabled plane.
                     pz_residual = np.max(np.abs(actual[2] - physical[2]))
                     if pz_residual > PZ_TOLERANCE:
                         sys.exit(f"{kind} binless={binless} plane={plane}: oracle disagrees on p_z.")

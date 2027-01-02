@@ -1,19 +1,19 @@
 """SCT-01: Pressure-region diagnostic reads an invalid sample index
 
 With IONEFFECTS' default pressure averaging, a lattice interval lying entirely before or after the
-gas-pressure samples triggers an error diagnostic that reads position index −1. Evaluating the
-message reads 8 bytes before the position array instead of safely reporting the coverage problem.
-With samples at 2 m and 3 m and an interval from 0 to 1 m, the run stops with a value that is not a
-sample position in the message, and a memory checker confirms an invalid read of size 8.
+gas-pressure samples triggers an error diagnostic that reads position index −1. Evaluating the call
+arguments reads 8 bytes before the allocated position array, whereas the diagnostic is expected to
+report the coverage error using only valid sample indices. With samples at 2 m and 3 m and an
+interval from 0 to 1 m, the run stops with an out-of-array value in the message, and a memory
+checker reports an invalid read of size 8.
 
 Setup: `valgrind` on `PATH`; the script runs serial Elegant under Memcheck.
 
 The script writes a one-element IONEFFECTS lattice spanning 0 to 1 m and runs serial Elegant under
-Valgrind with four pressure profiles: two that reach the interval (samples at 0, 0.5 and 1 m, and
-only at 0.2 and 0.8 m), which are controls that must complete without an invalid read, one sampled
-only beyond the interval at 2 m and 3 m, and one sampled only before it at −3 m to −1 m. The verdict
-is an invalid read in computeAverageGasPressures during a run that ends with the pressure-region
-coverage error.
+Valgrind with four pressure profiles: two controls reaching the interval (samples at 0, 0.5 and 1 m,
+and at 0.2 and 0.8 m), one sampled beyond the interval at 2 m and 3 m, and one sampled before it at
+−3 m to −1 m. The verdict is an invalid read in computeAverageGasPressures during a run that ends
+with the pressure-region coverage error.
 """
 
 import os

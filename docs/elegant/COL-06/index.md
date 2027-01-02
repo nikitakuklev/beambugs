@@ -12,9 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on SDDS commit [`b756d76`](https://github.com/rtsoliday/SDDS/commit/b756d7609e19), committed 2026-11-20 |
+| Last reproduced | 2027-01-01 on SDDS commit [`49c8c82`](https://github.com/rtsoliday/SDDS/commit/49c8c828c60e), committed 2026-12-26 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [reciprocals, wofz.c:191,197](https://github.com/rtsoliday/SDDS/blob/b756d7609e191b4fa2a649e5f9d6bc1e9c5b0100/mdbmth/wofz.c#L191-L197)<br>[accuracy contract, wofz.c:65](https://github.com/rtsoliday/SDDS/blob/b756d7609e191b4fa2a649e5f9d6bc1e9c5b0100/mdbmth/wofz.c#L65)<br>[double-precision statement, wofz.c:113](https://github.com/rtsoliday/SDDS/blob/b756d7609e191b4fa2a649e5f9d6bc1e9c5b0100/mdbmth/wofz.c#L113)<br>[types, f2c.h:21,26](https://github.com/rtsoliday/SDDS/blob/b756d7609e191b4fa2a649e5f9d6bc1e9c5b0100/include/f2c.h#L21-L26)<br>[complexErf, complex.cc:27–33](https://github.com/rtsoliday/SDDS/blob/b756d7609e191b4fa2a649e5f9d6bc1e9c5b0100/mdbmth/complex.cc#L27-L33)<br>[wa and wb, insertSCeffects.cc:580–583](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L580-L583)<br>[kicks, insertSCeffects.cc:591–601](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L591-L601)<br>[nonlinear force, scmult.tex:24–43](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/scmult.tex#L24-L43) |
+| Source | [reciprocals, wofz.c:191,197](https://github.com/rtsoliday/SDDS/blob/49c8c828c60ed4ca5ff80848a8c944c052b7619f/mdbmth/wofz.c#L191-L197)<br>[accuracy contract, wofz.c:65](https://github.com/rtsoliday/SDDS/blob/49c8c828c60ed4ca5ff80848a8c944c052b7619f/mdbmth/wofz.c#L65)<br>[double-precision statement, wofz.c:113](https://github.com/rtsoliday/SDDS/blob/49c8c828c60ed4ca5ff80848a8c944c052b7619f/mdbmth/wofz.c#L113)<br>[types, f2c.h:21,26](https://github.com/rtsoliday/SDDS/blob/49c8c828c60ed4ca5ff80848a8c944c052b7619f/include/f2c.h#L21-L26)<br>[complexErf, complex.cc:27–33](https://github.com/rtsoliday/SDDS/blob/49c8c828c60ed4ca5ff80848a8c944c052b7619f/mdbmth/complex.cc#L27-L33)<br>[wa and wb, insertSCeffects.cc:769–772](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L769-L772)<br>[kicks, insertSCeffects.cc:780–790](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L780-L790)<br>[nonlinear force, scmult.tex:24–43](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/scmult.tex#L24-L43) |
 
 Nonlinear SCMULT kicks for elliptical Gaussian beams lose accuracy when the SDDS complex error function evaluates its power-series reciprocals in single precision despite a 14-digit accuracy contract. For 1 nC of electrons at 10 mₑc with rms sizes 2 mm horizontally and 1 mm vertically, a sampled particle's horizontal kick is −3.149×10⁻⁵ rad, differing from the independent Poisson-integral value by −7.904×10⁻¹³ rad (2.510×10⁻⁸ relative). A scalar model reproduces the native kicks with single-precision reciprocals and agrees with the integral to about 10⁻¹⁵ relative with double-precision reciprocals.
 
@@ -32,8 +32,8 @@ Run `python COL-06.py` with [_elegant.py](../helpers/_elegant.py) and [_scring.p
     The script tracks 16 electrons through one drift of a closed four-bend ring, with an SCMULT after
     the drift, and compares each slope kick with the Gaussian field from the Poisson integral. The
     cause is isolated by a scalar model of the power series of `wofz` that divides in binary32 or in
-    binary64: the binary32 model must reproduce the native kicks, and the binary64 model the Poisson
-    integral.
+    binary64: the binary32 model reproduces the native kicks, and the binary64 model reproduces the
+    Poisson integral.
     """
 
     import sys
@@ -60,8 +60,8 @@ Run `python COL-06.py` with [_elegant.py](../helpers/_elegant.py) and [_scring.p
     def faddeeva(z: complex, single: bool) -> complex:
         """w(z) for Im z > 0, with the power-series branch of mdbmth/wofz.c reproduced operation by
         operation. Its reciprocals are `(float)1./j`: a binary32 division of the integer j, promoted to
-        double afterwards. single=False divides in binary64 instead. The model covers only the
-        power-series region; the native continued-fraction branch is not modelled.
+        double afterwards. single=False divides in binary64 instead. Models the power-series region
+        where (xa/6.3)^2 + (ya/4.4)^2 < 0.085264.
         """
         xa, ya = abs(z.real), abs(z.imag)
         qrho = (xa / f32(6.3)) ** 2 + (ya / f32(4.4)) ** 2

@@ -12,11 +12,11 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [src/convert_to_xorbit.c:86–90](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/convert_to_xorbit.c#L86-L90)<br>[src/convert_to_xorbit.c:156–165](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/convert_to_xorbit.c#L156-L165)<br>[src/track_data.c:506–514](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L506-L514)<br>[src/multipole.c:553–558](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L553-L558)<br>[doc/mult.tex:5–16](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/mult.tex#L5-L16)<br>[doc/elegant.tex:9602–9637](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L9602-L9637)<br>[src/elegantto.c:88–93](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegantto.c#L88-L93)<br>[src/elegantto.c:265–270](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegantto.c#L265-L270) |
+| Source | [src/convert_to_xorbit.c:86–90](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/convert_to_xorbit.c#L86-L90)<br>[src/convert_to_xorbit.c:156–165](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/convert_to_xorbit.c#L156-L165)<br>[src/track_data.c:506–514](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L506-L514)<br>[src/multipole.c:553–558](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L553-L558)<br>[doc/mult.tex:5–16](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/mult.tex#L5-L16)<br>[doc/elegant.tex:9602–9637](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L9602-L9637)<br>[src/elegantto.c:89–94](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegantto.c#L89-L94)<br>[src/elegantto.c:280–285](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegantto.c#L280-L285) |
 
-Exporting a MULT with elegantto -xorbit uses the raw KNL value instead of its effective strength. FACTOR is omitted, and nonzero BORE does not select the documented BTIPL pole-tip strength. A thin quadrupole with KNL=2 m⁻¹ and FACTOR=3 exports 2 m⁻¹ instead of 6 m⁻¹; FACTOR=0 still exports an active magnet. At the converter's 1 GeV/c reference, BORE=0.02000 m and BTIPL=0.01000 T m require 0.1499 m⁻¹, but the writer exports the inactive KNL or zero. Analytic thin kicks and independent pole-tip normalization match native tracking and establish the exported-strength error.
+Exporting a MULT with elegantto -xorbit uses the raw KNL value instead of its effective strength. FACTOR is omitted, and nonzero BORE does not select the documented BTIPL pole-tip strength. A thin quadrupole with KNL=2 m⁻¹ and FACTOR=3 exports 2 m⁻¹ instead of 6 m⁻¹; FACTOR=0 still exports an active magnet. At the converter's 1 GeV/c reference, BORE=0.02000 m and BTIPL=0.01000 T m correspond to 0.1499 m⁻¹, yet the writer exports the inactive KNL or zero. Analytic thin kicks and independent pole-tip normalization match native tracking and establish the exported-strength error.
 
 Run `python IO-17.py` with [_misalign.py](../helpers/_misalign.py), [_slicing.py](../helpers/_slicing.py), [_elegant.py](../helpers/_elegant.py) and [_diagnostics.py](../helpers/_diagnostics.py) in the same directory.
 
@@ -27,11 +27,11 @@ Run `python IO-17.py` with [_misalign.py](../helpers/_misalign.py), [_slicing.py
     ```python
     """IO-17: XORBIT MULT export ignores FACTOR and the selected pole-tip strength
 
-    Exporting a MULT with elegantto -xorbit uses the raw KNL value instead of its effective strength. FACTOR is omitted, and nonzero BORE does not select the documented BTIPL pole-tip strength. A thin quadrupole with KNL=2 m⁻¹ and FACTOR=3 exports 2 m⁻¹ instead of 6 m⁻¹; FACTOR=0 still exports an active magnet. At the converter's 1 GeV/c reference, BORE=0.02000 m and BTIPL=0.01000 T m require 0.1499 m⁻¹, but the writer exports the inactive KNL or zero. Analytic thin kicks and independent pole-tip normalization match native tracking and establish the exported-strength error.
+    Exporting a MULT with elegantto -xorbit uses the raw KNL value instead of its effective strength. FACTOR is omitted, and nonzero BORE does not select the documented BTIPL pole-tip strength. A thin quadrupole with KNL=2 m⁻¹ and FACTOR=3 exports 2 m⁻¹ instead of 6 m⁻¹; FACTOR=0 still exports an active magnet. At the converter's 1 GeV/c reference, BORE=0.02000 m and BTIPL=0.01000 T m correspond to 0.1499 m⁻¹, yet the writer exports the inactive KNL or zero. Analytic thin kicks and independent pole-tip normalization match native tracking and establish the exported-strength error.
 
     Setup: `elegantto` of the Elegant build on `PATH`; the script exports lattices with it.
 
-    Export seven thin normal quadrupoles with scaled, folded and pole-tip strengths, each followed by an inert MARK. Recover the effective strength independently from native canonical kicks and compare it with the emitted normal/skew coefficients. The MARK avoids the separate terminal-MULT converter crash.
+    The script exports seven thin normal quadrupoles with scaled, folded and pole-tip strengths, each followed by an inert MARK. It recovers the effective strength independently from native canonical kicks and compares it with the emitted normal and skew coefficients. The trailing MARK isolates this defect from a separate terminal-MULT converter crash.
     """
 
     import math
@@ -44,7 +44,7 @@ Run `python IO-17.py` with [_misalign.py](../helpers/_misalign.py), [_slicing.py
     import _elegant as native
     import numpy as np
 
-    # SDDS pin constants, including elegantto's default p = 1 GeV/c in electron mc units.
+    # SDDS constants, including elegantto's default p = 1 GeV/c in electron mc units.
     P0 = 1000 / 0.51099906
     RIGIDITY = P0 * 9.1093897e-31 * 299792458.0 / 1.60217733e-19
     POLE = 0.01 / (0.02 * RIGIDITY)

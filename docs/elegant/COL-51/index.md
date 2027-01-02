@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`track_through_lrwake`, lrwake.c:329–335](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lrwake.c#L329-L335)<br>[`track_through_lrwake`, lrwake.c:291–293](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/lrwake.c#L291-L293)<br>[`index_bunch_assignments`, lrwake.c:20–28](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lrwake.c#L20-L28)<br>[`index_bunch_assignments`, lrwake.c:93–106](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lrwake.c#L93-L106)<br>[`set_up_lrwake`, lrwake.c:567–570](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lrwake.c#L567-L570)<br>[`set_up_lrwake`, lrwake.c:716–723](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lrwake.c#L716-L723) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`track_through_lrwake`, lrwake.c:330–336](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/lrwake.c#L330-L336)<br>[`track_through_lrwake`, lrwake.c:291–293](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/lrwake.c#L291-L293)<br>[`index_bunch_assignments`, lrwake.c:20–28](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/lrwake.c#L20-L28)<br>[`index_bunch_assignments`, lrwake.c:93–106](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/lrwake.c#L93-L106)<br>[`set_up_lrwake`, lrwake.c:568–571](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/lrwake.c#L568-L571)<br>[`set_up_lrwake`, lrwake.c:717–724](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/lrwake.c#L717-L724) |
 
 When successive `run_setup` commands load distinct lattices and new LRWAKE elements in one process, LRWAKE rejects a bunch count larger than that of its immediately preceding invocation. Each new element should allocate history for its own beam, and an identical two-bunch setup succeeds in a fresh process. With six particles per bunch and an identically zero wake, a one-bunch then two-bunch sequence completes only one of two runs; a two-bunch, one-bunch, two-bunch sequence completes only two of three. Both failures print “Error: number of bunches has increased.”, while repeated equal-count runs complete.
 
@@ -104,7 +104,7 @@ Run `python COL-51.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             if result.returncode and not rejected:
                 raise RunFailure(program, result.returncode, log)
             # Count actual completion markers, then validate the corresponding output
-            # pages. A file created by run_setup alone does not prove tracking completed.
+            # pages, since run_setup creates the output file before tracking finishes.
             completed = log.count("Post-tracking output completed.")
             max_change = 0.0
             # LRWAKE calls the energy updater even for zero voltage. Its p -> gamma

@@ -1,11 +1,11 @@
 """OPT-14: Slice normalized emittances omit the mean momentum offset
 
-Elegant's `slice_analysis` normalizes each longitudinal slice's geometric emittance with the
-reference momentum instead of the slice's mean momentum, while the whole-beam normalization includes
-the mean momentum offset. For three monoenergetic slices at 900 mₑc with geometric emittance
-2.400×10⁻⁷ m, the physical normalized emittance is 2.160×10⁻⁴ m in both planes. Reference momenta of
-450 and 1350 mₑc produce 1.080×10⁻⁴ and 3.240×10⁻⁴ m; even references 1% below or above the slice
-momentum give −1% or +1% errors, and the dispersion-corrected values behave identically.
+Elegant's `slice_analysis` normalizes each longitudinal slice's geometric emittance by the reference
+momentum instead of the slice's mean momentum, while whole-beam normalization includes the mean
+momentum offset. For three monoenergetic slices at 900 mₑc with geometric emittance 2.400×10⁻⁷ m,
+the physical normalized emittance is 2.160×10⁻⁴ m in both planes. Reference momenta of 450 and
+1350 mₑc produce 1.080×10⁻⁴ and 3.240×10⁻⁴ m; references 1% below or above the slice momentum give
+−1% or +1% errors, and the dispersion-corrected values behave identically.
 
 The script tracks 24 particles through a zero-length drift in serial Elegant and runs
 `slice_analysis` with three slices, for reference momenta of 450, 891, 900, 909 and 1350 mₑc. The
@@ -18,7 +18,7 @@ equals the beam momentum, are the controls.
 import sys
 
 import numpy as np
-from _elegant import modes, run, verdict
+from _elegant import run, verdict
 
 P = 900.0  # momentum of every particle, units of m_e c
 A, B = 8e-4, 3e-4  # m, rad: the phase-space quartet is x = +-A, xp = +-B in all four combinations
@@ -69,7 +69,7 @@ def compare(label, observed, expected):
 
 defect = False
 print("columns: enx, eny, ecnx, ecny (m) of slice 1; the slices are identical by construction")
-for mode in modes():
+for mode in ("serial",):  # Pelegant compiles out slice_analysis ("not supported for parallel version")
     for reference in REFERENCES:
         result = run(
             {"lattice.lte": LATTICE, "run.ele": commands(reference)},
@@ -101,7 +101,7 @@ for mode in modes():
         mismatch = compare(f"{mode} reference={reference:g} slice 1", per_slice[0], [expected] * 4)
         if reference == P:
             # Control: with the reference equal to the beam momentum, every slice, plane and
-            # emittance (twelve values) must equal the physical value.
+            # emittance (twelve values) equals the physical value.
             if not np.allclose(per_slice, expected, rtol=RTOL, atol=0):
                 sys.exit("The reference = beam momentum control disagrees: invalid comparison.")
         else:

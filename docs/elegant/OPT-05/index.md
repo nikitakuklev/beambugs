@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`mult_matrix`, zero-length substitution, compute_matrices.c:3249–3250](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L3249-L3250)<br>[calls `quadrupole_matrix(KnL / length, length, …)`, compute_matrices.c:3262–3263](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L3262-L3263)<br>[`quadrupole_matrix`, horizontal-plane terms divided by `cos(2kl) - 1`, quad_matrix.c:160 and 172](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/quad_matrix.c#L160-L172)<br>[vertical-plane terms divided by `1 - cosh(2kl)`, quad_matrix.c:178 and 190](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/quad_matrix.c#L178-L190)<br>[MULT parameters (`L` defaults to 0, `KNL` is the integrated strength, `MATRIX_ORDER`), track_data.c:505–517](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L505-L517)<br>[the strength definition K_nL, doc/mult.tex:5–15](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/mult.tex#L5-L15) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`mult_matrix`, zero-length substitution, compute_matrices.c:3784–3785](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L3784-L3785)<br>[calls `quadrupole_matrix(KnL / length, length, …)`, compute_matrices.c:3797–3798](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L3797-L3798)<br>[`quadrupole_matrix`, horizontal-plane U1441 divided by `cos(2kl) - 1`, quad_matrix.c:162](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/quad_matrix.c#L162)<br>[U2441 divided by `cos(2kl) - 1`, quad_matrix.c:174](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/quad_matrix.c#L174)<br>[vertical-plane U3322 divided by `1 - cosh(2kl)`, quad_matrix.c:180](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/quad_matrix.c#L180)<br>[U4322 divided by `1 - cosh(2kl)`, quad_matrix.c:192](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/quad_matrix.c#L192)<br>[MULT parameters (`L` defaults to 0, `KNL` is the integrated strength, `MATRIX_ORDER`), track_data.c:505–517](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L505-L517)<br>[the strength definition K_nL, doc/mult.tex:5–15](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/mult.tex#L5-L15) |
 
-The third-order transfer map of a zero-length quadrupole, MULT with L=0, ORDER=1 and integrated strength KNL = 0.6 m⁻¹, contains infinite cubic coefficients. Concatenation contaminates 336 map coefficients with NaN, including R₂₁, which should be −0.6000 m⁻¹; finite second-order and short-length controls isolate the singular thin-lens construction. For a thin-lens FODO cell using cubic lens maps, horizontal tune νₓ has d²νₓ/dδ² and d³νₓ/dδ³ equal to NaN instead of 0.2030 and −0.06786, where δ is the relative momentum offset.
+The third-order transfer map of a zero-length quadrupole (`MULT` with `L=0`, `ORDER=1` and integrated strength KNL = 0.6 m⁻¹) contains infinite cubic coefficients. Concatenation turns 336 map coefficients into NaN, including R₂₁ (exact value −0.6000 m⁻¹); second-order maps and finite-length (1 μm) third-order maps remain finite. In a thin-lens FODO cell at `default_order=3`, the horizontal tune νₓ, beta function βₓ, and chromaticities dνₓ/dδ, d²νₓ/dδ² and d³νₓ/dδ³ all become NaN, where δ is the relative momentum offset; exact cubic lens maps give νₓ = 0.1081, βₓ = 4.043 m, dνₓ/dδ = −0.09728, d²νₓ/dδ² = 0.2030 and d³νₓ/dδ³ = −0.06786.
 
 Run `python OPT-05.py` with [_cubic_optics.py](../helpers/_cubic_optics.py) and [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -26,21 +26,22 @@ Run `python OPT-05.py` with [_cubic_optics.py](../helpers/_cubic_optics.py) and 
     ```python
     """OPT-05: Zero-length MULT quadrupole cubic matrix contains infinities
 
-    The third-order transfer map of a zero-length quadrupole, MULT with L=0, ORDER=1 and integrated
-    strength KNL = 0.6 m⁻¹, contains infinite cubic coefficients. Concatenation contaminates 336 map
-    coefficients with NaN, including R₂₁, which should be −0.6000 m⁻¹; finite second-order and
-    short-length controls isolate the singular thin-lens construction. For a thin-lens FODO cell using
-    cubic lens maps, horizontal tune νₓ has d²νₓ/dδ² and d³νₓ/dδ³ equal to NaN instead of 0.2030 and
-    −0.06786, where δ is the relative momentum offset.
+    The third-order transfer map of a zero-length quadrupole (`MULT` with `L=0`, `ORDER=1` and
+    integrated strength KNL = 0.6 m⁻¹) contains infinite cubic coefficients. Concatenation turns 336 map
+    coefficients into NaN, including R₂₁ (exact value −0.6000 m⁻¹); second-order maps and finite-length
+    (1 μm) third-order maps remain finite. In a thin-lens FODO cell at `default_order=3`, the horizontal
+    tune νₓ, beta function βₓ, and chromaticities dνₓ/dδ, d²νₓ/dδ² and d³νₓ/dδ³ all become NaN, where δ
+    is the relative momentum offset; exact cubic lens maps give νₓ = 0.1081, βₓ = 4.043 m, dνₓ/dδ =
+    −0.09728, d²νₓ/dδ² = 0.2030 and d³νₓ/dδ³ = −0.06786.
 
     The script builds a thin-lens quadrupole `MULT,L=0,ORDER=1,KNL=0.6` in serial Elegant (and with
     `--mpi` in 3-rank Pelegant) with a third-order map, reads the element's raw matrix from the matrix
     printout and the exported concatenated map, and compares them with the ideal thin-lens kick. The
-    same lens in a thin-lens FODO cell gives the higher-order chromaticities, which are compared with
-    the derivatives of the tune of the cubic lens maps (truncated at δ²). Both control maps (a
-    second-order map of the same lens and a third-order map of a 1 μm long lens) must be finite, and
-    their R₂₁ coefficients must match the zero-length and finite-length hard-edge expectations,
-    respectively.
+    same lens in a thin-lens FODO cell gives the linear optics (tune, entrance β and first-order
+    chromaticity) and higher-order chromaticities, compared with exact thin-lens matrices and their
+    cubic-order tune derivatives. Both control maps (a second-order map of the same lens and a
+    third-order map of a 1 μm long lens) are verified finite, with their R₂₁ coefficients matching the
+    zero-length and finite-length hard-edge expectations, respectively.
     """
 
     import re
@@ -124,6 +125,25 @@ Run `python OPT-05.py` with [_cubic_optics.py](../helpers/_cubic_optics.py) and 
         return -k * np.sin(k * length)
 
 
+    def fodo_linear_optics(plane):
+        """Exact (nu, entrance beta, dnu/dp) of the thin-lens FODO cell D QD D QF."""
+        sign = 1 if plane == "x" else -1
+
+        def cell(delta):
+            qf = np.array([[1.0, 0.0], [-sign * 0.6 / (1 + delta), 1.0]])
+            qd = np.array([[1.0, 0.0], [sign * 0.54 / (1 + delta), 1.0]])
+            drift = np.array([[1.0, 1.0], [0.0, 1.0]])
+            return drift @ qd @ drift @ qf
+
+        m0 = cell(0.0)
+        mu = float(np.arccos(np.trace(m0) / 2))
+        nu = mu / (2 * np.pi)
+        beta0 = float(m0[0, 1] / np.sin(mu))
+        step = 1e-30
+        dnu = float((np.arccos(np.trace(cell(1j * step)) / 2) / (2 * np.pi)).imag / step)
+        return [nu, beta0, dnu]
+
+
     FODO_LATTICE = (
         "QF: MULT,ORDER=1,KNL=0.6\nQD: MULT,ORDER=1,KNL=-0.54\nD: DRIF,L=1\nBL: LINE=(QF,D,QD,D)\n"
     )
@@ -139,7 +159,7 @@ Run `python OPT-05.py` with [_cubic_optics.py](../helpers/_cubic_optics.py) and 
     defect = False
     for mode in modes():
         # Controls first: a second-order map of the zero-length lens, and a third-order map of a
-        # 1 micron lens of the same integrated strength, must be finite, and their R21 must match the
+        # 1 micron lens of the same integrated strength, are verified finite with R21 matching the
         # zero-length and finite-length hard-edge expectations, respectively.
         exported, raw = run_lens(mode, 0, ",MATRIX_ORDER=2")
         finite = all(np.isfinite(v) for v in exported.values() if isinstance(v, (float, np.floating)))
@@ -175,11 +195,23 @@ Run `python OPT-05.py` with [_cubic_optics.py](../helpers/_cubic_optics.py) and 
         defect |= bool(bad_raw)
         print(f"{mode} thin lens, raw U1441: observed={raw['U1441']} expected=0.0")
 
-        # Consequence: the higher-order chromaticities of a thin-lens FODO cell.
+        # Consequence: the linear optics and higher-order chromaticities of a thin-lens FODO cell.
         twiss = run(
             {"lattice.lte": FODO_LATTICE, "run.ele": FODO_COMMANDS}, mode, outputs=("twiss.sdds",)
         )["twiss.sdds"]
         for plane in "xy":
+            linear = [
+                float(twiss[f"nu{plane}"][0]),
+                float(twiss[0, f"beta{plane}"][0]),
+                float(twiss[f"dnu{plane}/dp"][0]),
+            ]
+            defect |= compare(
+                f"{mode} FODO nu{plane}, beta{plane}0, dnu{plane}/dp",
+                linear,
+                fodo_linear_optics(plane),
+                1e-9,
+                1e-12,
+            )
             observed = [twiss[f"dnu{plane}/dp{order}"][0] for order in (2, 3)]
             defect |= compare(
                 f"{mode} FODO dnu{plane}/dp2, dnu{plane}/dp3",

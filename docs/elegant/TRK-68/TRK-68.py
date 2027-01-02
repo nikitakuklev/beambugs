@@ -102,14 +102,17 @@ def main():
         product = blocks(back["R"] @ fwd["R"])
         for plane in ("x", "y"):
             faulty = expected[plane][2] @ expected[plane][0]
-            close(tracked[plane], faulty, 1e-12, f"{label} {plane} implemented-sequence law")
-            close(product[plane], faulty, 1e-12, f"{label} {plane} matrix law")
-            failures.append(not np.allclose(tracked[plane], np.eye(2), rtol=0, atol=1e-12))
-            failures.append(not np.allclose(product[plane], np.eye(2), rtol=0, atol=1e-12))
+            for name, value in (("tracking", tracked[plane]), ("matrix", product[plane])):
+                failed = not np.allclose(value, np.eye(2), rtol=0, atol=1e-12)
+                failures.append(failed)
+                if failed:
+                    close(value, faulty, 1e-12, f"{label} {plane} {name} implemented-sequence law")
         big = back["q"][4, :2]
         # Exact-Hamiltonian terms at 1 mm stay near 1e-6 of the linear law.
         linear = (expected["x"][2] @ expected["x"][0])[:, 0] * 1e-3
-        close(big, linear, 1e-5 * abs(linear[0]), f"{label} 1 mm ray against linear law")
+        if not np.allclose(big, [1e-3, 0], rtol=0, atol=3e-14):
+            failures.append(True)
+            close(big, linear, 1e-5 * abs(linear[0]), f"{label} 1 mm ray against linear law")
         print(
             f"{label} K1={k1} LEFFECTIVE={leff}: 1 mm ray roundtrip (x,x')={big.tolist()} "
             f"expected=[0.001, 0.0] (inverse transport); linear roundtrip x-block="

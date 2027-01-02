@@ -1,11 +1,12 @@
 """SCT-08: Smooth IBS shifts the beam centroid when there is dispersion and a momentum offset
 
-With the smooth method (SMOOTH=1), IBSCATTER measures the beam centroid c and scales the transverse
-coordinates about c + ημ, where η is the dispersion and μ the beam's mean fractional momentum offset
-δ. The centroid already contains the dispersive displacement ημ, so the origin is displaced twice
-and the centroid moves by (1−a)ημ, where a is the amplitude growth factor, instead of staying fixed.
-In a closed ring with η = 14.29 m and μ = 1×10⁻⁴, an amplitude growth of 0.8501% moves the mean
-horizontal position by −12.14 µm instead of 0; with μ = 0 it stays put.
+With the smooth method (SMOOTH=1), IBSCATTER measures the beam centroid c and scales transverse
+coordinates about c + ημ, where η is the dispersion and μ is the mean of the fractional momentum
+offset δ. Because c already includes ημ, the scaling origin is displaced twice and the centroid
+shifts by (1−a)ημ, where a is the amplitude growth factor, whereas internal scattering conserves the
+centroid. In a closed ring with η = 14.29 m and μ = 1×10⁻⁴, an amplitude growth of 0.8501% shifts
+the mean horizontal position by −12.14 µm instead of 0. At rms spread σδ = 10⁻³ with FACTOR=1, the
+shift is −95.6 nm; with μ = 0 the centroid is unchanged.
 
 The script tracks a 256-particle beam once around a ring of sixteen identical sector bends, with
 horizontal dispersion η = 14.29 m, ending in an IBSCATTER with the smooth method. It compares the
@@ -52,13 +53,14 @@ for mode in modes():
         # so the centroid moves by (1 - a) eta mu, with a**2 the variance ratio of x.
         a = np.sqrt(np.var(out["x"]) / np.var(reference["x"]))
         bad = compare(f"{mode} {label}", shift, 0.0)
-        if compare(
+        follows = not compare(
             f"{mode} {label}, displaced-origin prediction",
             shift,
             (1 - a) * ETA_X * mu + 0.0,
             FORMULA_RTOL,
             FORMULA_ATOL,
-        ):
+        )
+        if bad and not follows:
             sys.exit(f"{mode}: the shift does not follow (1-a)*eta*mu")
         if mean_delta == 0.0 and bad:
             sys.exit(f"{mode}: the control moved the centroid: the comparison is not valid")

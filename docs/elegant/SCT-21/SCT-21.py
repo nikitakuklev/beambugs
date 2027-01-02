@@ -1,22 +1,24 @@
 """SCT-21: moments_output IBS uses a negative particle count for positrons and protons
 
 After change_particle selects positrons or protons, moments_output with ibs_iterations divides the
-bunch charge by Elegant's internal particle charge, negative for these species, so its
-intrabeam-scattering (IBS) calculation uses a negative particle count. With the default automatic
-Coulomb logarithm ln Λ, the beam density is negative, and ln Λ and every moment are NaN from the
-first IBS update, without warning. A prescribed ln Λ reverses the IBS diffusion. By charge
-conjugation, a positron ring with the RF phase shifted by 180° must reproduce the electron result:
-in a 524.8 m ring at 1.5 GeV/c with 1 nC and ln Λ = 10, IBS raises the mode emittance e₁ from 6.604
-to 8.742 nm for electrons, but positrons get 6.599 nm.
+bunch charge by Elegant's internal particle charge—negative for positive species—yielding a
+negative particle count in its intrabeam-scattering (IBS) calculation. With the default automatic
+Coulomb logarithm ln Λ, the beam-frame density turns negative, producing NaN for ln Λ and all beam
+moments from the first IBS update without warning; a prescribed ln Λ reverses the IBS diffusion. By
+charge conjugation, shifting the RF phase by 180° reproduces the electron equilibrium. In a 524.8 m
+ring at 1.5 GeV/c with 1 nC and ln Λ = 10, IBS raises mode emittance e₁ from 6.604 to 8.742 nm for
+electrons, whereas positrons drop to 6.599 nm.
 
 The script runs moments_output with radiation and IBS on a 128-cell, 524.8 m FODO ring at 1.5 GeV/c
 with a 1 nC bunch, for the electron and for the positron with the RF phase shifted by 180°, with two
 and with thirty IBS iterations, each with the automatic and with a prescribed (ln Λ = 10) Coulomb
 logarithm. It evaluates Kubo and Oide's Coulomb logarithm independently from the radiation-only
 moments, positive for either charge, and takes the electron's results as the positron's expected
-values by charge conjugation. The electron is the control: its logarithm must equal the independent
-value to 10⁻¹² and IBS must raise its emittances.
+values by charge conjugation. The electron serves as the control: its logarithm agrees with the
+independent value within 10⁻¹² and IBS raises its emittances.
 """
+
+from typing import Any
 
 import numpy as np
 from _elegant import run, verdict
@@ -115,7 +117,7 @@ beta_gamma = P_MEV / ME_MEV  # elegant's p_central from p_central_mev
 print(f"ring: U0={u0 / 1e3:.6f} keV/turn, electron RF phase {phase_e:.10f} deg, "
       f"largest damping time {tau * 1e3:.4f} ms")  # fmt: skip
 
-results = {}
+results: dict[str, dict[str, Any]] = {}
 for species, phase in (("electron", phase_e), ("positron", phase_e - 180)):
     auto2 = moments(species, phase, 2, 0.0)  # page 0: radiation-only moments, log of first update
     fixed2 = moments(species, phase, 2, CLOG)  # page 1: moments after one full-charge IBS update
@@ -146,7 +148,7 @@ for species, phase in (("electron", phase_e), ("positron", phase_e - 180)):
 # Charge conjugation: at the same mass and normalized optics, with the RF phase shifted by 180 deg,
 # radiation damping and quantum excitation (both quadratic in the charge) and the Coulomb
 # scattering rate (quadratic in the charge, linear in the particle count) equal the electron's, so
-# the positron must reproduce the electron's radiation-only moments, Coulomb log and IBS results.
+# the positron reproduces the electron's radiation-only moments, Coulomb log and IBS results.
 el, po = results["electron"], results["positron"]
 if not np.isclose(*el["log"], rtol=1e-12, atol=0):
     raise SystemExit("control: electron Coulomb log differs from the independent value")

@@ -1,8 +1,8 @@
 """TRK-61: Canceled dipole strength creates NaN bend transport and matrices
 
-Canceling a CSBEND’s physical dipole field with FSE = −1 or FSE + FSE_DIPOLE = −1 produces NaN transverse coordinates and loses the beam, including a pure dipole with edges disabled. A 0.4000 m bend with reference angle 0.02000 rad at momentum 3.066 GeV/c loses all five rays; its central ray should emerge at x = 4.001 mm with slope x′ = 0.02000. Independent Cartesian ray intersection and Lorentz integration give finite transport. SBEN/RBEN tracking and analytic CSBEND/CSRCSBEND matrices have the same zero-denominator failure. Native CSRCSBEND tracking with radiation and CSR disabled remains finite.
+Canceling a CSBEND’s physical dipole field with FSE = −1 or FSE + FSE_DIPOLE = −1 produces NaN transverse coordinates and loses the beam, including a pure dipole with edges disabled. A 0.4000 m bend with reference angle 0.02000 rad at momentum 3.066 GeV/c loses all five rays; the field-free central ray emerges at x = 4.001 mm with slope x′ = 0.02000. Independent Cartesian ray intersection and Lorentz integration give finite transport. SBEN/RBEN tracking and analytic CSBEND/CSRCSBEND matrices have the same zero-denominator failure. Native CSRCSBEND tracking with radiation and CSR disabled remains finite.
 
-Track five fixed rays through canceled-field bends and compare with extended-precision Cartesian ray intersection and an independent Lorentz integration. Exercise finite-field controls, integration and edge options, SBEN/RBEN and analytic matrices, with passing CSRCSBEND and KQUAD tracking controls. --mpi adds sequential three-rank CSBEND and CSRCSBEND checks.
+Track five fixed rays through canceled-field bends and compare with extended-precision Cartesian ray intersection and an independent Lorentz integration. Exercise finite-field controls, integration and edge options, SBEN/RBEN and analytic matrices, with passing CSRCSBEND and KQUAD tracking controls.
 """
 
 from __future__ import annotations
@@ -64,7 +64,7 @@ def straight_ray(row, length: float, angle: float):
     distance = ((r - initial) @ normal) / (direction @ normal)
     assert distance > 0
     end = initial + distance * direction
-    # Slopes are momentum ratios in the survey frame, not canonical momenta.
+    # Slopes are momentum ratios in the survey frame.
     beta = p / np.sqrt(1 + p * p)
     return np.array(
         [

@@ -1,8 +1,8 @@
 """DOC-13: SHRFDF phase parameters are labelled Hz but consumed as radians
 
-SHRFDF labels PHASE0 through PHASE9 in Hz although they are angular offsets in radians. Each phase is added directly to the harmonic argument before taking its sine or cosine. Independent scans of all ten modes show 2π periodicity and a crest at π/2; an input of 90 gives 0.8940 of crest rather than the degree-based crest. The generated parameter dictionary repeats the incorrect unit, while PERIOD_PHASE is correctly labelled RAD. Tracking already uses radians consistently.
+SHRFDF labels PHASE0 through PHASE9 in Hz although they are angular offsets in radians. Each phase is added directly to the harmonic argument before taking its sine or cosine. Independent scans of all ten modes show 2π periodicity and a crest at π/2; an input of 90 gives 0.8940 of crest (sin 90 rad), consistent with radians. The generated parameter dictionary repeats the incorrect unit, while PERIOD_PHASE is correctly labelled RAD. Tracking already uses radians consistently.
 
-Generate the native parameter dictionary and scan every harmonic at four input phases with on-axis zero-time rays. Compare crest-normalized canonical kicks with sin(phase), including a 2π shift and input 90, and check PERIOD_PHASE as a correctly labelled control.
+The script generates the native parameter dictionary and scans every harmonic at four input phases with on-axis zero-time rays. It compares crest-normalized canonical kicks with sin(phase), including a 2π shift and input 90, and checks PERIOD_PHASE as a correctly labelled control.
 """
 
 import re

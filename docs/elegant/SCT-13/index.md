@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [rates and slicing, matter.c:110–128](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matter.c#L110-L128)<br>[event draws, matter.c:238–242](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matter.c#L238-L242)<br>[`PLIMIT`, track_data.c:2150](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2150)<br>[slice model, matter.tex:21–31](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/matter.tex#L21-L31)<br>[`ELECTRON_RECOIL`, track_data.c:2143](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2143) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [rates and slicing, matter.c:110–128](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matter.c#L110-L128)<br>[event draws, matter.c:238–242](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matter.c#L238-L242)<br>[`PLIMIT`, track_data.c:2151](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2151)<br>[slice model, matter.tex:21–31](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/matter.tex#L21-L31)<br>[`ELECTRON_RECOIL`, track_data.c:2144](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2144) |
 
-In MATTER with ELECTRON_RECOIL and NUCLEAR_BREMSSTRAHLUNG enabled, the material is sliced so that only the elastic-scattering probability per slice stays below PLIMIT; the recoil probability per slice has no bound. When it exceeds one, every electron receives exactly one recoil per slice instead of a Poisson-distributed number. For electrons of momentum 20 mₑc crossing 1 m of dilute hydrogen with 2.500 expected recoils each, the model's own rates leave exp(−2.500) = 8.208% of electrons without energy loss; Elegant leaves none at the default PLIMIT, and the expected fraction once PLIMIT forces 377 slices. At the default PLIMIT, saturation needs momenta below 66.55 mₑc in hydrogen.
+In MATTER with ELECTRON_RECOIL and NUCLEAR_BREMSSTRAHLUNG enabled, the material is sliced so that only the elastic-scattering probability per slice stays below PLIMIT; the recoil probability per slice has no bound. When it exceeds one, every electron receives exactly one recoil per slice instead of a Poisson-distributed number. For electrons of momentum 20 mₑc crossing 1 m of dilute hydrogen with 2.500 expected recoils each, the model's own rates leave exp(−2.500) = 8.208% of electrons without energy loss; Elegant leaves none at the default PLIMIT, and the expected fraction once PLIMIT forces 377 slices. At the default PLIMIT = 0.05, saturation occurs only below 66.55 mₑc in hydrogen.
 
 Run `python SCT-13.py` with [_elegant.py](../helpers/_elegant.py) and [_matter_model.py](../helpers/_matter_model.py) in the same directory.
 
@@ -32,8 +32,7 @@ Run `python SCT-13.py` with [_elegant.py](../helpers/_elegant.py) and [_matter_m
     instead of a Poisson-distributed number. For electrons of momentum 20 mₑc crossing 1 m of dilute
     hydrogen with 2.500 expected recoils each, the model's own rates leave exp(−2.500) = 8.208% of
     electrons without energy loss; Elegant leaves none at the default PLIMIT, and the expected fraction
-    once PLIMIT forces 377 slices. At the default PLIMIT, saturation needs momenta below 66.55 mₑc in
-    hydrogen.
+    once PLIMIT forces 377 slices. At the default PLIMIT = 0.05, saturation occurs only below 66.55 mₑc in hydrogen.
 
     The script tracks 20000 on-axis electrons through one hydrogen MATTER element whose density makes the
     recoil rate of the source 2.5 events per electron, once with the default PLIMIT (one slice) and once

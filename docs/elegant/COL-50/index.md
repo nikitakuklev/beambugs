@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`track_through_csbendCSR`, csbend.c:3886–3895](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3886-L3895)<br>[`track_through_csbendCSR`, csbend.c:3912–3916](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3912-L3916)<br>[`track_through_csbendCSR`, csbend.c:3159–3165](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3159-L3165)<br>[`csrcsbend_param`, track_data.c:2058–2069](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2058-L2069)<br>[`track_through_csbendCSR`, csbend.c:3635–3642](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3635-L3642)<br>[`track_through_csbendCSR`, csbend.c:3807–3811](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3807-L3811) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`track_through_csbendCSR`, csbend.c:3961–3970](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3961-L3970)<br>[`track_through_csbendCSR`, csbend.c:3987–3991](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3987-L3991)<br>[`track_through_csbendCSR`, csbend.c:3207–3213](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3207-L3213)<br>[`csrcsbend_param`, track_data.c:2058–2069](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2058-L2069)<br>[`track_through_csbendCSR`, csbend.c:3710–3717](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3710-L3717)<br>[`track_through_csbendCSR`, csbend.c:3882–3886](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3882-L3886) |
 
 With `BIN_ONCE=1` and a wake `OUTPUT_FILE`, CSRCSBEND leaves its retained histogram scaled after writing each page and attempts to restore elements one past both histogram arrays. Later output pages should retain the initial density and derivative, but for a 100.0 pC bunch represented by 4096 particles, the second page integrates to 7.319×10⁻⁴ pC and the fourth to 3.921×10⁻¹⁴ pC. The derivative grows by a factor of 5.321×10⁷ per additional page instead of remaining unchanged, and Valgrind confirms invalid reads and writes. The tested tracking kicks are unchanged by wake output.
 
@@ -132,8 +132,8 @@ Run `python COL-50.py` with [_csr.py](../helpers/_csr.py) and [_elegant.py](../h
             f"serial extra scaling per page: density={qfactor:.16g} derivative={dfactor:.16g}; expected=1 for both"
         )
         np.testing.assert_allclose(all_pages["charge"][0], CHARGE, rtol=RTOL, atol=0)
-        # Rebinning evolves the distribution and filtering introduces a small integration residual.
-        # It must conserve charge to 3e-8 relative, as opposed to losing five orders per output.
+        # Rebinning evolves the distribution and filtering introduces a small integration residual,
+        # conserving charge within 3e-8 relative.
         np.testing.assert_allclose(results["rebin"]["charge"], CHARGE, rtol=3e-8, atol=0)
         corrupted = []
         for key, factor in (("density", qfactor), ("derivative", dfactor)):

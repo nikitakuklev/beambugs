@@ -1,18 +1,18 @@
 """SCT-12: Thin forced-MCS MATTER omits the flight distance from the transverse angles
 
-With FORCE_MCS=1 in a MATTER element thinner than 0.001 radiation lengths and ENERGY_DECAY=0, Elegant
-advances the longitudinal coordinate by the axial length L alone. At speed βc, the flight time must
-be at least √(L² + Δx² + Δy²)/(βc), where Δx and Δy are transverse displacements between the
-endpoints. In dilute helium with L = 0.4 m, electrons at momentum 2.000 mₑc with slopes (0.001,
-0.003) violate this bound by 7.459×10⁻¹⁵ s; at 2.400 mₑc with slopes (−0.02, 0.015), the deficit is
-4.516×10⁻¹³ s.
+With FORCE_MCS=1 in a MATTER element thinner than 0.001 radiation lengths and ENERGY_DECAY=0,
+Elegant advances the longitudinal coordinate by the axial length L alone. At constant speed βc, any
+path between endpoints separated transversely by Δx and Δy has flight time at least
+√(L² + Δx² + Δy²)/(βc). In dilute helium with L = 0.4 m, electrons at momentum 2.000 mₑc with slopes
+(0.001, 0.003) violate this bound by 7.459×10⁻¹⁵ s; at 2.400 mₑc with slopes (−0.02, 0.015), the
+deficit is 4.516×10⁻¹³ s.
 
 The script sends 24 electrons through helium of length 0.4 m, with slopes (0, 0), (0.001, 0.003) and
 (−0.02, 0.015) and momenta 0.8, 1.0 and 1.2 times 2, 20 or 300 mₑc, and compares each particle's
 arrival time with the straight-line bound for its observed entrance and exit points. Forced Gaussian
 scattering in a dilute density, as residual gas and at a finite density is compared with three
-controls that must meet the bound exactly: single scattering, an element that starts on a later
-pass, and a zero-length scattering impulse.
+controls that meet the bound exactly: single scattering, an element that starts on a later pass, and
+a zero-length scattering impulse.
 """
 
 import math
@@ -28,7 +28,7 @@ ATOL = 2e-24  # s; arrival times are about 1e-9 s, so this is about 1e-15 relati
 XP = np.tile([0.0, 0.001, -0.02], COUNT // 3)
 YP = np.tile([0.0, 0.003, 0.015], COUNT // 3)
 GAS = "PRESSURE=1e-9,TEMPERATURE=300,MULTIPLICITY=1"
-MODES = (  # name, element parameters, length; the first three are the faulty path
+MODES = (  # name, element parameters, length; the first three exercise thin FORCE_MCS=1
     ("forced", f"L={LENGTH},RHO=1e-28,FORCE_MCS=1", LENGTH),
     ("gas", f"L={LENGTH},{GAS},FORCE_MCS=1", LENGTH),
     ("finite", f"L={LENGTH},RHO=1e-6,FORCE_MCS=1", LENGTH),
@@ -87,7 +87,7 @@ for mode in modes():
             deficit = bound - out["t"]
             control = name in ("individual", "inactive", "impulse")
             bad = bool(np.max(deficit) > ATOL)
-            # A scattered path can be longer than its chord, so the faulty cases only need deficit <= 0;
+            # A scattered path can be longer than its chord, so the forced-MCS cases only check deficit <= 0;
             # the controls follow the chord exactly.
             expected = f"={fmt(np.zeros(3))}" if control else " <= 0"
             print(

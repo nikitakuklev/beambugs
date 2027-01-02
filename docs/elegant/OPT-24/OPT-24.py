@@ -2,18 +2,20 @@
 
 With `closed_orbit` in its default `fixed_length=0` mode, `start_from_centroid` and
 `start_from_dp_centroid` are ignored, so an off-momentum beam gets the on-momentum orbit. The
-manual promises to use the beam's momentum centroid for either option; `start_from_centroid`
-also supplies the transverse starting point. For a 2.4 GeV, 70.00 m ring and beam momentum
-offset δ = 0.001, independent tracking gives x = 2.458 mm and x′ = 0.4474 mrad at the orbit
-start. Either option instead returns δ = 0 and x = 2.799 nm. Fixed-length modes can vary δ,
-although they also ignore these centroid flags.
+manual states that either option uses the beam's momentum centroid; `start_from_centroid` also
+supplies the transverse starting point. For a 2.4 GeV, 70.00 m ring and beam momentum offset
+δ = 0.001, independent tracking gives x = 2.458 mm and x′ = 0.4474 mrad at the orbit start. Either
+option instead returns δ = 0 and x = 2.799 nm. Fixed-length modes can vary δ, although they also
+ignore these centroid flags.
 
 The script runs serial Elegant `closed_orbit` before tracking a one-particle beam with x = 0.3 mm,
 x′ = 0.1 mrad and δ = 0.001 through a 2.4 GeV, 70 m ring of 20 FODO cells with CSBENDs, with the
 flags (start_from_centroid, start_from_dp_centroid) set to (0, 0), (1, 0) and (0, 1), and reads
 the orbit at the ring start. The expected orbits for δ = 0.001 and, as a control, δ = 0 come from
 Newton iteration on single-turn tracking without `closed_orbit`; the (0, 0) run must give the
-on-momentum orbit.
+on-momentum orbit. For the nonzero flag cases, either the δ = 0.001 orbit or the explicit warning
+`closed_orbit: <flag> is ignored.` together with the on-momentum orbit passes, while silent
+ignoring reproduces the defect.
 """
 
 import sys
@@ -83,7 +85,7 @@ def closed_orbit(centroid, dp_centroid):
     eta = float(result["twiss.sdds"][0, "etax"][0])
     start = [float(orbit[0, "x"][0]), float(orbit[0, "xp"][0])]
     beam = [float(bunch["x"][0]), float(bunch["xp"][0]), float(bunch["p"][0]) / P0 - 1]
-    return start, float(orbit["delta"][0]), beam, eta
+    return start, float(orbit["delta"][0]), beam, eta, result["log"]
 
 
 on = shoot(0.0)
@@ -93,7 +95,7 @@ print(
 )
 defect = False
 for centroid, dp_centroid in ((0, 0), (1, 0), (0, 1)):
-    start, delta, beam, eta = closed_orbit(centroid, dp_centroid)
+    start, delta, beam, eta, log = closed_orbit(centroid, dp_centroid)
     label = f"start_from_centroid={centroid} start_from_dp_centroid={dp_centroid}"
     if not np.allclose(beam, [CENTROID["x"], CENTROID["xp"], DELTA], rtol=1e-9, atol=1e-15):
         sys.exit(f"{label}: the beam centroid is not the requested one: {beam}")
@@ -114,5 +116,14 @@ for centroid, dp_centroid in ((0, 0), (1, 0), (0, 1)):
             )
         print(f"control: dispersion at the start {eta:.10g} m; eta*delta = {eta * DELTA:.10g} m")
     else:
-        defect |= bad
+        # Either the flag works, or Elegant explicitly warns that it is ignored and returns the
+        # on-momentum orbit. Silent ignoring remains a defect.
+        flag = "start_from_centroid" if centroid else "start_from_dp_centroid"
+        warned = f"closed_orbit: {flag} is ignored." in log
+        on_momentum = np.allclose(start, on, rtol=1e-6, atol=1e-11) and abs(delta) <= 1e-12
+        print(
+            f"{label}: warning that the flag is ignored: {warned}; "
+            f"on-momentum orbit: {on_momentum}"
+        )
+        defect |= bad and not (warned and on_momentum)
 verdict(defect)

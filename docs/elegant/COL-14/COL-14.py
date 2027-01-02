@@ -2,16 +2,17 @@
 
 A BEAMBEAM kick changes momentum but leaves the stored longitudinal coordinate s = βct unchanged,
 where t is arrival time, c is the speed of light and β is speed divided by c. The output time
-therefore changes by the ratio of incoming to outgoing speed, although the zero-length element must
-preserve time and rescale s. For an electron of momentum 1 mₑc at horizontal position x = 0.2300 mm,
-a 1.300 nC uniform opposing bunch of radius 1.300 mm changes an input time of 1 µs by −1.936×10⁻¹¹
-s, a relative error of −1.936×10⁻⁵. Zero input time masks the error.
+therefore changes by the ratio of incoming to outgoing speed, contradicting Elegant's coordinate
+contract that a zero-length impulse preserves arrival time. For an electron of momentum 1 mₑc at
+horizontal position x = 0.2300 mm, a 1.300 nC uniform opposing bunch of radius 1.300 mm changes an
+input time of 1 µs by −1.936×10⁻¹¹ s, a relative error of −1.936×10⁻⁵. Zero input time masks the
+error.
 
 The script sends electrons at x = 0.23 mm with six arrival times (zero, positive and negative,
 from 1 ns to 0.25 s) through one BEAMBEAM element of each distribution at p = 1, 100 and 1000 mₑc.
 It compares the output time with the input time and with the prediction for an unchanged s,
 t_in β_old/β_new, where β is taken from the momentum Elegant returns. The control is zero
-opposing charge, which must leave both momentum and time unchanged.
+opposing charge, which leaves both momentum and time unchanged.
 """
 
 import sys

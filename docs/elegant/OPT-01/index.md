@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`computeChromaticAlphaValue`, nonperiodic branch, src/chrom.c:1192–1200](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/chrom.c#L1192-L1200)<br>[`computeChromaticityValue`, src/chrom.c:1166–1167](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/chrom.c#L1166-L1167)<br>[`computeChromaticities`, assigning `dalphax` and `dalphay`, src/chrom.c:867–895](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/chrom.c#L867-L895)<br>[`dalphax/dp` and `dalphay/dp` are the chromatic derivatives of the alpha functions, dα/dδ, manual, doc/elegant.tex:8252–8253](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8252-L8253) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`computeChromaticAlphaValue`, nonperiodic branch, src/chrom.c:1192–1200](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/chrom.c#L1192-L1200)<br>[`computeChromaticityValue`, src/chrom.c:1166–1167](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/chrom.c#L1166-L1167)<br>[`computeChromaticities`, assigning `dalphax` and `dalphay`, src/chrom.c:867–895](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/chrom.c#L867-L895)<br>[`dalphax/dp` and `dalphay/dp` are the chromatic derivatives of the alpha functions, dα/dδ, manual, doc/elegant.tex:8528–8529](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8528-L8529) |
 
-Elegant's `twiss_output` with `matched=0` propagates user-given entrance optics through a non-periodic beamline and writes the momentum derivatives of the Twiss alpha functions, `dalphax/dp` and `dalphay/dp`. These columns instead hold the derivatives of the betatron phase, 2π times the chromaticities. For a 0.5 m quadrupole with K1 = 0.6 m⁻² followed by a 1 m drift, entering with βx = 3 m, αx = 0.4, βy = 2 m and αy = −0.3, the exact hard-edge map gives dαx/dδ = 0.004523 and dαy/dδ = 1.549, where δ is the relative momentum offset; Elegant writes −0.3591 and 0.07649. The tune and beta derivatives are correct.
+Elegant's `twiss_output` with `matched=0` propagates supplied entrance optics through a non-periodic beamline and writes the momentum derivatives of the Twiss alpha functions, `dalphax/dp` and `dalphay/dp`. These columns instead contain the betatron-phase derivatives, 2π times the chromaticities. For a 0.5 m quadrupole with K₁ = 0.6 m⁻² followed by a 1 m drift, entered with βₓ = 3 m, αₓ = 0.4, βᵧ = 2 m and αᵧ = −0.3, the exact hard-edge map gives dαₓ/dδ = 0.004523 and dαᵧ/dδ = 1.549, where δ is the relative momentum offset; Elegant writes −0.3591 and 0.07649. The tune and beta derivatives agree with the exact map.
 
 Run `python OPT-01.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -26,19 +26,19 @@ Run `python OPT-01.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """OPT-01: Unmatched alpha derivatives report phase derivatives
 
-    Elegant's `twiss_output` with `matched=0` propagates user-given entrance optics through a
-    non-periodic beamline and writes the momentum derivatives of the Twiss alpha functions, `dalphax/dp`
-    and `dalphay/dp`. These columns instead hold the derivatives of the betatron phase, 2π times the
-    chromaticities. For a 0.5 m quadrupole with K1 = 0.6 m⁻² followed by a 1 m drift, entering with βx =
-    3 m, αx = 0.4, βy = 2 m and αy = −0.3, the exact hard-edge map gives dαx/dδ = 0.004523 and dαy/dδ =
+    Elegant's `twiss_output` with `matched=0` propagates supplied entrance optics through a non-periodic
+    beamline and writes the momentum derivatives of the Twiss alpha functions, `dalphax/dp` and
+    `dalphay/dp`. These columns instead contain the betatron-phase derivatives, 2π times the
+    chromaticities. For a 0.5 m quadrupole with K₁ = 0.6 m⁻² followed by a 1 m drift, entered with βₓ =
+    3 m, αₓ = 0.4, βᵧ = 2 m and αᵧ = −0.3, the exact hard-edge map gives dαₓ/dδ = 0.004523 and dαᵧ/dδ =
     1.549, where δ is the relative momentum offset; Elegant writes −0.3591 and 0.07649. The tune and
-    beta derivatives are correct.
+    beta derivatives agree with the exact map.
 
     The script transports fixed entrance optics through the quadrupole and drift in serial Elegant (and
     with `--mpi` in 3-rank Pelegant), and compares the written alpha derivatives with a complex-step
     derivative of the exact hard-edge map with respect to the momentum offset. The written tune and beta
-    derivatives are the control: they must agree with the same oracle, and the alpha derivatives are
-    shown to equal 2π times the tune derivatives.
+    derivatives serve as controls against the same oracle, and the script prints 2π times the tune
+    derivatives beside the written alpha derivatives.
     """
 
     import sys

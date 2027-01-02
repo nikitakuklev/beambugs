@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">contract-unsettled</span> [?](../../methodology.md#tags) |
-| Source | [`trackRfCavityWithWakes`, simple_rfca.c:548](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L548)<br>[simple_rfca.c:750–760](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L750-L760)<br>[simple_rfca.c:1037](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L1037)<br>[parameter table, track_data.c:603](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L603) |
+| Source | [`trackRfCavityWithWakes`, simple_rfca.c:991](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L991)<br>[simple_rfca.c:1274](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1274)<br>[1278](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1278)<br>[1416](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1416)<br>[simple_rfca.c:1564](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1564)<br>[simple_rfca.c:1602](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1602)<br>[1606](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1606)<br>[`modulated_rf_cavity`, mod_rfca.c:310](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/mod_rfca.c#L310)<br>[track_data.c:2357](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2357)<br>[parameter table, track_data.c:603](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L603)<br>[track_data.c:2726](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2726) |
 
 An RFCA with nonzero Q, described as a cavity that charges up to its voltage from zero, ramps the voltage as VOLT·√(1 − e^(−ωt/Q)), with ω the angular RF frequency and t the time since the reference time. The envelope equation of a resonant mode driven at its frequency from rest gives VOLT·(1 − e^(−ωt/2Q)); the square-root law rises with infinite initial slope and stays above it. For a 350 MHz, 200 kV cavity with Q = 3500, the kick after 100 RF periods (285.7 ns) is 81.07 kV instead of 17.17 kV, 4.722 times too large, and 153.9 kV instead of 72.32 kV after 1.429 µs. Both laws reach VOLT in steady state.
 
@@ -100,9 +100,11 @@ Run `python TRK-44.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             # the voltage fills with time constant 2Q/omega (the stored energy decays with Q/omega).
             expected = VOLT * (1 - np.exp(-OMEGA * t / (2 * Q)))
             # Elegant's law: tau = Q/omega and V sqrt(1 - exp(-t/tau)), the square root of an
-            # energy that relaxes with tau.
-            elegant_law = VOLT * np.sqrt(1 - np.exp(-OMEGA * t / Q))
-            if np.max(np.abs(observed - elegant_law)) > TOL:
+            # energy that relaxes with tau. Its matrix method takes the fill time at the entrance
+            # although T_REFERENCE refers to the center, so its clock is late by L/(2 beta c).
+            lag = length / (2 * C * P0 / np.hypot(P0, 1))
+            elegant_law = VOLT * np.sqrt(1 - np.exp(-OMEGA * np.maximum(t - lag, 0) / Q))
+            if np.max(np.abs(observed - expected)) > TOL and np.max(np.abs(observed - elegant_law)) > TOL:
                 raise SystemExit(
                     f"{mode} {label}: the gain does not follow V sqrt(1 - exp(-omega t/Q))"
                 )

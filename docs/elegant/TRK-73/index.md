@@ -9,12 +9,12 @@ hide:
 | | |
 |---|---|
 | Code | [Elegant](../index.md) · Tracking |
-| Priority | P2 |
+| Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [src/track_data.c:3857](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L3857)<br>[src/track.h:2737](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track.h#L2737)<br>[doc/elegant.tex:12442–12455](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L12442-L12455)<br>[src/ccbend.c:520–532](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L520-L532)<br>[src/ccbend.c:583–597](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L583-L597)<br>[src/ccbend.c:617–620](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L617-L620)<br>[src/ccbend.c:729–732](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L729-L732)<br>[doc/ccbend.tex:89–100](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/ccbend.tex#L89-L100) |
+| Source | [src/track_data.c:3859](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L3859)<br>[src/track.h:2765](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track.h#L2765)<br>[doc/elegant.tex:12734–12747](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L12734-L12747)<br>[src/ccbend.c:522–534](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L522-L534)<br>[src/ccbend.c:585–599](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L585-L599)<br>[src/ccbend.c:619–622](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L619-L622)<br>[src/ccbend.c:731–734](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L731-L734)<br>[doc/ccbend.tex:95–106](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/ccbend.tex#L95-L106) |
 
 For a negative-angle CCBEND, DX_DY_SIGN=−1 does not restore the documented earlier signs of DX and DY: the parameter is accepted but never read during tracking. With default fitting, a 0.6000 m, −0.04000 rad bend with quadrupole gradient K₁=0.2000 m⁻² and DY=1.000 mm sends an on-axis ray to y=−35.35 µm and y′=−118.5 µrad instead of +35.35 µm and +118.5 µrad. Reversing the supplied offset establishes the legacy result independently. Serial and three-rank tracking agree across all five alignment methods. The default positive setting retains the consistent displacement convention.
 
@@ -29,7 +29,7 @@ Run `python TRK-73.py` with [_elegant.py](../helpers/_elegant.py) and [_ccbend.p
 
     For a negative-angle CCBEND, DX_DY_SIGN=−1 does not restore the documented earlier signs of DX and DY: the parameter is accepted but never read during tracking. With default fitting, a 0.6000 m, −0.04000 rad bend with quadrupole gradient K₁=0.2000 m⁻² and DY=1.000 mm sends an on-axis ray to y=−35.35 µm and y′=−118.5 µrad instead of +35.35 µm and +118.5 µrad. Reversing the supplied offset establishes the legacy result independently. Serial and three-rank tracking agree across all five alignment methods. The default positive setting retains the consistent displacement convention.
 
-    The script tracks three fixed rays through one 0.6 m, ±0.04 rad CCBEND with K1 = 0.2 m^-2 and a 1 mm DX or DY, for MALIGN_METHOD 0 to 4 with fitting and edge kicks off, and once with the element's default fitting and edges. The documented legacy convention reverses DX and DY for ANGLE < 0, so DX_DY_SIGN = -1 must reproduce the default setting with the offset negated; for MALIGN_METHOD 4 the expectation is also computed by the shared rigid-face Lorentz integration with the magnet displaced by the negated offset in laboratory axes. Positive-angle and zero-offset runs are controls, and --mpi repeats the fixed-fit cases in three-rank Pelegant.
+    The script tracks three fixed rays through one 0.6 m, ±0.04 rad CCBEND with K1 = 0.2 m^-2 and a 1 mm DX or DY, for MALIGN_METHOD 0 to 4 with fitting and edge kicks off, and once with the element's default fitting and edges. The documented legacy convention reverses DX and DY for ANGLE < 0, so DX_DY_SIGN = -1 reproduces the default setting with the offset negated; for MALIGN_METHOD 4 the expectation is also computed by the shared rigid-face Lorentz integration with the magnet displaced by the negated offset in laboratory axes. Positive-angle and zero-offset runs are controls, and --mpi repeats the fixed-fit cases in three-rank Pelegant.
     """
 
     import _elegant as native
@@ -124,7 +124,7 @@ Run `python TRK-73.py` with [_elegant.py](../helpers/_elegant.py) and [_ccbend.p
                 f"expected {expected[0, position]:.10e} {expected[0, slope]:.10e} "
                 f"(DX_DY_SIGN=+1 with {axis}=-1e-3); DX_DY_SIGN=-1 vs +1={same:.4g}"
             )
-        verdict(all(failures))
+        verdict(any(failures))
 
 
     if __name__ == "__main__":

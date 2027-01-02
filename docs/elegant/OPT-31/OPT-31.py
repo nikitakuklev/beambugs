@@ -1,6 +1,13 @@
 """OPT-31: Resonance driving terms omit fractional strength errors applied by tracking
 
-With `compute_driving_terms` enabled, `twiss_output` uses nominal multipole strengths even when tracking applies fractional strength errors. Equivalent applied fields must give identical driving terms, as independent linear-optics formulas and tracked trajectories establish. For a 0.1200 m sextupole of strength K₂ = 4.000 m⁻³ and fractional strength error 0.001000, the real part of the horizontal sextupole driving term h₂₁₀₀₀ is 0.6324 instead of 0.6330, an underestimate of 0.09990%; a strength error of 0.02000 gives a 1.961% underestimate in isolated sextupole and octupole coefficients. Tracking agrees exactly between the equivalent-field cases.
+With `compute_driving_terms` enabled, `twiss_output` uses nominal quadrupole and sextupole strengths
+for combined-function bends (`SBEN`, `RBEN`, `CSBEND`, `CCBEND` and `CSRCSBEND`) even when tracking
+applies fractional strength errors. Equivalent applied fields produce identical driving terms, as
+linear-optics formulas and tracked trajectories establish. For a 0.1200 m `SBEN` or `CSBEND` with
+K₂ = 4.000 m⁻³ and fractional strength error 0.02000 (dipole field compensated), the real part of
+the horizontal sextupole driving term h₂₁₀₀₀ is 0.6285 instead of 0.6411 (−1.961%), and a 0.001000
+error in `CSRCSBEND` gives 0.6285 instead of 0.6292 (−0.09990%). Tracking agrees exactly between
+equivalent-field cases; standalone multipole elements apply their fractional strength errors.
 
 The script runs serial Elegant on a matched periodic cell with one test magnet and three fixed particles, comparing fractional-error and explicitly scaled-strength decks. Exact drift/quadrupole matrices provide an independent sextupole and octupole oracle, including zero-error and zero-field controls. Bend pairs keep their dipole field and geometry fixed; CSRCSBEND is checked with its actual endpoint optics because it lacks separate dipole compensation.
 """
@@ -179,7 +186,7 @@ def main():
             f"serial CSRCSBEND FSE={frac}: h21000 observed={h(p, 'h21000'):.15g} "
             f"expected={expected:.15g} (effective K2 with native endpoint optics)"
         )
-    verdict(all(defects))
+    verdict(any(defects))
 
 
 if __name__ == "__main__":

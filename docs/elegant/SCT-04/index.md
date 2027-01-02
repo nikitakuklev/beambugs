@@ -1,10 +1,10 @@
 ---
-title: "SCT-04: MATTER collision slices omit incoming transverse drift"
+title: "SCT-04: MATTER and material SCRAPER collision slices omit incoming transverse drift"
 hide:
   - toc
 ---
 
-# SCT-04 — MATTER collision slices omit incoming transverse drift
+# SCT-04 — MATTER and material SCRAPER collision slices omit incoming transverse drift
 
 | | |
 |---|---|
@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [collision slice, matter.c:224–232](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matter.c#L224-L232)<br>[no-collision slice, matter.c:233–237](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matter.c#L233-L237)<br>[multiple-scattering branch, matter.c:189–193](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matter.c#L189-L193)<br>[slice model, matter.tex:21–37](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/matter.tex#L21-L37)<br>[MATTER parameters, track_data.c:2137–2138](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2137-L2138) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [single-scattering selection, matter.c:107](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matter.c#L107)<br>[collision slice, matter.c:224–232](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matter.c#L224-L232)<br>[no-collision slice, matter.c:233–237](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matter.c#L233-L237)<br>[multiple-scattering branch, matter.c:189–193](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matter.c#L189-L193)<br>[material SCRAPER dispatch, limit_amplitudes.c:688–727](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/limit_amplitudes.c#L688-L727)<br>[GPU collision slice, gpu_ports_device.h:2624–2625](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_ports_device.h#L2624-L2625)<br>[slice model, matter.tex:21–37](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/matter.tex#L21-L37)<br>[MATTER parameters, track_data.c:2138–2139](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2138-L2139) |
 
-When MATTER uses single scattering in a finite-length target, each slice containing a collision omits the transverse drift from the slope entering that slice. Correct transport must include that slope times the slice length, in addition to the displacement from the scattering kick. In a one-slice, 0.01 m helium target, shifting the incoming horizontal and vertical slopes by 0.002 and −0.003 leaves all scattered electrons' exit positions unchanged, instead of shifting them by 20.00 µm and −30.00 µm; unscattered electrons drift correctly. Earlier kicks can also expose the error in later slices.
+When MATTER or a finite-length material SCRAPER uses single scattering, each slice containing a collision omits the transverse drift from the slope entering that slice. This branch runs for thin targets and, unless FORCE_MCS=1, at any thickness with NUCLEAR_BREMSSTRAHLUNG=1 or ELECTRON_RECOIL=1. Geometric transport across a slice adds the incoming slope times the slice length to the displacement from the scattering kick. In a one-slice, 0.01 m helium target, shifting the incoming horizontal and vertical slopes by 0.002 and −0.003 leaves all scattered electrons' exit positions unchanged, instead of shifting them by 20.00 µm and −30.00 µm; unscattered electrons drift correctly.
 
 Run `python SCT-04.py` with [_elegant.py](../helpers/_elegant.py) and [_matter.py](../helpers/_matter.py) in the same directory.
 
@@ -24,20 +24,21 @@ Run `python SCT-04.py` with [_elegant.py](../helpers/_elegant.py) and [_matter.p
     [Download SCT-04.py](SCT-04.py)
 
     ```python
-    """SCT-04: MATTER collision slices omit incoming transverse drift
+    """SCT-04: MATTER and material SCRAPER collision slices omit incoming transverse drift
 
-    When MATTER uses single scattering in a finite-length target, each slice containing a collision
-    omits the transverse drift from the slope entering that slice. Correct transport must include that
-    slope times the slice length, in addition to the displacement from the scattering kick. In a
-    one-slice, 0.01 m helium target, shifting the incoming horizontal and vertical slopes by 0.002 and
-    −0.003 leaves all scattered electrons' exit positions unchanged, instead of shifting them by 20.00
-    µm and −30.00 µm; unscattered electrons drift correctly. Earlier kicks can also expose the error in later slices.
+    When MATTER or a finite-length material SCRAPER uses single scattering, each slice containing a
+    collision omits the transverse drift from the slope entering that slice. This branch runs for thin
+    targets and, unless FORCE_MCS=1, at any thickness with NUCLEAR_BREMSSTRAHLUNG=1 or
+    ELECTRON_RECOIL=1. Geometric transport across a slice adds the incoming slope times the slice
+    length to the displacement from the scattering kick. In a one-slice, 0.01 m helium target, shifting
+    the incoming horizontal and vertical slopes by 0.002 and −0.003 leaves all scattered electrons'
+    exit positions unchanged, instead of shifting them by 20.00 µm and −30.00 µm; unscattered electrons
+    drift correctly.
 
     The script tracks 2400 electrons through the target twice with the same random seed, once on axis
     and once with the incoming slopes shifted, so that both runs draw identical collisions and kicks. It
     compares the shift of the exit positions with the geometric requirement L·(a, b), separately for the
-    electrons that scattered and for those that did not; the unscattered electrons are the control and
-    must drift correctly.
+    electrons that scattered and for those that did not; the unscattered electrons serve as the control.
     """
 
     import sys

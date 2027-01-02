@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [straggling, matter.c:256–265](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matter.c#L256-L265)<br>[simplified energy loss, matter.tex:78–94](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/matter.tex#L78-L94)<br>[`ENERGY_STRAGGLE`, track_data.c:2141](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2141) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [straggling, matter.c:256–265](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matter.c#L256-L265)<br>[simplified energy loss, matter.tex:78–94](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/matter.tex#L78-L94)<br>[`ENERGY_STRAGGLE`, track_data.c:2142](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2142) |
 
 With ENERGY_DECAY=1 and ENERGY_STRAGGLE=1, MATTER multiplies each electron's exponential energy loss by 1 + 0.5·N(0, 1), with N(0, 1) a standard normal deviate, and redraws whenever the loss would be negative. The manual states that the loss then has a standard deviation of half its mean, the exponential loss; the redraw instead gives a truncated normal distribution whose mean is 2.762% larger and whose standard deviation is 0.4581 of that mean. For 200000 electrons at 1000 mₑc crossing hydrogen of 10⁻⁴ radiation lengths, the mean loss is 2.750 ± 0.1051% above the exponential law, and the ratio is 0.4576.
 

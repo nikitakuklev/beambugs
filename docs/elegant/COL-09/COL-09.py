@@ -29,7 +29,7 @@ correct = float(impedance(0.5 / DT / FR).real)
 r_code = (N // 2 + 1) / (N * DT) / FR
 term = Q * (1 / r_code - r_code)
 code = -term * RS / r_code / (1 + term**2)
-print(f"Nyquist real impedance: analytic={correct!r} Ohm/m, element={code!r} Ohm/m")
+print(f"Nyquist real impedance: analytic={correct!r} Ohm/m, pre-fix formula={code!r} Ohm/m")
 
 defect = False
 for mode in modes():
@@ -49,9 +49,12 @@ for mode in modes():
     if not np.all(np.isfinite(predicted)):
         sys.exit("Nonfinite model kicks.")
     show(mode, "broadband error", broadband - expected, predicted - expected)
-    defect |= bool(
+    matched = bool(
         np.max(np.abs(broadband - predicted)) < ATOL
         and np.max(np.abs(broadband - expected)) > MIN_ERROR
     )
+    if not matched and not np.allclose(broadband, expected, rtol=0, atol=ATOL):
+        sys.exit("broadband kick matches neither the series nor the Nyquist prediction")
+    defect |= matched
 print(f"tolerance {ATOL:g} rad; defect if the broadband kick is off by more than {MIN_ERROR:g} rad")
 verdict(defect)

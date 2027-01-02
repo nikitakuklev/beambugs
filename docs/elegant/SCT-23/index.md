@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`diagonalization_matrix_3x3`, moments.c:1227–1335](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/moments.c#L1227-L1335)<br>[moments.c:1536–1540](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/moments.c#L1536-L1540)<br>[moments.c:1603–1607](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/moments.c#L1603-L1607)<br>[moments.c:1612–1636](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/moments.c#L1612-L1636)<br>[`accumulateRadiationMatrices`, compute_matrices.c:416–438](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L416-L438)<br>[`ibs_iterations`, elegant.tex:5631–5638](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L5631-L5638)<br>[elegant.tex:5658–5662](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L5658-L5662) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`diagonalization_matrix_3x3`, moments.c:1227–1335](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/moments.c#L1227-L1335)<br>[moments.c:1536–1540](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/moments.c#L1536-L1540)<br>[moments.c:1603–1607](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/moments.c#L1603-L1607)<br>[moments.c:1612–1636](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/moments.c#L1612-L1636)<br>[`accumulateRadiationMatrices`, compute_matrices.c:418–440](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L418-L440)<br>[`ibs_iterations`, elegant.tex:5894–5901](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L5894-L5901)<br>[elegant.tex:5921–5925](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L5921-L5925) |
 
-With ibs_iterations, moments_output rotates each element's intrabeam-scattering (IBS) diffusion out of the principal axes of the beam-frame momentum covariance with the transposed eigenvector matrix, so a momentum ellipsoid tilted by φ gets diffusion tilted by −φ. A ROTATE pair around a drift changes no physics, and the Kubo–Oide diffusion turns with the beam, so the equilibrium must not change. In a 524.8 m ring at 1.5 GeV/c with 1 nC, wrapping every drift in ±45° ROTATE pairs changes the IBS mode emittance e₂ from 21.00 to 20.77 pm (−1.086%) and e₁ by +0.1601%. Without rotated frames this weakly coupled ring is off by under 10⁻⁵, and beams with a diagonal momentum covariance are unaffected.
+With ibs_iterations, moments_output transforms each element's intrabeam-scattering (IBS) diffusion out of the beam-frame momentum covariance principal axes with the transposed eigenvector matrix, mapping a momentum ellipsoid tilted by angle φ to diffusion tilted by −φ. Because a ROTATE pair around a drift is the identity map and Kubo–Oide diffusion transforms covariantly with the beam, equilibrium moments are frame-invariant. In a 524.8 m ring at 1.5 GeV/c with 1 nC, wrapping every drift in ±45° ROTATE pairs shifts IBS mode emittance e₂ from 21.00 to 20.77 pm (−1.086%) and e₁ by +0.1601%. Without rotated frames this weakly coupled ring differs by under 10⁻⁵, and diagonal momentum covariances are unaffected.
 
 Run `python SCT-23.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -26,19 +26,19 @@ Run `python SCT-23.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """SCT-23: moments_output IBS rotates the coupled diffusion tensor with transposed eigenvectors
 
-    With ibs_iterations, moments_output rotates each element's intrabeam-scattering (IBS) diffusion out
-    of the principal axes of the beam-frame momentum covariance with the transposed eigenvector matrix,
-    so a momentum ellipsoid tilted by φ gets diffusion tilted by −φ. A ROTATE pair around a drift
-    changes no physics, and the Kubo–Oide diffusion turns with the beam, so the equilibrium must not
-    change. In a 524.8 m ring at 1.5 GeV/c with 1 nC, wrapping every drift in ±45° ROTATE pairs changes
-    the IBS mode emittance e₂ from 21.00 to 20.77 pm (−1.086%) and e₁ by +0.1601%. Without rotated
-    frames this weakly coupled ring is off by under 10⁻⁵, and beams with a diagonal momentum covariance
-    are unaffected.
+    With ibs_iterations, moments_output transforms each element's intrabeam-scattering (IBS) diffusion
+    out of the beam-frame momentum covariance principal axes with the transposed eigenvector matrix,
+    mapping a momentum ellipsoid tilted by angle φ to diffusion tilted by −φ. Because a ROTATE pair
+    around a drift is the identity map and Kubo–Oide diffusion transforms covariantly with the beam,
+    equilibrium moments are frame-invariant. In a 524.8 m ring at 1.5 GeV/c with 1 nC, wrapping every
+    drift in ±45° ROTATE pairs shifts IBS mode emittance e₂ from 21.00 to 20.77 pm (−1.086%) and e₁ by
+    +0.1601%. Without rotated frames this weakly coupled ring differs by under 10⁻⁵, and diagonal
+    momentum covariances are unaffected.
 
     The script runs moments_output with radiation and IBS (automatic Coulomb logarithm, 30 iterations)
     on a 128-cell, 524.8 m FODO ring at 1.5 GeV/c with a 1 nC bunch and a 1 mrad quadrupole roll, in
     three equivalent descriptions: plain, and with every drift wrapped in a ROTATE pair of ±45° and of
-    ±90°. Since a ROTATE pair around a drift is the identity map, every description must give the plain
+    ±90°. Since a ROTATE pair around a drift is the identity map, every description has the plain
     ring's equilibrium mode emittances and rms sizes at the ring end, outside the rotated frames. The
     controls are the radiation-only emittances of all descriptions and the ±90° wrap, which the
     transposition leaves exact because the eigenvectors of a beam turned by 90° are still the

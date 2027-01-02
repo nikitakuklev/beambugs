@@ -1,8 +1,8 @@
 """TRK-62: TAPERAPE integer division corrupts superellipse boundaries for exponents above 2
 
-TAPERAPE with either superellipse exponent above 2 uses integer division in its boundary construction, accepting particles outside the specified opening. For equal 14.00 mm semi-axes and slopes x′=y′=0.02500, exponent 4 records interception at 0.5600 m instead of the analytic 0.4709 m, an 89.10 mm delay. The ray survives a 0.5200 m element that should intercept it. Independent implicit-boundary calculations and ECOL/MAXAMP controls establish the error for separate horizontal and vertical exponents, zero and positive lengths, and shrinking tapers. STICKY can restore loss counts while postponing missed interceptions to the exit.
+TAPERAPE with either superellipse exponent above 2 uses integer division in its boundary construction, accepting particles outside the specified opening. For equal 14.00 mm semi-axes and slopes x′ = y′ = 0.02500, exponent 4 records interception at 0.5600 m instead of the analytic 0.4709 m, an 89.10 mm delay, so the ray survives a 0.5200 m element. Independent implicit-boundary calculations and ECOL/MAXAMP controls establish the error for separate horizontal and vertical exponents, zero and positive lengths, and shrinking tapers. STICKY can restore loss counts while postponing missed interceptions to the exit.
 
-Compare native acceptance and first interception with the implicit superellipse, using closed forms and 90-digit roots for diagonal rays. Check separate exponents, zero and positive lengths, shrinking tapers, resolution, placement, exact axes and ECOL/MAXAMP controls. --mpi adds a three-rank Pelegant body case.
+The script compares native acceptance and first interception with the implicit superellipse, using closed forms and 90-digit roots for diagonal rays. It checks separate exponents, zero and positive lengths, shrinking tapers, resolution, placement, exact axes and ECOL/MAXAMP controls. Passing --mpi adds a three-rank Pelegant body case.
 """
 
 import itertools

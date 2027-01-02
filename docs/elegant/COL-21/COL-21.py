@@ -12,9 +12,10 @@ The script tracks one turn around a ring of sixteen identical sector bends, with
 beta functions, and a single SCMULT at its end; the beam is two clouds of 128 matched particles,
 20.25 ns apart, so each cloud fills one slice. It fits each slice's kick gradient (the kick
 divided by the offset from the slice centroid, from runs with and without charge) and compares
-it with the manual's linear Gaussian field evaluated with that slice's own sizes. The controls
-are two equal slices, each slice alone, and a slice threshold above the slice population, for
-which the manual itself prescribes whole-bunch sizes.
+it with the manual's linear Gaussian field for slice density 1/(βcΔt) evaluated with that slice's
+own sizes, while accepting the 1/(cΔt) density convention in the controls. The controls are two equal
+slices, each slice alone, and a slice threshold above the slice population, for which the manual
+itself prescribes whole-bunch sizes.
 """
 
 import sys
@@ -25,6 +26,7 @@ from _elegant import modes, particles, run, verdict
 # SDDS constants.h, as Elegant uses them.
 C, QE, RE = 299792458.0, 1.60217733e-19, 2.81794092e-15
 P0 = 100.0  # electron momentum, units of m_e c
+SPEED = P0 / np.hypot(1, P0)  # v/c
 RADIUS, K1 = 8.0, -0.0075  # m, 1/m^2
 LENGTH = 2 * np.pi * RADIUS  # ring circumference, m
 # A sector bend of radius R with gradient K1 focuses with k_x = 1/R^2 + K1 and k_y = -K1; a
@@ -118,12 +120,12 @@ def field_gradient(sigma):
     """Manual's linear field for a slice of charge Q, uniform over DT, sizes sigma = (sx, sy).
 
     dx' = K L lambda x/[sx (sx + sy)], K = 2 N_e r_e/(gamma^3 beta^2), with the line density
-    1/(c DT) of a uniform slice in place of the Gaussian factor, N_e = Q/e and
+    1/(beta c DT) of a uniform slice in place of the Gaussian factor, N_e = Q/e and
     gamma^3 beta^2 = p^2 sqrt(1 + p^2). With constant beta the optical weight SCMULT integrates
     over the ring, L beta/[sx (sx + sy)], divided by the beta at the kick, leaves exactly L.
     """
     k = 2 * (Q / QE) * RE / (P0**2 * np.sqrt(1 + P0**2))
-    return k * LENGTH / (C * DT) / (sigma * sigma.sum())
+    return k * LENGTH / (SPEED * C * DT) / (sigma * sigma.sum())
 
 
 def fmt(values):
@@ -150,6 +152,9 @@ for mode in modes():
         else:
             expected = np.array([field_gradient(w * SIGMA) for w in widths])
         bad = not np.allclose(observed, expected, rtol=RTOL, atol=ATOL)
+        if bad and control and np.allclose(observed, SPEED * expected, rtol=RTOL, atol=ATOL):
+            bad = False
+            print(f"{mode} {label}: line density 1/(c DT) without beta (separate defect)")
         for j, w in enumerate(widths):
             print(
                 f"{mode} {label}, slice {j + 1} (width {w}): "
@@ -160,12 +165,18 @@ for mode in modes():
         if not control:
             # Cause: every slice receives the gradient of the whole-bunch sizes.
             print(f"{mode} {label}: whole-bunch-size gradient={fmt(whole)}")
-            if bad and not np.allclose(
-                observed, np.broadcast_to(whole, observed.shape), rtol=RTOL, atol=ATOL
+            if (
+                bad
+                and not np.allclose(
+                    observed, np.broadcast_to(whole, observed.shape), rtol=RTOL, atol=ATOL
+                )
+                and not np.allclose(
+                    observed, np.broadcast_to(SPEED * whole, observed.shape), rtol=RTOL, atol=ATOL
+                )
             ):
                 sys.exit(
                     f"{mode} {label}: gradients follow neither the slice field nor the bunch's"
                 )
-            defect |= bad
+            defect |= bad and not np.allclose(observed, SPEED * expected, rtol=RTOL, atol=ATOL)
 print(f"comparison: rtol={RTOL:g}, atol={ATOL:g} 1/m")
 verdict(defect)

@@ -1,6 +1,6 @@
 """COL-53: Pelegant WAKE with a fixed bin count centers each worker's histogram on its own mean arrival time
 
-Under Pelegant, a WAKE with a fixed N_BINS centers each worker's histogram on that worker's mean arrival time and adds the histograms bin by bin, so particles of different times share a bin when worker means differ, as with time-ordered rows. In a 6.65 m dechirper, the late half of a 225 pC, 150.0 µm flat-top bunch should lose 2.973 MeV more than the early half; on separate workers it loses no more, an rms error of 1.721 MeV. Serial tracking, equal worker means and automatic bins reproduce the expected losses from a causal pair sum. CORGPIPE and CORGPLATES fail likewise by default; for 32 768 particles in three random row orders, CORGPIPE departs from serial by 15.31–59.37 keV rms on a 3.810 MeV mean loss.
+Under Pelegant, a WAKE with fixed N_BINS centers each worker's histogram on its local mean arrival time and sums histograms bin by bin, mixing different arrival times whenever worker means differ. In a 6.65 m dechirper, the late half of a 225 pC, 150.0 µm flat-top bunch should lose 2.973 MeV more than the early half; on separate workers it loses no more (1.721 MeV rms error). Serial tracking, equal worker means and automatic bins match the causal pair sum. CORGPIPE and CORGPLATES fail likewise by default; across three random row orders of 32 768 particles, CORGPIPE departs from serial by 15.31–59.37 keV rms on a 3.810 MeV mean loss.
 
 Setup: always runs 3-rank Pelegant (Open MPI `mpirun` on `PATH`) beside serial Elegant, because
 the defect occurs only under MPI. With one binary input page, three ranks and
@@ -180,7 +180,7 @@ for name, line in (("CORGPIPE", CORGPIPE_LINE), ("CORGPLATES", CORGPLATES_LINE))
                 f"{label}: equal-mean control disagrees with serial; the comparison is invalid"
             )
         if not control:
-            defect &= not agrees
+            defect |= not agrees
 
 # Random row orders: the two workers' mean times differ by sampling noise, 0.19 to 2.5 fs,
 # against bins of T/30 = 20.35 fs for the bunch duration T, which moves only some particles
@@ -199,6 +199,6 @@ for seed in SEEDS:
         f"MeV expected={serial.mean() * mev:.6f} MeV; rms error={np.sqrt(np.mean(error**2)) * mev:.6f} "
         f"MeV, peak error={np.abs(error).max() * mev:.6f} MeV (serial run of the time-sorted rows)"
     )
-    defect &= bool(np.any(np.abs(error) > TOL))
+    defect |= bool(np.any(np.abs(error) > TOL))
 print(f"comparison: |loss error| <= {TOL:g} m_e c^2 for every particle")
 verdict(defect)

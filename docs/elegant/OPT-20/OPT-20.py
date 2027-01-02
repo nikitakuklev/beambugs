@@ -1,12 +1,12 @@
 """OPT-20: Matrix-method tune shift with amplitude uses the wrong betatron slope phase
 
-Elegant's `tune_shift_with_amplitude` with `turns=0` averages the multi-turn third-order map over
-the betatron ellipse with the slope phase written as α sin θ + cos θ instead of sin θ + α cos θ,
-where α is the Twiss alpha at the start of the ring. The coefficients then depend on the starting
-point, and the cross terms dνx/dAy and dνy/dAx differ. For eight FODO cells with one thin octupole
-of K3L = 3 m⁻³, first-order perturbation theory gives dνx/dAx = 1.411, dνx/dAy = dνy/dAx = −7.538
-and dνy/dAy = 10.07 m⁻¹; Elegant gives 3.658, −29.47, −19.54 and 39.35 m⁻¹ from one start and 1.416,
-−86.53, −7.561 and 115.5 m⁻¹ from another. The tracking method (`turns` > 0) agrees with theory.
+Elegant's `tune_shift_with_amplitude turns=0` averages the multi-turn third-order map over the
+betatron ellipse using slope factor α sin θ + cos θ instead of sin θ + α cos θ, where α is starting
+Twiss alpha. The tune-shift coefficients dν/dA (tune ν, amplitude A) then depend on the ring start,
+and dνₓ/dAᵧ differs from dνᵧ/dAₓ. For eight FODO cells with a thin octupole (K₃L = 3 m⁻³),
+perturbation theory gives dνₓ/dAₓ = 1.411, dνₓ/dAᵧ = dνᵧ/dAₓ = −7.538 and dνᵧ/dAᵧ = 10.07 m⁻¹;
+Elegant reports 3.658, −29.47, −19.54 and 39.35 m⁻¹ from one start and 1.416, −86.53, −7.561 and
+115.5 m⁻¹ from another. Tracking mode (`turns > 0`) agrees with theory.
 
 The script runs serial Elegant `tune_shift_with_amplitude turns=0` with `twiss_output
 concat_order=3` on eight FODO cells of first-order quadrupoles and one thin octupole, starting

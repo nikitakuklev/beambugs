@@ -5,8 +5,8 @@ transverse coordinates x and y, with a minimum degree of 4, where n is the highe
 order. For normal sextupole (n = 2) and octupole (n = 3) components, tracking instead matches
 explicit order n+2. Independent vacuum-field integration validates the documented-order
 trajectories. In a 0.25 m bend of curvature 1 m⁻¹ with K₃ = 3000 m⁻⁴, particles starting at x =
-15–30 mm and y = 20–40 mm with zero slopes acquire slope differences up to 2.823×10⁻⁷. The tested
-quadrupole-only and midplane controls are unaffected.
+15–30 mm and y = 20–40 mm with zero slopes acquire slope differences up to 2.823×10⁻⁷.
+Quadrupole-only and midplane controls are unaffected.
 
 The script tracks particles through a CSBEND with a K2 or K3 term at the automatic expansion order
 and at explicit orders, and compares the automatic result with the documented order n+3 and with
@@ -97,7 +97,7 @@ def trajectory(n, kn, degree):
         solution = solve_ivp(
             rhs, (0, LENGTH), [x0, 0, y0, 0], method="DOP853", rtol=3e-13, atol=2e-15
         )
-        # An unfinished or non-physical integration is an invalid run, not an exit trajectory.
+        # Reject unfinished or non-physical integrations.
         if not solution.success or solution.t[-1] != LENGTH or not np.all(np.isfinite(solution.y)):
             sys.exit(f"integration for K{n}={kn:g}, degree {degree} failed: {solution.message}")
         x, qx, y, qy = solution.y[:, -1]

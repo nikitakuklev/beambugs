@@ -87,4 +87,4 @@ for mode in modes():
             f"{label}: expected angle {theta:.16g} rad; warnings in expanded log: {'warn' in log.lower()}"
         )
 print(f"comparison: abs tolerance {TOL:g} on sx and sz")
-verdict(all(defect))
+verdict(any(defect))

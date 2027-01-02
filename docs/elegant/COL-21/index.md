@@ -12,9 +12,11 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2026-11-03 on Elegant commit [`0355dd6`](https://github.com/rtsoliday/elegant/commit/0355dd6aca12), committed 2026-11-03 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`linearSCKick`, insertSCeffects.cc:509–528](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L509-L528)<br>[`accumulateSCMULT`, insertSCeffects.cc:836–855](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L836-L855)<br>[slice branch of `trackThroughSCMULT`, insertSCeffects.cc:377–472](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/insertSCeffects.cc#L377-L472)<br>[slicing options, elegant.tex:4518–4525](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4518-L4525)<br>[linear field, scmult.tex:10–24](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/scmult.tex#L10-L24) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/5a44799b9223836c2bc052bbcbe1f11aeeab26ab]], fix, opened by others from this evidence |
+| Source | [`linearSCKick`, insertSCeffects.cc:509–528](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L509-L528)<br>[`accumulateSCMULT`, insertSCeffects.cc:1065–1084](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L1065-L1084)<br>[slice branch of `trackThroughSCMULT`, insertSCeffects.cc:377–472](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/insertSCeffects.cc#L377-L472)<br>[slicing options, elegant.tex:4518–4525](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4518-L4525)<br>[linear field, scmult.tex:10–24](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/scmult.tex#L10-L24) |
 
 With constant matched optics, linear SCMULT space-charge forces, slicing on (`slice_duration` > 0), interpolation off and slice populations meeting `slice_threshold`, Elegant normalizes each slice's field gradient by the whole bunch's rms widths. The manual instead treats each slice independently; for transverse rms widths σₓ and σᵧ, its horizontal gradient is proportional to 1/[σₓ(σₓ + σᵧ)], as equal-width and isolated-slice controls confirm. For two equal-charge slices whose widths differ by a factor of 2, the narrow slice's gradient is 9.742×10⁻⁷ m⁻¹ instead of 2.436×10⁻⁶ m⁻¹, 2.500 times too weak, while the wide slice's is 1.600 times too strong.
 
@@ -39,9 +41,10 @@ Run `python COL-21.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     beta functions, and a single SCMULT at its end; the beam is two clouds of 128 matched particles,
     20.25 ns apart, so each cloud fills one slice. It fits each slice's kick gradient (the kick
     divided by the offset from the slice centroid, from runs with and without charge) and compares
-    it with the manual's linear Gaussian field evaluated with that slice's own sizes. The controls
-    are two equal slices, each slice alone, and a slice threshold above the slice population, for
-    which the manual itself prescribes whole-bunch sizes.
+    it with the manual's linear Gaussian field for slice density 1/(βcΔt) evaluated with that slice's
+    own sizes, while accepting the 1/(cΔt) density convention in the controls. The controls are two equal
+    slices, each slice alone, and a slice threshold above the slice population, for which the manual
+    itself prescribes whole-bunch sizes.
     """
 
     import sys
@@ -52,6 +55,7 @@ Run `python COL-21.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     # SDDS constants.h, as Elegant uses them.
     C, QE, RE = 299792458.0, 1.60217733e-19, 2.81794092e-15
     P0 = 100.0  # electron momentum, units of m_e c
+    SPEED = P0 / np.hypot(1, P0)  # v/c
     RADIUS, K1 = 8.0, -0.0075  # m, 1/m^2
     LENGTH = 2 * np.pi * RADIUS  # ring circumference, m
     # A sector bend of radius R with gradient K1 focuses with k_x = 1/R^2 + K1 and k_y = -K1; a
@@ -145,12 +149,12 @@ Run `python COL-21.py` with [_elegant.py](../helpers/_elegant.py) in the same di
         """Manual's linear field for a slice of charge Q, uniform over DT, sizes sigma = (sx, sy).
 
         dx' = K L lambda x/[sx (sx + sy)], K = 2 N_e r_e/(gamma^3 beta^2), with the line density
-        1/(c DT) of a uniform slice in place of the Gaussian factor, N_e = Q/e and
+        1/(beta c DT) of a uniform slice in place of the Gaussian factor, N_e = Q/e and
         gamma^3 beta^2 = p^2 sqrt(1 + p^2). With constant beta the optical weight SCMULT integrates
         over the ring, L beta/[sx (sx + sy)], divided by the beta at the kick, leaves exactly L.
         """
         k = 2 * (Q / QE) * RE / (P0**2 * np.sqrt(1 + P0**2))
-        return k * LENGTH / (C * DT) / (sigma * sigma.sum())
+        return k * LENGTH / (SPEED * C * DT) / (sigma * sigma.sum())
 
 
     def fmt(values):
@@ -177,6 +181,9 @@ Run `python COL-21.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             else:
                 expected = np.array([field_gradient(w * SIGMA) for w in widths])
             bad = not np.allclose(observed, expected, rtol=RTOL, atol=ATOL)
+            if bad and control and np.allclose(observed, SPEED * expected, rtol=RTOL, atol=ATOL):
+                bad = False
+                print(f"{mode} {label}: line density 1/(c DT) without beta (separate defect)")
             for j, w in enumerate(widths):
                 print(
                     f"{mode} {label}, slice {j + 1} (width {w}): "
@@ -187,13 +194,19 @@ Run `python COL-21.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             if not control:
                 # Cause: every slice receives the gradient of the whole-bunch sizes.
                 print(f"{mode} {label}: whole-bunch-size gradient={fmt(whole)}")
-                if bad and not np.allclose(
-                    observed, np.broadcast_to(whole, observed.shape), rtol=RTOL, atol=ATOL
+                if (
+                    bad
+                    and not np.allclose(
+                        observed, np.broadcast_to(whole, observed.shape), rtol=RTOL, atol=ATOL
+                    )
+                    and not np.allclose(
+                        observed, np.broadcast_to(SPEED * whole, observed.shape), rtol=RTOL, atol=ATOL
+                    )
                 ):
                     sys.exit(
                         f"{mode} {label}: gradients follow neither the slice field nor the bunch's"
                     )
-                defect |= bad
+                defect |= bad and not np.allclose(observed, SPEED * expected, rtol=RTOL, atol=ATOL)
     print(f"comparison: rtol={RTOL:g}, atol={ATOL:g} 1/m")
     verdict(defect)
 

@@ -1,11 +1,12 @@
 """SCT-05: Standalone electron recoil omits energy loss
 
-In MATTER, enabling ELECTRON_RECOIL while ENERGY_DECAY and NUCLEAR_BREMSSTRAHLUNG are disabled omits
-the documented recoil energy loss. The energy-processing gates ignore standalone recoil, although
-collisions with target electrons must transfer positive energy. For 20000 electrons of momentum 1000
-mₑc crossing 0.01 m of dilute helium, a Poisson approximation to the option's event rate predicts
-6894 ± 67.21 electrons losing energy, but recoil-only output is bit-identical to all-off output.
-Enabling bremsstrahlung activates thousands of recoil losses, isolating the activation failure.
+In MATTER and finite-length material SCRAPER elements, enabling ELECTRON_RECOIL while ENERGY_DECAY
+and NUCLEAR_BREMSSTRAHLUNG are disabled omits the documented recoil energy loss. The
+energy-processing gates omit standalone recoil, although collisions with target electrons transfer
+positive energy. For 20000 electrons of momentum 1000 mₑc crossing 0.01 m of dilute helium, a
+Poisson approximation to the option's event rate predicts 6894 ± 67.21 electrons losing energy, but
+recoil-only output is bit-identical to all-off output. Enabling bremsstrahlung activates thousands
+of recoil losses, isolating the activation failure.
 
 The script tracks 20000 electrons through the target with every combination of ELECTRON_RECOIL and
 NUCLEAR_BREMSSTRAHLUNG and counts the electrons whose momentum drops. It compares each count with
@@ -29,12 +30,11 @@ ELEMENT = (
 )
 COLUMNS = ("x", "xp", "y", "yp", "t", "p")
 
-# Mean recoil events per electron in the model's own process (matter.c:128): the collision rate
+# Mean recoil events per electron in the model's own process (matter.c:120): the collision rate
 # n_atom 2 pi Z r_e^2 L / P (1/y0 - 1), with y0 the sampler's lower cutoff. It only sizes the
 # expected number of electrons that suffer a recoil, in a Poisson approximation (at least one
-# event); that a recoil must lower the momentum follows from the option's documented contract and
-# the positive Moller cross section. The element actually has 61 independent Bernoulli sections of
-# probability MEAN_RECOIL/61 each, whose exact at-least-one expectation is 6913.18 with binomial
+# event); a recoil lowers the momentum by the option's documented contract and the positive Moller
+# cross section. The element uses 61 independent Bernoulli sections of probability MEAN_RECOIL/61 each, whose exact at-least-one expectation is 6913.18 with binomial
 # sigma 67.26; the recorded serial and MPI counts, 6910 and 6956, pass either 5-sigma comparison.
 MEAN_RECOIL = LENGTH * RHO / (AMU * A) * 2 * np.pi * Z * RE**2 / P0 * (1 / BS_Y0 - 1)
 RECOIL_EXPECTED = COUNT * -np.expm1(-MEAN_RECOIL)

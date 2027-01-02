@@ -106,8 +106,8 @@ def main() -> None:
         f"serial extra scaling per page: density={qfactor:.16g} derivative={dfactor:.16g}; expected=1 for both"
     )
     np.testing.assert_allclose(all_pages["charge"][0], CHARGE, rtol=RTOL, atol=0)
-    # Rebinning evolves the distribution and filtering introduces a small integration residual.
-    # It must conserve charge to 3e-8 relative, as opposed to losing five orders per output.
+    # Rebinning evolves the distribution and filtering introduces a small integration residual,
+    # conserving charge within 3e-8 relative.
     np.testing.assert_allclose(results["rebin"]["charge"], CHARGE, rtol=3e-8, atol=0)
     corrupted = []
     for key, factor in (("density", qfactor), ("derivative", dfactor)):

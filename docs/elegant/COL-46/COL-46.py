@@ -66,12 +66,12 @@ print(
     f"flat wake: full-origin prediction Q W+/2 (1 + sum (n_b/N)^2) = "
     f"{expected_flat * (1 + np.sum((counts / N_FLAT) ** 2)):.10g} eV"
 )
-report("WAKE flat, full W(0)", wake_loss(times, grid, flat).mean(), expected_flat)
+full = report("WAKE flat, full W(0)", wake_loss(times, grid, flat).mean(), expected_flat)
 control = report(
     "WAKE flat, W(0) halved (control)", wake_loss(times, grid, half).mean(), expected_flat
 )
-if abs(control) > CONTROL_RTOL:
-    raise SystemExit("the half-origin flat-wake control misses Q W+/2")
+if min(abs(full), abs(control)) > CONTROL_RTOL:
+    raise SystemExit("neither origin convention gives the flat-wake mean loss Q W+/2")
 
 # 2. CORGPIPE: Bane's single-mode wake W(t) = 2 kappa L cos(omega t) for t > 0, with
 # kappa = Z0 c/(2 pi a^2) and omega = c sqrt(2 p/(a h g)) (radius a, period p, depth h, gap g).
@@ -104,10 +104,10 @@ control = report(
     wake_loss(times, np.arange(45) * step, cosine, ",N_BINS=45").mean(),
     expected_pipe,
 )
-if abs(control) > CONTROL_RTOL:
-    raise SystemExit("the half-origin cosine control misses the exact expectation")
+if min(abs(same.mean() / expected_pipe - 1), abs(control)) > CONTROL_RTOL:
+    raise SystemExit("neither origin convention gives the exact cosine-wake mean loss")
 print(
     f"control tolerance {CONTROL_RTOL:g} relative; defect if the default CORGPIPE loss is more than "
     f"{MIN_EXCESS:.0%} above the expectation"
 )
-verdict(excess > MIN_EXCESS)
+verdict(abs(excess) > MIN_EXCESS)

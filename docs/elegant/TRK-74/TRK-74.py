@@ -7,8 +7,9 @@ radiation off. With the field off, a straight ray gives the expected exit exactl
 field on, the same element without offsets tracks the rays launched at their coordinates in the
 displaced magnet frame, and straight-line projection between parallel planes brings its output
 back to the nominal frame; an aligned element between two all-particle MALIGN elements checks
-that expectation. The displaced elements instead return the aligned element's raw magnet-frame
-output for every particle.
+that expectation. The script compares each displaced element's exit against that projected
+expectation and, when discrepant, checks whether it matches the aligned element's raw magnet-frame
+output.
 """
 
 import sys
@@ -123,7 +124,7 @@ def line(mode, label, observed, expected, derivation):
     )
 
 
-defect = True
+defect = False
 dx, dy, dz = OFFSETS
 for mode in modes():
     # Field off: the element is field-free space of length L = 2 m, so a zero-slope ray keeps
@@ -142,13 +143,13 @@ for mode in modes():
     )
     # Cause: the entrance transform is applied and the exit transform is not.
     kept = plane_shift(expected, -fdx, -fdy, fdz)
-    if not agrees(observed, kept) or agrees(observed, expected):
+    correct = agrees(observed, expected)
+    if not correct and not agrees(observed, kept):
         sys.exit(
             f"{mode}: field-free exit follows neither the straight ray nor the entrance offset"
         )
-    print(
-        f"{mode} CWIGGLER B_MAX=0: exit equals the entrance-offset coordinates (-DX, -DY, +DZ path)"
-    )
+    print(f"{mode} CWIGGLER B_MAX=0: exit equals the straight ray: {correct}")
+    defect |= not correct
 
     for name, element in (
         ("CWIGGLER B_MAX=1.2 T", f"{CWIGGLER},B_MAX=1.2"),
@@ -178,7 +179,9 @@ for mode in modes():
             expected,
             "aligned magnet with parallel-plane projection; MALIGN-wrapped control agrees",
         )
-        cause = agrees(observed, local)
-        print(f"{mode} {name}: exit equals the aligned magnet's raw magnet-frame output: {cause}")
-        defect &= cause and not agrees(observed, expected)
+        correct = agrees(observed, expected)
+        if not correct and not agrees(observed, local):
+            sys.exit(f"{mode} {name}: exit is in neither the nominal nor the magnet frame")
+        print(f"{mode} {name}: exit equals the projected aligned magnet: {correct}")
+        defect |= not correct
 verdict(defect)

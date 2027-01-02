@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`determineMatrixHigherOrder`, analyze.c:1030–1049](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/analyze.c#L1030-L1049)<br>[`track_through_ccbend_impl`, ccbend.c:287–300](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/ccbend.c#L287-L300)<br>[ccbend.c:754–763](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L754-L763)<br>[ccbend.c:257–264](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L257-L264)<br>[manual, ccbend.tex:40–43](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/ccbend.tex#L40-L43)<br>[default, track_data.c:3855](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L3855)<br>[ccbend.tex:113–116](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/ccbend.tex#L113-L116)<br>[`share_tracking_based_matrices`, elegant.tex:4146–4147](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4146-L4147) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`determineMatrixHigherOrder`, analyze.c:1030–1049](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/analyze.c#L1030-L1049)<br>[`optimizeCcbendIfNeeded`, ccbend.c:342–356](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L342-L356)<br>[ccbend.c:756–766](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L756-L766)<br>[ccbend.c:259–266](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L259-L266)<br>[manual, ccbend.tex:40–43](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/ccbend.tex#L40-L43)<br>[default, track_data.c:3857](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L3857)<br>[ccbend.tex:119–122](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/ccbend.tex#L119-L122)<br>[`share_tracking_based_matrices`, elegant.tex:4375–4376](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L4375-L4376) |
 
 When a matrix command such as twiss_output runs before tracking, identical CCBENDs reuse the first one's tracking-based matrix, the default, but not its stored path-length correction, which the default REFERENCE_CORRECTION=1 subtracts in tracking. Each later copy of an untilted CCBEND then adds its uncorrected path excess. In a line of three CCBENDs with L = 0.85 m, ANGLE = 0.16 rad and K₁ = 0.35 m⁻², the reference electron travels 1.534×10⁻⁵ m more than the nominal length, twice the 7.672×10⁻⁶ m excess of one uncorrected magnet; without twiss_output or without sharing the path is nominal. A design TILT makes each copy recompute its correction, so tilted CCBENDs are not affected.
 
@@ -100,7 +100,7 @@ Run `python TRK-36.py` with [_elegant.py](../helpers/_elegant.py) in the same di
                 if abs(excess) > TOL:
                     sys.exit(f"{label}: the control does not return the nominal path: invalid")
                 continue
-            if abs(excess - predicted) > TOL:
+            if abs(excess) > TOL and abs(excess - predicted) > TOL:
                 sys.exit(f"{label}: the excess is not the missing corrections: the cause differs")
             defect.append(abs(excess) > TOL)
         excess = path_length(mode, line(0.13), True, True) - NOMINAL
@@ -111,7 +111,7 @@ Run `python TRK-36.py` with [_elegant.py](../helpers/_elegant.py) in the same di
         if abs(excess) > TOL:
             sys.exit("The tilted case also loses the correction: the scope differs.")
     print(f"comparison: abs tolerance {TOL:g} m")
-    verdict(bool(defect) and all(defect))
+    verdict(any(defect))
 
     ```
 

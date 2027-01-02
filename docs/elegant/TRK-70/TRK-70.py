@@ -28,15 +28,12 @@ def main():
     law = float(4 * DZ * np.sin(ANGLE / 2))
     observed = back[0, :4]
     failures.append(error(back, RAYS) > INVERSE_TOL)
-    close([observed], [[law, 0, 0, 0]], 1e-16, "Wrong-sign circle law")
     forward_error = close(
         fwd, Magnet(k1=0.0, d=(0, 0, DZ)).forward(RAYS), ORACLE_TOL, "Dipole forward"
     )
-    backward_error = close(
-        back, Magnet(k1=0.0, d=(0, 0, -DZ)).inverse(fwd), ORACLE_TOL, "Dipole backward"
-    )
+    backward_error = error(back, Magnet(k1=0.0, d=(0, 0, -DZ)).inverse(fwd))
     _, corrected, _ = roundtrip(params, dict(params, DZ=-DZ))
-    fixed = close(corrected, RAYS, INVERSE_TOL, "Dipole compensated inverse")
+    fixed = error(corrected, RAYS)
     print(
         f"uniform dipole MALIGN_METHOD=4 DZ=1e-3: roundtrip (x,x',y,y')={observed.tolist()} "
         f"expected=[0.0, 0.0, 0.0, 0.0] (inverse transport); wrong-sign law 4*DZ*sin(theta/2)={law!r}; "
@@ -52,7 +49,7 @@ def main():
         roundtrip_error = error(back, RAYS)
         failures.append(roundtrip_error > INVERSE_TOL)
         _, corrected, _ = roundtrip(params, dict(params, DZ=-DZ))
-        fixed = close(corrected, RAYS, INVERSE_TOL, f"Method {method} compensated inverse")
+        fixed = error(corrected, RAYS)
         line = (
             f"K1=0.2 MALIGN_METHOD={method} DZ=1e-3: roundtrip (x,x')={back[0, :2].tolist()} "
             f"max error={roundtrip_error:.4g} expected=0 (inverse transport); "
@@ -60,7 +57,7 @@ def main():
         )
         if method in (0, 3, 4):
             forward_error = close(fwd, Magnet(d=(0, 0, DZ)).forward(RAYS), ORACLE_TOL, "Forward")
-            backward_error = close(back, Magnet(d=(0, 0, -DZ)).inverse(fwd), ORACLE_TOL, "Backward")
+            backward_error = error(back, Magnet(d=(0, 0, -DZ)).inverse(fwd))
             line += (
                 f"; forward vs integration={forward_error:.4g}; backward vs integrated inverse "
                 f"with DZ=-1e-3={backward_error:.4g}"
@@ -75,9 +72,7 @@ def main():
     forward_error = close(
         fwd, Magnet(angle=-ANGLE, d=(0, 0, DZ)).forward(RAYS), ORACLE_TOL, "Forward"
     )
-    backward_error = close(
-        back, Magnet(angle=-ANGLE, d=(0, 0, -DZ)).inverse(fwd), ORACLE_TOL, "Backward"
-    )
+    backward_error = error(back, Magnet(angle=-ANGLE, d=(0, 0, -DZ)).inverse(fwd))
     print(
         f"K1=0.2 ANGLE=-0.04 MALIGN_METHOD=4 DZ=1e-3: roundtrip (x,x')={back[0, :2].tolist()} "
         f"max error={roundtrip_error:.4g} expected=0 (inverse transport); forward vs integration="

@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [manual text for `alphac`, `alphac2` and `alphac3`, doc/elegant.tex:8272–8275](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8272-L8275)<br>[orbit series definition, twiss.cc:253–260](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L253-L260)<br>[`alpha3` accumulation, twiss.cc:2392–2403](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L2392-L2403) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [manual text for `alphac`, `alphac2` and `alphac3`, doc/elegant.tex:8548–8551](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8548-L8551)<br>[orbit series definition, twiss.cc:255–262](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L255-L262)<br>[`alpha3` accumulation, twiss.cc:2402–2413](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L2402-L2413) |
 
-The Elegant manual gives the path length as s = s₀ + αc L δ + αc2 L δ² + αc3 L δ², with δ the relative momentum offset, for the Twiss outputs `alphac`, `alphac2` and `alphac3`. The last power should be 3: `alphac3` is the coefficient of δ³. For a prescribed one-turn map of length 10 m with path 10 m + 2 m·δ² + 7 m·δ³, Elegant writes αc = 0, αc2 = 0.2000 and αc3 = 0.7000, and tracking gives 10.01 m at δ = −0.1 and 10.03 m at δ = +0.1; the printed equation predicts 10.09 m at both.
+The Elegant manual gives the path length as s = s₀ + αc L δ + αc2 L δ² + αc3 L δ², with δ the relative momentum offset, for the Twiss outputs `alphac`, `alphac2` and `alphac3`. The implementation defines `alphac3` as the coefficient of δ³. For a prescribed one-turn map of length 10 m with path 10 m + 2 m·δ² + 7 m·δ³, Elegant writes αc = 0, αc2 = 0.2000 and αc3 = 0.7000, and tracking gives 10.01 m at δ = −0.1 and 10.03 m at δ = +0.1; the printed equation predicts 10.09 m at both.
 
 Run `python DOC-01.py` with [_elegant.py](../helpers/_elegant.py) and [_matr.py](../helpers/_matr.py) in the same directory.
 
@@ -27,10 +27,11 @@ Run `python DOC-01.py` with [_elegant.py](../helpers/_elegant.py) and [_matr.py]
     """DOC-01: Manual gives the third-order momentum compaction term as δ² instead of δ³
 
     The Elegant manual gives the path length as s = s₀ + αc L δ + αc2 L δ² + αc3 L δ², with δ the
-    relative momentum offset, for the Twiss outputs `alphac`, `alphac2` and `alphac3`. The last power
-    should be 3: `alphac3` is the coefficient of δ³. For a prescribed one-turn map of length 10 m with
-    path 10 m + 2 m·δ² + 7 m·δ³, Elegant writes αc = 0, αc2 = 0.2000 and αc3 = 0.7000, and tracking
-    gives 10.01 m at δ = −0.1 and 10.03 m at δ = +0.1; the printed equation predicts 10.09 m at both.
+    relative momentum offset, for the Twiss outputs `alphac`, `alphac2` and `alphac3`. The
+    implementation defines `alphac3` as the coefficient of δ³. For a prescribed one-turn map of length
+    10 m with path 10 m + 2 m·δ² + 7 m·δ³, Elegant writes αc = 0, αc2 = 0.2000 and αc3 = 0.7000, and
+    tracking gives 10.01 m at δ = −0.1 and 10.03 m at δ = +0.1; the printed equation predicts 10.09 m at
+    both.
 
     Setup: `ELEGANT_SOURCE` set to a clone of rtsoliday/elegant; the script reads the manual's LaTeX
     source from it.

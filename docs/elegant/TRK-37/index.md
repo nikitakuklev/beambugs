@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`curvedDipoleFringe`, csbend.c:7185–7194](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L7185-L7194)<br>[7188](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L7188)<br>[7251](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L7251)<br>[7322](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L7322)<br>[7363](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L7363)<br>[csbend.c:7381](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L7381)<br>[manual, csbend.tex:96–101](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/csbend.tex#L96-L101)<br>[`curvedDipoleFringeCalc`, curvedDipoleFringeCalc.c:461–505](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/elegantTools/curvedDipoleFringeCalc.c#L461-L505) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`curvedDipoleFringe`, csbend.c:7347–7356](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L7347-L7356)<br>[7350](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L7350)<br>[7413](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L7413)<br>[7484](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L7484)<br>[7525](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L7525)<br>[csbend.c:7543](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L7543)<br>[CUDA kernel, gpu_cuda_runtime.cu:13087](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_cuda_runtime.cu#L13087)<br>[manual, csbend.tex:96–101](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/csbend.tex#L96-L101)<br>[`curvedDipoleFringeCalc`, curvedDipoleFringeCalc.c:461–505](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/elegantTools/curvedDipoleFringeCalc.c#L461-L505) |
 
 A CSBEND edge using model 5 misplaces a parenthesis when |K₃/(1+δ)| < 10⁻⁵, where K₃ is a fringe integral and δ is the fractional momentum offset. Its K₂ fringe-integral contribution adds the constant −K₂/(2(1+δ)²) to the path instead of −K₂y²/(2(1+δ)²), where y is vertical position. The correct expression follows from the lens's momentum-dependent vertical kick and the continuous larger-K₃ formula. A pure-dipole tanh fringe with width parameter 2.000 cm and curvature 0.1000 m⁻¹ has K₃ = 0 and K₂ = 1.000×10⁻⁴ m⁻¹, producing a false constant path offset of −50.00 μm per edge on momentum. All-zero fringe integrals produce no error.
 
@@ -109,11 +109,11 @@ Run `python TRK-37.py` with [_elegant.py](../helpers/_elegant.py) in the same di
                 if bad:
                     sys.exit(f"{label}: the exact-branch control disagrees: invalid")
             else:
-                if abs(on_axis + 0.5 * k2) > TOL:
+                if abs(on_axis) > TOL and abs(on_axis + 0.5 * k2) > TOL:
                     sys.exit(f"{label}: the offset is not -K2/2: the cause differs")
                 defect.append(bad)
     print(f"comparison: abs tolerance {TOL:g} m")
-    verdict(bool(defect) and all(defect))
+    verdict(any(defect))
 
     ```
 

@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`readErrorMultipoleData`, multipole.c:267–283](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L267-L283)<br>[shallow copies, multipole.c:91–105](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L91-L105)<br>[steering overwrite, multipole.c:1844–1857](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1844-L1857)<br>[KQUAD guard, multipole.c:830](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/multipole.c#L830)<br>[KSEXT guard, multipole.c:906](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/multipole.c#L906)<br>[steering consumer, multipole.c:1490–1501](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1490-L1501)<br>[KQUAD steering manual, kquad.tex:38](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/kquad.tex#L38)<br>[KSEXT steering manual, ksext.tex:38](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/ksext.tex#L38)<br>[factor metadata, track_data.c:1278](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L1278) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`readErrorMultipoleData`, multipole.c:267–283](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L267-L283)<br>[shallow copies, multipole.c:91–105](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L91-L105)<br>[steering overwrite, multipole.c:1848–1861](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L1848-L1861)<br>[KQUAD guard, multipole.c:741](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L741)<br>[KSEXT guard, multipole.c:770](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L770)<br>[steering consumer, multipole.c:1494–1505](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L1494-L1505)<br>[`reset_special_elements()`, compute_matrices.c:2397–2416](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L2397-L2416)<br>[KQUAD steering manual, kquad.tex:38](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/kquad.tex#L38)<br>[KSEXT steering manual, ksext.tex:38](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/ksext.tex#L38)<br>[factor metadata, track_data.c:1279](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L1279) |
 
-KQUAD and KSEXT magnets sharing a STEERING_MULTIPOLES filename share mutable coefficients scaled by each magnet's STEERING_MULTIPOLE_FACTOR. A magnet can therefore use another magnet's factor on later passes; separate files with identical contents preserve the intended fields. In a three-pass KQUAD test, a steering magnet at factor 1.25 followed by a zero-field magnet at factor 0 gives a 49 mₑc electron horizontal slopes x′ = −4.280×10⁻³ and −4.566×10⁻³ on passes 2 and 3, instead of −4.272×10⁻³ and −4.561×10⁻³. Across the test beam, the largest vertical-slope error reaches 2.094×10⁻⁴ on pass 3. Independent Lorentz integration and equal-factor controls show that changing the zero-field magnet's factor cannot physically change the trajectory.
+KQUAD, KSEXT, DQCOR and corrector elements that name the same STEERING_MULTIPOLES file share mutable coefficients modified by each element's STEERING_MULTIPOLE_FACTOR and order cutoffs. One element can therefore overwrite another's fields on later passes, or on the first pass when a corrector follows a KQUAD; separate files with identical contents preserve the intended fields. In a three-pass KQUAD test, a steering magnet at factor 1.25 followed by a zero-field magnet at factor 0 gives a 49 mₑc electron horizontal slopes x′ = −4.280×10⁻³ and −4.566×10⁻³ on passes 2 and 3, instead of −4.272×10⁻³ and −4.561×10⁻³. Across the test beam, the largest vertical-slope error reaches 2.094×10⁻⁴ on pass 3. Independent Lorentz integration and equal-factor controls establish the expected trajectory.
 
 Run `python TRK-25.py` with [_elegant.py](../helpers/_elegant.py) and [_multipole.py](../helpers/_multipole.py) in the same directory.
 
@@ -26,14 +26,15 @@ Run `python TRK-25.py` with [_elegant.py](../helpers/_elegant.py) and [_multipol
     ```python
     """TRK-25: Shared steering multipole tables carry one element's factor into another
 
-    KQUAD and KSEXT magnets sharing a STEERING_MULTIPOLES filename share mutable coefficients scaled by
-    each magnet's STEERING_MULTIPOLE_FACTOR. A magnet can therefore use another magnet's factor on later
-    passes; separate files with identical contents preserve the intended fields. In a three-pass KQUAD
-    test, a steering magnet at factor 1.25 followed by a zero-field magnet at factor 0 gives a 49 mₑc
-    electron horizontal slopes x′ = −4.280×10⁻³ and −4.566×10⁻³ on passes 2 and 3, instead of
-    −4.272×10⁻³ and −4.561×10⁻³. Across the test beam, the largest vertical-slope error reaches
-    2.094×10⁻⁴ on pass 3. Independent Lorentz integration and equal-factor controls show that changing
-    the zero-field magnet's factor cannot physically change the trajectory.
+    KQUAD, KSEXT, DQCOR and corrector elements that name the same STEERING_MULTIPOLES file share
+    mutable coefficients modified by each element's STEERING_MULTIPOLE_FACTOR and order cutoffs. One element
+    can therefore overwrite another's fields on later passes, or on the first pass when a corrector
+    follows a KQUAD; separate files with identical contents preserve the intended fields. In a
+    three-pass KQUAD test, a steering magnet at factor 1.25 followed by a zero-field magnet at factor 0
+    gives a 49 mₑc electron horizontal slopes x′ = −4.280×10⁻³ and −4.566×10⁻³ on passes 2 and 3,
+    instead of −4.272×10⁻³ and −4.561×10⁻³. Across the test beam, the largest vertical-slope error
+    reaches 2.094×10⁻⁴ on pass 3. Independent Lorentz integration and equal-factor controls establish
+    the expected trajectory.
 
     The script tracks 12 electrons for three passes through a KQUAD or KSEXT magnet A, with steering
     kicks and a steering table at factor 1.25, followed by a magnet B of zero strength and zero kicks
@@ -63,8 +64,8 @@ Run `python TRK-25.py` with [_elegant.py](../helpers/_elegant.py) and [_multipol
     def oracle(initial, main_order, strength, factor_after_first):
         """Exit x, xp, y, yp after each pass through A followed by B's drift.
 
-        A uses `factor_after_first` from the second pass on. B is a pure drift (zero strength, zero kicks): its steering factor multiplies zero kicks and
-        cannot change the physical trajectory.
+        A uses `factor_after_first` from the second pass on. B is a pure drift (zero strength, zero
+        kicks): its steering factor multiplies zero kicks and cannot change the physical trajectory.
         """
         state = canonical(initial)
         outputs = []
@@ -150,15 +151,16 @@ Run `python TRK-25.py` with [_elegant.py](../helpers/_elegant.py) and [_multipol
                 if max(compare(f"{label} separate files", separate, expected)) > ATOL:
                     sys.exit(f"{label}: the separate-file control disagrees with the oracle")
                 errors = compare(f"{label} shared file", shared, expected)
-                # Cause: A is evaluated with B's factor from the second pass on.
-                contaminated = oracle(initial, m, strength, factor_b)
-                if not all(np.all(np.isfinite(c)) for c in contaminated):
-                    sys.exit(f"{label}: the contaminated-factor oracle is not finite")
-                if not all(
-                    np.allclose(s, c, rtol=0, atol=ATOL, equal_nan=False)
-                    for s, c in zip(shared, contaminated, strict=True)
-                ):
-                    sys.exit(f"{label}: the shared-file result is not A evaluated with B's factor")
+                if max(errors[1:]) > ATOL:
+                    # Cause: A is evaluated with B's factor from the second pass on.
+                    contaminated = oracle(initial, m, strength, factor_b)
+                    if not all(np.all(np.isfinite(c)) for c in contaminated):
+                        sys.exit(f"{label}: the contaminated-factor oracle is not finite")
+                    if not all(
+                        np.allclose(s, c, rtol=0, atol=ATOL, equal_nan=False)
+                        for s, c in zip(shared, contaminated, strict=True)
+                    ):
+                        sys.exit(f"{label}: the shared-file result is not A evaluated with B's factor")
                 if factor_b == FACTOR_A:
                     if max(errors) > ATOL:
                         sys.exit(f"{label}: equal factors disagree with the oracle")

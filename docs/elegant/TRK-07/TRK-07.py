@@ -52,8 +52,8 @@ def slope(mode, pmfreq, pmdecay):
     )
     if len(out["t"]) != 12:
         sys.exit(f"{mode}: {12 - len(out['t'])} particles lost")
-    # The element has L = 0 and must leave arrival times unchanged (they do to within two floating-point steps of a 2 ns time, 8.3e-25 s); a changed
-    # time separation would invalidate the slope.
+    # The element has L = 0 and leaves arrival times unchanged (within two floating-point steps
+    # of a 2 ns time, 8.3e-25 s); a changed time separation would invalidate the slope.
     if not np.allclose(out["t"], beam["t"], rtol=0, atol=1e-24):
         sys.exit(f"{mode}: the element changed the arrival times: comparison not valid.")
     gamma = np.sqrt(1 + out["p"] ** 2)

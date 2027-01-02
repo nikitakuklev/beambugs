@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [declaration, csbend.c:2810](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L2810)<br>[Makefile, Makefile:230](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/Makefile#L230)<br>[Makefile.mpi, Makefile.mpi:187](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/Makefile.mpi#L187)<br>[cleanup, csbend.c:4251–4264](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L4251-L4264)<br>[IGF allocation, csbend.c:3640–3645](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3640-L3645)<br>[IGF, track_data.c:2071](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2071) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [declaration, csbend.c:2849](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L2849)<br>[Makefile, Makefile:230](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/Makefile#L230)<br>[Makefile.mpi, Makefile.mpi:187](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/Makefile.mpi#L187)<br>[cleanup, csbend.c:4336–4349](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L4336-L4349)<br>[IGF allocation, csbend.c:3715–3720](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3715-L3720)<br>[IGF, track_data.c:2072](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2072) |
 
 In the default build, a CSRCSBEND with IGF=1 frees its integrated-Green-function arrays at exit but keeps the static pointers to them, so the next CSRCSBEND of the run reallocates or frees the released memory again. For 5001 electrons in a 0.8 m, 0.4 rad bend with 128 bins, one step through one IGF bend completes, but a second step, a second pass, a second IGF bend or a following CSRCSBEND without IGF each abort with a double free, and Valgrind reports the invalid realloc or free. A single traversal of one IGF bend with no later CSRCSBEND is unaffected.
 
@@ -32,9 +32,9 @@ Run `python COL-41.py` with [_csr.py](../helpers/_csr.py) and [_elegant.py](../h
 
     The script tracks 5001 electrons (Gaussian quantiles, σ_ct = 12 μm, p = 1500 mₑc, 10⁻¹⁸ C) through a
     0.8 m, 0.4 rad, 24-slice CSRCSBEND with STEADY_STATE=1, IGF=1 and BINS=128. One step through one
-    bend is the control and must complete. The cases are two steps, two passes, a second IGF bend and a
-    following IGF=0 bend; each must complete like the control. For each, the script prints the exit of a
-    plain run and the first invalid heap operation Valgrind reports.
+    bend serves as the control. The test cases cover two steps, two passes, a second IGF bend and a
+    following IGF=0 bend, each expected to complete cleanly like the control. For each, the script
+    prints the exit of a plain run and the first invalid heap operation Valgrind reports.
     """
 
     import re

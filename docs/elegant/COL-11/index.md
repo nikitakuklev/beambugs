@@ -12,11 +12,11 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [final grid preparation, csbend.c:3960](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3960)<br>[zeroed grid, csbend.c:4016–4020](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L4016-L4020)<br>[wake marked valid, csbend.c:4167](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L4167)<br>[hand-off to CSRDRIFT, csbend.c:4214–4217](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L4214-L4217)<br>[spacing read, csbend.c:4581](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L4581)<br>[gather, csbend.c:4794–4799](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L4794-L4799)<br>[Stupakov dispatch, csbend.c:4575–4576](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L4575-L4576)<br>[parameter table, track_data.c:2060](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2060)<br>[CSRDRIFT manual, csrdrift.tex:54–60](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/csrdrift.tex#L54-L60) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Tags | <span class="bb-tag">known-limitation</span> [?](../../methodology.md#tags) |
+| Source | [final grid preparation, csbend.c:4041](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L4041)<br>[zeroed grid and warning, csbend.c:4097–4105](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L4097-L4105)<br>[downstream check, csbend.c:2827–2840](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L2827-L2840)<br>[wake marked valid, csbend.c:4252](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L4252)<br>[hand-off to CSRDRIFT, csbend.c:4299–4302](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L4299-L4302)<br>[Stupakov dispatch, csbend.c:4700–4701](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L4700-L4701)<br>[plain-drift branch, csbend.c:4706–4732](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L4706-L4732)<br>[gather, csbend.c:4945–4950](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L4945-L4950)<br>[parameter table, track_data.c:2061](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2061)<br>[CSRDRIFT manual, csrdrift.tex:54–60](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/csrdrift.tex#L54-L60) |
 
-With `BIN_ONCE=1`, a CSRCSBEND passes zero wake-grid spacing to a following exponential-attenuation CSRDRIFT. In the reproduction the drift bins no particles and applies no kick, warning at every step; the zero-spacing failure can behave differently on other builds. For a one-slice 0.5 m, 50 mrad bend followed by a 0.1 m drift with 1000 m attenuation length, a 1 nC, 1 mm rms Gaussian electron bunch at 2000 mₑc should lose a further 681.0 eV per electron on average, as integration of the exported wake confirms, but loses zero. A drift with `USE_STUPAKOV=1` gives identical nonzero kicks for both binning settings.
+With `BIN_ONCE=1`, a CSRCSBEND passes zero wake-grid spacing to a following non-Stupakov CSRDRIFT, so the drift applies no CSR wake. The bend warns when a downstream non-Stupakov drift follows, and the drift tracks as a plain drift rather than reusing the bend's cached wake. For a one-slice 0.5 m, 50 mrad bend followed by a 0.1 m attenuation-mode drift with 1000 m attenuation length, a 1 nC, 1 mm rms Gaussian electron bunch at 2000 mₑc should lose a further 681.0 eV per electron on average, as integration of the exported wake confirms, but loses zero. A drift with `USE_STUPAKOV=1` gives identical nonzero kicks for both binning settings.
 
 Run `python COL-11.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -27,11 +27,9 @@ Run `python COL-11.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """COL-11: BIN_ONCE clears the grid required by attenuation-mode CSRDRIFT
 
-    With `BIN_ONCE=1`, a CSRCSBEND passes zero wake-grid spacing to a following exponential-attenuation CSRDRIFT. In the reproduction the drift bins no particles and applies no kick, warning at every step; the zero-spacing failure can behave differently on other builds. For a one-slice 0.5 m, 50 mrad bend followed by a 0.1 m drift with 1000 m attenuation length, a 1 nC, 1 mm rms Gaussian electron bunch at 2000 mₑc should lose a further 681.0 eV per electron on average, as integration of the exported wake confirms, but loses zero. A drift with `USE_STUPAKOV=1` gives identical nonzero kicks for both binning settings.
+    With `BIN_ONCE=1`, a CSRCSBEND passes zero wake-grid spacing to a following non-Stupakov CSRDRIFT, so the drift applies no CSR wake. The bend warns when a downstream non-Stupakov drift follows, and the drift tracks as a plain drift rather than reusing the bend's cached wake. For a one-slice 0.5 m, 50 mrad bend followed by a 0.1 m attenuation-mode drift with 1000 m attenuation length, a 1 nC, 1 mm rms Gaussian electron bunch at 2000 mₑc should lose a further 681.0 eV per electron on average, as integration of the exported wake confirms, but loses zero. A drift with `USE_STUPAKOV=1` gives identical nonzero kicks for both binning settings.
 
-    The script tracks 16384 electrons (p = 2000 m_e c, 1 nC, 1 mm rms) through a one-slice CSRCSBEND (0.5 m, 50 mrad) and a 0.1 m CSRDRIFT with exponential attenuation, once with BIN_ONCE=0 and once with BIN_ONCE=1. The drift kick of the BIN_ONCE=0 run is compared with an independent integration of the wake the bend exports, and the BIN_ONCE=1 run with it. The BIN_ONCE=1 drift must leave the momenta at the bend exit, which is the same for both settings, while
-    the oracle's kick is nonzero. The control is a Stupakov-model drift, which builds its own grid and must
-    not depend on BIN_ONCE.
+    The script tracks 16384 electrons (p = 2000 m_e c, 1 nC, 1 mm rms) through a one-slice CSRCSBEND (0.5 m, 50 mrad) and a 0.1 m CSRDRIFT with exponential attenuation, once with BIN_ONCE=0 and once with BIN_ONCE=1. The drift kick of the BIN_ONCE=0 run is compared with an independent integration of the wake the bend exports, and the BIN_ONCE=1 run is checked against the same oracle. The script checks whether the BIN_ONCE=1 drift leaves momenta unchanged at the bend-exit values while the oracle kick is nonzero. The control is a Stupakov-model drift, which builds its own grid and gives identical nonzero kicks for both BIN_ONCE settings.
     """
 
     import sys
@@ -139,8 +137,8 @@ Run `python COL-11.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     STUPAKOV_DRIFT = f"CSRDRIFT,L={DRIFT_L!r},N_KICKS={KICKS},USE_STUPAKOV=1"
     defect = False
     for mode in modes():
-        # Bend exit (zero-length drift) and the wake the bend exports. The bend exit must not depend on
-        # BIN_ONCE: with it the momenta of the BIN_ONCE=1 attenuation drift are compared below.
+        # Bend exit (zero-length drift) and the wake the bend exports. Both BIN_ONCE settings give the
+        # same bend exit, which is compared against the BIN_ONCE=1 attenuation drift below.
         exit_beam, wake, _ = track(mode, 0, "DRIFT,L=0", output=True)
         if not np.array_equal(track(mode, 1, "DRIFT,L=0")[0]["p"], exit_beam["p"]):
             sys.exit("The bend exit depends on BIN_ONCE.")
@@ -158,6 +156,7 @@ Run `python COL-11.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             show(mode, label, mean_gain, mean_oracle)
             print(
                 f"{mode} attenuation drift, BIN_ONCE={bin_once}: max |p - oracle|={error:.10g} m_e c; "
+                f"'provides no CSR wake' warnings: {log.count('provides no CSR wake')}; "
                 f"'particles binned' warnings: {log.count('only 0 of')}"
             )
             if bin_once == 0 and not np.allclose(out["p"], oracle, rtol=0, atol=ATOL_P):

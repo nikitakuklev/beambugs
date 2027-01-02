@@ -1,6 +1,6 @@
 """TRK-59: TAPERAPE uses a polar angle as an ellipse parameter and accepts particles outside the wall
 
-TAPERAPE with unequal semi-axes and default exponents uses a particle's polar angle as an ellipse parameter, making the accepted cross-section too large away from the principal axes. With semi-axes 12.00 and 6.000 mm, the aperture extends 25.00% too far along a diagonal ray. A particle with x′=y′=0.02000 is lost at 0.3354 m instead of the analytic 0.2683 m, and survives a 0.3000 m element that should intercept it. The implicit ellipse equation and an equivalent ECOL establish the error. Refining RESOLUTION does not remove it; circular and principal-axis controls agree.
+TAPERAPE with unequal semi-axes and default exponents uses a particle's polar angle as an ellipse parameter, making the accepted cross-section too large away from the principal axes. With semi-axes 12.00 and 6.000 mm, the aperture extends 25.00% too far along a diagonal ray. A particle with x′=y′=0.02000 is lost at 0.3354 m instead of the analytic 0.2683 m, and survives a 0.3000 m element whose wall it crosses. The implicit ellipse equation and an equivalent ECOL establish the error. Refining RESOLUTION does not remove it; circular and principal-axis controls agree.
 
 Compare native wall crossings with the implicit ellipse equation, including a true shrinking taper, and compare entrance acceptance with an equivalent ECOL. Check resolution refinement, circular and principal-axis controls, common placement and STICKY.
 """

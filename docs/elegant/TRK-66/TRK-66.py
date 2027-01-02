@@ -1,6 +1,6 @@
 """TRK-66: CWIGGLER field normalization treats reference momentum as Lorentz gamma
 
-A CWIGGLER specified by magnetic field uses √(P₀²−1) instead of P₀ for its reference rigidity, where P₀ is reference momentum in units mc. This makes the physical field and trajectory depend on the chosen reference. For a 0.8000 m, 0.03000 T sinusoidal wiggler at 30.00 mc, the paraxial path excess is 69.83 µm instead of 69.75 µm. Independent integration of the magnetic impulse and direct evaluation of both field routines establish the misplaced energy conversion. The field excess falls to 1.451×10⁻⁸ at 3 GeV, making the practical concern low-energy use.
+A CWIGGLER specified by magnetic field uses √(P₀²−1) instead of P₀ for its reference rigidity, where P₀ is reference momentum in units mc. This makes the physical field and trajectory depend on the chosen reference. For a 0.8000 m, 0.03000 T sinusoidal wiggler at 30.00 mc, the paraxial path excess is 69.83 µm instead of 69.75 µm. Independent integration of the magnetic impulse and direct evaluation of both field routines establish the misplaced energy conversion. The relative field excess falls to 1.451×10⁻⁸ at 3 GeV.
 
 The script integrates the physical sinusoidal magnetic impulse and its paraxial path excess, using CWIGGLER's own electron constants. It tracks the same 30 mc particle at three reference momenta, two integrator orders and two resolutions, with radiation disabled and a zero-field control. A reference-only path difference and the predicted erroneous rigidity factor isolate the normalization.
 """

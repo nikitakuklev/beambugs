@@ -1,6 +1,6 @@
 """COL-58: CORGPLATES ignores valid positive DT when sampling and binning its wake
 
-CORGPLATES checks that a positive `DT` is no larger than its default interval 0.1/(kc), with k the wavenumber of the plates' wake, but never uses it: the wake is sampled and the beam binned at the default interval whatever finer `DT` is given, so the resolution setting has no effect. CORGPIPE applies its `DT`. For a 180.0 pC, 8.393 ps electron bunch in 1.650 m of plates with a 0.9000 mm half-gap, the energy loss stays 178.1 keV rms from a causal pair sum at the actual arrival times with `DT` omitted, a quarter and a tenth of the default; honoring `DT` reduces that binning error to 78.45 and 33.90 keV.
+CORGPLATES checks that a positive `DT` is no larger than its default interval 0.1/(kc), with k the plates' wake wavenumber and c the speed of light, but never uses it: the wake is sampled and the beam binned at the default interval whatever finer `DT` is given, so the resolution setting has no effect. CORGPIPE applies its `DT`. For a 180.0 pC, 8.393 ps electron bunch in 1.650 m of plates with a 0.9000 mm half-gap, the energy loss stays 178.1 keV rms from a causal pair sum at the actual arrival times with `DT` omitted, a quarter and a tenth of the default; honoring `DT` reduces that binning error to 78.45 and 33.90 keV.
 
 The script tracks a fixed 1536-particle bunch through 1.65 m of CORGPLATES with DT omitted, a
 quarter and a tenth of the default interval, and compares each energy loss with a causal pair sum

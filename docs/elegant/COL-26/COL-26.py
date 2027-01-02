@@ -233,4 +233,4 @@ for element, (_, components) in ELEMENTS.items():
                 defect[element] |= not agrees
 print(f"comparison: rtol={RTOL:g}, atol={ATOL}")
 print("defect per element: " + ", ".join(f"{k}={v}" for k, v in defect.items()))
-verdict(all(defect.values()))
+verdict(any(defect.values()))

@@ -1,7 +1,7 @@
 """OPT-22: Coupling integral reads a KSEXT's YAW as its vertical offset DY
 
 Elegant's `twiss_output` coupling estimate (`couplingIntegral`, `emittanceRatio`) includes the skew
-gradient K2·(y − DY) of vertically displaced sextupoles, but for a KSEXT it reads DY through the
+gradient K2·(DY − y) of vertically displaced sextupoles, but for a KSEXT it reads DY through the
 SEXT data layout, where the KSEXT stores its YAW. A vertically displaced KSEXT therefore contributes
 no coupling, and a yawed one contributes as if displaced by its YAW in meters. In an eight-cell FODO
 ring with one 0.08 m sextupole of K2 = 4 m⁻³ displaced by DY = 0.7 mm, the single-source formula and
@@ -56,7 +56,7 @@ cases = [
 r13 = {}
 for label, element, misalignment, displaced in cases:
     beta, (integral, ratio, delta), r13[label] = ring(element, misalignment)
-    # Skew gradient of a vertically displaced sextupole: K1r = K2 (y - DY) with y = 0 on axis.
+    # Skew gradient of a vertically displaced sextupole: K1r = K2 (DY - y) with y = 0 on axis.
     kappa = abs(K2 * OFFSET) * LS * np.sqrt(beta[0] * beta[1]) / (2 * np.pi) if displaced else 0.0
     # emittanceRatio = kappa^2 / (kappa^2 + couplingDelta^2), couplingDelta the tune distance.
     expected_ratio = kappa**2 / (kappa**2 + delta**2)

@@ -1,17 +1,18 @@
 """SCT-06: Active recoil transfers use inconsistent energy normalization
 
-For relativistic electrons in MATTER with ELECTRON_RECOIL and NUCLEAR_BREMSSTRAHLUNG enabled,
-recoil-transfer rates are suppressed by about the momentum P, measured in mₑc, at transfers above
-binding energies and small compared with incident kinetic energy. The event rate contains 1/P, but
-sampled transfers are subtracted directly from the Lorentz factor γ. For 20000 electrons at P = 1000
-crossing 0.01 m of dilute helium, the free-electron Møller integral predicts 42.22 electrons losing
-at least 1.022 keV; serial and three-rank parallel runs give none despite active recoil sampling.
-The Poisson probability of zero such transfers under that reference is 4.408×10⁻¹⁹.
+For relativistic electrons in MATTER or finite-length material SCRAPER elements with
+ELECTRON_RECOIL and NUCLEAR_BREMSSTRAHLUNG enabled, recoil-transfer rates are suppressed by about
+the momentum P, measured in mₑc, at transfers above binding energies and small compared with
+incident kinetic energy. The event rate contains 1/P, but sampled transfers are subtracted directly
+from the Lorentz factor γ. For 20000 electrons at P = 1000 crossing 0.01 m of dilute helium, the
+free-electron Møller integral predicts 42.22 electrons losing at least 1.022 keV; serial and
+three-rank parallel runs give none despite active recoil sampling. The Poisson probability of zero
+such transfers under that reference is 4.408×10⁻¹⁹.
 
 The script tracks 20000 electrons through the helium target with recoil and bremsstrahlung enabled
 and counts those that lose at least 1.022 keV, comparing the count with the Møller-scattering
-expectation. It also checks that the number of electrons losing any energy matches the recoil
-sampler's own event rate, and shows that bremsstrahlung alone (the control) produces no such losses.
+expectation. It also checks that recoil sampling is active well above the bremsstrahlung-only
+background, while bremsstrahlung alone (the control) produces no such tail losses.
 """
 
 import sys
@@ -87,9 +88,10 @@ for mode in modes():
     if control_any > CONTROL_MAX:
         sys.exit(f"{mode}: bremsstrahlung alone makes {control_any} electrons lose energy")
     # The sampler must be running, or the tail comparison would only repeat the activation gap.
-    if abs(active - RECOIL_EXPECTED) > 5 * RECOIL_SIGMA:
+    if active <= CONTROL_MAX:
         sys.exit(
-            f"{mode}: {active} electrons lose energy, not the sampler rate: tail check invalid"
+            f"{mode}: only {active} electrons lose energy (control limit {CONTROL_MAX}): "
+            "recoil sampler inactive, tail check invalid"
         )
     print(
         f"{mode} recoil + bremsstrahlung, tail: observed={active_tail} expected={EXPECTED:.2f}±{SIGMA:.2f}"

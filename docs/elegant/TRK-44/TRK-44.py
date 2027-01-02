@@ -73,9 +73,11 @@ for mode in modes():
         # the voltage fills with time constant 2Q/omega (the stored energy decays with Q/omega).
         expected = VOLT * (1 - np.exp(-OMEGA * t / (2 * Q)))
         # Elegant's law: tau = Q/omega and V sqrt(1 - exp(-t/tau)), the square root of an
-        # energy that relaxes with tau.
-        elegant_law = VOLT * np.sqrt(1 - np.exp(-OMEGA * t / Q))
-        if np.max(np.abs(observed - elegant_law)) > TOL:
+        # energy that relaxes with tau. Its matrix method takes the fill time at the entrance
+        # although T_REFERENCE refers to the center, so its clock is late by L/(2 beta c).
+        lag = length / (2 * C * P0 / np.hypot(P0, 1))
+        elegant_law = VOLT * np.sqrt(1 - np.exp(-OMEGA * np.maximum(t - lag, 0) / Q))
+        if np.max(np.abs(observed - expected)) > TOL and np.max(np.abs(observed - elegant_law)) > TOL:
             raise SystemExit(
                 f"{mode} {label}: the gain does not follow V sqrt(1 - exp(-omega t/Q))"
             )

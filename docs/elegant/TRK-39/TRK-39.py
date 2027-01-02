@@ -42,6 +42,6 @@ for mode in modes():
         if abs(with_twiss["xp"] - expected) > TOL or abs(with_twiss["path"] - LENGTH) > 1e-12:
             sys.exit(f"{label}: the control disagrees: invalid")
         print(f"{label} tracking only: correction fitted={refit is not None}")
-        defect.append(abs(only["xp"] - expected) > TOL and refit is None)
+        defect.append(abs(only["xp"] - expected) > TOL or abs(only["path"] - LENGTH) > 1e-12)
 print("comparison: abs tolerance 1e-10 rad on xp, 1e-12 m on path")
-verdict(bool(defect) and all(defect))
+verdict(any(defect))

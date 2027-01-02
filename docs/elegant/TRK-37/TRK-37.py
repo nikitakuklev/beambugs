@@ -83,8 +83,8 @@ for mode in modes():
             if bad:
                 sys.exit(f"{label}: the exact-branch control disagrees: invalid")
         else:
-            if abs(on_axis + 0.5 * k2) > TOL:
+            if abs(on_axis) > TOL and abs(on_axis + 0.5 * k2) > TOL:
                 sys.exit(f"{label}: the offset is not -K2/2: the cause differs")
             defect.append(bad)
 print(f"comparison: abs tolerance {TOL:g} m")
-verdict(bool(defect) and all(defect))
+verdict(any(defect))

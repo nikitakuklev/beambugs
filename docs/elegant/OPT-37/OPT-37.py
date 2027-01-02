@@ -2,7 +2,7 @@
 
 MULT radiation integrals and the linear coupling integral ignore FACTOR, although tracking and transfer matrices apply it, so a MULT and the identical field with FACTOR folded into its strength report different optics. For a 0.2000 m quadrupole MULT with integrated strength 0.3000 m⁻¹, horizontal offset 3.000 mm and FACTOR=2, I₂ is 4.050×10⁻⁶ instead of 1.620×10⁻⁵ m⁻¹ and I₃ is eight times too small; energy loss and damping times inherit the error. Centred and rolled by 1.000 mrad, the same magnet gives a coupling integral of 4.685×10⁻⁴ instead of 9.370×10⁻⁴. FACTOR=0 still gives nonzero radiation and coupling. Sextupole MULTs and pole-tip input fail the same way; the curvature and skew gradient of the scaled field give the correct values.
 
-Run one 0.2000 m MULT at p/(mc) = 3000 through twiss_output from fixed entrance optics (βx = 4 m, βy = 6 m, ηx = 0.2 m), once with FACTOR = 1, 2 and 0 and once with that factor folded into KNL or BTIPL, and require bit-identical transfer matrices for each pair. Radiation cases compare I₂ = Lh² and I₃ = L|h|³ for the entrance-orbit curvature h of the scaled field, plus I₁, I₄, I₅ and U0 against the folded MULT; coupling cases compare the coupling integral and emittance ratio with closed-form thick-quadrupole optics, with FACTOR=1 as the control.
+Run one 0.2000 m MULT at p/(mc) = 3000 through twiss_output from fixed entrance optics (βx = 4 m, βy = 6 m, ηx = 0.2 m), once with FACTOR = 1, 2 and 0 and once with that factor folded into KNL or BTIPL, and require bit-identical transfer matrices for each pair. Radiation cases place an upstream MALIGN with DX = 1 mm before the MULT at DX = 4 mm (preserving the 3 mm relative offset on a nonzero entrance orbit) and compare I₂ = Lh² and I₃ = L|h|³ for the scaled field's curvature h, plus I₁, I₄, I₅ and U0 against the folded MULT; coupling cases compare the coupling integral and emittance ratio with closed-form thick-quadrupole optics, with FACTOR=1 as the control.
 """
 
 from _slicing import close, discrepancy
@@ -16,7 +16,8 @@ import numpy as np
 P0 = 3000.0  # p/(mc)
 L = 0.2
 BORE = 0.02
-DX = 0.003
+DX = 0.004
+ORBIT = 0.001  # nonzero entrance orbit from upstream MALIGN; relative offset ORBIT - DX = -3 mm
 DY = 0.002
 TILT = 0.001
 BETA = (4.0, 6.0)  # entrance betas with alpha = 0
@@ -33,6 +34,7 @@ def strength(order, knl, form):
 
 
 def twiss(order, knl, form, factor, placement, options):
+    orbit = ORBIT if "radiation_integrals=1" in options else 0.0
     deck = (
         f"&run_setup lattice=line.lte,use_beamline=BL,p_central={P0} &end\n"
         f"&twiss_output filename=twiss.sdds,matched=0,beta_x={BETA[0]},beta_y={BETA[1]},{options} &end\n"
@@ -42,7 +44,7 @@ def twiss(order, knl, form, factor, placement, options):
         f"Q:MULT,L={L},ORDER={order},{strength(order, knl, form)},FACTOR={factor:.17g},{placement}"
     )
     result = native.run(
-        {"line.lte": f"{element}\nBL:LINE=(Q)\n", "run.ele": deck},
+        {"line.lte": f"M:MALIGN,DX={orbit}\n{element}\nBL:LINE=(M,Q)\n", "run.ele": deck},
         outputs=("twiss.sdds", "matrix.sdds"),
     )
     tw, mat = result["twiss.sdds"], result["matrix.sdds"]
@@ -115,10 +117,10 @@ def coupling_oracle(skew, k1, tilt):
 def local_radiation(order, knl):
     """I2 and I3 of Elegant's model for an off-axis quadrupole or sextupole.
 
-    The element is treated as a bend whose curvature is the field at the entrance orbit (x = 0):
+    The element is treated as a bend whose curvature is the field at the entrance orbit (x = ORBIT):
     h = K_n (x - DX)^n / n! with K_n = KnL / L, giving I2 = L h² and I3 = L |h|³.
     """
-    h = knl / L * (-DX) ** order / math.factorial(order)
+    h = knl / L * (ORBIT - DX) ** order / math.factorial(order)
     return np.array([L * h**2, L * abs(h) ** 3])
 
 
@@ -157,7 +159,7 @@ def main():
                 faults.append(not np.array_equal(observed, folded))
             print(
                 f"{label}: I2={observed[1]:.17g}, I3={observed[2]:.17g}; expected I2={expected[0]:.17g}, "
-                f"I3={expected[1]:.17g} (L*h^2, L*|h|^3 at h=FACTOR*KnL*(-DX)^n/(n!*L))"
+                f"I3={expected[1]:.17g} (L*h^2, L*|h|^3 at h=FACTOR*KnL*(ORBIT-DX)^n/(n!*L))"
             )
             print(
                 f"{label}: I1, I4, I5, U0={observed[[0, 3, 4, 5]].tolist()}; "

@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [initial beta, track_rf.c:166](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_rf.c#L166)<br>[drift timing, track_rf.c:173–189](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_rf.c#L173-L189)<br>[kick and momentum update, track_rf.c:198–215](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_rf.c#L198-L215)<br>[final beta, track_rf.c:217–222](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_rf.c#L217-L222)<br>[RFDF kick model, rfdf.tex:15–33](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/rfdf.tex#L15-L33)<br>[CUDA RFDF kernel, gpu_cuda_runtime.cu:5152–5197](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/gpu/gpu_cuda_runtime.cu#L5152-L5197) |
+| Source | [initial beta, track_rf.c:166](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_rf.c#L166)<br>[drift timing, track_rf.c:173–189](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_rf.c#L173-L189)<br>[kick and momentum update, track_rf.c:198–215](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_rf.c#L198-L215)<br>[final beta, track_rf.c:217–222](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_rf.c#L217-L222)<br>[RFDF kick model, rfdf.tex:15–33](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/rfdf.tex#L15-L33)<br>[CUDA RFDF kernel, gpu_cuda_runtime.cu:5170–5215](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_cuda_runtime.cu#L5170-L5215) |
 
 RFDF computes particle speed at entrance and reuses it for drift timing after kicks change the momentum. For one midpoint kick, vacuum kinematics require the final half drift to use the outgoing speed, as a phase-matched drift–thin-deflector–drift control confirms. In magnetic-deflection mode, a 0.2 m, 300 kV, 100 MHz element with an electron entering at x = 0.04 m and momentum p = 2 mₑc gives 747.7 ps instead of 746.0 ps, 1.671 ps late. At p = 100 mₑc the error is 15.42 as.
 
@@ -29,9 +29,9 @@ Run `python TRK-06.py` with [_elegant.py](../helpers/_elegant.py) in the same di
 
     RFDF computes particle speed at entrance and reuses it for drift timing after kicks change the
     momentum. For one midpoint kick, vacuum kinematics require the final half drift to use the outgoing
-    speed, as a phase-matched drift–thin-deflector–drift control confirms. In magnetic-deflection mode, a 0.2 m, 300 kV, 100 MHz element with an electron entering at x = 0.04 m and
-    momentum p = 2 mₑc gives 747.7 ps instead of 746.0 ps, 1.671 ps late. At p = 100 mₑc the error is
-    15.42 as.
+    speed, as a phase-matched drift–thin-deflector–drift control confirms. In magnetic-deflection mode,
+    a 0.2 m, 300 kV, 100 MHz element with an electron entering at x = 0.04 m and momentum p = 2 mₑc
+    gives 747.7 ps instead of 746.0 ps, 1.671 ps late. At p = 100 mₑc the error is 15.42 as.
 
     The script tracks identical particles through a one-kick RFDF and compares the exit time with
     the exact time of flight over the two half drifts, built from the entrance speed and the exit speed

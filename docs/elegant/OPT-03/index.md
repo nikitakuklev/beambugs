@@ -13,11 +13,11 @@ hide:
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
 | Last reproduced | 2026-11-05 on Elegant commit [`0355dd6`](https://github.com/rtsoliday/elegant/commit/0355dd6aca12), committed 2026-11-03 |
-| Status | **Fixed upstream**: not reproduced on 2026-11-28 with Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
 | Commit | [[gh:https://github.com/rtsoliday/elegant/commit/526689fa1058d2febf9973fe481bf3b5b88eb608]], fix, opened by others from this evidence |
 | Source | [`incrementRadIntegrals`, CCBEND branch, src/twiss.cc:3091–3102](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/twiss.cc#L3091-L3102)<br>[`incrementRadIntegrals`, LGBEND branch, src/twiss.cc:3103–3124](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/twiss.cc#L3103-L3124)<br>[the generic bend branch, src/twiss.cc:3325–3329](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L3325-L3329)<br>[the common per-element output, src/twiss.cc:3340–3345](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L3340-L3345)<br>[`addLgbendRadiationIntegrals`, src/lgbend.c:847–945](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lgbend.c#L847-L945)<br>[`completeRadiationIntegralComputation`, src/twiss.cc:3357–3363](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L3357-L3363)<br>[`radiation_integrals` option, manual, doc/elegant.tex:8110–8113](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8110-L8113) |
 
-With `twiss_output`, `radiation_integrals=1` and `n_periods` greater than 1, Elegant adds, for CCBEND (canonical combined-function bend) and LGBEND (multi-segment straight-pole bend) elements, the integrals I₁ to I₅ of one period to the totals without multiplying by `n_periods`, although the per-element contributions are multiplied. For a cell of two 1 m bends with curvature 0.1 m⁻¹ at 6000 mₑc, I₂ must be 0.02000 m⁻¹ for one period and 0.04000 m⁻¹ for two, but Elegant writes 0.02000 m⁻¹ for both. The energy loss per turn then stays at 24.88 keV instead of doubling to 49.77 keV, and the damping times double instead of staying unchanged. The same cell with SBEN bends, or written out twice with one period, is correct.
+With `twiss_output`, `radiation_integrals=1` and `n_periods > 1`, Elegant adds single-period radiation integrals I₁–I₅ of CCBEND (canonical combined-function bend) and LGBEND (multi-segment straight-pole bend) elements to the totals without multiplying by `n_periods`, even though per-element contributions are scaled. For a cell of two 1 m bends with curvature 0.1 m⁻¹ at 6000 mₑc, I₂ is 0.02000 m⁻¹ for one period and 0.04000 m⁻¹ for two; Elegant writes 0.02000 m⁻¹ for both. Energy loss per turn remains 24.88 keV instead of 49.77 keV, and damping times double when physical repetition leaves them unchanged. The same cell with SBEN bends, or written out twice with `n_periods=1`, scales correctly.
 
 Run `python OPT-03.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -28,20 +28,20 @@ Run `python OPT-03.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """OPT-03: CCBEND and LGBEND radiation totals omit repeated periods
 
-    With `twiss_output`, `radiation_integrals=1` and `n_periods` greater than 1, Elegant adds, for
-    CCBEND (canonical combined-function bend) and LGBEND (multi-segment straight-pole bend) elements,
-    the integrals I₁ to I₅ of one period to the totals without multiplying by `n_periods`, although the
-    per-element contributions are multiplied. For a cell of two 1 m bends with curvature 0.1 m⁻¹ at
-    6000 mₑc, I₂ must be 0.02000 m⁻¹ for one period and 0.04000 m⁻¹ for two, but Elegant writes 0.02000
-    m⁻¹ for both. The energy loss per turn then stays at 24.88 keV instead of doubling to 49.77 keV,
-    and the damping times double instead of staying unchanged. The same cell with SBEN bends, or
-    written out twice with one period, is correct.
+    With `twiss_output`, `radiation_integrals=1` and `n_periods > 1`, Elegant adds single-period
+    radiation integrals I₁–I₅ of CCBEND (canonical combined-function bend) and LGBEND (multi-segment
+    straight-pole bend) elements to the totals without multiplying by `n_periods`, even though
+    per-element contributions are scaled. For a cell of two 1 m bends with curvature 0.1 m⁻¹ at
+    6000 mₑc, I₂ is 0.02000 m⁻¹ for one period and 0.04000 m⁻¹ for two; Elegant writes 0.02000 m⁻¹ for
+    both. Energy loss per turn remains 24.88 keV instead of 49.77 keV, and damping times double when
+    physical repetition leaves them unchanged. The same cell with SBEN bends, or written out twice with
+    `n_periods=1`, scales correctly.
 
     The script runs the same three-meter cell (two quadrupoles and two 1 m bends, 6000 mₑc) with
     `n_periods` = 1 and 2, in serial Elegant (and with `--mpi` in 3-rank Pelegant), with the bends as
     CCBEND and as a two-segment uniform-field LGBEND whose configuration it writes inline. For one period
     it checks I₂ = Σ L/ρ², the energy loss and the damping times against their closed-form definitions;
-    for two periods the totals and the energy loss must double and the damping times be unchanged. The
+    for two periods the totals and the energy loss double while the damping times remain unchanged. The
     same cell with SBEN bends, and each CCBEND and LGBEND cell written out twice with one period, are the
     controls; the sum of the written per-element I₂ contributions is printed.
     """
@@ -167,7 +167,7 @@ Run `python OPT-03.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             # 2 E T0/(J U0) is unchanged.
             expected = np.concatenate([2 * one[:6], one[6:]])
             if bend != "SBEN":
-                # Control: the cell written out twice with n_periods = 1 must give the same totals, so
+                # Control: the cell written out twice with n_periods = 1 gives the same totals, so
                 # the bend's own integrals add over repetition and only n_periods loses the factor.
                 explicit, _ = totals(mode, bend, 1, copies=2)
                 if compare(f"{mode} {bend} cell written twice, 1 period", explicit, expected):

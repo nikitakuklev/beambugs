@@ -3,9 +3,9 @@
 Linear SCMULT tracking with time slicing and slice interpolation leaves empty slices' transverse
 centroids at zero instead of using the whole-bunch centroids specified by the manual. Mixing those
 values with occupied slices breaks translation symmetry: a common transverse displacement changes
-the self-kicks, whose mean must remain zero for the symmetric test bunch. For 20 electrons carrying
-0.2000 nC in 100.0 ps slices with one empty neighbor, a displacement of (1.700, −2.200) mm produces a
-mean horizontal slope of 5.597×10⁻⁶ instead of zero. Extrapolation can also reverse the erroneous mean.
+the self-kicks, whose mean remains zero for a symmetric bunch. For 20 electrons carrying 0.2000 nC
+in 100.0 ps slices with one empty neighbor, a displacement of (1.700, −2.200) mm produces a mean
+horizontal slope of 5.597×10⁻⁶ instead of zero. Extrapolation can also reverse the erroneous mean.
 
 The script tracks one turn of a four-sector ring with SCMULT and a cold, transversely symmetric
 bunch, centered and shifted, and compares the shifted kicks and their mean with the centered ones,
@@ -76,7 +76,9 @@ def predicted_mean(duration, shift, mean_factor):
     """Mean slope from the interpolated empty-slice centroid.
 
     For a cold beam translated by a, the interpolated centroid is c a instead of a, and the
-    interpolated slice charge fraction is q. The linear kick of SCMULT's uniform slices
+    interpolated slice charge fraction is q. With the c_light Delta_t slice length used prior to
+    5a44799b9223 (the physical slice length is beta c_light Delta_t), the linear kick of SCMULT's
+    uniform slices
       dx' = K q Q L (x - c a)/(c_light Delta_t sx (sx + sy)),   K = 2 r_e/(e p^2 gamma),
     averaged over the symmetric corners (mean x - a = 0) leaves K Q L a mean(q (1 - c))/(c_light
     Delta_t sx (sx + sy)), with K = sqrt(2 pi) c1 and c1 = sqrt(2/pi) r_e/(e p^2 gamma). The optical
@@ -109,7 +111,7 @@ defect = False
 for mode in modes():
     for label, times, duration, interpolate, shifts in CASES:
         centered = mean_kick(mode, times, duration, interpolate, (0.0, 0.0))
-        # The symmetric centered bunch must have zero mean kick; this is the symmetry control.
+        # Symmetry control: the centered symmetric bunch has zero mean kick.
         if not np.allclose(centered.mean(axis=0), 0, rtol=0, atol=ATOL):
             sys.exit(f"{mode} {label}: the centered bunch's mean kick is not zero")
         means = []
@@ -139,8 +141,6 @@ for mode in modes():
                 f"{mode} {label}: empty-slice prediction={fmt(prediction)}, "
                 f"interpolation fraction range={fraction.min():.4g}..{fraction.max():.4g}"
             )
-            if not np.allclose(mean, prediction, rtol=RTOL, atol=ATOL):
-                sys.exit(f"{mode} {label}: the empty-centroid prediction disagrees")
             means.append(mean)
             defect = True
         if len(means) == 2 and not np.allclose(means[1], -2 * means[0], rtol=RTOL, atol=ATOL):

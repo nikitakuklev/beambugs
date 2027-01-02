@@ -12,9 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`quadrupole_matrix`, focusing-branch δ² coefficients of both transverse blocks, quad_matrix.c:162–199](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/quad_matrix.c#L162-L199)<br>[the corresponding coefficients, quad_matrix.c:259–296](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/quad_matrix.c#L259-L296) |
+| Last reproduced | 2026-10-25 on Elegant commit [`75a2e1a`](https://github.com/rtsoliday/elegant/commit/75a2e1a1a58b), committed 2026-10-24 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/48e83463f091a0adb607846ec146e28fee4a8455]], fix, opened by others from this evidence |
+| Source | [`quadrupole_matrix`, focusing-branch δ² coefficients of both transverse blocks, quad_matrix.c:162–199](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/quad_matrix.c#L162-L199)<br>[the corresponding coefficients, quad_matrix.c:259–296](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/quad_matrix.c#L259-L296)<br>[`quse_matrix` repeated these expressions, quad_matrix.c:954 and 1106](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/quad_matrix.c#L954) |
 
 Elegant's aligned, hard-edge QUAD writes incorrect third-order matrix coefficients for transverse transport proportional to δ², where δ is the relative momentum offset. For length L = 0.5 m and strength K₁ = 0.6 m⁻², exact transport has R₁₁(δ) = cos(u/√(1+δ)), with u = √(K₁) L, giving U₁₆₆₁ = −0.07222; Elegant writes −0.07245, with relative errors across both planes of 0.1853% to 0.6598%. In a one-period FODO cell using cubic lens maps, d²νₓ/dδ² and d³νₓ/dδ³ are 0.1300 and −0.07925 instead of 0.1268 and −0.08637, where νₓ is the horizontal tune.
 
@@ -52,6 +53,10 @@ Run `python OPT-06.py` with [_cubic_optics.py](../helpers/_cubic_optics.py) and 
     CONTROL_RTOL = 1e-12  # analytic R and T coefficients agree with the oracle to rounding
     TRACKING_RTOL, TRACKING_ATOL = 1e-5, 1e-6  # tracking-derived matrix: finite-difference accuracy
     RTOL, ATOL = 1e-9, 1e-12
+    # Elegant fits the trace at higher_order_chromaticity_points values of delta; round-off in the
+    # polynomial fit limits d2nu/dp2 and d3nu/dp3 at this delta range regardless of the maps.
+    FODO_D2_RTOL, FODO_D2_ATOL = 2e-7, 2e-8
+    FODO_D3_RTOL, FODO_D3_ATOL = 2e-5, 2e-6
 
     COMMANDS = (
         "&run_setup lattice=lattice.lte, use_beamline=BL, p_central=1000, default_order=3 &end\n"
@@ -155,10 +160,14 @@ Run `python OPT-06.py` with [_cubic_optics.py](../helpers/_cubic_optics.py) and 
         for plane in "xy":
             observed = [twiss[f"dnu{plane}/dp{order}"][0] for order in (2, 3)]
             expected = fodo_tune_derivatives(plane, thin=False)
-            defect |= compare(
-                f"{mode} FODO dnu{plane}/dp2, dnu{plane}/dp3", observed, expected, 1e-9, 1e-12
-            )
-    print(f"comparison: rtol={RTOL:g}, atol={ATOL:g}")
+            print(f"{mode} FODO dnu{plane}/dp2, dnu{plane}/dp3: observed={fmt(observed)} expected={fmt(expected)}")
+            defect |= not np.isclose(observed[0], expected[0], rtol=FODO_D2_RTOL, atol=FODO_D2_ATOL)
+            defect |= not np.isclose(observed[1], expected[1], rtol=FODO_D3_RTOL, atol=FODO_D3_ATOL)
+    print(
+        f"comparison: matrix rtol={RTOL:g}, atol={ATOL:g}; "
+        f"FODO d2 rtol={FODO_D2_RTOL:g}, atol={FODO_D2_ATOL:g}; "
+        f"FODO d3 rtol={FODO_D3_RTOL:g}, atol={FODO_D3_ATOL:g}"
+    )
     verdict(defect)
 
     ```

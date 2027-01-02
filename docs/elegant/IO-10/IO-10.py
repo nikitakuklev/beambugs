@@ -1,10 +1,10 @@
 """IO-10: SAD export reverses quadrupole and sextupole roll
 
-Exporting a rolled QUAD, KQUAD, SEXT, or KSEXT with elegantto's SAD output writes TILT unchanged into ROTATE, reversing the physical roll because SAD defines the opposite angle sign. A 0.4200 m quadrupole with normalized gradient K₁ = 1.700 m⁻² and TILT = π/4 exports a horizontal-slope response to vertical position of +0.7145 m⁻¹ instead of −0.7145 m⁻¹. Native tracking and an independent Hamiltonian matrix agree; SAD's manual and source establish the required ROTATE = −TILT conversion. Sextupole skew terms reverse similarly, while zero-roll and MAD8 controls pass.
+Exporting a rolled QUAD, KQUAD, SEXT, or KSEXT with elegantto's SAD output writes TILT unchanged into ROTATE, reversing the physical roll because SAD defines the opposite angle sign. A 0.4200 m quadrupole with normalized gradient K₁ = 1.700 m⁻² and TILT = π/4 exports a horizontal-slope response to vertical position of +0.7145 m⁻¹ instead of −0.7145 m⁻¹. Native tracking and an independent Hamiltonian matrix agree; SAD's manual and source establish the ROTATE = −TILT sign relation. Sextupole skew terms reverse similarly, while zero-roll and MAD8 controls pass.
 
 Setup: `elegantto` of the Elegant build on `PATH`; the script exports lattices with it.
 
-Compare native quadrupole Jacobians with a laboratory Hamiltonian matrix exponential and evaluate exported SAD maps with physical roll equal to minus ROTATE. Measure the native sextupole second derivative with symmetric rays and Richardson extrapolation, including both roll signs, both strength signs, symmetry angles and MAD8 controls.
+The script compares native quadrupole Jacobians with a laboratory Hamiltonian matrix exponential and evaluates exported SAD maps with physical roll equal to minus ROTATE. It measures the native sextupole second derivative with symmetric rays and Richardson extrapolation, covering both roll signs, both strength signs, symmetry angles and MAD8 controls.
 """
 
 import math

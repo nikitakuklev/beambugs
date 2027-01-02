@@ -99,11 +99,16 @@ def main():
         lat = straight("KQUAD", 3, pitch=pitch, yaw=yaw)
         _, back = roundtrip(lat, lat)
         observed = back["q"][0, :4]
-        failures.append(not np.allclose(observed, zero, rtol=0, atol=3e-14))
+        failed = not np.allclose(observed, zero, rtol=0, atol=3e-14)
+        failures.append(failed)
         law = first_order_law(pitch, yaw)
         # At 1 mrad only the cubic remainder, a few θ² relative, separates the two.
-        close(observed, law, 1e-5 * np.max(np.abs(law)), "Faulty-law magnitude")
-        fixed = straight("KQUAD", 3, exit_anchor((0, 0, 0), pitch, yaw), pitch, yaw)
+        if failed:
+            close(observed, law, 1e-5 * np.max(np.abs(law)), "Faulty-law magnitude")
+        # Re-anchor by hand only while native reversal does not.
+        fixed = (
+            straight("KQUAD", 3, exit_anchor((0, 0, 0), pitch, yaw), pitch, yaw) if failed else lat
+        )
         _, corrected = roundtrip(lat, fixed)
         error = close(corrected["q"][:, :4], RAYS[:, :4], 3e-14, "Exit-anchored inverse")
         print(
@@ -124,11 +129,16 @@ def main():
                 # the double-precision rounding of the composed maps and still resolves
                 # any other first-order law.
                 tol = 1e-12 * np.max(np.abs(law))
-                failures.append(not np.allclose(observed, zero, rtol=0, atol=tol))
-                close(observed, law, tol, f"{kind} method {method} first-order law")
+                failed = not np.allclose(observed, zero, rtol=0, atol=tol)
+                failures.append(failed)
+                if failed:
+                    close(observed, law, tol, f"{kind} method {method} first-order law")
                 # Analytic matrices: the on-axis round trip is C_back + R_back C_forward.
                 affine = (back["C"] + back["R"] @ fwd["C"])[:4]
-                close(affine, law, tol, f"{kind} method {method} analytic affine law")
+                failed = not np.allclose(affine, zero, rtol=0, atol=tol)
+                failures.append(failed)
+                if failed:
+                    close(affine, law, tol, f"{kind} method {method} analytic affine law")
                 print(
                     f"{kind} method={method} {label}=1e-7: roundtrip (x,x',y,y')={observed.tolist()} "
                     f"expected={zero.tolist()} (inverse transport); first-order law={law.tolist()}; "
@@ -142,7 +152,8 @@ def main():
         _, back = roundtrip(lat, lat)
         error = float(np.max(np.abs(back["q"][:, :4] - RAYS[:, :4])))
         failures.append(error > 3e-14)
-        _, corrected = roundtrip(lat, straight(kind, 3, exit_anchor(d, 0, 1e-3), yaw=1e-3))
+        fix = straight(kind, 3, exit_anchor(d, 0, 1e-3), yaw=1e-3) if failures[-1] else lat
+        _, corrected = roundtrip(lat, fix)
         fixed = close(corrected["q"][:, :4], RAYS[:, :4], 3e-14, f"{kind} exit-anchored inverse")
         print(
             f"{kind} method=3 DX=1e-3 DY=-2e-4 yaw=1e-3: roundtrip max error={error:.4g} "
@@ -188,7 +199,7 @@ def main():
         # The same displacement vector in the exit frame, rotated by the bend angle.
         c, s = np.cos(ANGLE), np.sin(ANGLE)
         exit_d = (d[0] * c + d[2] * s, d[1], d[2] * c - d[0] * s)
-        _, corrected = roundtrip(lat, bend(kind, exit_d))
+        _, corrected = roundtrip(lat, bend(kind, exit_d) if failures[-1] else lat)
         fixed = close(corrected["q"][:, :4], RAYS[:, :4], 5e-14, f"{kind} exit-frame inverse")
         print(
             f"{kind} DX={d[0]} DZ={d[2]}: central roundtrip (x,x')={back['q'][0, :2].tolist()} "

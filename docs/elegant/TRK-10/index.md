@@ -12,11 +12,11 @@ hide:
 | Priority | P4 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">contract-unsettled</span> <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`applySimpleDipoleEdgeKick`, csbend.c:7078–7104](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L7078-L7104)<br>[entrance model-3 call, csbend.c:1603](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1603)<br>[exit model-3 call, csbend.c:1793](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1793)<br>[finite-gap angle, csbend.c:1311–1314](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1311-L1314)<br>[canonical conversions, csbend.c:1915–1933](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1915-L1933)<br>[model-3 documentation, csbend.tex:88–89](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/csbend.tex#L88-L89)<br>[model-1 documentation, csbend.tex:69–74](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/csbend.tex#L69-L74) |
+| Source | [`applySimpleDipoleEdgeKick`, csbend.c:7240–7266](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L7240-L7266)<br>[entrance model-3 call, csbend.c:1616](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L1616)<br>[exit model-3 call, csbend.c:1806](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L1806)<br>[finite-gap angle, csbend.c:1324–1327](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L1324-L1327)<br>[canonical conversions, csbend.c:1928–1946](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L1928-L1946)<br>[model-3 documentation, csbend.tex:88–89](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/csbend.tex#L88-L89)<br>[model-1 documentation, csbend.tex:69–74](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/csbend.tex#L69-L74) |
 
-The manual recommends CSBEND edge model 3 for applications requiring symplecticity, without restricting the claim to transverse motion at fixed energy. With a finite pole gap, its momentum-dependent vertical kick omits the time shift needed for a six-dimensional canonical map. In a 0.9 m, 0.23 rad bend, a particle with relative momentum offset δ = 0.15 and vertical offset y = 20 mm receives no exit-edge path shift, while canonical completion requires Δs = −2.222×10⁻⁷ m. The measured six-dimensional symplecticity residual is 2.224×10⁻⁵, despite a transverse residual below 3.5×10⁻¹³. The completion is not a measured physical fringe delay.
+The manual recommends CSBEND edge model 3 for applications requiring symplecticity, without restricting the claim to fixed-energy transverse motion. With a finite pole gap, its momentum-dependent vertical kick omits the longitudinal shift required for six-dimensional canonical symplecticity. In a 0.9 m, 0.23 rad bend, a particle with relative momentum offset δ = 0.15 and vertical offset y = 20 mm receives zero exit-edge path shift, whereas canonical completion requires path shift Δs = −2.222×10⁻⁷ m. The measured six-dimensional symplecticity residual is 2.224×10⁻⁵, while the fixed-energy transverse residual stays below 3.5×10⁻¹³. That shift is a canonical-symplecticity condition independent of any specific physical fringe profile.
 
 Run `python TRK-10.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -28,11 +28,13 @@ Run `python TRK-10.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     """TRK-10: CSBEND edge model 3 is documented as symplectic but its finite-gap kick is not six-dimensionally symplectic
 
     The manual recommends CSBEND edge model 3 for applications requiring symplecticity, without
-    restricting the claim to transverse motion at fixed energy. With a finite pole gap, its
-    momentum-dependent vertical kick omits the time shift needed for a six-dimensional canonical map. In a 0.9 m, 0.23 rad bend, a particle with relative momentum offset δ = 0.15 and vertical
-    offset y = 20 mm receives no exit-edge path shift, while canonical completion requires
-    Δs = −2.222×10⁻⁷ m. The measured six-dimensional symplecticity residual is 2.224×10⁻⁵, despite a
-    transverse residual below 3.5×10⁻¹³. The completion is not a measured physical fringe delay.
+    restricting the claim to fixed-energy transverse motion. With a finite pole gap, its
+    momentum-dependent vertical kick omits the longitudinal shift required for six-dimensional
+    canonical symplecticity. In a 0.9 m, 0.23 rad bend, a particle with relative momentum offset
+    δ = 0.15 and vertical offset y = 20 mm receives zero exit-edge path shift, whereas canonical
+    completion requires path shift Δs = −2.222×10⁻⁷ m. The measured six-dimensional symplecticity
+    residual is 2.224×10⁻⁵, while the fixed-energy transverse residual stays below 3.5×10⁻¹³. That
+    shift is a canonical-symplecticity condition independent of any specific physical fringe profile.
 
     The script tracks 13 electrons, a central particle and a finite-difference star around it in the
     canonical coordinates (x, p_x/p0, y, p_y/p0, ct, -E/(p0 c)), through a CSBEND with the exit edge

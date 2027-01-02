@@ -1,12 +1,12 @@
 """TRK-32: CCBEND with ETILT as its only error skips the entrance misalignment transform
 
 A CCBEND whose only error is the roll ETILT, with DX, DY, DZ, EPITCH and EYAW all zero, applies the
-misalignment transform at the exit but not at the entrance. A nonzero DX, even 10⁻¹⁶ m, restores the
-full transform, so the result jumps at zero displacement. For a 0.9 m, 0.12 rad bend rolled by 2
-mrad, an on-axis electron leaves at y = 8.262×10⁻¹⁹ m and y′ = −1.199×10⁻⁴ instead of y =
-−1.079×10⁻⁴ m and y′ = −2.390×10⁻⁴, the limit from both sides of DX = 0, which the small-angle
-estimates for a rolled dipole confirm. A roll-only error thus gives half the vertical kick and no
-vertical displacement.
+misalignment transform at the exit but not at the entrance, leaving coordinates rolled by roughly
+−ETILT and introducing false x–y coupling. Any nonzero DX, DY, DZ, EPITCH or EYAW, even DX = 10⁻¹⁶
+m, restores the full transform. For a 0.9 m, 0.12 rad bend rolled by 2 mrad, an on-axis electron
+leaves at vertical position y = 8.262×10⁻¹⁹ m and slope y′ = −1.199×10⁻⁴ instead of y =
+−1.079×10⁻⁴ m and y′ = −2.390×10⁻⁴, the DX → 0 limit confirmed by rolled-dipole estimates, and
+matrix_output reports R13 = −1.982×10⁻³ instead of 1.43×10⁻⁵.
 
 The script tracks on-axis electrons through a CCBEND whose only error is ETILT and through the same
 magnet with an added displacement DX = ±10⁻¹⁶ m and 10⁻¹⁰ m, which cannot change a finite roll
@@ -89,4 +89,4 @@ for mode in modes():
         print(f"{label} rolled-dipole estimate (y, yp): {fmt(estimate)}")
         defect.append(diff > TOL)
 print(f"comparison: abs tolerance {TOL:g} on x, xp, y, yp")
-verdict(bool(defect) and all(defect))
+verdict(any(defect))

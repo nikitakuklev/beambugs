@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [src/get_beamline.c:734–742](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/get_beamline.c#L734-L742)<br>[src/get_beamline.c:2120–2220](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/get_beamline.c#L2120-L2220)<br>[src/multipole.c:935–941](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L935-L941)<br>[src/multipole.c:1164](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1164)<br>[src/multipole.c:1280–1281](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1280-L1281)<br>[src/malign_mat.c:550–604](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/malign_mat.c#L550-L604)<br>[src/malign_mat.c:749–752](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/malign_mat.c#L749-L752)<br>[src/malign_mat.c:868–892](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/malign_mat.c#L868-L892)<br>[src/malign_mat.c:118–137](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/malign_mat.c#L118-L137)<br>[src/compute_matrices.c:1490–1493](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L1490-L1493)<br>[src/compute_matrices.c:1667–1670](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L1667-L1670)<br>[src/csbend.c:1424–1438](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1424-L1438)<br>[src/csbend.c:3100–3109](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3100-L3109)<br>[src/malign_mat.c:73–99](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/malign_mat.c#L73-L99)<br>[src/compute_matrices.c:1472–1480](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L1472-L1480)<br>[doc/elegant.tex:7301–7306](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L7301-L7306)<br>[src/track_data.c:4313](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L4313)<br>[doc/malign_method.tex:1–22](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/malign_method.tex#L1-L22) |
+| Source | [src/get_beamline.c:782–790](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/get_beamline.c#L782-L790)<br>[src/get_beamline.c:2168–2268](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/get_beamline.c#L2168-L2268)<br>[src/chaosMap.c:61–95](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/chaosMap.c#L61-L95)<br>[src/multipole.c:940–946](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L940-L946)<br>[src/multipole.c:1171](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L1171)<br>[src/multipole.c:1285–1286](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/multipole.c#L1285-L1286)<br>[src/malign_mat.c:550–604](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/malign_mat.c#L550-L604)<br>[src/malign_mat.c:749–752](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/malign_mat.c#L749-L752)<br>[src/malign_mat.c:868–892](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/malign_mat.c#L868-L892)<br>[src/malign_mat.c:118–137](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/malign_mat.c#L118-L137)<br>[src/compute_matrices.c:1509–1512](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L1509-L1512)<br>[src/compute_matrices.c:1686–1689](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L1686-L1689)<br>[src/csbend.c:1437–1451](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L1437-L1451)<br>[src/csbend.c:3148–3157](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3148-L3157)<br>[src/malign_mat.c:73–99](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/malign_mat.c#L73-L99)<br>[src/compute_matrices.c:1491–1499](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L1491-L1499)<br>[doc/elegant.tex:7565–7570](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L7565-L7570)<br>[src/track_data.c:4315](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L4315)<br>[doc/elegant.tex:1779–1786](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L1779-L1786)<br>[doc/malign_method.tex:1–22](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/malign_method.tex#L1-L22) |
 
 Native backtracking keeps entrance-referenced magnet placement instead of expressing it at the physical exit, so a forward pass followed by backtracking does not restore the particle. A 0.6000 m quadrupole with K₁ = 1.400 m⁻² and 1.000 mrad yaw returns an initially on-axis particle at x = −145.0 µm and slope x′ = 462.7 µrad instead of zero. Linearized and exact entrance methods fail for quadrupole, sextupole and octupole trackers, and analytic quadrupole maps share the first-order error; displaced bends also keep the wrong displacement frame, including with the original alignment method. Independent field integration and geometric exit re-expression establish the correct inverse. Exact centre-referenced controls pass.
 
@@ -126,11 +126,16 @@ Run `python TRK-67.py` with [_elegant.py](../helpers/_elegant.py) and [_slicing.
             lat = straight("KQUAD", 3, pitch=pitch, yaw=yaw)
             _, back = roundtrip(lat, lat)
             observed = back["q"][0, :4]
-            failures.append(not np.allclose(observed, zero, rtol=0, atol=3e-14))
+            failed = not np.allclose(observed, zero, rtol=0, atol=3e-14)
+            failures.append(failed)
             law = first_order_law(pitch, yaw)
             # At 1 mrad only the cubic remainder, a few θ² relative, separates the two.
-            close(observed, law, 1e-5 * np.max(np.abs(law)), "Faulty-law magnitude")
-            fixed = straight("KQUAD", 3, exit_anchor((0, 0, 0), pitch, yaw), pitch, yaw)
+            if failed:
+                close(observed, law, 1e-5 * np.max(np.abs(law)), "Faulty-law magnitude")
+            # Re-anchor by hand only while native reversal does not.
+            fixed = (
+                straight("KQUAD", 3, exit_anchor((0, 0, 0), pitch, yaw), pitch, yaw) if failed else lat
+            )
             _, corrected = roundtrip(lat, fixed)
             error = close(corrected["q"][:, :4], RAYS[:, :4], 3e-14, "Exit-anchored inverse")
             print(
@@ -151,11 +156,16 @@ Run `python TRK-67.py` with [_elegant.py](../helpers/_elegant.py) and [_slicing.
                     # the double-precision rounding of the composed maps and still resolves
                     # any other first-order law.
                     tol = 1e-12 * np.max(np.abs(law))
-                    failures.append(not np.allclose(observed, zero, rtol=0, atol=tol))
-                    close(observed, law, tol, f"{kind} method {method} first-order law")
+                    failed = not np.allclose(observed, zero, rtol=0, atol=tol)
+                    failures.append(failed)
+                    if failed:
+                        close(observed, law, tol, f"{kind} method {method} first-order law")
                     # Analytic matrices: the on-axis round trip is C_back + R_back C_forward.
                     affine = (back["C"] + back["R"] @ fwd["C"])[:4]
-                    close(affine, law, tol, f"{kind} method {method} analytic affine law")
+                    failed = not np.allclose(affine, zero, rtol=0, atol=tol)
+                    failures.append(failed)
+                    if failed:
+                        close(affine, law, tol, f"{kind} method {method} analytic affine law")
                     print(
                         f"{kind} method={method} {label}=1e-7: roundtrip (x,x',y,y')={observed.tolist()} "
                         f"expected={zero.tolist()} (inverse transport); first-order law={law.tolist()}; "
@@ -169,7 +179,8 @@ Run `python TRK-67.py` with [_elegant.py](../helpers/_elegant.py) and [_slicing.
             _, back = roundtrip(lat, lat)
             error = float(np.max(np.abs(back["q"][:, :4] - RAYS[:, :4])))
             failures.append(error > 3e-14)
-            _, corrected = roundtrip(lat, straight(kind, 3, exit_anchor(d, 0, 1e-3), yaw=1e-3))
+            fix = straight(kind, 3, exit_anchor(d, 0, 1e-3), yaw=1e-3) if failures[-1] else lat
+            _, corrected = roundtrip(lat, fix)
             fixed = close(corrected["q"][:, :4], RAYS[:, :4], 3e-14, f"{kind} exit-anchored inverse")
             print(
                 f"{kind} method=3 DX=1e-3 DY=-2e-4 yaw=1e-3: roundtrip max error={error:.4g} "
@@ -215,7 +226,7 @@ Run `python TRK-67.py` with [_elegant.py](../helpers/_elegant.py) and [_slicing.
             # The same displacement vector in the exit frame, rotated by the bend angle.
             c, s = np.cos(ANGLE), np.sin(ANGLE)
             exit_d = (d[0] * c + d[2] * s, d[1], d[2] * c - d[0] * s)
-            _, corrected = roundtrip(lat, bend(kind, exit_d))
+            _, corrected = roundtrip(lat, bend(kind, exit_d) if failures[-1] else lat)
             fixed = close(corrected["q"][:, :4], RAYS[:, :4], 5e-14, f"{kind} exit-frame inverse")
             print(
                 f"{kind} DX={d[0]} DZ={d[2]}: central roundtrip (x,x')={back['q'][0, :2].tolist()} "

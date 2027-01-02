@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [RIGID_UNTIL_PASS definition, track_data.c:2278](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2278)<br>[kick application, ftrfmode.c:536–564](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/ftrfmode.c#L536-L564)<br>[FTRFMODE dispatch, do_tracking.c:2641](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L2641)<br>[binned gate, trfmode.c:512](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trfmode.c#L512)<br>[binless gate, trfmode.c:895](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/trfmode.c#L895) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [RIGID_UNTIL_PASS definition, track_data.c:2279](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2279)<br>[CPU kick loop, ftrfmode.c:569–586](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ftrfmode.c#L569-L586)<br>[gpu_trfmode_apply_kicks, ftrfmode.c:560–567](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ftrfmode.c#L560-L567)<br>[FTRFMODE dispatch, do_tracking.c:2763–2772](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L2763-L2772)<br>[binned gate, trfmode.c:535](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/trfmode.c#L535)<br>[binless gate, trfmode.c:918](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/trfmode.c#L918) |
 
-FTRFMODE, a dipole resonator with modes read from a file, ignores RIGID_UNTIL_PASS, which should prevent beam kicks until the specified pass. On the first pass, settings 1 and 9 produce full kicks identical to setting 0, while an equivalent single-mode TRFMODE leaves the beam unchanged. For a 16-electron bunch with momentum 750 mₑc, charge 0.7000 nC and horizontal offset 8.000 mm, an 800.0 MHz mode with quality factor Q = 12 and shunt impedance Rₛ = 6×10⁷ Ω/m produces momentum changes up to 0.02984 mₑc and horizontal slope changes up to 1.557×10⁻⁴ where none are allowed.
+FTRFMODE, a dipole resonator with modes read from a file, ignores RIGID_UNTIL_PASS, which is documented to prevent beam kicks until the specified pass. On the first pass, settings 1 and 9 produce full kicks identical to setting 0, while an equivalent single-mode TRFMODE leaves the beam unchanged. For a 16-electron bunch with momentum 750 mₑc, charge 0.7000 nC and horizontal offset 8.000 mm, an 800.0 MHz mode with quality factor Q = 12 and shunt impedance Rₛ = 6×10⁷ Ω/m produces momentum changes up to 0.02984 mₑc and horizontal slope changes up to 1.557×10⁻⁴ instead of zero.
 
 Run `python COL-15.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -26,17 +26,17 @@ Run `python COL-15.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """COL-15: FTRFMODE ignores RIGID_UNTIL_PASS
 
-    FTRFMODE, a dipole resonator with modes read from a file, ignores RIGID_UNTIL_PASS, which should
-    prevent beam kicks until the specified pass. On the first pass, settings 1 and 9 produce full kicks
-    identical to setting 0, while an equivalent single-mode TRFMODE leaves the beam unchanged. For a
-    16-electron bunch with momentum 750 mₑc, charge 0.7000 nC and horizontal offset 8.000 mm, an
-    800.0 MHz mode with quality factor Q = 12 and shunt impedance Rₛ = 6×10⁷ Ω/m produces momentum
-    changes up to 0.02984 mₑc and horizontal slope changes up to 1.557×10⁻⁴ where none are allowed.
+    FTRFMODE, a dipole resonator with modes read from a file, ignores RIGID_UNTIL_PASS, which is
+    documented to prevent beam kicks until the specified pass. On the first pass, settings 1 and 9
+    produce full kicks identical to setting 0, while an equivalent single-mode TRFMODE leaves the beam
+    unchanged. For a 16-electron bunch with momentum 750 mₑc, charge 0.7000 nC and horizontal offset
+    8.000 mm, an 800.0 MHz mode with quality factor Q = 12 and shunt impedance Rₛ = 6×10⁷ Ω/m produces
+    momentum changes up to 0.02984 mₑc and horizontal slope changes up to 1.557×10⁻⁴ instead of zero.
 
     The script tracks the same bunch through one FTRFMODE and through the equivalent single-mode TRFMODE
     for one pass with RIGID_UNTIL_PASS = 0, 1 and 9, and records the largest momentum and slope
     change. A threshold of 9 excludes a kick on the first pass whether passes are counted from zero or
-    one. The controls are TRFMODE, which must kick only for 0, and agreement of the two elements'
+    one. The controls are TRFMODE, which kicks only for 0, and agreement of the two elements'
     kicks at 0, which shows that the mode is excited identically.
     """
 

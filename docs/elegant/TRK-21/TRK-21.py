@@ -79,18 +79,47 @@ def track(mode, p0, frequency, t_in, model, kicks, change_t):
     return t_lab, out["p"], out["xp"], t_offset
 
 
+def center_arrival(p0, frequency, kicks):
+    """Flight time of the reference particle (p0, on axis) from the entrance to the cavity center.
+
+    The manual refers PHASE to the phase that particle sees when it reaches the center; its arrival
+    time there follows from the kicks upstream of the center, solved self-consistently.
+    """
+    center = LENGTH / 2 / C * np.hypot(p0, 1) / p0
+    for _ in range(100):
+        p, t, z = p0, 0.0, 0.0
+        for k in range(kicks):
+            zk = (k + 0.5) * LENGTH / kicks
+            if zk >= LENGTH / 2 * (1 - 1e-12):
+                break
+            t += (zk - z) / C * np.hypot(p, 1) / p
+            z = zk
+            phase = 2 * np.pi * frequency * (t - center - (zk - LENGTH / 2) / C) + np.deg2rad(PHASE)
+            gamma = np.hypot(p, 1) + VOLT / kicks / (1e6 * ME_MEV) * np.sin(phase)
+            p = np.sqrt((gamma - 1) * (gamma + 1))
+        new = t + (LENGTH / 2 - z) / C * np.hypot(p, 1) / p
+        if abs(new - center) <= 1e-15 * new:
+            return new
+        center = new
+    sys.exit("the reference arrival time at the cavity center did not converge")
+
+
 def ordinary_cavity(p0, t_in, frequency, kicks):
     """Laboratory-time integration of the on-axis cavity with no clock: the independent oracle.
 
     Each of the N kicks is preceded and followed by a drift of L/(2N) at the current velocity,
     t += L/(2 N beta c), and changes the energy by
-    dgamma = V/N/(m c^2/e) sin(2 pi f (t - k L/(N c)) + phi), k the kick index (the field
-    phase is referenced to the light-speed arrival at the kick), p = sqrt(gamma^2 - 1).
+    dgamma = V/N/(m c^2/e) sin(2 pi f (t - t0 - (z_k - L/2)/c) + phi), z_k = (k + 1/2) L/N, with
+    p = sqrt(gamma^2 - 1). T_REFERENCE = 0 is the time at which the reference particle would reach
+    the center at its entrance speed, so its actual arrival there is t0 = t_center - L/(2 beta0 c).
     """
+    t0 = center_arrival(p0, frequency, kicks) - LENGTH / 2 / C * np.hypot(p0, 1) / p0
     p, t = np.full(COUNT, p0), t_in.copy()
     for k in range(kicks):
         t = t + LENGTH / (2 * kicks * C) * np.hypot(p, 1) / p
-        phase = 2 * np.pi * frequency * (t - k * LENGTH / (kicks * C)) + np.deg2rad(PHASE)
+        phase = 2 * np.pi * frequency * (
+            t - t0 - ((k + 0.5) / kicks - 0.5) * LENGTH / C
+        ) + np.deg2rad(PHASE)
         gamma = np.hypot(p, 1) + VOLT / kicks / (1e6 * ME_MEV) * np.sin(phase)
         p = np.sqrt((gamma - 1) * (gamma + 1))
         t = t + LENGTH / (2 * kicks * C) * np.hypot(p, 1) / p
@@ -132,8 +161,6 @@ def main():
                     shift = wrapped[0] - plain[0]
                     # Removing T at each of N kicks and banking it once leaves -(N - 1) T.
                     predicted = -(kicks - 1) * removed
-                    if np.any(np.abs(shift - predicted) > T_ATOL):
-                        sys.exit(f"{label}: the time shift is not -(N - 1) T")
                     show(label + " lab-time shift wrapped - unwrapped", shift[0], 0.0)
                     # Downstream kick from the laboratory time: the oracle where it exists, else
                     # the unwrapped run, which the one-kick and oracle cases validate.
@@ -146,6 +173,9 @@ def main():
                         np.any(np.abs(shift) > T_ATOL)
                         or np.any(np.abs(wrapped[2] - expected_slope) > XP_ATOL)
                     )
+                    # If the time moves, it must move by the repeated subtraction this entry describes.
+                    if bad and np.any(np.abs(shift - predicted) > 1e-9 * removed):
+                        sys.exit(f"{label}: the time shift is not -(N - 1) T")
                     if kicks == 1:
                         if bad:
                             sys.exit(f"{label}: the one-kick control is not invariant")

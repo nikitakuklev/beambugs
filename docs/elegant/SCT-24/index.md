@@ -12,11 +12,11 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`init_IBS` samples, ibs_tracking.c:893–896](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ibs_tracking.c#L893-L896)<br>[`track_IBS` distributed call, ibs_tracking.c:393–416](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ibs_tracking.c#L393-L416)<br>[exit normalization, zibs.c:47–53](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/zibs.c#L47-L53)<br>[per-sample energy, zibs.c:101–108](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/zibs.c#L101-L108)<br>[`track_IBS` full-line call, ibs_tracking.c:432–438](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ibs_tracking.c#L432-L438)<br>[ibs_tracking.c:511](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ibs_tracking.c#L511)<br>[`inflateEmittanceZ`, ibs_tracking.c:782–789](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ibs_tracking.c#L782-L789)<br>[IBSCATTER parameters, track_data.c:2522](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2522)<br>[IBSCATTER element flags, track_data.c:4237](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/track_data.c#L4237)<br>[IBSCATTER, ibscatter.tex:6–10](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/doc/ibscatter.tex#L6-L10)<br>[ibscatter.tex:17–20](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/doc/ibscatter.tex#L17-L20) |
+| Source | [`init_IBS` samples, ibs_tracking.c:893–896](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ibs_tracking.c#L893-L896)<br>[`track_IBS` distributed call, ibs_tracking.c:393–416](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ibs_tracking.c#L393-L416)<br>[exit normalization, zibs.c:47–53](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/zibs.c#L47-L53)<br>[per-sample energy, zibs.c:101–108](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/zibs.c#L101-L108)<br>[`track_IBS` full-line call, ibs_tracking.c:432–438](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ibs_tracking.c#L432-L438)<br>[ibs_tracking.c:511](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ibs_tracking.c#L511)<br>[`inflateEmittanceZ`, ibs_tracking.c:782–789](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ibs_tracking.c#L782-L789)<br>[`gpuIbsElementSupported`, gpu_stub.c:3179–3183](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_stub.c#L3179-L3183)<br>[IBSCATTER parameters, track_data.c:2523](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2523)<br>[IBSCATTER element flags, track_data.c:4239](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L4239)<br>[IBSCATTER, ibscatter.tex:5–8](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/ibscatter.tex#L5-L8)<br>[ibscatter.tex:14–16](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/ibscatter.tex#L14-L16) |
 
-When Pelegant tracks an accelerating line through IBSCATTER on more than three ranks with PARALLEL_INTEGRATION=1 (the default), each worker integrates the intrabeam-scattering (IBS) growth rates over its part of the line with that part's optics but the reference momenta of the line's first, equally long stretch, and scales the emittances measured at the element as if measured at that stretch's end. The correct rates integrate the whole line, as serial Elegant and PARALLEL_INTEGRATION=0 do; at constant energy all agree. For a 500 pC electron bunch accelerated from 61.32 to 85.32 MeV over 24.00 m, five ranks raise the rms momentum spread by the fraction 9.208×10⁻⁴ instead of 4.219×10⁻⁴, 2.183 times too much; the transverse increments are 2.462 and 2.384 times too large.
+With PARALLEL_INTEGRATION=1 (the default) on more than three ranks, Pelegant's IBSCATTER computes intrabeam-scattering (IBS) growth rates for each worker's lattice partition using that partition's optics paired with reference momenta from the start of the line, and rescales emittances measured at the element as if measured at that initial stretch's end. Integrating the full line, as in serial Elegant and PARALLEL_INTEGRATION=0, gives the rank-independent rate. For a 500 pC electron bunch accelerated from 61.32 to 85.32 MeV over 24.00 m, five ranks raise rms momentum spread by 9.208×10⁻⁴ instead of 4.219×10⁻⁴ (2.183×), and transverse increments by 2.462× and 2.384×. Constant-energy lines are unaffected.
 
 Run `python SCT-24.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -27,15 +27,14 @@ Run `python SCT-24.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """SCT-24: Pelegant's distributed IBSCATTER integration uses the wrong reference momenta in accelerating lines
 
-    When Pelegant tracks an accelerating line through IBSCATTER on more than three ranks with
-    PARALLEL_INTEGRATION=1 (the default), each worker integrates the intrabeam-scattering (IBS) growth
-    rates over its part of the line with that part's optics but the reference momenta of the line's
-    first, equally long stretch, and scales the emittances measured at the element as if measured at
-    that stretch's end. The correct rates integrate the whole line, as serial Elegant and
-    PARALLEL_INTEGRATION=0 do; at constant energy all agree. For a 500 pC electron bunch accelerated
-    from 61.32 to 85.32 MeV over 24.00 m, five ranks raise the rms momentum spread by the fraction
-    9.208×10⁻⁴ instead of 4.219×10⁻⁴, 2.183 times too much; the transverse increments are 2.462 and
-    2.384 times too large.
+    With PARALLEL_INTEGRATION=1 (the default) on more than three ranks, Pelegant's IBSCATTER computes
+    intrabeam-scattering (IBS) growth rates for each worker's lattice partition using that partition's
+    optics paired with reference momenta from the start of the line, and rescales emittances measured
+    at the element as if measured at that initial stretch's end. Integrating the full line, as in
+    serial Elegant and PARALLEL_INTEGRATION=0, gives the rank-independent rate. For a 500 pC electron
+    bunch accelerated from 61.32 to 85.32 MeV over 24.00 m, five ranks raise rms momentum spread by
+    9.208×10⁻⁴ instead of 4.219×10⁻⁴ (2.183×), and transverse increments by 2.462× and 2.384×.
+    Constant-energy lines are unaffected.
 
     Setup: always runs 5-rank Pelegant (Open MPI `mpirun` on `PATH`, oversubscribed) beside serial
     Elegant, because the distributed IBSCATTER integration runs only on more than three ranks.
@@ -45,8 +44,8 @@ Run `python SCT-24.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     Pelegant. Each increment of the rms xp, yp and p is measured against a FACTOR=0 run; the expected
     longitudinal increment is the flight time times the trapezoid average of serial elegant's local
     rates, which splitting the line cannot change. The controls are 5-rank Pelegant with
-    PARALLEL_INTEGRATION=0 and the same line at zero cavity voltage, which must both equal serial
-    elegant to rounding.
+    PARALLEL_INTEGRATION=0 and the same line at zero cavity voltage, which both match serial elegant to
+    rounding.
     """
 
     import sys
@@ -65,7 +64,7 @@ Run `python SCT-24.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     BX, AX, BY, AY = 2.0, 0.4, 3.0, -0.2  # Twiss parameters at the start, m and 1
     CELLS, VOLT = 48, 5e5  # cells of a 0.3 m drift and a 0.2 m cavity; V per cavity
     RTOL, ATOL = 1e-9, 1e-12  # rms increments of equal-integral runs agree to rounding
-    MIN_ERROR = 1e-6  # relative change of the longitudinal increment counted as a defect
+    MIN_ERROR = 1e-5  # relative change of any plane's increment counted as a defect
 
 
     def beam():
@@ -164,7 +163,7 @@ Run `python SCT-24.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             sys.exit("Serial elegant disagrees with its own integrated rate: comparison invalid")
         if voltage:
             # Control: the same ranks with PARALLEL_INTEGRATION=0 integrate the whole line on every
-            # worker; this must reproduce serial elegant.
+            # worker; this reproduces serial elegant.
             control = rms(track(columns, mpi, voltage, parallel=0)[0]) / baseline - 1
             print(f"V={voltage:g}: {WORKERS + 1}-rank, PARALLEL_INTEGRATION=0: observed={fmt(control)}")
             if not np.allclose(control, serial, rtol=RTOL, atol=ATOL):
@@ -180,10 +179,10 @@ Run `python SCT-24.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             if not np.allclose(distributed, serial, rtol=RTOL, atol=ATOL):
                 sys.exit("Constant-energy distributed integration differs from serial: invalid")
         else:
-            defect = abs(ratio[2] - 1) > MIN_ERROR
+            defect = bool(np.any(np.abs(ratio - 1) > MIN_ERROR))
     print(
         f"comparison: equal-integral runs rtol={RTOL:g}, atol={ATOL:g}; "
-        f"defect if the z ratio differs from 1 by more than {MIN_ERROR:g}"
+        f"defect if any plane's ratio differs from 1 by more than {MIN_ERROR:g}"
     )
     verdict(defect)
 

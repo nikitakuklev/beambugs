@@ -5,15 +5,17 @@ but the integrated strength that normalizes the kick is still accumulated from t
 sizes, although the manual says the filtered sizes are used in calculating the kicks. An
 independent Gaussian-field integral with the filtered sizes in both places supplies the expected
 kick; at f = 1 it reproduces Elegant. For a 2.400 nC bunch at momentum 10.00 mₑc whose second-turn
-rms sizes, 1.605 mm and 0.9067 mm, filter to 1.526 mm and 0.8267 mm with f = 0.2500, a particle's
-horizontal and vertical slope kicks are 5.341% and 7.091% too small.
+rms sizes, 1.618 mm and 0.9149 mm, filter to 1.529 mm and 0.8287 mm with f = 0.2500, a particle's
+horizontal and vertical slope kicks are 11.96% and 15.66% too small.
 
 The script tracks a 243-particle bunch with exact second moments for two turns around a ring made
-of one symplectic 45-degree EMATRIX rotation (1 m, β = 1 m) with a nonlinear SCMULT after it, for
-f = 1 (control) and f = 0.25. The expected kick evaluates the elliptical Gaussian field by a real
-Poisson integral, without Elegant's complex error function, with the filtered sizes in both the
-field and the integrated strength; a second prediction, which keeps the strength from the
-unfiltered sizes, reproduces what Elegant does. At f = 1 the two coincide with the native kick.
+of a 1 m identity EMATRIX segment, a nonlinear SCMULT, and a zero-length symplectic 45-degree
+EMATRIX rotation (β = 1 m), for f = 1 (control) and f = 0.25. Because the sizes are constant along
+the integrating segment, every interpretation of the filter gives the same expected kick. The
+expected kick evaluates the elliptical Gaussian field by a real Poisson integral, without Elegant's
+complex error function, with the filtered sizes in both the field and the integrated strength; a
+second prediction keeps the strength from the unfiltered sizes. At f = 1 the two coincide with the
+native kick.
 """
 
 import itertools
@@ -45,9 +47,9 @@ UNIT = np.array(list(itertools.product([-np.sqrt(1.5), 0.0, np.sqrt(1.5)], repea
 N = len(UNIT)
 
 
-def ematrix(name, length):
-    """EMATRIX line: the same phase advance PHASE in both transverse planes at beta = 1 m."""
-    c, s = float(np.cos(PHASE)), float(np.sin(PHASE))
+def ematrix(name, length, phase):
+    """EMATRIX line: the same phase advance `phase` in both transverse planes at beta = 1 m."""
+    c, s = float(np.cos(phase)), float(np.sin(phase))
     terms = [f"R{i}{i}=1" for i in (5, 6)]
     for k in (1, 3):
         terms += [
@@ -64,10 +66,11 @@ def track(mode, factor):
     lattice = (
         f"Q: CHARGE,TOTAL={CHARGE!r}\n"
         'WI: WATCH,FILENAME="entrance.sdds",MODE="coordinates"\n'
-        + ematrix("R", LENGTH)
+        + ematrix("D", LENGTH, 0.0)
+        + ematrix("R", 0.0, PHASE)
         + 'WP: WATCH,FILENAME="before.sdds",MODE="coordinates"\n'
         'WA: WATCH,FILENAME="after.sdds",MODE="coordinates"\n'
-        "RING: LINE=(Q,WI,R,WP,WA)\n"
+        "RING: LINE=(Q,WI,D,WP,WA,R)\n"
     )
     # insert_sceffects places the SCMULT after WP, between the two WATCH elements.
     commands = (
@@ -172,16 +175,16 @@ for mode in modes():
         _, sigma_entrance = moments(entrance)
         _, sigma_last = moments(pages["before.sdds"][0])  # first-turn sizes, stored unfiltered
         centroid, sigma_raw = moments(before)
-        # The first kick changes only slopes and acts after the segment, so the second-turn
-        # entrance sizes equal the initial ones; the filter acts only at the SCMULT.
-        if np.max(np.abs(sigma_entrance - moments(pages["entrance.sdds"][0])[1])) > 1e-18:
-            sys.exit(f"{mode} f={factor}: the entrance sizes changed between passes")
+        # The integrating segment D is an identity matrix, so the entrance and exit sizes coincide
+        # on every pass; whole-segment and kick-point filtering therefore give the same strength.
+        if np.max(np.abs(sigma_entrance - sigma_raw)) > 1e-18:
+            sys.exit(f"{mode} f={factor}: the sizes changed along the segment")
         # The manual's filter with the preceding turn's effective size, sigma_hat_0 = sigma_0.
         sigma_hat = factor * sigma_raw + (1 - factor) * sigma_last
         observed = np.column_stack([after["xp"] - before["xp"], after["yp"] - before["yp"]])
-        # Effective sizes throughout: the filtered sizes at the SCMULT enter the strength too.
-        expected = kicks(before, centroid, sigma_hat, strength(sigma_entrance, sigma_hat))
-        # Elegant: filtered sizes in the field and density, strength from the unfiltered sizes.
+        # Effective sizes throughout: the filtered sizes normalize both the strength and the field.
+        expected = kicks(before, centroid, sigma_hat, strength(sigma_hat, sigma_hat))
+        # Unfiltered strength: filtered sizes in the field and density, unfiltered sizes in D.
         mixture = kicks(before, centroid, sigma_hat, strength(sigma_entrance, sigma_raw))
         label = f"{mode} f={factor}"
         print(
@@ -195,9 +198,9 @@ for mode in modes():
         print(
             f"{label}, second turn, particle {PROBE + 1}: unfiltered-strength prediction={fmt(mixture[PROBE])}"
         )
-        if not np.allclose(observed, mixture, rtol=RTOL, atol=ATOL):
-            sys.exit(f"{label}: the kicks follow neither prediction")
         matches = bool(np.allclose(observed, expected, rtol=RTOL, atol=ATOL))
+        if not matches and not np.allclose(observed, mixture, rtol=RTOL, atol=ATOL):
+            sys.exit(f"{label}: the kicks follow neither prediction")
         if factor == 1.0 and not matches:
             sys.exit(f"{label}: the unfiltered control disagrees with the field integral")
         print(

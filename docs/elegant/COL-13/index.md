@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [radial kick, ionEffects.cc:1519](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ionEffects.cc#L1519)<br>[helper selection, ionEffects.cc:1445–1446](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ionEffects.cc#L1445-L1446)<br>[Gaussian branch, do_tracking.c:6781–6787](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L6781-L6787)<br>[BEAMBEAM manual, beambeam.tex:6–8](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/beambeam.tex#L6-L8) |
+| Source | [radial kick, ionEffects.cc:1519](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ionEffects.cc#L1519)<br>[helper selection, ionEffects.cc:1445–1446](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ionEffects.cc#L1445-L1446)<br>[Gaussian branch, do_tracking.c:6934–6940](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L6934-L6940)<br>[BEAMBEAM manual, beambeam.tex:6–8](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/beambeam.tex#L6-L8) |
 
 A Gaussian BEAMBEAM opposing bunch with transverse rms widths σₓ and σᵧ satisfying |σₓ − σᵧ|/σₓ < 10⁻⁹ turns a centered particle's slopes and momentum into NaN, even at zero opposing charge. The immediate output retains the invalid particles without reporting losses, and Elegant exits successfully. Symmetry and the continuous radial-force limit require zero kick at the center. For σₓ = σᵧ = 1.300 mm, off-axis particles at horizontal position x = 0.1σₓ have finite kicks agreeing with the analytic force, while a centered particle with σᵧ/σₓ = 1.02 retains zero slopes and momentum 1300 mₑc.
 

@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [random-method plane gates, ibs_tracking.c:525–535](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ibs_tracking.c#L525-L535)<br>[smooth update, ibs_tracking.c:559–562](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ibs_tracking.c#L559-L562)<br>[IBSCATTER parameters, track_data.c:2512–2515](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2512-L2515) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [random-method plane gates, ibs_tracking.c:525–535](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ibs_tracking.c#L525-L535)<br>[negative-rate aborts, ibs_tracking.c:500–505](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ibs_tracking.c#L500-L505)<br>[smooth update, ibs_tracking.c:559–562](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ibs_tracking.c#L559-L562)<br>[GPU support check, gpu_stub.c:3179–3193](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_stub.c#L3179-L3193)<br>[GPU slice packing, gpu_stub.c:23282–23306](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_stub.c#L23282-L23306)<br>[GPU kernel, gpu_cuda_runtime.cu:21673–21705](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_cuda_runtime.cu#L21673-L21705)<br>[IBSCATTER parameters, track_data.c:2513–2516](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2513-L2516) |
 
-With the smooth method (SMOOTH=1), an IBSCATTER element applies the intrabeam-scattering growth to all three planes whatever the plane switches DO_X, DO_Y and DO_Z say. With all three switches at 0 the beam should leave the element unchanged, as it does for FACTOR=0, and with one switch at 1 only that plane should change. In a closed ring of 16 identical bends and 256 particles, every switch setting gives the same output as the fully enabled element: the horizontal variance grows by 1.707% and the rms momentum deviation by 2.000%, where the all-off case should show 0%.
+With the smooth method (SMOOTH=1), an IBSCATTER element applies intrabeam-scattering growth to all three planes regardless of the plane switches DO_X, DO_Y, and DO_Z. By the documented parameter contract, setting all three switches to 0 leaves the beam unchanged (as with FACTOR=0), and enabling one switch modifies only that plane. In a closed ring of 16 identical bends and 256 particles, every switch combination reproduces the all-on output: horizontal variance grows by 1.707% and rms momentum deviation by 2.000%, where all-off is expected to give 0%.
 
 Run `python SCT-07.py` with [_elegant.py](../helpers/_elegant.py) and [_ibs_ring.py](../helpers/_ibs_ring.py) in the same directory.
 
@@ -26,19 +26,19 @@ Run `python SCT-07.py` with [_elegant.py](../helpers/_elegant.py) and [_ibs_ring
     ```python
     """SCT-07: Smooth IBS ignores the plane switches DO_X, DO_Y and DO_Z
 
-    With the smooth method (SMOOTH=1), an IBSCATTER element applies the intrabeam-scattering growth to
-    all three planes whatever the plane switches DO_X, DO_Y and DO_Z say. With all three switches at 0
-    the beam should leave the element unchanged, as it does for FACTOR=0, and with one switch at 1 only
-    that plane should change. In a closed ring of 16 identical bends and 256 particles, every switch
-    setting gives the same output as the fully enabled element: the horizontal variance grows by 1.707%
-    and the rms momentum deviation by 2.000%, where the all-off case should show 0%.
+    With the smooth method (SMOOTH=1), an IBSCATTER element applies intrabeam-scattering growth to all
+    three planes regardless of the plane switches DO_X, DO_Y, and DO_Z. By the documented parameter
+    contract, setting all three switches to 0 leaves the beam unchanged (as with FACTOR=0), and enabling
+    one switch modifies only that plane. In a closed ring of 16 identical bends and 256 particles, every
+    switch combination reproduces the all-on output: horizontal variance grows by 1.707% and rms
+    momentum deviation by 2.000%, where all-off is expected to give 0%.
 
     The script tracks a 256-particle beam once around a ring of sixteen identical sector bends, with
     constant matched beta functions, ending in an IBSCATTER with the smooth method and a growth-rate
     factor that makes the largest applied change 2%. It compares the beam's variances and momentum
     spread with those of a run with FACTOR=0, for all planes switched off and for each plane alone. A
-    plane that is off must leave its spread equal to the FACTOR=0 value, and a plane that is on must
-    change it exactly as in the run with all three planes on, which is the control.
+    disabled plane is expected to keep its FACTOR=0 spread, and an enabled plane to match its spread in
+    the all-planes control run.
     """
 
     import sys

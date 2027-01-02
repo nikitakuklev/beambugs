@@ -1,6 +1,6 @@
 """OPT-32: Default analytic RFCA matrices omit finite-speed longitudinal factors
 
-The default analytic RFCA matrix omits finite-speed factors required by the longitudinal coordinate sₑ = βct, where β is particle speed divided by the speed of light. Across a thin accelerating gap, R₅₅ = ∂sₑ,out/∂sₑ,in must equal βout/βin, and R₆₅ = ∂δout/∂sₑ,in requires the entrance factor 1/βin, where δ is relative momentum deviation. At electron momentum 3.000 mc, an 80.00 kV cavity at 48.00° and 650.0 MHz reports R₆₅ = 0.4995 m⁻¹ instead of 0.5265 m⁻¹. Direct particle derivatives and TW1-derived matrices agree with the relativistic impulse. Forward and reverse analytic matrices both fail.
+The default analytic RFCA matrix omits finite-speed factors required by the longitudinal coordinate sₑ = βct, where β is particle speed divided by the speed of light. Across a thin accelerating gap, R₅₅ = ∂sₑ,out/∂sₑ,in equals βout/βin, and R₆₅ = ∂δout/∂sₑ,in carries the entrance factor 1/βin, where δ is relative momentum deviation. At electron momentum 3.000 mc, an 80.00 kV cavity at 48.00° and 650.0 MHz reports R₆₅ = 0.4995 m⁻¹ instead of 0.5265 m⁻¹. Direct particle derivatives and TW1-derived matrices agree with the relativistic impulse. Forward and reverse analytic matrices both fail.
 
 The script differentiates a relativistic thin-gap time/energy impulse by complex steps and compares native matrices with four-point particle derivatives. It tests both directions, reference choices and kick counts, with TW1 and zero-voltage controls.
 """

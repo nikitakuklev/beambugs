@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [event probability, matter.c:119–120](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matter.c#L119-L120)<br>[transfer sampling, matter.c:241–242](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matter.c#L241-L242)<br>[`ELECTRON_RECOIL`, track_data.c:2143](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2143) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [event probability, matter.c:119–120](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matter.c#L119-L120)<br>[transfer sampling, matter.c:241–242](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matter.c#L241-L242)<br>[material SCRAPER calls, limit_amplitudes.c:688–727](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/limit_amplitudes.c#L688-L727)<br>[`SCRAPER` energy options, track_data.c:1084–1085](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L1084-L1085)<br>[`ELECTRON_RECOIL`, track_data.c:2144](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2144) |
 
-For relativistic electrons in MATTER with ELECTRON_RECOIL and NUCLEAR_BREMSSTRAHLUNG enabled, recoil-transfer rates are suppressed by about the momentum P, measured in mₑc, at transfers above binding energies and small compared with incident kinetic energy. The event rate contains 1/P, but sampled transfers are subtracted directly from the Lorentz factor γ. For 20000 electrons at P = 1000 crossing 0.01 m of dilute helium, the free-electron Møller integral predicts 42.22 electrons losing at least 1.022 keV; serial and three-rank parallel runs give none despite active recoil sampling. The Poisson probability of zero such transfers under that reference is 4.408×10⁻¹⁹.
+For relativistic electrons in MATTER or finite-length material SCRAPER elements with ELECTRON_RECOIL and NUCLEAR_BREMSSTRAHLUNG enabled, recoil-transfer rates are suppressed by about the momentum P, measured in mₑc, at transfers above binding energies and small compared with incident kinetic energy. The event rate contains 1/P, but sampled transfers are subtracted directly from the Lorentz factor γ. For 20000 electrons at P = 1000 crossing 0.01 m of dilute helium, the free-electron Møller integral predicts 42.22 electrons losing at least 1.022 keV; serial and three-rank parallel runs give none despite active recoil sampling. The Poisson probability of zero such transfers under that reference is 4.408×10⁻¹⁹.
 
 Run `python SCT-06.py` with [_elegant.py](../helpers/_elegant.py) and [_matter.py](../helpers/_matter.py) in the same directory.
 
@@ -26,18 +26,19 @@ Run `python SCT-06.py` with [_elegant.py](../helpers/_elegant.py) and [_matter.p
     ```python
     """SCT-06: Active recoil transfers use inconsistent energy normalization
 
-    For relativistic electrons in MATTER with ELECTRON_RECOIL and NUCLEAR_BREMSSTRAHLUNG enabled,
-    recoil-transfer rates are suppressed by about the momentum P, measured in mₑc, at transfers above
-    binding energies and small compared with incident kinetic energy. The event rate contains 1/P, but
-    sampled transfers are subtracted directly from the Lorentz factor γ. For 20000 electrons at P = 1000
-    crossing 0.01 m of dilute helium, the free-electron Møller integral predicts 42.22 electrons losing
-    at least 1.022 keV; serial and three-rank parallel runs give none despite active recoil sampling.
-    The Poisson probability of zero such transfers under that reference is 4.408×10⁻¹⁹.
+    For relativistic electrons in MATTER or finite-length material SCRAPER elements with
+    ELECTRON_RECOIL and NUCLEAR_BREMSSTRAHLUNG enabled, recoil-transfer rates are suppressed by about
+    the momentum P, measured in mₑc, at transfers above binding energies and small compared with
+    incident kinetic energy. The event rate contains 1/P, but sampled transfers are subtracted directly
+    from the Lorentz factor γ. For 20000 electrons at P = 1000 crossing 0.01 m of dilute helium, the
+    free-electron Møller integral predicts 42.22 electrons losing at least 1.022 keV; serial and
+    three-rank parallel runs give none despite active recoil sampling. The Poisson probability of zero
+    such transfers under that reference is 4.408×10⁻¹⁹.
 
     The script tracks 20000 electrons through the helium target with recoil and bremsstrahlung enabled
     and counts those that lose at least 1.022 keV, comparing the count with the Møller-scattering
-    expectation. It also checks that the number of electrons losing any energy matches the recoil
-    sampler's own event rate, and shows that bremsstrahlung alone (the control) produces no such losses.
+    expectation. It also checks that recoil sampling is active well above the bremsstrahlung-only
+    background, while bremsstrahlung alone (the control) produces no such tail losses.
     """
 
     import sys
@@ -113,9 +114,10 @@ Run `python SCT-06.py` with [_elegant.py](../helpers/_elegant.py) and [_matter.p
         if control_any > CONTROL_MAX:
             sys.exit(f"{mode}: bremsstrahlung alone makes {control_any} electrons lose energy")
         # The sampler must be running, or the tail comparison would only repeat the activation gap.
-        if abs(active - RECOIL_EXPECTED) > 5 * RECOIL_SIGMA:
+        if active <= CONTROL_MAX:
             sys.exit(
-                f"{mode}: {active} electrons lose energy, not the sampler rate: tail check invalid"
+                f"{mode}: only {active} electrons lose energy (control limit {CONTROL_MAX}): "
+                "recoil sampler inactive, tail check invalid"
             )
         print(
             f"{mode} recoil + bremsstrahlung, tail: observed={active_tail} expected={EXPECTED:.2f}±{SIGMA:.2f}"

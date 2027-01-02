@@ -12,10 +12,12 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`null_matrices`, matrix.c:183–200](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matrix.c#L183-L200)<br>[`initialize_matrices`, matrix.c:130–177](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matrix.c#L130-L177)<br>[`run_matrix_output`, matrix_output.c:422–429](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matrix_output.c#L422-L429)<br>[`SDDS_set_matrices`, matrix_output.c:733–752](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matrix_output.c#L733-L752)<br>[`individual_matrices` writes the individual on-trajectory matrices of the elements, elegant.tex:5376–5377](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L5376-L5377) |
+| Last reproduced | 2026-11-03 on Elegant commit [`0355dd6`](https://github.com/rtsoliday/elegant/commit/0355dd6aca12), committed 2026-11-03 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/f2e0c57cb4c4cea85ec4f0ea5eb425e2d49ca9a0]], fix |
+| Source | [`null_matrices`, matrix.c:183–200](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matrix.c#L183-L200)<br>[`initialize_matrices`, matrix.c:130–177](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matrix.c#L130-L177)<br>[`run_matrix_output`, matrix_output.c:422–429](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matrix_output.c#L422-L429)<br>[`SDDS_set_matrices`, matrix_output.c:733–752](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matrix_output.c#L733-L752)<br>[`individual_matrices` writes the individual on-trajectory matrices of the elements, elegant.tex:5638–5639](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L5638-L5639) |
 
-Elegant's `matrix_output` with `individual_matrices=1` should write the map of each element on its own trajectory, but the second- and third-order coefficients of an element carry leftover values from earlier elements. A 1 m drift after a 0.4 m quadrupole with K1 = 0.7 m⁻² is written with T161 = 0.3243, T262 = 0.05496, U1661 = −0.3204 and U2662 = −0.05457, while a drift does not depend on the relative momentum offset δ and all four are 0. Putting the drift first or switching the quadrupole off gives zeros.
+Elegant's `matrix_output` with `individual_matrices=1` writes per-element maps on each element's trajectory, but second- and third-order coefficients retain leftover values from earlier elements. A 1 m drift after a 0.4 m quadrupole with K₁ = 0.7 m⁻² is written with T161 = 0.3243, T262 = 0.05496, U1661 = −0.3204 and U2662 = −0.05457, whereas a drift has no dependence on the relative momentum offset δ and all four are 0. Placing the drift first or setting K₁ = 0 gives zeros.
 
 Run `python OPT-15.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -26,12 +28,11 @@ Run `python OPT-15.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """OPT-15: Individual matrix output keeps nonlinear coefficients of preceding elements
 
-    Elegant's `matrix_output` with `individual_matrices=1` should write the map of each element on its
-    own trajectory, but the second- and third-order coefficients of an element carry leftover values
-    from earlier elements. A 1 m drift after a 0.4 m quadrupole with K1 = 0.7 m⁻² is written with T161 =
-    0.3243, T262 = 0.05496, U1661 = −0.3204 and U2662 = −0.05457, while a drift does not depend on the
-    relative momentum offset δ and all four are 0. Putting the drift first or switching the quadrupole
-    off gives zeros.
+    Elegant's `matrix_output` with `individual_matrices=1` writes per-element maps on each element's
+    trajectory, but second- and third-order coefficients retain leftover values from earlier elements. A
+    1 m drift after a 0.4 m quadrupole with K₁ = 0.7 m⁻² is written with T161 = 0.3243, T262 = 0.05496,
+    U1661 = −0.3204 and U2662 = −0.05457, whereas a drift has no dependence on the relative momentum
+    offset δ and all four are 0. Placing the drift first or setting K₁ = 0 gives zeros.
 
     The script writes the individual-element matrices of a quadrupole followed by a drift to an SDDS
     file, in serial Elegant (and with `--mpi` in 3-rank Pelegant), and compares the drift's
@@ -106,8 +107,8 @@ Run `python OPT-15.py` with [_elegant.py](../helpers/_elegant.py) in the same di
                 ):
                     sys.exit("A control has nonzero coefficients: the comparison is not valid.")
             observed = drift_row(mode, 0.7, True, order)
-            # The target row must be the drift (finite, R11 = 1, R12 = L) before the verdict, which
-            # then rests on the nonlinear coefficients alone.
+            # Verify the target row is the drift (finite, R11 = 1, R12 = L) before taking the verdict
+            # from the nonlinear coefficients alone.
             if not np.isfinite(observed).all() or np.any(np.abs(observed[:2] - expected[:2]) > ATOL):
                 sys.exit("The drift row is not finite with R11 = 1 and R12 = L: invalid comparison.")
             compare(f"{mode} order={order} K1=0.7, drift after quadrupole", observed, expected)

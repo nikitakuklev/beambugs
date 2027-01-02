@@ -2,12 +2,11 @@
 
 With classical radiation enabled in UKICKMAP, removing an out-of-map particle can apply one extra
 radiation update to the survivor moved into its place. The same identified survivors therefore lose
-different momentum when unrelated lost particles are listed before them rather than after them,
-although nominal loss must be independent of row order. For electrons at reference momentum
-p₀ = 5100 mₑc in a 0.16 m map with undulator parameter K = 2.4, one period gives relative momentum
-offset δ = −1.362×10⁻⁸ instead of −6.808×10⁻⁹; two periods give −4.085×10⁻⁸ instead of
-−2.723×10⁻⁸. Independent radiation-integral recurrences and no-loss and loss-last controls
-establish the extra update.
+different momentum when unrelated lost particles precede them, whereas single-particle radiation
+loss is independent of row order. For electrons at reference momentum p₀ = 5100 mₑc in a 0.16 m map
+with undulator parameter K = 2.4, one period gives relative momentum offset δ = −1.362×10⁻⁸ instead
+of −6.808×10⁻⁹; two periods give −4.085×10⁻⁸ instead of −2.723×10⁻⁸. Independent radiation-integral
+recurrences and no-loss and loss-last controls establish the extra update.
 
 The script tracks twelve electrons (p0 = 5100 mₑc) through a UKICKMAP of one or two periods with
 classical radiation on: six survivors near the axis and six particles outside the map's aperture,

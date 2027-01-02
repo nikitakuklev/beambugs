@@ -12,10 +12,12 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`trackUndulatorKickMap`, ukickmap.c:155–165](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ukickmap.c#L155-L165)<br>[radiation block, ukickmap.c:181–190](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ukickmap.c#L181-L190)<br>[`swapParticles`, elegant.c:3004–3011](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.c#L3004-L3011)<br>[single-particle radiation in tracking, ukickmap.tex:34–45](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/ukickmap.tex#L34-L45) |
+| Last reproduced | 2026-10-28 on Elegant commit [`75a2e1a`](https://github.com/rtsoliday/elegant/commit/75a2e1a1a58b), committed 2026-10-24 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/5d071fac08ad713b22736c926b2b7487d23102c0]], fix, opened by others from this evidence |
+| Source | [`trackUndulatorKickMap`, ukickmap.c:155–165](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ukickmap.c#L155-L165)<br>[radiation block, ukickmap.c:181–190](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ukickmap.c#L181-L190)<br>[`swapParticles`, elegant.c:3008–3015](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.c#L3008-L3015)<br>[single-particle radiation in tracking, ukickmap.tex:34–45](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/ukickmap.tex#L34-L45) |
 
-With classical radiation enabled in UKICKMAP, removing an out-of-map particle can apply one extra radiation update to the survivor moved into its place. The same identified survivors therefore lose different momentum when unrelated lost particles are listed before them rather than after them, although nominal loss must be independent of row order. For electrons at reference momentum p₀ = 5100 mₑc in a 0.16 m map with undulator parameter K = 2.4, one period gives relative momentum offset δ = −1.362×10⁻⁸ instead of −6.808×10⁻⁹; two periods give −4.085×10⁻⁸ instead of −2.723×10⁻⁸. Independent radiation-integral recurrences and no-loss and loss-last controls establish the extra update.
+With classical radiation enabled in UKICKMAP, removing an out-of-map particle can apply one extra radiation update to the survivor moved into its place. The same identified survivors therefore lose different momentum when unrelated lost particles precede them, whereas single-particle radiation loss is independent of row order. For electrons at reference momentum p₀ = 5100 mₑc in a 0.16 m map with undulator parameter K = 2.4, one period gives relative momentum offset δ = −1.362×10⁻⁸ instead of −6.808×10⁻⁹; two periods give −4.085×10⁻⁸ instead of −2.723×10⁻⁸. Independent radiation-integral recurrences and no-loss and loss-last controls establish the extra update.
 
 Run `python TRK-16.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -28,12 +30,11 @@ Run `python TRK-16.py` with [_elegant.py](../helpers/_elegant.py) in the same di
 
     With classical radiation enabled in UKICKMAP, removing an out-of-map particle can apply one extra
     radiation update to the survivor moved into its place. The same identified survivors therefore lose
-    different momentum when unrelated lost particles are listed before them rather than after them,
-    although nominal loss must be independent of row order. For electrons at reference momentum
-    p₀ = 5100 mₑc in a 0.16 m map with undulator parameter K = 2.4, one period gives relative momentum
-    offset δ = −1.362×10⁻⁸ instead of −6.808×10⁻⁹; two periods give −4.085×10⁻⁸ instead of
-    −2.723×10⁻⁸. Independent radiation-integral recurrences and no-loss and loss-last controls
-    establish the extra update.
+    different momentum when unrelated lost particles precede them, whereas single-particle radiation
+    loss is independent of row order. For electrons at reference momentum p₀ = 5100 mₑc in a 0.16 m map
+    with undulator parameter K = 2.4, one period gives relative momentum offset δ = −1.362×10⁻⁸ instead
+    of −6.808×10⁻⁹; two periods give −4.085×10⁻⁸ instead of −2.723×10⁻⁸. Independent radiation-integral
+    recurrences and no-loss and loss-last controls establish the extra update.
 
     The script tracks twelve electrons (p0 = 5100 mₑc) through a UKICKMAP of one or two periods with
     classical radiation on: six survivors near the axis and six particles outside the map's aperture,

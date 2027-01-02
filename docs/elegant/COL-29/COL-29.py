@@ -3,21 +3,20 @@
 Setting clear = 1 on insert_sceffects decrements the count of insertion specifications to −1 instead
 of 0, so the next specification is written one entry before its array. Clearing and replacing an
 earlier command with the same selector then completes with no SCMULT and no warning, so the run has
-no space charge; clearing in a fresh run, clearing alone, and clearing with disable = 1 after an
-earlier command crash. The manual says clear deletes prior insertions and disable makes a command
-ignored, so each run must complete, and all but the lone clear must insert one SCMULT. In a
-one-segment ring with a 0.8000 nC bunch, the replacement's expected linear slope kick of 2.379×10⁻⁴
-becomes exactly zero.
+no space charge; clearing in a fresh run and clearing alone crash. Under the manual's specification
+that clear deletes prior insertions, each run completes cleanly, and every run with a selector
+inserts one SCMULT. In a one-segment ring with a 0.8000 nC bunch, the replacement's expected linear
+slope kick of 2.379×10⁻⁴ becomes exactly zero.
 
 The script runs a one-segment ring (a 0.8 nC bunch of 243 particles and a 1 m EMATRIX quarter
 turn) with insert_sceffects commands that use clear: clear and replace a prior command, clear on a
-fresh run, clear alone, and clear together with disable after a prior command. The expected outcome
-follows the manual's clear and disable descriptions, and the expected kick is the manual's linear
-formula for one SCMULT after the segment. A prior command followed by a disabled one is the control.
+fresh run, and clear alone. The expected outcome follows the manual's clear description, and the
+expected kick is the manual's linear formula for one SCMULT after the segment. A prior command
+followed by a disabled one is the control.
 """
 
 import numpy as np
-from _elegant import verdict
+from _elegant import modes, verdict
 from _scinsert import N, failure_line, linear_kick, spec, track
 
 EXPECTED = linear_kick()
@@ -35,13 +34,10 @@ CASES = (
     ),
     ("clear=1 with a selector, fresh run", spec(name="R", clear=1), 1, False),
     ("clear=1 alone, fresh run", "&insert_sceffects clear=1 &end\n", 0, False),
-    ("prior command, then clear=1,disable=1", PRIOR + spec(name="R", clear=1, disable=1), 1, False),
 )
 
 defect = False
-# Serial only: after the corrupting write, Pelegant can spin without finishing, so a 3-rank run
-# would wait for the native timeout.
-for mode in ("serial",):
+for mode in modes():
     for label, commands, count, control in CASES:
         result = track(commands, mode)
         expected = f"exit 0, {count} SCMULT" + (

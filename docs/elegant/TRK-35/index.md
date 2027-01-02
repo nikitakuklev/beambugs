@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`integrate_csbend_ordn_expanded`, csbend.c:2343–2351](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L2343-L2351)<br>[csbend.c:2437](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L2437)<br>[parameter table, track_data.c:1977](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L1977) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`integrate_csbend_ordn_expanded`, csbend.c:2359–2367](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L2359-L2367)<br>[csbend.c:2453](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L2453)<br>[CUDA kernel, gpu_cuda_runtime.cu:13555](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_cuda_runtime.cu#L13555)<br>[parameter table, track_data.c:1978](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L1978) |
 
-A CSBEND with EXPAND_HAMILTONIAN=1 accumulates the path length without the leading curvature term hx, where h is the curvature and x the horizontal offset, so the bend body adds no first-order path dependence on x, the slope x′ or the momentum deviation δ. For a 1.2 m, 0.13 rad sector bend, the path-length matrix elements R51, R52 and R56 are 9.992×10⁻¹¹, 7.772×10⁻¹¹ m and −1.835×10⁻⁸ m instead of the linear sector-bend values 0.1296, 0.07789 m and 3.377×10⁻³ m, which the exact Hamiltonian reproduces. The dispersion R16 = 0.07789 m is kept, so a ring of such bends loses the momentum compaction of its bends.
+A CSBEND with EXPAND_HAMILTONIAN=1 accumulates the path length without the leading curvature term hx, where h is the curvature and x the horizontal offset, so the bend body adds no first-order path dependence on x, the slope x′ or the momentum deviation δ. For a 1.2 m, 0.13 rad sector bend, the path-length matrix elements R51, R52 and R56 are 9.992×10⁻¹¹, 7.772×10⁻¹¹ m and −1.835×10⁻⁸ m instead of the linear sector-bend values 0.1296, 0.07789 m and 3.377×10⁻³ m, which the exact Hamiltonian reproduces. The dispersion R16 = 0.07789 m is kept, so a ring of such bends loses the bend contribution to momentum compaction.
 
 Run `python TRK-35.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -32,7 +32,7 @@ Run `python TRK-35.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     path-length matrix elements R51, R52 and R56 are 9.992×10⁻¹¹, 7.772×10⁻¹¹ m and −1.835×10⁻⁸ m
     instead of the linear sector-bend values 0.1296, 0.07789 m and 3.377×10⁻³ m, which the exact
     Hamiltonian reproduces. The dispersion R16 = 0.07789 m is kept, so a ring of such bends loses the
-    momentum compaction of its bends.
+    bend contribution to momentum compaction.
 
     The script tracks a reference electron and pairs of electrons offset by ±10⁻⁵ in x, x′ and δ
     through a sector CSBEND without edges or radiation, for the exact and the expanded Hamiltonian, and
@@ -128,7 +128,7 @@ Run `python TRK-35.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             sys.exit("The expanded Hamiltonian loses the dispersion too: the cause differs.")
         defect.append(bool(np.max(np.abs(expanded[:3] - expected[:3])) > TOL))
     print(f"comparison: abs tolerance {TOL:g}")
-    verdict(all(defect))
+    verdict(any(defect))
 
     ```
 

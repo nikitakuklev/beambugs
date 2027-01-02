@@ -13,7 +13,9 @@ hide:
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [src/GWigSymplecticPass.c:477–486](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/GWigSymplecticPass.c#L477-L486)<br>[src/GWigSymplecticPass.c:587–593](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/GWigSymplecticPass.c#L587-L593)<br>[src/track_data.c:182](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L182)<br>[src/do_tracking.c:2906–2919](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L2906-L2919)<br>[src/apple.c:35–44](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/apple.c#L35-L44)<br>[src/apple.c:133–139](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/apple.c#L133-L139)<br>[src/do_tracking.c:3964–3974](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L3964-L3974)<br>[src/do_tracking.c:3975–3983](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/do_tracking.c#L3975-L3983)<br>[doc/elegant.tex:7448–7449](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L7448-L7449)<br>[src/track_data.c:59](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L59)<br>[src/track_data.c:2858–2860](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2858-L2860)<br>[src/track_data.c:2895–2897](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2895-L2897) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/73165ed3cb6fedda43a074c528f14bf47b559d7f]], fix, opened by others from this evidence |
+| Source | [src/GWigSymplecticPass.c:473–482](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/GWigSymplecticPass.c#L473-L482)<br>[src/GWigSymplecticPass.c:587–593](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/GWigSymplecticPass.c#L587-L593)<br>[src/track_data.c:182](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L182)<br>[src/do_tracking.c:3036–3049](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L3036-L3049)<br>[src/apple.c:35–44](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/apple.c#L35-L44)<br>[src/apple.c:133–139](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/apple.c#L133-L139)<br>[src/do_tracking.c:4098–4108](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L4098-L4108)<br>[src/do_tracking.c:4109–4117](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/do_tracking.c#L4109-L4117)<br>[doc/elegant.tex:7712–7713](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L7712-L7713)<br>[src/track_data.c:59](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L59)<br>[src/track_data.c:2860–2862](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2860-L2862)<br>[src/track_data.c:2897–2899](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2897-L2899) |
 
 A CWIGGLER or GFWIGGLER with nonzero DX, DY or DZ moves particles into the displaced magnet's frame at its entrance but never back at its exit: the exit transformation applies only to a particle with ID 0, which no beam contains. Every particle therefore leaves displaced by −DX and −DY, and DZ adds its path to the arrival time. An on-axis 3.000 GeV/c electron through a 2.000 m, 1.200 T CWIGGLER displaced by DX = 0.2500 mm, DY = −0.1500 mm and DZ = 2.000 mm exits 250.0 µm off horizontally, 150.0 µm off vertically and 6.671 ps late. The undisplaced magnet, entered and left through straight-line geometry, gives the correct exit; a field-free wiggler retains the same offset.
 
@@ -33,8 +35,9 @@ Run `python TRK-74.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     field on, the same element without offsets tracks the rays launched at their coordinates in the
     displaced magnet frame, and straight-line projection between parallel planes brings its output
     back to the nominal frame; an aligned element between two all-particle MALIGN elements checks
-    that expectation. The displaced elements instead return the aligned element's raw magnet-frame
-    output for every particle.
+    that expectation. The script compares each displaced element's exit against that projected
+    expectation and, when discrepant, checks whether it matches the aligned element's raw magnet-frame
+    output.
     """
 
     import sys
@@ -149,7 +152,7 @@ Run `python TRK-74.py` with [_elegant.py](../helpers/_elegant.py) in the same di
         )
 
 
-    defect = True
+    defect = False
     dx, dy, dz = OFFSETS
     for mode in modes():
         # Field off: the element is field-free space of length L = 2 m, so a zero-slope ray keeps
@@ -168,13 +171,13 @@ Run `python TRK-74.py` with [_elegant.py](../helpers/_elegant.py) in the same di
         )
         # Cause: the entrance transform is applied and the exit transform is not.
         kept = plane_shift(expected, -fdx, -fdy, fdz)
-        if not agrees(observed, kept) or agrees(observed, expected):
+        correct = agrees(observed, expected)
+        if not correct and not agrees(observed, kept):
             sys.exit(
                 f"{mode}: field-free exit follows neither the straight ray nor the entrance offset"
             )
-        print(
-            f"{mode} CWIGGLER B_MAX=0: exit equals the entrance-offset coordinates (-DX, -DY, +DZ path)"
-        )
+        print(f"{mode} CWIGGLER B_MAX=0: exit equals the straight ray: {correct}")
+        defect |= not correct
 
         for name, element in (
             ("CWIGGLER B_MAX=1.2 T", f"{CWIGGLER},B_MAX=1.2"),
@@ -204,9 +207,11 @@ Run `python TRK-74.py` with [_elegant.py](../helpers/_elegant.py) in the same di
                 expected,
                 "aligned magnet with parallel-plane projection; MALIGN-wrapped control agrees",
             )
-            cause = agrees(observed, local)
-            print(f"{mode} {name}: exit equals the aligned magnet's raw magnet-frame output: {cause}")
-            defect &= cause and not agrees(observed, expected)
+            correct = agrees(observed, expected)
+            if not correct and not agrees(observed, local):
+                sys.exit(f"{mode} {name}: exit is in neither the nominal nor the magnet frame")
+            print(f"{mode} {name}: exit equals the projected aligned magnet: {correct}")
+            defect |= not correct
     verdict(defect)
 
     ```

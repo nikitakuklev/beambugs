@@ -8,8 +8,8 @@ and y′ = −0.02, arrival is at 6.340 ns instead of 6.344 ns, 4.120 ps early.
 
 The script tracks particles with three slope pairs through a 1.7 m MODRF and a 1.7 m RAMPRF with
 VOLT = 0, and compares their arrival times with the time of flight over the slanted path at constant
-speed. Controls: the on-axis pair, which has no extra path, a MODRF and a RAMPRF with a nonzero VOLT whose effective field is
-exactly zero (AMOFFSET = -1, or a zero waveform), and an EDRIFT.
+speed. Controls: the on-axis pair, which has no extra path, a MODRF and a RAMPRF with a nonzero VOLT
+whose effective field is exactly zero (AMOFFSET = -1, or a zero waveform), and an EDRIFT.
 """
 
 import sys

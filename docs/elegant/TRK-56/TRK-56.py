@@ -2,7 +2,7 @@
 
 Tracking through SHRFDF gives its longitudinal RF kick the opposite sign required by its transverse deflection, for the fundamental mode and all nine higher space harmonics. With a roughly 1 GeV electron beam, a 1 MV, 3 GHz fundamental mode at the transverse zero crossing adds 62.88 keV at a horizontal offset of +1.000 mm instead of removing 62.88 keV. The error is 125.8 keV. A phase-matched thin RFDF and independent electromagnetic and canonical checks establish the correct sign. The charge factors scale consistently; reversing charge does not restore the required coupling.
 
-Measure the transverse response of each isolated mode and infer its longitudinal impulse with a fourth-order time stencil and Simpson integration. Check four signed charges, phase-matched thin RFDF, canonical mixed derivatives and zero-strength controls using fixed particles in fresh native processes. Pass --mpi to repeat all ten electron modes in three-rank Pelegant.
+Measure the transverse response of each isolated mode and infer its longitudinal impulse with a fourth-order time stencil and Simpson integration. Check four signed charges, phase-matched thin RFDF, canonical mixed derivatives and zero-strength controls with fixed particles.
 """
 
 import math
@@ -23,7 +23,7 @@ import numpy as np
 from _elegant import modes, particles, run, verdict
 
 _elegant.TIMEOUT = 290  # ty: ignore[invalid-assignment]  # Per-native-process deadline.
-# Use the executed native build's constants, rather than modern CODATA values.
+# Use Elegant's SDDS constants.h values.
 C = 299792458.0
 E = 1.60217733e-19
 MASS = 9.1093897e-31

@@ -12,11 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`compute_periodic_twiss`, twiss.cc:173–190](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L173-L190)<br>[`compute_twiss_parameters`, twiss.cc:2289–2293](https://github.com/rtsoliday/elegant/blob/0355dd6aca12c861971fbf8f3ae78a0ded991734/src/twiss.cc#L2289-L2293)<br>[`computeHigherOrderChromaticities`, chrom.c:928–947](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/chrom.c#L928-L947)<br>[`accumulate_matrices`, compute_matrices.c:214–294](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L214-L294)<br>[`concat_matrices`, concat_mat.c:31–132](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/concat_mat.c#L31-L132)<br>[Twiss parameters on a closed orbit, elegant.tex:8102–8103](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8102-L8103)<br>[quick mode as a quicker way to the second-order chromaticity, elegant.tex:8165–8166](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8165-L8166)<br>[`MATR` map file format, matr.tex:1–20](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/matr.tex#L1-L20)<br>[the `T_MATR` case, compute_matrices.c:1576–1601](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L1576-L1601) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`compute_periodic_twiss`, twiss.cc:175–192](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L175-L192)<br>[`compute_twiss_parameters`, twiss.cc:2300–2304](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L2300-L2304)<br>[`computeHigherOrderChromaticities`, chrom.c:928–947](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/chrom.c#L928-L947)<br>[`accumulate_matrices`, compute_matrices.c:216–296](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L216-L296)<br>[`concat_matrices`, concat_mat.c:31–132](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/concat_mat.c#L31-L132)<br>[the matched guard, twiss.cc:1717–1718](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L1717-L1718)<br>[Twiss parameters on a closed orbit, elegant.tex:8378–8379](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8378-L8379)<br>[quick mode as a quicker way to the second-order chromaticity, elegant.tex:8441–8442](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8441-L8442)<br>[`MATR` map file format, matr.tex:1–20](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/matr.tex#L1-L20)<br>[the `T_MATR` case, compute_matrices.c:1595–1620](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L1595-L1620) |
 
-With `quick_higher_order_chromaticity=1`, Elegant shifts a one-turn map by the closed orbit after it has already been expanded about that orbit, corrupting the second chromaticity d²ν/dδ², where ν is tune and δ is relative momentum offset. For a prescribed cubic map with a closed orbit 10 mm off axis and a momentum-independent Jacobian there, the exact horizontal derivative is 0; quick mode gives −0.08750 and full mode −3.198×10⁻¹⁰. In this map, halving the displacement reduces the error fourfold, while an on-axis orbit or removal of the cubic term leaves only fitting noise.
+With `quick_higher_order_chromaticity=1`, Elegant translates a one-turn map by the closed orbit after it has already been expanded about that orbit, biasing the second chromaticity d²ν/dδ², where ν is tune and δ is relative momentum offset. For a prescribed cubic map with a closed orbit 10 mm off axis and a momentum-independent Jacobian there, the exact horizontal derivative is 0; quick mode gives −0.08750 and full mode −3.198×10⁻¹⁰. In this map, halving the displacement reduces the error fourfold, while an on-axis orbit or removal of the cubic term leaves only fitting noise.
 
 Run `python OPT-13.py` with [_elegant.py](../helpers/_elegant.py) and [_matr.py](../helpers/_matr.py) in the same directory.
 
@@ -27,11 +26,11 @@ Run `python OPT-13.py` with [_elegant.py](../helpers/_elegant.py) and [_matr.py]
     ```python
     """OPT-13: Quick second chromaticity translates a supplied closed orbit twice
 
-    With `quick_higher_order_chromaticity=1`, Elegant shifts a one-turn map by the closed orbit after it
-    has already been expanded about that orbit, corrupting the second chromaticity d²ν/dδ², where ν is
-    tune and δ is relative momentum offset. For a prescribed cubic map with a closed orbit 10 mm off axis
-    and a momentum-independent Jacobian there, the exact horizontal derivative is 0; quick mode gives
-    −0.08750 and full mode −3.198×10⁻¹⁰. In this map, halving the displacement reduces the error
+    With `quick_higher_order_chromaticity=1`, Elegant translates a one-turn map by the closed orbit
+    after it has already been expanded about that orbit, biasing the second chromaticity d²ν/dδ², where
+    ν is tune and δ is relative momentum offset. For a prescribed cubic map with a closed orbit 10 mm
+    off axis and a momentum-independent Jacobian there, the exact horizontal derivative is 0; quick mode
+    gives −0.08750 and full mode −3.198×10⁻¹⁰. In this map, halving the displacement reduces the error
     fourfold, while an on-axis orbit or removal of the cubic term leaves only fitting noise.
 
     The script prescribes a stable cubic one-turn map with a fixed point at x = b for every δ and a
@@ -105,7 +104,7 @@ Run `python OPT-13.py` with [_elegant.py](../helpers/_elegant.py) and [_matr.py]
     def case(mode, b, a, quick):
         """(written d2nu_x/ddelta2, closed-orbit x, largest tracked Jacobian error)."""
         text, jacobian = prescribed_map(b, a)
-        # Elegant upper-cases names in the lattice, so the map file must have an upper-case name.
+        # Elegant upper-cases names in the lattice, so the map file uses an upper-case name.
         result = run(
             {
                 "lattice.lte": "E: MATR,L=10,FILENAME=MAP.TXT,ORDER=3\nBL: LINE=(E)\n",
@@ -180,7 +179,7 @@ Run `python OPT-13.py` with [_elegant.py](../helpers/_elegant.py) and [_matr.py]
                 defect |= bad
                 print(f"{label}: double translation predicts {shifted:.16g}")
                 # A value that agrees with the exact zero is not this defect; only a nonzero value
-                # must follow the double translation.
+                # is checked against the double-translation formula.
                 if bad and abs(written - shifted) > PREDICTION_ATOL:
                     sys.exit("The written value does not follow the double translation.")
     print(f"comparison: absolute tolerance {ATOL:g}")

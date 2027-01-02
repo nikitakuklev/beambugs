@@ -2,9 +2,9 @@
 
 An RFCW with LSC=1 computes every longitudinal space-charge kick with the beam momentum at the
 cavity entrance, whatever N_KICKS is, while the method the manual cites uses the local momentum.
-For an electron bunch of 160 μm rms length and 240 μm rms transverse size accelerated from γ = 6
-to 30 in one 0.8 m cavity, the energy kick at +1σ is 3.590 times the correct value. At high
-energy the factor is somewhat below the element's energy ratio: 1.611 for a 15 μm modulation
+For an electron bunch of 160 μm rms length and 240 μm rms transverse size accelerated from Lorentz
+factor γ = 6 to 30 in one 0.8 m cavity, the energy kick at +1σ is 3.590 times the correct value. At
+high energy the factor is somewhat below the element's energy ratio: 1.611 for a 15 μm modulation
 accelerated from 135 to 250 MeV kinetic energy. One-kick RFCWs with CHANGE_P0=1, or a
 longitudinal wake (even all zero) with CHANGE_P0=1, give the correct kick within 0.35%.
 

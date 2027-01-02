@@ -1,6 +1,6 @@
 """TRK-49: Native backtracking repeats integrated magnetic steering
 
-Native backtracking through QUAD, KQUAD, KSEXT, DQCOR or CSBEND keeps the forward sign of integrated steering. A conservative forward traversal followed by its inverse must restore the input particle. Instead, a 0.6000 m zero-gradient KQUAD with normalized steering impulses of 1.700×10⁻⁴ and −1.100×10⁻⁴ adds another equal impulse on the backward traversal, giving round-trip momentum errors of 3.400×10⁻⁴ and −2.200×10⁻⁴. Negating the backward steering restores the input, while zero-steering and dedicated-corrector controls pass. The affine action of the analytic maps has the same sign error.
+Native backtracking through QUAD, KQUAD, KSEXT, DQCOR, CSBEND or CCBEND keeps the forward sign of integrated steering. A conservative forward traversal followed by its inverse restores the input particle. Instead, a 0.6000 m zero-gradient KQUAD with normalized steering impulses of 1.700×10⁻⁴ and −1.100×10⁻⁴ adds another equal impulse on the backward traversal, giving round-trip momentum errors of 3.400×10⁻⁴ and −2.200×10⁻⁴. Negating the backward steering restores the input, while zero-steering and dedicated-corrector controls pass. The affine action of the analytic maps has the same sign error.
 
 The script composes forward and native backward tracking, comparing with identity and opposite-steering inverse controls. Independent quadrature checks the forward constant-field trajectory, and analytic affine maps and a dedicated corrector provide additional controls.
 """
@@ -31,8 +31,8 @@ def main():
             if kind != "QUAD":
                 qi = canonical(initial)[0]
                 total = 1 + initial[0, 5]
-                # A constant force makes q(u)=q_in+u*K; integrate exact slope
-                # q/sqrt((1+delta)^2-|q|^2), rather than a paraxial trajectory.
+                # A constant force makes q(u)=q_in+u*K; integrate the exact non-paraxial
+                # slope q/sqrt((1+delta)^2-|q|^2).
                 displacement = np.array(
                     [
                         quad(
@@ -91,7 +91,8 @@ def main():
                 f"{back['q'][0, [1, 3]].tolist()} expected=[0, 0] (inverse transport); inverse control max error={error:.4g}"
             )
     for kind in ("QUAD", "KQUAD", "KSEXT", "DQCOR", "CSBEND"):
-        lat = bend() if kind == "CSBEND" else straight(kind, vk=0)
+        # The bend's affine composition omits T*C*C, about 1e-9 at 0.17 mrad; 0.17 urad makes it 1e-15.
+        lat = bend(hk=1.7e-7, vk=-1.1e-7) if kind == "CSBEND" else straight(kind, vk=0)
         fwd = track(kind, lat, np.zeros(6), matrix=True)
         rev = track(kind, lat, np.zeros(6), reverse=True, matrix=True)
         residual = rev["C"] + rev["R"] @ fwd["C"]

@@ -12,10 +12,12 @@ hide:
 | Priority | P4 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [averaging_factor, elegant.tex:4506–4517](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4506-L4517)<br>[setup, insertSCeffects.cc:136–139](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L136-L139)<br>[filter, insertSCeffects.cc:317–324](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L317-L324)<br>[SCMULT storage, track.h:3454–3459](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track.h#L3454-L3459) |
+| Last reproduced | 2026-11-03 on Elegant commit [`0355dd6`](https://github.com/rtsoliday/elegant/commit/0355dd6aca12), committed 2026-11-03 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/0f1fa7800fd08de3a82406569015fcc79ee2a978]], fix, opened by others from this evidence |
+| Source | [averaging_factor, elegant.tex:4506–4517](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4506-L4517)<br>[setup, insertSCeffects.cc:191–194](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L191-L194)<br>[filter, insertSCeffects.cc:317–324](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L317-L324)<br>[SCMULT storage, track.h:3454–3459](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track.h#L3454-L3459) |
 
-The manual's nonlinear SCMULT averaging equation reads σ̂ᵢ = fσᵢ + (1−f)σ̂ᵢ, with f = `averaging_factor`, σᵢ the actual and σ̂ᵢ the filtered rms beam size on turn i. For every allowed f > 0 this reduces to σ̂ᵢ = σᵢ, no filtering, whereas the text and the sizes shaping Elegant's field follow the preceding-turn recurrence σ̂ᵢ = fσᵢ + (1−f)σ̂ᵢ₋₁. For a 5.000 pC bunch with kick-point horizontal rms size 0.9000 mm on turn 1 and 0.9375 mm on turn 2, f = 0.2000 gives σ̂ = 0.9075 mm, 3.201% below the printed equation. With σ̂ in field shape and kick strength, the first particle's second-turn slope kicks differ from the printed equation's by −0.1450% horizontally, +0.4543% vertically.
+The manual's nonlinear SCMULT averaging equation reads σ̂ᵢ = fσᵢ + (1−f)σ̂ᵢ, with f = `averaging_factor`, σᵢ the actual and σ̂ᵢ the filtered rms beam size on turn i. For every allowed f > 0 this reduces to σ̂ᵢ = σᵢ, no filtering, whereas the text and the sizes shaping Elegant's field follow the preceding-turn recurrence σ̂ᵢ = fσᵢ + (1−f)σ̂ᵢ₋₁. For a 5.000 pC bunch with kick-point horizontal rms size 0.9000 mm on turn 1 and 0.9375 mm on turn 2, f = 0.2000 gives σ̂ = 0.9075 mm, 3.201% below the printed equation. In that run, the first particle's second-turn slope kicks differ from the printed equation's by −3.085% horizontally and −2.504% vertically.
 
 Run `python DOC-04.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -31,22 +33,26 @@ Run `python DOC-04.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     > 0 this reduces to σ̂ᵢ = σᵢ, no filtering, whereas the text and the sizes shaping Elegant's field
     follow the preceding-turn recurrence σ̂ᵢ = fσᵢ + (1−f)σ̂ᵢ₋₁. For a 5.000 pC bunch with kick-point
     horizontal rms size 0.9000 mm on turn 1 and 0.9375 mm on turn 2, f = 0.2000 gives σ̂ = 0.9075 mm,
-    3.201% below the printed equation. With σ̂ in field shape and kick strength, the first particle's
-    second-turn slope kicks differ from the printed equation's by −0.1450% horizontally, +0.4543%
-    vertically.
+    3.201% below the printed equation. In that run, the first particle's second-turn slope kicks differ
+    from the printed equation's by −3.085% horizontally and −2.504% vertically.
 
-    The script tracks a 48-particle bunch for two turns around a closed four-sector ring with a
-    nonlinear SCMULT, for averaging factors f = 1, 0.6 and 0.2; the first turn is never filtered, so the
-    f = 1 kick is exactly what the printed equation predicts for every f. Elegant's kicks must match a
-    second prediction that filters the sizes with the preceding turn's size, keeps Elegant's strength
-    from the unfiltered sizes and evaluates the elliptical Gaussian field by a real Poisson integral,
-    without Elegant's complex error function. The script reports the filtered against the printed sizes,
-    and the kick with the filtered sizes also in the strength (Elegant's kick times the ratio of the two
-    accumulated strengths) against the printed equation's kick.
+    Setup: `ELEGANT_SOURCE` set to a clone of rtsoliday/elegant; the script reads the manual's LaTeX
+    source from it.
+
+    The script reads the averaging_factor recurrence from the checkout's `doc/elegant.tex` and tracks a
+    48-particle bunch for two turns around a closed four-sector ring with a nonlinear SCMULT, for
+    averaging factors f = 1, 0.6 and 0.2. Because the first turn is not filtered, the f = 1 run gives
+    the unfiltered kick on the same second-turn incoming particles. Using an independent real
+    Poisson-integral field model that accepts either strength normalization (present or filtered sizes
+    at the kick), the script requires the native kicks to identify one recurrence and flags a defect
+    when they disagree with the equation printed in the manual.
     """
 
     import itertools
+    import os
+    import re
     import sys
+    from pathlib import Path
 
     import numpy as np
     from _elegant import modes, particles, run, verdict
@@ -69,8 +75,7 @@ Run `python DOC-04.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     def turns(mode, factor, charge):
         """Coordinates (x, xp, y, yp, t, p) before and after SCMULT on each of two turns.
 
-        Returns two arrays of shape (2, N, 6), ordered by particle ID, and the beta functions (x, y)
-        at the start of the ring and at the exit of the drift DS that precedes the SCMULT.
+        Returns two arrays of shape (2, N, 6), ordered by particle ID.
         """
         lattice = (
             f"Q: CHARGE,TOTAL={charge!r}\n"
@@ -82,7 +87,7 @@ Run `python DOC-04.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             f"B: SBEND,L={BEND_LENGTH!r},ANGLE={np.pi / 2!r},K1={-(H**2) / 2!r}\n"
             "BL: LINE=(Q,DS,W1,K,W2,B,DA,B,DA,B,DA,B)\n"
         )
-        # insert_sceffects places one SCMULT after the mark K.
+        # insert_sceffects places an SCMULT after the mark K.
         commands = (
             "&global_settings echo_namelists=0 &end\n"
             '&insert_sceffects name="K",skip=1,horizontal=1,vertical=1,nonlinear=1,'
@@ -90,7 +95,7 @@ Run `python DOC-04.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             f"&run_setup lattice=lattice.lte,use_beamline=BL,p_central={P!r},default_order=1,"
             "output=out.sdds &end\n"
             "&run_control n_steps=1,n_passes=2 &end\n"
-            '&twiss_output matched=1,filename="twiss.sdds" &end\n'
+            "&twiss_output matched=1 &end\n"
             "&sdds_beam input=beam.sdds &end\n"
             "&track &end\n"
         )
@@ -99,7 +104,7 @@ Run `python DOC-04.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             {"lattice.lte": lattice, "run.ele": commands},
             mode,
             {"beam.sdds": beam},
-            outputs=("before.sdds", "after.sdds", "twiss.sdds"),
+            outputs=("before.sdds", "after.sdds"),
         )
         names = ("x", "xp", "y", "yp", "t", "p")
         stacks = []
@@ -110,35 +115,13 @@ Run `python DOC-04.py` with [_elegant.py](../helpers/_elegant.py) in the same di
             if any(not np.array_equal(p["particleID"], np.arange(1, N + 1)) for p in pages):
                 sys.exit(f"{mode}: particles lost")
             stacks.append(np.stack([np.column_stack([p[n] for n in names]) for p in pages]))
-        twiss = result["twiss.sdds"]
-        elements = [str(n) for n in twiss[0, "ElementName"]]
-        beta = np.column_stack([np.asarray(twiss[0, "betax"]), np.asarray(twiss[0, "betay"])])
-        return stacks[0], stacks[1], (beta[elements.index("Q")], beta[elements.index("DS")])
+        return stacks[0], stacks[1]
 
 
     def sizes(rows):
         """Rms sizes (x, y, s) of a bunch, with s = beta c t the longitudinal coordinate."""
         s = C * rows[:, 4] * rows[:, 5] / np.hypot(1, rows[:, 5])
         return np.array([rows[:, 0].std(), rows[:, 2].std(), s.std()])
-
-
-    def strength(betas, entrance, exit_sizes):
-        """SCMULT's accumulated strength over the drift DS, the only element with length before it.
-
-        accumulateSCMULT (insertSCeffects.cc:837-856) adds L/2 [beta_a/(a_i (a_x + a_y)) +
-        beta_b/(b_i (b_x + b_y))] per plane i, with a the sizes at the start of the pass and b those at
-        the exit of DS, where the SCMULT sits.
-        """
-        beta_a, beta_b = betas
-        a, b = entrance[:2], exit_sizes[:2]
-        return 0.5 * STRAIGHT * (beta_a / (a * a.sum()) + beta_b / (b * b.sum()))
-
-
-    def entrance_sizes(rows):
-        """Rms sizes (x, y) at the start of the pass, from the coordinates after the drift DS."""
-        return np.array(
-            [(rows[:, 0] - STRAIGHT * rows[:, 1]).std(), (rows[:, 2] - STRAIGHT * rows[:, 3]).std()]
-        )
 
 
     def field_shape(rows, sigma):
@@ -178,69 +161,81 @@ Run `python DOC-04.py` with [_elegant.py](../helpers/_elegant.py) in the same di
         return "[" + ", ".join(f"{v:.16g}" for v in np.ravel(values)) + "]"
 
 
+    def printed_history_index():
+        """Subscript of the history term in the manual's averaging_factor equation: "i" or "i-1"."""
+        source = os.environ.get("ELEGANT_SOURCE")
+        if not source:
+            sys.exit("ELEGANT_SOURCE must name the Elegant source checkout.")
+        text = (Path(source) / "doc" / "elegant.tex").read_text(errors="replace")
+        found = re.findall(
+            r"\\hat\{\\sigma\}_i\s*=\s*f\s*\\sigma_i\s*\+\s*\(1-f\)\s*\\hat\{\\sigma\}_(\{i-1\}|i)",
+            text,
+        )
+        if len(found) != 1:
+            sys.exit(f"expected one averaging_factor recurrence in the manual, found {len(found)}")
+        return found[0].strip("{}")
+
+
+    def normalization(sigma):
+        """sigma_i (sigma_x + sigma_y) per plane: the sizes in the strength factor of the kick."""
+        return sigma[:2] * sigma[:2].sum()
+
+
+    INDEX = printed_history_index()
+    print(f"manual: sigma_hat_i = f sigma_i + (1-f) sigma_hat_({INDEX})")
     defect = False
     for mode in modes():
         for charge in CHARGES:
-            before1, after1, betas = turns(mode, 1.0, charge)
-            # With f = 1 the effective size is the present size: the printed equation's prediction
-            # for every f, since the incoming particles of the second turn do not depend on f.
-            printed = after1[1, :, [1, 3]].T - before1[1, :, [1, 3]].T
+            before1, after1 = turns(mode, 1.0, charge)
+            # f = 1 uses the present sizes, so this is the unfiltered kick on the same particles.
+            unfiltered = after1[1, :, [1, 3]].T - before1[1, :, [1, 3]].T
             size0, size1 = sizes(before1[0]), sizes(before1[1])
             raw_shape = field_shape(before1[1], size1)
+
+            def predictions(sigma, rows=before1[1], kick=unfiltered, raw=raw_shape, now=size1):
+                """Kicks with field sizes sigma: strength from the present sizes, or rescaled to sigma.
+
+                Which sizes the strength uses is a separate question (releases differ); only the
+                sizes that enter the kick decide which recurrence Elegant follows.
+                """
+                shape = kick * field_shape(rows, sigma) / raw
+                return shape, shape * normalization(now) / normalization(sigma)
+
             for factor in FACTORS:
-                before, after, _ = turns(mode, factor, charge)
+                before, after = turns(mode, factor, charge)
                 label = f"{mode} {charge * 1e12:g} pC f={factor}"
-                # The first turn is not filtered, so the first turn and the incoming second-turn
-                # particles do not depend on f.
                 if (
                     np.max(np.abs(before - before1)) > EQUATION_ATOL
                     or np.max(np.abs(after[0] - after1[0])) > EQUATION_ATOL
                 ):
                     sys.exit(f"{label}: f changes the first turn; the f = 1 kick is not the control")
                 observed = after[1, :, [1, 3]].T - before[1, :, [1, 3]].T
-                # Filter of the manual's text: sigma_hat_1 = f sigma_1 + (1 - f) sigma_hat_0, with
-                # sigma_hat_0 = sigma_0 the first traversal's size. Elegant accumulates the optical
-                # strength from the unfiltered sizes, the same as for f = 1, so the kick scales with
-                # the ratio of the field shapes; this tests the filter's history term only, not which
-                # sizes the strength should use.
                 history = factor * size1 + (1 - factor) * size0
-                preceding = printed * field_shape(before[1], history) / raw_shape
-                print(
-                    f"{label}, second turn, particle 1: observed={fmt(observed[0])} "
-                    f"printed-equation expected={fmt(printed[0])}"
+                # sigma_hat_i on both sides solves to sigma_hat_i = sigma_i for every f > 0.
+                equation = size1 if INDEX == "i" else history
+                fits = {
+                    name: [bool(np.allclose(observed, p, rtol=RTOL, atol=ATOL)) for p in predictions(v)]
+                    for name, v in (("present-turn", size1), ("preceding-turn", history))
+                }
+                if any(fits["present-turn"]) == any(fits["preceding-turn"]):
+                    sys.exit(f"{label}: the kicks do not identify one recurrence: {fits}")
+                native = next(name for name, ok in fits.items() if any(ok))
+                strength_sizes = "present" if fits[native][0] else "filtered"
+                expected = predictions(equation)[fits[native].index(True)]
+                matches = any(
+                    np.allclose(observed, p, rtol=RTOL, atol=ATOL) for p in predictions(equation)
                 )
                 print(
                     f"{label}, second turn, particle 1: observed={fmt(observed[0])} "
-                    f"preceding-turn expected={fmt(preceding[0])}"
-                )
-                matches_history = bool(np.allclose(observed, preceding, rtol=RTOL, atol=ATOL))
-                matches_printed = bool(np.allclose(observed, printed, rtol=1e-12, atol=ATOL))
-                if not matches_history:
-                    sys.exit(f"{label}: the kicks follow neither the printed equation nor the filter")
-                # The documentation error itself: the printed equation gives sigma_hat = sigma_1, the
-                # preceding-turn recurrence f sigma_1 + (1 - f) sigma_0.
-                print(
-                    f"{label}: sizes (x, y) at SCMULT, mm: printed equation={fmt(size1[:2] * 1e3)} "
-                    f"preceding-turn={fmt(history[:2] * 1e3)} difference={fmt(history[:2] / size1[:2] - 1)}"
-                )
-                # The kick with the preceding-turn sizes in the strength as well as in the field shape,
-                # the manual's kick with sigma_hat throughout: Elegant's kick rescaled by the ratio of
-                # the strengths accumulated with the filtered and the measured sizes at the SCMULT.
-                entrance = entrance_sizes(before[1])
-                filtered = (
-                    observed * strength(betas, entrance, history) / strength(betas, entrance, size1)
+                    f"printed-equation expected={fmt(expected[0])}; Elegant follows the {native} "
+                    f"recurrence, strength from the {strength_sizes} sizes"
                 )
                 print(
-                    f"{label}, second turn, particle 1: preceding-turn sizes throughout={fmt(filtered[0])} "
-                    f"printed-equation={fmt(printed[0])} difference={fmt(filtered[0] / printed[0] - 1)}"
+                    f"{label}: sizes (x, y) at SCMULT, mm: printed equation={fmt(equation[:2] * 1e3)} "
+                    f"preceding-turn={fmt(history[:2] * 1e3)}"
                 )
-                print(
-                    f"{label}: Elegant's first-particle kick, whose strength keeps the measured sizes, "
-                    f"differs from the printed equation by {fmt(observed[0] / printed[0] - 1)}; "
-                    f"maximum over particles {np.max(np.abs(observed - printed)):.6g} rad"
-                )
-                defect |= not matches_printed
-    print(f"comparison: rtol={RTOL:g}, atol={ATOL:g} against the preceding-turn filter")
+                defect |= not matches
+    print(f"comparison: rtol={RTOL:g}, atol={ATOL:g} against the printed equation's kick")
     verdict(defect)
 
     ```

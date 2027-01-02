@@ -1,13 +1,14 @@
 """TRK-25: Shared steering multipole tables carry one element's factor into another
 
-KQUAD and KSEXT magnets sharing a STEERING_MULTIPOLES filename share mutable coefficients scaled by
-each magnet's STEERING_MULTIPOLE_FACTOR. A magnet can therefore use another magnet's factor on later
-passes; separate files with identical contents preserve the intended fields. In a three-pass KQUAD
-test, a steering magnet at factor 1.25 followed by a zero-field magnet at factor 0 gives a 49 mₑc
-electron horizontal slopes x′ = −4.280×10⁻³ and −4.566×10⁻³ on passes 2 and 3, instead of
-−4.272×10⁻³ and −4.561×10⁻³. Across the test beam, the largest vertical-slope error reaches
-2.094×10⁻⁴ on pass 3. Independent Lorentz integration and equal-factor controls show that changing
-the zero-field magnet's factor cannot physically change the trajectory.
+KQUAD, KSEXT, DQCOR and corrector elements that name the same STEERING_MULTIPOLES file share
+mutable coefficients modified by each element's STEERING_MULTIPOLE_FACTOR and order cutoffs. One element
+can therefore overwrite another's fields on later passes, or on the first pass when a corrector
+follows a KQUAD; separate files with identical contents preserve the intended fields. In a
+three-pass KQUAD test, a steering magnet at factor 1.25 followed by a zero-field magnet at factor 0
+gives a 49 mₑc electron horizontal slopes x′ = −4.280×10⁻³ and −4.566×10⁻³ on passes 2 and 3,
+instead of −4.272×10⁻³ and −4.561×10⁻³. Across the test beam, the largest vertical-slope error
+reaches 2.094×10⁻⁴ on pass 3. Independent Lorentz integration and equal-factor controls establish
+the expected trajectory.
 
 The script tracks 12 electrons for three passes through a KQUAD or KSEXT magnet A, with steering
 kicks and a steering table at factor 1.25, followed by a magnet B of zero strength and zero kicks
@@ -37,8 +38,8 @@ SPLIT = 1e-6  # a changed factor moves the third pass by 1e-4 and more
 def oracle(initial, main_order, strength, factor_after_first):
     """Exit x, xp, y, yp after each pass through A followed by B's drift.
 
-    A uses `factor_after_first` from the second pass on. B is a pure drift (zero strength, zero kicks): its steering factor multiplies zero kicks and
-    cannot change the physical trajectory.
+    A uses `factor_after_first` from the second pass on. B is a pure drift (zero strength, zero
+    kicks): its steering factor multiplies zero kicks and cannot change the physical trajectory.
     """
     state = canonical(initial)
     outputs = []
@@ -124,15 +125,16 @@ for mode in modes():
             if max(compare(f"{label} separate files", separate, expected)) > ATOL:
                 sys.exit(f"{label}: the separate-file control disagrees with the oracle")
             errors = compare(f"{label} shared file", shared, expected)
-            # Cause: A is evaluated with B's factor from the second pass on.
-            contaminated = oracle(initial, m, strength, factor_b)
-            if not all(np.all(np.isfinite(c)) for c in contaminated):
-                sys.exit(f"{label}: the contaminated-factor oracle is not finite")
-            if not all(
-                np.allclose(s, c, rtol=0, atol=ATOL, equal_nan=False)
-                for s, c in zip(shared, contaminated, strict=True)
-            ):
-                sys.exit(f"{label}: the shared-file result is not A evaluated with B's factor")
+            if max(errors[1:]) > ATOL:
+                # Cause: A is evaluated with B's factor from the second pass on.
+                contaminated = oracle(initial, m, strength, factor_b)
+                if not all(np.all(np.isfinite(c)) for c in contaminated):
+                    sys.exit(f"{label}: the contaminated-factor oracle is not finite")
+                if not all(
+                    np.allclose(s, c, rtol=0, atol=ATOL, equal_nan=False)
+                    for s, c in zip(shared, contaminated, strict=True)
+                ):
+                    sys.exit(f"{label}: the shared-file result is not A evaluated with B's factor")
             if factor_b == FACTOR_A:
                 if max(errors) > ATOL:
                     sys.exit(f"{label}: equal factors disagree with the oracle")

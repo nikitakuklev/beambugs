@@ -1,10 +1,10 @@
 ---
-title: "OPT-18: Third-order concatenation multiplies spurious path-origin terms of tracking-derived maps by the accumulated path length"
+title: "OPT-18: Tracking-derived maps drop cubic path coefficients and carry path-origin terms multiplied by accumulated path length"
 hide:
   - toc
 ---
 
-# OPT-18 — Third-order concatenation multiplies spurious path-origin terms of tracking-derived maps by the accumulated path length
+# OPT-18 — Tracking-derived maps drop cubic path coefficients and carry path-origin terms multiplied by accumulated path length
 
 | | |
 |---|---|
@@ -12,11 +12,11 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`concat_matrices`, src/concat_mat.c:56–81](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/concat_mat.c#L56-L81)<br>[`accumulate_matrices`, src/compute_matrices.c:261–263](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L261-L263)<br>[`remove_s_dependent_matrix_elements`, src/matrix.c:1271–1290](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/matrix.c#L1271-L1290)<br>[`determineMatrixHigherOrder` sees `trackingMatrixCleanUp`, src/analyze.c:1528–1531](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/analyze.c#L1528-L1531)<br>[default is 0, src/global_settings.nl:29](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/global_settings.nl#L29)<br>[s is the total equivalent distance, s = βct, doc/elegant.tex:364–378](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L364-L378)<br>[compaction coefficients are those of the path-length expansion, doc/elegant.tex:8272–8275](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8272-L8275) |
+| Source | [`findBestFit`, src/computeMatricesFromTracking.c:798–802](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/computeMatricesFromTracking.c#L798-L802)<br>[`determineMatrixHigherOrder`, src/analyze.c:1493–1498](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/analyze.c#L1493-L1498)<br>[`accuracy_factor = 1e-12`, src/analyze.nl:20](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/analyze.nl#L20)<br>[divides the unsubtracted cubic residue by ~8×10⁻¹² and assigns it to spurious s-dependent terms, src/computeMatricesFromTracking.c:625–630](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/computeMatricesFromTracking.c#L625-L630)<br>[`concat_matrices`, src/concat_mat.c:56–81](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/concat_mat.c#L56-L81)<br>[`accumulate_matrices`, src/compute_matrices.c:263–265](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L263-L265)<br>[`remove_s_dependent_matrix_elements`, src/matrix.c:1271–1290](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/matrix.c#L1271-L1290)<br>[`determineMatrixHigherOrder` sees `trackingMatrixCleanUp`, src/analyze.c:1528–1531](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/analyze.c#L1528-L1531)<br>[default is 0, src/global_settings.nl:29](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/global_settings.nl#L29)<br>[s is the total equivalent distance, s = βct, doc/elegant.tex:542–559](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L542-L559)<br>[compaction coefficients are those of the path-length expansion, doc/elegant.tex:8548–8551](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8548-L8551) |
 
-Elegant derives CCBEND maps by tracking, and those maps carry spurious terms that depend on the incoming path coordinate s. Third-order concatenation (`concat_order=3` in `twiss_output`, order-3 `matrix_output`) multiplies these terms by the path length accumulated before the element, so T566 and the second-order momentum compaction αc2 depend on where the element sits. In a 73.60 m, 3 GeV ring of 32 CCBENDs, Twiss gives αc2 = 0.1868 or 0.2117 depending on the starting point, while the path length of off-momentum closed orbits found by tracking gives 0.09547, which second-order concatenation reproduces. Two CCBENDs give T566 = −0.06916, −1.227 and −11.65 m after upstream drifts of 0, 40 and 400 m, while tracking gives −0.01417 m in every case.
+At `default_order=3`, Elegant's tracking-derived map fitter zeroes genuine cubic path-length coefficients below its error threshold and pushes their residue into spurious terms in the incoming path coordinate s, which third-order concatenation multiplies by accumulated upstream path length. For a 1.1 m CCBEND at the default probe step, cubic path terms such as U₅₂₂₂ drop to 0 (tracked −0.1174). In a 73.60 m, 3 GeV ring of 32 CCBENDs, `twiss_output` gives second-order momentum compaction αc2 = 0.03003 or 0.02606 depending on the starting element versus tracked 0.09519; two CCBENDs give T₅₆₆ = −0.04721, −0.7208 and −6.783 m after 0, 40 and 400 m drifts versus −0.01521 m. Analytic maps and `default_order=2` are unaffected, and `tracking_matrix_step_factor=10` restores αc2.
 
 Run `python OPT-18.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -25,24 +25,25 @@ Run `python OPT-18.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     [Download OPT-18.py](OPT-18.py)
 
     ```python
-    """OPT-18: Third-order concatenation multiplies spurious path-origin terms of tracking-derived maps by the accumulated path length
+    """OPT-18: Tracking-derived maps drop cubic path coefficients and carry path-origin terms multiplied by accumulated path length
 
-    Elegant derives CCBEND maps by tracking, and those maps carry spurious terms that depend on the
-    incoming path coordinate s. Third-order concatenation (`concat_order=3` in `twiss_output`, order-3
-    `matrix_output`) multiplies these terms by the path length accumulated before the element, so T566
-    and the second-order momentum compaction αc2 depend on where the element sits. In a 73.60 m, 3 GeV
-    ring of 32 CCBENDs, Twiss gives αc2 = 0.1868 or 0.2117 depending on the starting point, while the
-    path length of off-momentum closed orbits found by tracking gives 0.09547, which second-order
-    concatenation reproduces. Two CCBENDs give T566 = −0.06916, −1.227 and −11.65 m after upstream
-    drifts of 0, 40 and 400 m, while tracking gives −0.01417 m in every case.
+    At `default_order=3`, Elegant's tracking-derived map fitter zeroes genuine cubic path-length
+    coefficients below its error threshold and pushes their residue into spurious terms in the incoming
+    path coordinate s, which third-order concatenation multiplies by accumulated upstream path length.
+    For a 1.1 m CCBEND at the default probe step, cubic path terms such as U₅₂₂₂ drop to 0 (tracked
+    −0.1174). In a 73.60 m, 3 GeV ring of 32 CCBENDs, `twiss_output` gives second-order momentum
+    compaction αc2 = 0.03003 or 0.02606 depending on the starting element versus tracked 0.09519; two
+    CCBENDs give T₅₆₆ = −0.04721, −0.7208 and −6.783 m after 0, 40 and 400 m drifts versus −0.01521 m.
+    Analytic maps and `default_order=2` are unaffected, and `tracking_matrix_step_factor=10` restores
+    αc2.
 
     The script runs serial Elegant on a ring of 32 CCBENDs, whose maps Elegant derives by tracking.
-    `twiss_output` gives αc2 at concat_order 3 from two starting points and at concat_order 2 as a
-    control; the expected value is fitted to the one-turn path length of the off-momentum closed
-    orbits, found by Newton iteration on single-turn tracking at nine momentum offsets. A second case
-    puts a drift of 0, 40 or 400 m before two CCBENDs and compares the third-order T566 that
-    `matrix_output` writes with T566 fitted to the tracked path length of 21 on-axis particles, after
-    subtracting the drift length.
+    `twiss_output` gives αc2 at `default_order=3` (`concat_order=3`) from two starting points and at
+    `default_order=2` (`concat_order=2`) as a control; the expected value is fitted to the one-turn path
+    length of the off-momentum closed orbits, found by Newton iteration on single-turn tracking at nine
+    momentum offsets. A second case puts a drift of 0, 40 or 400 m before two CCBENDs and compares the
+    third-order T566 that `matrix_output` writes with T566 fitted to the tracked path length of 21
+    on-axis particles, after subtracting the drift length.
     """
 
     import sys
@@ -182,4 +183,6 @@ Run `python OPT-18.py` with [_elegant.py](../helpers/_elegant.py) in the same di
 |---|---|---|---|---|
 | Found | <span class="bb-nowrap">`claude-opus-5-5`</span> | high | <span class="bb-nowrap">2026-11-04</span> | master (`7514db36f764`), source with SDDS a3f730a14c49, CPU, serial |
 | Confirmed | <span class="bb-nowrap">`gpt-6.1-sol`</span> | xhigh | <span class="bb-nowrap">2026-11-04</span> | master (`7514db36f764`), source with SDDS a3f730a14c49, CPU, serial |
+| Confirmed<br><small class="bb-scope">findBestFit cubic path zeroing and LGBEND</small> | <span class="bb-nowrap">`claude-opus-5-6`</span> | xhigh | <span class="bb-nowrap">2027-01-01</span> | master (`d67483e7887f`), source with SDDS 49c8c828c60e, CPU, serial and 3-rank Pelegant |
+| Confirmed<br><small class="bb-scope">findBestFit cubic path zeroing</small> | <span class="bb-nowrap">`claude-fable-5-2`</span> | medium | <span class="bb-nowrap">2027-01-01</span> | master (`d67483e7887f`), source with SDDS 49c8c828c60e, CPU, serial and 3-rank Pelegant |
 

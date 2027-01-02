@@ -126,15 +126,27 @@ if not (finished and status == 0):
 
 finished, status, elapsed, log = run_limited(1e-10, 0, HANG_TIMEOUT)
 retries = log.count("All tunes computed for TSWA")
-# x on the grid is sqrt(ix (x1 - x0)^2/(n - 1) + x0^2); each retry sets x1 to a third of itself
-# (the source's (upper + 2 lower)/3 with lower = 0), so x1 underflows to 0 after about 680 retries
-# and the largest grid amplitude becomes x0 sqrt(2). From then on every retry is identical.
+# x on the grid is sqrt(ix (x1 - x0)^2/(n - 1) + x0^2); in the unbounded loop each retry sets x1
+# to a third of itself (the source's (upper + 2 lower)/3 with lower = 0), so x1 underflows to 0
+# after about 680 retries and the largest grid amplitude becomes x0 sqrt(2).
 amplitudes = [float(v) for v in re.findall(r"Tunes for TSWA: x=([0-9.eE+-]+)", log)]
 largest = max(amplitudes[-2 * GRID + 1 :]) if amplitudes else float("nan")
+if finished and status != 0 and "error:" not in log.lower():
+    sys.exit(
+        f"The narrow-window run exited with status {status} without an Elegant error message: invalid."
+    )
+outcome = (
+    f"finished after {elapsed:.1f} s, status={status}"
+    if finished
+    else f"killed after {elapsed:.1f} s"
+)
+retry_text = f"{retries} completed retries" if finished else f"at least {retries} completed retries"
+limit_note = (
+    f" (x0 = {X0:.6e})" if finished else f" (x0 sqrt(2) = {X0 * np.sqrt(2):.6e}: x1 = 0)"
+)
 print(
-    f"nux_roi_width=1e-10 spread_only=0: observed=finished={finished}, killed after "
-    f"{elapsed:.1f} s, at least {retries} completed retries, largest x in the last retry "
-    f"{largest:.6e} m (x0 sqrt(2) = {X0 * np.sqrt(2):.6e}: x1 = 0) "
+    f"nux_roi_width=1e-10 spread_only=0: observed=finished={finished}, {outcome}, "
+    f"{retry_text}, largest x in the last retry {largest:.6e} m{limit_note} "
     f"expected=finished, with a result or an error (scaling_iterations={ITERATIONS})"
 )
 verdict(not finished and retries > 100 * ITERATIONS)

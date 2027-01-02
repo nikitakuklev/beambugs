@@ -2,7 +2,7 @@
 
 Setting ENERGY.CENTRAL_ENERGY to a total Lorentz factor γ makes particle tracking select the reference momentum for γ + 1, while the parameter definition and optics use γ. For electrons at γ = 5.000, tracking selects 5.916 mc instead of 4.899 mc, a 20.76% excess. A later ENERGY with MATCH_PARTICLES = 1 transfers this error to the beam; a following 0.7000 m drift then takes 2.368 ns instead of 2.383 ns. Explicit CENTRAL_MOMENTUM gives the correct result, while rebasing alone preserves particle momentum and field-free flight time.
 
-Inject six electrons at momentum 3 mc and compare ENERGY's gamma and momentum inputs against the mass shell, native optics and a 0.7 m drift, with and without a separate particle match. Symmetric quadrupole rays compare normalized and physical-field inputs against the linear Lorentz force. Pass --mpi to repeat the energy and matching checks in three-rank Pelegant.
+Inject six electrons at momentum 3 mc and compare ENERGY's gamma and momentum inputs against the mass shell, native optics and a 0.7 m drift, with and without a separate particle match. Symmetric quadrupole rays compare normalized and physical-field inputs against the linear Lorentz force.
 """
 
 import math

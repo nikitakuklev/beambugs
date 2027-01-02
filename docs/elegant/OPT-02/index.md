@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`compute_twiss_parameters`, `alpha3` accumulation, src/twiss.cc:2392–2405](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L2392-L2405)<br>[`alpha2` accumulation, src/twiss.cc:2378–2380](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L2378-L2380)<br>[`alphac3` defined as the third-order momentum compaction, manual, doc/elegant.tex:8272–8276](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8272-L8276) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`compute_twiss_parameters`, `alpha3` accumulation, src/twiss.cc:2402–2415](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L2402-L2415)<br>[`alpha2` accumulation, src/twiss.cc:2388–2390](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L2388-L2390)<br>[`alphac3` defined as the third-order momentum compaction, manual, doc/elegant.tex:8548–8552](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8548-L8552) |
 
-Elegant's `twiss_output` computes the third-order momentum compaction αc3 of a periodic cell but leaves out the path-length terms in which the momentum offset δ multiplies a transverse coordinate that is itself driven by δ². Take a 10 m cell with betatron tunes 0.17 and 0.23, a second-order term T166 = 0.2 m (horizontal shift ∝ δ²) and a path term T561 = 0.3 (path length ∝ xδ). The closed orbit is x = 0.1 m δ², so the path length is 10 m + 0.03 m δ³ and αc3 = 0.003. Elegant writes the correct second-order dispersion 0.1 m but αc3 = 0.
+Elegant's `twiss_output` computes the third-order momentum compaction αc3 of a periodic cell while omitting quadratic path-length terms in which the relative momentum offset δ multiplies a transverse coordinate driven by δ². For a 10 m cell with betatron tunes 0.17 and 0.23, second-order term T166 = 0.2 m (horizontal shift ∝ δ²) and path term T561 = 0.3 (path length ∝ xδ), the closed orbit is x = 0.1 m·δ². The path length per turn is 10 m + 0.03 m·δ³, giving αc3 = 0.003. Elegant writes the correct second-order dispersion 0.1 m, but reports αc3 = 0.
 
 Run `python OPT-02.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -26,12 +26,12 @@ Run `python OPT-02.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """OPT-02: Cubic compaction omits momentum–transverse quadratic terms
 
-    Elegant's `twiss_output` computes the third-order momentum compaction αc3 of a periodic cell but
-    leaves out the path-length terms in which the momentum offset δ multiplies a transverse coordinate
-    that is itself driven by δ². Take a 10 m cell with betatron tunes 0.17 and 0.23, a second-order term
-    T166 = 0.2 m (horizontal shift ∝ δ²) and a path term T561 = 0.3 (path length ∝ xδ). The closed orbit
-    is x = 0.1 m δ², so the path length is 10 m + 0.03 m δ³ and αc3 = 0.003. Elegant writes the correct
-    second-order dispersion 0.1 m but αc3 = 0.
+    Elegant's `twiss_output` computes the third-order momentum compaction αc3 of a periodic cell while
+    omitting quadratic path-length terms in which the relative momentum offset δ multiplies a transverse
+    coordinate driven by δ². For a 10 m cell with betatron tunes 0.17 and 0.23, second-order term
+    T166 = 0.2 m (horizontal shift ∝ δ²) and path term T561 = 0.3 (path length ∝ xδ), the closed orbit
+    is x = 0.1 m·δ². The path length per turn is 10 m + 0.03 m·δ³, giving αc3 = 0.003. Elegant writes
+    the correct second-order dispersion 0.1 m, but reports αc3 = 0.
 
     The script writes a 10 m periodic EMATRIX cell with stable horizontal and vertical rotations
     (tunes 0.17 and 0.23), `T166 = 0.2` and `T561 = 0.3`, and runs `twiss_output` at third order in

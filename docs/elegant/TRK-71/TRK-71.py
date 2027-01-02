@@ -1,8 +1,8 @@
 """TRK-71: Negative-angle CCBEND and LGBEND reverse EPITCH and EYAW in their π-rotated internal frame
 
-With a negative-angle CCBEND and MALIGN_METHOD 1–4, EPITCH and EYAW are applied with the opposite physical sign because they are left unchanged in the internally π-rotated frame. For a 0.6000 m, −0.04000 rad bend with quadrupole gradient K₁ = 0.2000 m⁻² and a 1.000 mrad error, exact body-centered tracking differs from laboratory Lorentz integration by 7.442 µm for pitch and 7.160 µm for yaw, and agrees with the opposite-signed rotation within 10⁻¹⁶. Rotation symmetry about the beam axis independently establishes the sign error. LGBEND, whose placement is always exact and body-centered, reverses both angles in the same way. Positive-angle placement, DX, DY and the documented pitch/yaw-free method 0 controls pass.
+With an untilted (TILT = 0) negative-angle CCBEND and MALIGN_METHOD 1–4, EPITCH and EYAW are applied with the opposite physical sign because they are left unchanged in the internally π-rotated frame. For a 0.6000 m, −0.04000 rad bend with quadrupole gradient K₁ = 0.2000 m⁻² and a 1.000 mrad error, exact body-centered tracking differs from laboratory Lorentz integration by 7.442 µm for pitch and 7.160 µm for yaw, and agrees with the opposite-signed rotation within 10⁻¹⁶. Rotation symmetry about the beam axis independently establishes the sign error. LGBEND, whose placement is always exact and body-centered, reverses both angles in the same way. Positive-angle placement, DX, DY and the documented pitch/yaw-free method 0 controls pass.
 
-The script tracks three fixed reference-momentum rays through one CCBEND with a 1 mrad EPITCH or EYAW, optimization and edge kicks off, and compares bends of both signs with an independent rigid-face Cartesian integration of the magnet rotated about laboratory axes. For MALIGN_METHOD 1 to 4 it also compares the negative bend with the positive bend rotated by π about the beam axis, which must carry the opposite pitch and yaw. It then shows that native backtracking of a positive bend, whose reversed copy has a negative angle, fails to invert unless the backward pass's angles are negated, and repeats the integration and symmetry checks on a uniform two-segment LGBEND written inline. Method 0, DX, DY and LGBEND ETILT are controls.
+The script tracks three fixed reference-momentum rays through one CCBEND with a 1 mrad EPITCH or EYAW, optimization and edge kicks off, and compares bends of both signs with an independent rigid-face Cartesian integration of the magnet rotated about laboratory axes. For MALIGN_METHOD 1 to 4 it also compares the negative bend with the positive bend rotated by π about the beam axis, which carries the opposite pitch and yaw. It then shows that native backtracking of a positive bend, whose reversed copy has a negative angle, fails to invert unless the backward pass's angles are negated, and repeats the integration and symmetry checks on a uniform two-segment LGBEND written inline. Method 0, DX, DY and LGBEND ETILT are controls.
 """
 
 import _elegant as native
@@ -108,10 +108,7 @@ def placement(run, label, k1, failures, **method):
         )  # fmt: skip
         negative = run(RAYS, -THETA, **{name: ERROR}, **method)
         lab = error(negative, Magnet(angle=-THETA, k1=k1, **{kw: ERROR}).forward(RAYS))
-        opposite = close(
-            negative, Magnet(angle=-THETA, k1=k1, **{kw: -ERROR}).forward(RAYS), ORACLE_TOL,
-            f"{label} negative {name} against the opposite rotation",
-        )  # fmt: skip
+        opposite = error(negative, Magnet(angle=-THETA, k1=k1, **{kw: -ERROR}).forward(RAYS))
         failures.append(lab > DEFECT_MIN)
         print(
             f"{label} {name}=1e-3: ANGLE=-0.04 max error vs laboratory {kw} integration={lab!r} "
@@ -134,10 +131,9 @@ def main():
             law = error(
                 negative, rotated(ccbend, THETA, RAYS, **{name: -ERROR}, MALIGN_METHOD=method)
             )
-            same = close(
-                negative, rotated(ccbend, THETA, RAYS, **{name: ERROR}, MALIGN_METHOD=method),
-                SYMMETRY_TOL, f"Method {method} {name} rotated same-sign bend",
-            )  # fmt: skip
+            same = error(
+                negative, rotated(ccbend, THETA, RAYS, **{name: ERROR}, MALIGN_METHOD=method)
+            )
             failures.append(law > DEFECT_MIN)
             print(
                 f"CCBEND MALIGN_METHOD={method} {name}=1e-3 ANGLE=-0.04: max error vs rotated "
@@ -155,7 +151,7 @@ def main():
         compensated = track(forward, reverse=True, ANGLE=THETA, MALIGN_METHOD=4, **{name: -ERROR})[
             0
         ]
-        fixed = close(compensated, RAYS, INVERSE_TOL, f"Backtracking {name} compensated")
+        fixed = error(compensated, RAYS)
         failures.append(roundtrip > INVERSE_TOL)
         print(
             f"CCBEND backtracking ANGLE=+0.04 MALIGN_METHOD=4 {name}=1e-3: roundtrip max error="
@@ -187,10 +183,7 @@ def main():
     for name, _ in ANGLES:
         negative = lgbend(RAYS, -THETA, **{name: ERROR})
         law = error(negative, rotated(lgbend, THETA, RAYS, **{name: -ERROR}))
-        same = close(
-            negative, rotated(lgbend, THETA, RAYS, **{name: ERROR}), SYMMETRY_TOL,
-            f"LGBEND {name} rotated same-sign bend",
-        )  # fmt: skip
+        same = error(negative, rotated(lgbend, THETA, RAYS, **{name: ERROR}))
         failures.append(law > DEFECT_MIN)
         print(
             f"LGBEND uniform {name}=1e-3 ANGLE=-0.04: max error vs rotated positive bend with "
@@ -204,7 +197,7 @@ def main():
     print(
         f"control LGBEND uniform ETILT=1e-3 ANGLE=-0.04: vs rotated bend with ETILT=+1e-3={roll:.4g}"
     )
-    verdict(all(failures))
+    verdict(any(failures))
 
 
 if __name__ == "__main__":

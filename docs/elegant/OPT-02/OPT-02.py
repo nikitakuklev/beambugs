@@ -1,11 +1,11 @@
 """OPT-02: Cubic compaction omits momentum–transverse quadratic terms
 
-Elegant's `twiss_output` computes the third-order momentum compaction αc3 of a periodic cell but
-leaves out the path-length terms in which the momentum offset δ multiplies a transverse coordinate
-that is itself driven by δ². Take a 10 m cell with betatron tunes 0.17 and 0.23, a second-order term
-T166 = 0.2 m (horizontal shift ∝ δ²) and a path term T561 = 0.3 (path length ∝ xδ). The closed orbit
-is x = 0.1 m δ², so the path length is 10 m + 0.03 m δ³ and αc3 = 0.003. Elegant writes the correct
-second-order dispersion 0.1 m but αc3 = 0.
+Elegant's `twiss_output` computes the third-order momentum compaction αc3 of a periodic cell while
+omitting quadratic path-length terms in which the relative momentum offset δ multiplies a transverse
+coordinate driven by δ². For a 10 m cell with betatron tunes 0.17 and 0.23, second-order term
+T166 = 0.2 m (horizontal shift ∝ δ²) and path term T561 = 0.3 (path length ∝ xδ), the closed orbit
+is x = 0.1 m·δ². The path length per turn is 10 m + 0.03 m·δ³, giving αc3 = 0.003. Elegant writes
+the correct second-order dispersion 0.1 m, but reports αc3 = 0.
 
 The script writes a 10 m periodic EMATRIX cell with stable horizontal and vertical rotations
 (tunes 0.17 and 0.23), `T166 = 0.2` and `T561 = 0.3`, and runs `twiss_output` at third order in

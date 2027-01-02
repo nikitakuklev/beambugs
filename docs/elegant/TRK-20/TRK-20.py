@@ -1,16 +1,16 @@
 """TRK-20: MAPSOLENOID combined misalignment rotations are not mutual inverses
 
-In Elegant's MAPSOLENOID, the misalignment angles ETILT, EYAW and EPITCH rotate the particle into
-the element frame with one matrix and rotate the field back with another that is not its inverse
-when more than one angle is nonzero. A particle travelling along the map's own axis, parallel to a
-uniform axial field, must feel no force, but the field points in a different direction. With a 0.7 m
-map of 1.200 mT, p = 13 mₑc, ETILT = 0.17, EYAW = −0.11 and EPITCH = 0.13 rad, the slopes change by
-−8.214×10⁻⁴ (x′) and −8.546×10⁻⁴ (y′) instead of zero; each angle alone is exact. The error is
-second order in the angles.
+In MAPSOLENOID, the misalignment angles ETILT, EYAW and EPITCH rotate the particle into the element
+frame with one matrix and rotate the field back with another that is not its inverse when more than
+one angle is nonzero. A particle travelling along the map's axis, parallel to a uniform axial
+field, feels no force, but the applied field points in a different direction. With a 0.7 m map of
+1.200 mT, electron momentum p = 13 mₑc, ETILT = 0.17, EYAW = −0.11 and EPITCH = 0.13 rad,
+transverse slopes x′ and y′ change by −8.214×10⁻⁴ and −8.546×10⁻⁴ instead of zero; each angle alone
+is exact. The error is second order in the angles.
 
 The script tracks electrons along the axis of a MAPSOLENOID with a constant axial field map, for
 each single misalignment angle and for the three combined, and compares the exit slopes with the
-entrance slopes, which must be equal in the absence of force. For the combined case it also compares
+entrance slopes, which are equal in the absence of force. For the combined case it also compares
 them with an analytic helix around the field direction the code applies, R(angles)ez, which explains
 the observed slope change. The single-angle cases are the controls.
 """

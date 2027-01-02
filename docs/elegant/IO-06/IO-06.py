@@ -2,7 +2,7 @@
 
 When HISTOGRAM selects a bunch or another particle-ID subset, its Charge parameter retains the whole live-beam charge while its particle count and bins describe the selected population. For a 0.5000 nC beam containing 0.1250 nC and 0.3750 nC bunches, both bunch files report 0.5000 nC. Scaling their normalized distributions by this charge overestimates the bunch charges by factors of four and 1.333. The mismatch occurs in serial and parallel output, including count and sparse modes; whole-beam histograms and selected WATCH charge output are correct.
 
-Twenty fixed particles form two bunches with a common macroparticle charge and known IDs, then cross an aperture with and without losses. The script compares whole-beam, bunch, partial-bunch, raw-count and sparse histograms with direct selected-ID charge sums, and checks normalized-bin integrals and a selected WATCH control. Use --mpi to add three-rank Pelegant.
+Twenty fixed particles form two bunches with a common macroparticle charge and known IDs, then cross an aperture with and without losses. The script compares whole-beam, bunch, partial-bunch, raw-count and sparse histograms with direct selected-ID charge sums, and checks normalized-bin integrals and a selected WATCH control.
 """
 
 import math

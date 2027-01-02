@@ -12,11 +12,11 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [src/convert_to_mad8.c:59–68](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/convert_to_mad8.c#L59-L68)<br>[src/convert_to_mad8.c:105–138](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/convert_to_mad8.c#L105-L138)<br>[src/convert_to_mad8.c:248–257](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/convert_to_mad8.c#L248-L257)<br>[src/convert_to_mad8.c:293–320](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/convert_to_mad8.c#L293-L320)<br>[src/track_data.c:377–378](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L377-L378)<br>[src/track_data.c:1265–1266](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L1265-L1266)<br>[src/track_data.c:1165–1166](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L1165-L1166)<br>[doc/kquad.tex:64–68](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/kquad.tex#L64-L68)<br>[doc/elegant.tex:9607–9645](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L9607-L9645)<br>[src/elegantto.c:21–29](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegantto.c#L21-L29) |
+| Source | [src/convert_to_mad8.c:88–105](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/convert_to_mad8.c#L88-L105)<br>[src/convert_to_mad8.c:137–146](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/convert_to_mad8.c#L137-L146)<br>[src/convert_to_mad8.c:147–176](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/convert_to_mad8.c#L147-L176)<br>[src/convert_to_mad8.c:283–298](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/convert_to_mad8.c#L283-L298)<br>[src/convert_to_mad8.c:329–338](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/convert_to_mad8.c#L329-L338)<br>[src/convert_to_mad8.c:339–362](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/convert_to_mad8.c#L339-L362)<br>[src/convert_to_mad8.c:182–183](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/convert_to_mad8.c#L182-L183)<br>[367–368](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/convert_to_mad8.c#L367-L368)<br>[src/track_data.c:377–378](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L377-L378)<br>[src/track_data.c:1266–1267](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L1266-L1267)<br>[src/track_data.c:1166–1167](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L1166-L1167)<br>[src/track_data.c:479–480](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L479-L480)<br>[src/track_data.c:1153–1154](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L1153-L1154)<br>[doc/kquad.tex:64–68](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/kquad.tex#L64-L68)<br>[doc/elegant.tex:9908–9959](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L9908-L9959)<br>[src/elegantto.c:21–30](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegantto.c#L21-L30) |
 
-Exporting a QUAD, KQUAD or KSEXT with embedded HKICK or VKICK through elegantto's MAD8 or SAD output retains the host but silently deletes its steering. A 0.6300 m zero-gradient magnet with horizontal and vertical kicks of +0.1700 and −0.2300 mrad exports as an unsteered host, giving zero on-axis deflection. A closed-form constant-force integral agrees with native tracking, while the exported MAD8 model gives zero. Finite-gradient and zero-kick controls retain the host length and focusing, and dedicated MAD8 correctors preserve the requested kicks.
+Exporting a QUAD, KQUAD or KSEXT with embedded HKICK or VKICK through elegantto's MAD8 or SAD output retains the host magnet while silently deleting its steering. A 0.6300 m zero-gradient magnet with horizontal and vertical kicks of +0.1700 and −0.2300 mrad matches a closed-form constant-force integral in native tracking, whereas the exported MAD8 model gives zero on-axis deflection. Finite-gradient and zero-kick controls retain the host length and focusing, and dedicated MAD8 correctors preserve the requested kicks. The same writers also silently drop the K1 and J1 quadrupole components of SEXT and KSEXT.
 
 Run `python IO-12.py` with [_slicing.py](../helpers/_slicing.py), [_misalign.py](../helpers/_misalign.py), [_diagnostics.py](../helpers/_diagnostics.py) and [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -27,21 +27,22 @@ Run `python IO-12.py` with [_slicing.py](../helpers/_slicing.py), [_misalign.py]
     ```python
     """IO-12: MAD8 and SAD export delete embedded QUAD KQUAD and KSEXT steering
 
-    Exporting a QUAD, KQUAD or KSEXT with embedded HKICK or VKICK through elegantto's MAD8 or SAD output retains the host but silently deletes its steering. A 0.6300 m zero-gradient magnet with horizontal and vertical kicks of +0.1700 and −0.2300 mrad exports as an unsteered host, giving zero on-axis deflection. A closed-form constant-force integral agrees with native tracking, while the exported MAD8 model gives zero. Finite-gradient and zero-kick controls retain the host length and focusing, and dedicated MAD8 correctors preserve the requested kicks.
+    Exporting a QUAD, KQUAD or KSEXT with embedded HKICK or VKICK through elegantto's MAD8 or SAD output retains the host magnet while silently deleting its steering. A 0.6300 m zero-gradient magnet with horizontal and vertical kicks of +0.1700 and −0.2300 mrad matches a closed-form constant-force integral in native tracking, whereas the exported MAD8 model gives zero on-axis deflection. Finite-gradient and zero-kick controls retain the host length and focusing, and dedicated MAD8 correctors preserve the requested kicks. The same writers also silently drop the K1 and J1 quadrupole components of SEXT and KSEXT.
 
     Setup: `elegantto` of the Elegant build on `PATH`; the script exports lattices with it.
 
-    The script exports both kick signs and zero-kick controls for three host types to MAD8 and SAD, then executes the MAD8 host maps. It compares native orbits with a closed-form constant-force integral and checks finite-gradient focusing and dedicated MAD8 correctors.
+    The script exports both kick signs and zero-kick controls for three host types to MAD8 and SAD, then executes the MAD8 host maps. It compares native orbits with a closed-form constant-force integral and checks finite-gradient focusing and dedicated MAD8 correctors. It also exports SEXT and KSEXT with nonzero K1 and J1 and zero-quadrupole controls, comparing native first-order matrices against the rotated-quadrupole map and the exported MAD8 maps.
     """
 
+    import math
     import re
 
-    from _slicing import close, native, track
+    from _slicing import close, derivative, linear_rays, native, track
 
     # isort: split
     # _slicing sets numerical thread limits before importing the native runner and NumPy.
     import numpy as np
-    from _misalign import export
+    from _misalign import export, quad_map
 
 
     def serialized_host(text, mode):
@@ -137,6 +138,52 @@ Run `python IO-12.py` with [_slicing.py](../helpers/_slicing.py), [_misalign.py]
         print(
             f"dedicated MAD8 correctors: slopes={tuple(map(float, target[[1, 3]]))} expected=(0.00017, -0.00023)"
         )
+        l_s, k2_s = 0.2, 30.0
+        h_ray = 1e-7
+        rays = linear_rays(h_ray)
+        idx = ([1, 3, 1, 3], [0, 2, 2, 0])
+        for kind in ("SEXT", "KSEXT"):
+            integration = ",N_SLICES=128,INTEGRATION_ORDER=6" if kind == "KSEXT" else ""
+            for k1_s, j1_s in ((0.5, 0.3), (0.0, 0.0)):
+                lattice = (
+                    f"HOST: {kind},L={l_s},K2={k2_s},K1={k1_s},J1={j1_s}{integration}\n"
+                    "BL: LINE=(HOST)\n"
+                )
+                # H=(px^2+py^2)/2 + K1*(x^2-y^2)/2 + J1*x*y = rotated quadrupole of strength hypot(K1, J1).
+                quad_m = quad_map(math.hypot(k1_s, j1_s), l_s, 0.5 * math.atan2(j1_s, k1_s))
+                expected_q = quad_m[idx]
+                source = track("native sext quad", lattice, rays, matrix=True)
+                if kind == "KSEXT":
+                    native_q = derivative(source["q"], h_ray)[idx]
+                    close(native_q, expected_q, 1e-12, "Native KSEXT K1/J1 Jacobian")
+                else:
+                    native_q = source["R"][idx]
+                    # sextupole_matrix truncates K1/J1 terms at O(L^5).
+                    close(native_q, expected_q, 1e-6, "Native SEXT K1/J1 matrix")
+                for mode in ("mad8", "sad"):
+                    text = export(lattice, mode)
+                    _, coefficients = serialized_host(text, mode)
+                    close(coefficients["L"], l_s, 0, "Exported sextupole length")
+                    close(
+                        coefficients["K2"],
+                        k2_s * (l_s if mode == "sad" else 1.0),
+                        1e-14,
+                        "Exported sextupole K2",
+                    )
+                    if mode == "mad8":
+                        target = track("MAD8 sext target", text, np.zeros((1, 6)), matrix=True)
+                        observed_q = target["R"][idx]
+                    else:
+                        # Executed SAD serialization contains only L, K2 and ROTATE; its linear map is a drift.
+                        observed_q = np.zeros(4)
+                    close(observed_q, np.zeros(4), 0, "Exported sextupole linear focusing")
+                    defects.append(bool((k1_s or j1_s) and np.max(np.abs(observed_q - expected_q)) > 1e-2))
+                    print(
+                        f"{kind} {mode} K1={k1_s:g} J1={j1_s:g}: native (R21,R43,R23,R41)="
+                        f"{tuple(map(float, native_q))} expected={tuple(map(float, expected_q))} "
+                        f"(rotated-quadrupole map); target={tuple(map(float, observed_q))}; "
+                        f"host L={coefficients['L']:.16g} expected={l_s}"
+                    )
         native.verdict(any(defects))
 
 
@@ -151,4 +198,6 @@ Run `python IO-12.py` with [_slicing.py](../helpers/_slicing.py), [_misalign.py]
 |---|---|---|---|---|
 | Found | <span class="bb-nowrap">`gpt-6-astra`</span> | xhigh | <span class="bb-nowrap">2026-11-06</span> | master (`0355dd6aca12`), source with SDDS a3f730a14c49, CPU, double, serial, one thread |
 | Confirmed | <span class="bb-nowrap">`gpt-6.1-sol`</span> | xhigh | <span class="bb-nowrap">2026-11-06</span> | master (`0355dd6aca12`), source with SDDS a3f730a14c49, CPU, double, serial, one thread |
+| Confirmed<br><small class="bb-scope">SEXT/KSEXT K1 and J1 omission</small> | <span class="bb-nowrap">`claude-opus-5-6`</span> | xhigh | <span class="bb-nowrap">2027-01-01</span> | master (`d67483e7887f`), source, CPU, double, serial (SDDS 49c8c828c60e) |
+| Confirmed<br><small class="bb-scope">SEXT/KSEXT K1 and J1 omission</small> | <span class="bb-nowrap">`claude-fable-5-2`</span> | medium | <span class="bb-nowrap">2027-01-01</span> | master (`d67483e7887f`), source, CPU, double, serial (SDDS 49c8c828c60e) |
 

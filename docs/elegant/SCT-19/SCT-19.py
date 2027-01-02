@@ -1,21 +1,21 @@
 """SCT-19: moments_output IBS Coulomb logarithm mixes electron-unit momenta with the species mass
 
 After change_particle selects a muon or a custom heavy species, moments_output with ibs_iterations
-forms the Coulomb logarithm ln Λ of its intrabeam-scattering (IBS) diffusion from momentum spreads
-in electron units but a classical minimum impact parameter with the species mass M, which inflates
-that cutoff by (M/mₑ)². Where it exceeds the other cutoff, ln Λ and the IBS diffusion, proportional
-to it, are too small. The correct value follows from Kubo and Oide's cutoffs in physical units on
-the same beam moments. In a radiating test ring at normalized momentum βγ = 1200 with 1 pC, ln Λ is
-12.76–18.63% low for muons and 86.64–95.11% low for antiprotons, a custom species. Electrons and
-positrons are not affected.
+forms the intrabeam-scattering (IBS) Coulomb logarithm ln Λ from electron-unit momentum spreads
+paired with the species mass M in the classical minimum impact parameter, inflating that cutoff by
+(M/mₑ)², where mₑ is the electron mass. Where that cutoff dominates, both ln Λ and the proportional
+IBS diffusion are reduced. Physical-unit Kubo–Oide cutoffs evaluated on the same beam moments give
+the expected value. In a radiating test ring at normalized momentum βγ = 1200 with 1 pC, ln Λ is
+12.76–18.63% low for muons and 86.64–95.11% low for custom antiprotons. Electrons and positrons
+are unaffected.
 
 The script runs moments_output with two IBS iterations on a radiating, coupled ten-cell FODO ring at
 βγ = 1200 with a 1 pC bunch, once each for the electron, the muon and an antiproton (the manual's
 custom species of the proton mass and the electron's charge). From the first, radiation-only beam
 moments of the output it evaluates Kubo and Oide's minimum and maximum impact parameters in physical
 units for each species and compares the resulting Coulomb logarithm with Elegant's at every element
-with length. The electron is the control and must agree to 10⁻¹²; the mixed-unit formula is also
-evaluated to show it reproduces Elegant's heavy-species values.
+with length. The electron serves as the control (agreement within 10⁻¹²); the mixed-unit formula is
+also evaluated to show it reproduces Elegant's heavy-species values.
 """
 
 import numpy as np

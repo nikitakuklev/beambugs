@@ -5,9 +5,8 @@ beam-position-monitor (BPM) readings are not reduced across ranks, which would l
 monitor reading only its own particles. With 24 particles split between two tracking ranks whose
 local means differ, the monitor instead reads the whole beam's mean, as products of lens and drift
 matrices predict, for one and three turns per readout and feedback gain 0 or 0.2500: 3.474×10⁻⁴ m
-horizontally and 3.150×10⁻³ m vertically after one turn. The warning is therefore false for these
-readings, although the manual says Pelegant
-results are identical to serial for a deterministic beam.
+horizontally and 3.150×10⁻³ m vertically after one turn. The warning therefore contradicts both the observed readings and the manual, which states that
+Pelegant matches serial Elegant for a deterministic beam.
 
 Setup: always runs 3-rank Pelegant (Open MPI `mpirun` on `PATH`) beside serial Elegant, because the
 defect occurs only under MPI.

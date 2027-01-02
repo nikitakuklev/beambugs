@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [Stupakov sum, csbend.c:5406–5430](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L5406-L5430)<br>[CSRDRIFT manual, csrdrift.tex:21–27](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/csrdrift.tex#L21-L27) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [Stupakov sum, csbend.c:5568–5592](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L5568-L5592)<br>[CSRDRIFT manual, csrdrift.tex:21–27](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/csrdrift.tex#L21-L27) |
 
 CSRDRIFT with USE_STUPAKOV=1 and the upstream bend’s default TRAPAZOID_INTEGRATION=1 starts its trapezoid sum one bin behind each particle and omits the interval from zero to one bin. For a 35 μm rms Gaussian bunch after a 0.6 m, 0.3 rad bend with 400 bins, adaptive integration of the same formula gives a wake that the code misses by up to 7.085% of its peak 1 mm behind the bend, 5.306% at 10 mm and 2.348% at 100 mm. Restoring that interval reduces these errors to 0.1425%, 0.09961% and 0.05389%. The non-trapezoid path uses a right-endpoint sum instead.
 
@@ -39,7 +39,7 @@ Run `python COL-39.py` with [_csr.py](../helpers/_csr.py) and [_elegant.py](../h
     2 mm, 20 mm and 200 mm, and reads the drift's exported wake. Expected is the Stupakov–Emma
     post-bend wake of the Gaussian bunch, integrated adaptively in the retarded angle. The script
     then adds back only the omitted first interval, integrated from the exported density
-    derivative, which must remove almost all of the error.
+    derivative, which accounts for nearly all of the error.
     """
 
     import numpy as np
@@ -147,9 +147,12 @@ Run `python COL-39.py` with [_csr.py](../helpers/_csr.py) and [_elegant.py](../h
             f"expected={peak:.10g}; max |wake - expected| / peak={100 * error:.4g}%; "
             f"with the first interval added back {100 * error_restored:.4g}%"
         )
-        if error_restored > TOLERANCE:
-            raise SystemExit("Adding back the first interval does not reproduce the expected wake.")
-        defect |= error > TOLERANCE
+        if error > TOLERANCE:
+            if error_restored > TOLERANCE:
+                raise SystemExit(
+                    "The wake is wrong for a reason other than the omitted first interval."
+                )
+            defect = True
     print(f"tolerance {TOLERANCE:.1%} of the expected peak")
     verdict(defect)
 

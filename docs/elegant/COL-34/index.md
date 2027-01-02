@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [first sample halved, csbend.c:3726–3727](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3726-L3727)<br>[end correction, csbend.c:3733–3734](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3733-L3734)<br>[steady-state branch, csbend.c:3709–3717](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3709-L3717)<br>[singular panel, transient, csbend.c:3731–3732](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3731-L3732)<br>[TRAPAZOID_INTEGRATION, track_data.c:2066](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2066)<br>[STEADY_STATE, track_data.c:2070](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2070)<br>[CSRCSBEND manual, csrcsbend.tex:1–4](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/csrcsbend.tex#L1-L4) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [first sample halved, csbend.c:3801–3802](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3801-L3802)<br>[end correction, csbend.c:3808–3809](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3808-L3809)<br>[steady-state branch, csbend.c:3784–3792](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3784-L3792)<br>[singular panel, transient, csbend.c:3806–3807](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3806-L3807)<br>[gpu_stub.c:13335–13348](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_stub.c#L13335-L13348)<br>[gpu_cuda_runtime.cu:10097–10109](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_cuda_runtime.cu#L10097-L10109)<br>[TRAPAZOID_INTEGRATION, track_data.c:2067](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2067)<br>[STEADY_STATE, track_data.c:2071](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2071)<br>[CSRCSBEND manual, csrcsbend.tex:1–4](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/csrcsbend.tex#L1-L4) |
 
-With CSRCSBEND's default transient CSR (STEADY_STATE=0, TRAPAZOID_INTEGRATION=1), bins with at least two regular samples inside the slippage window receive an incorrect trapezoid endpoint correction: the first sample has weight 3/4 instead of 1/2. Once the slippage length exceeds the bunch, the transient wake must equal the steady-state wake. For a 35 μm rms Gaussian bunch in a 0.6 m, 0.3 rad bend with 400 bins, the steady-state wake matches the analytic Gaussian wake within 0.1470% of its peak, while the transient wake differs from it by 1.243% of the peak, exactly the extra quarter sample, and from the analytic wake by 1.376%. The excess falls slowly with the bin count: 1.968% at 200 bins, 0.7894% at 800.
+With CSRCSBEND's default transient CSR (STEADY_STATE=0, TRAPAZOID_INTEGRATION=1), bins with at least two regular samples inside the slippage window receive an incorrect trapezoid endpoint correction: the first sample has weight 3/4 instead of 1/2. Once the slippage length exceeds the bunch, the transient wake equals the steady-state wake. For a 35 μm rms Gaussian bunch in a 0.6 m, 0.3 rad bend with 400 bins, the steady-state wake matches the analytic Gaussian wake within 0.1470% of its peak, while the transient wake differs from it by 1.243% of the peak, exactly the extra quarter sample, and from the analytic wake by 1.376%. The excess falls slowly with the bin count: 1.968% at 200 bins, 0.7894% at 800.
 
 Run `python COL-34.py` with [_csr.py](../helpers/_csr.py) and [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -29,7 +29,7 @@ Run `python COL-34.py` with [_csr.py](../helpers/_csr.py) and [_elegant.py](../h
     With CSRCSBEND's default transient CSR (STEADY_STATE=0, TRAPAZOID_INTEGRATION=1), bins with at
     least two regular samples inside the slippage window receive an incorrect trapezoid endpoint
     correction: the first sample has weight 3/4 instead of 1/2. Once the slippage length exceeds the
-    bunch, the transient wake must equal the steady-state wake. For a 35 μm rms Gaussian bunch in a
+    bunch, the transient wake equals the steady-state wake. For a 35 μm rms Gaussian bunch in a
     0.6 m, 0.3 rad bend with 400 bins, the steady-state wake matches the analytic Gaussian wake
     within 0.1470% of its peak, while the transient wake differs from it by 1.243% of the peak,
     exactly the extra quarter sample, and from the analytic wake by 1.376%. The excess falls slowly
@@ -38,8 +38,8 @@ Run `python COL-34.py` with [_csr.py](../helpers/_csr.py) and [_elegant.py](../h
     The script tracks 240001 electrons (Gaussian quantiles, σ_ct = 35 μm, p = 4000 mₑc, 10⁻¹⁶ C so
     the beam does not change) through a one-slice 0.6 m, 0.3 rad CSRCSBEND with 200, 400 and 800
     bins, once with STEADY_STATE=0 (transient, the default) and once with STEADY_STATE=1, and reads
-    both exported wakes. The slippage length 2.250 mm exceeds the binned bunch, so both must equal the
-    analytic steady-state Gaussian wake, which the steady-state control does within 0.23%. The
+    both exported wakes. The slippage length 2.250 mm exceeds the binned bunch, so both are expected to
+    equal the analytic steady-state Gaussian wake, which the steady-state control does within 0.23%. The
     script also rebuilds the transient-minus-steady difference from the exported density derivative
     as a quarter of the first regular trapezoid sample.
     """
@@ -95,11 +95,16 @@ Run `python COL-34.py` with [_csr.py](../helpers/_csr.py) and [_elegant.py](../h
         h = info["BinSize"]
         lambda_prime = transient["LinearDensityDeriv"] / (CHARGE * C**2)
         quarter = K * lambda_prime[1:] * h ** (2 / 3) / 4
-        mismatch = np.max(np.abs(difference[:-2] - quarter[:-1])) / np.max(np.abs(difference))
+        mismatch = np.max(np.abs(difference[:-2] - quarter[:-1])) / np.max(np.abs(quarter))
         print(
             f"serial {bins} bins: difference rebuilt as k lambda'(z+h) h^(2/3)/4, max relative residual {mismatch:.3g}"
         )
-        defect |= error_t > TOLERANCE and mismatch < 1e-9
+        if error_t > TOLERANCE:
+            if mismatch >= 1e-9:
+                raise SystemExit(
+                    "The transient wake is wrong for a reason other than the quarter sample."
+                )
+            defect = True
     print(f"tolerance {TOLERANCE:.1%} of the analytic peak")
     verdict(defect)
 

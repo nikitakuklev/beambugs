@@ -2,11 +2,11 @@
 
 With `higher_order_chromaticity=1` and `n_periods=2`, Elegant's `twiss_output` converts single-cell
 trace derivatives using the repeated lattice's phase, producing wrong second and third
-chromaticities. On a continuous phase branch, a stable cell's tune ν and every momentum derivative
-must scale with the period count. For 0.5 m `KQUAD`s with K1 = 0.6 and −0.54 m⁻² and 1 m drifts, one
-period gives d²νₓ/dδ² = 0.1268 and d³νₓ/dδ³ = −0.08637, where δ is the relative momentum offset.
-Two periods require 0.2537 and −0.1727, but the output gives 0.1865 and −0.3286; the tune and first
-chromaticity scale correctly.
+chromaticities. On a continuous phase branch, a stable cell's tune ν and all of its momentum
+derivatives scale linearly with the period count. For 0.5 m `KQUAD`s with K₁ = 0.6 and −0.54 m⁻² and
+1 m drifts, one period gives d²νₓ/dδ² = 0.1268 and d³νₓ/dδ³ = −0.08637, where δ is the relative
+momentum offset. Exact two-period values are 0.2537 and −0.1727, whereas Elegant writes 0.1865 and
+−0.3286; the tune and first chromaticity scale correctly.
 
 The script computes the tune and its first three momentum derivatives of a FODO cell of
 tracking-derived `KQUAD` quadrupoles with `n_periods` 1 and 2 in serial Elegant (and with `--mpi` in

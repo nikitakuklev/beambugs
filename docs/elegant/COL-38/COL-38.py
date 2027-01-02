@@ -15,8 +15,8 @@ over ±30 μm) through a one-slice 0.6 m, 0.3 rad CSRCSBEND (400 bins, STEADY_ST
 CSRDRIFT with one kick, without SPREAD and with SPREAD=1, SPREAD_MODE="radiation-only" and
 BUNCHLENGTH_MODE="rms" in both wavelength modes. Expected attenuation factors follow the model's
 formula with the bend-exit beam size and the wavelength the mode selects; the sigmaz mode is the
-control. Both spread modes are then run under Valgrind, which must report no use of uninitialized
-values in the drift.
+control. Both spread modes are then run under Valgrind to check for uninitialized value uses in
+the drift.
 """
 
 import re

@@ -1,10 +1,10 @@
 """DOC-12: SHRFDF manual reverses the squared radial coefficient sign
 
-SHRFDF's manual combines a positive cubic radial expansion with the equation αₙ² = k₀² − kₙ², giving the opposite radial curvature from the vacuum field equation. The consistent relation for that expansion is αₙ² = kₙ² − k₀². For a 30.00 mm period, phase advance π/2 and first higher harmonic, the normalized transverse kick at x = 1.200 mm is 1.036 instead of the printed model's 0.9645. Independent modified-Bessel analysis and native transverse kicks establish the sign. The fundamental is unaffected, and the longitudinal-kick sign is a separate defect.
+SHRFDF's manual combines a positive cubic radial expansion with the equation αₙ² = k₀² − kₙ², where k₀ is the fundamental temporal wave number and kₙ is the nth axial space-harmonic wave number, giving the opposite radial curvature from the vacuum field equation. The consistent relation for that expansion is αₙ² = kₙ² − k₀². For a 30.00 mm period, phase advance π/2 and first higher harmonic, the normalized transverse kick at x = 1.200 mm is 1.036 instead of the printed model's 0.9645. Independent modified-Bessel analysis and native transverse kicks establish the sign. The fundamental is unaffected.
 
 Setup: `ELEGANT_SOURCE` set to a clone of rtsoliday/elegant; the script reads the manual's LaTeX source from it.
 
-Read the radial equation from the checkout's `doc/shrfdf.tex` and derive its curvature independently from the vacuum Helmholtz equation. Compare normalized native transverse kicks in modes 0, 1, 3 and 9 with the retained cubic polynomial and the full modified-Bessel derivative.
+The script reads the radial equation from the checkout's `doc/shrfdf.tex` and derives its curvature independently from the vacuum Helmholtz equation. It compares normalized native transverse kicks in modes 0, 1, 3 and 9 with the retained cubic polynomial and the full modified-Bessel derivative.
 """
 
 import os

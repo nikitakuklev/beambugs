@@ -1,20 +1,20 @@
 """SCT-14: FORCE_MCS removes MATTER bremsstrahlung and electron recoil
 
-Setting FORCE_MCS=1 in MATTER stops all bremsstrahlung and electron-recoil energy loss, even with
-NUCLEAR_BREMSSTRAHLUNG and ELECTRON_RECOIL enabled; the manual describes FORCE_MCS only as a choice
-of angular-scattering model, without effect above 0.001 radiation lengths. For 60000 electrons at
-momentum 2000 mₑc crossing hydrogen of 4×10⁻⁵ radiation lengths, the source's own photon rate
-predicts 56.92 electrons emitting a photon, and none does (probability 1.856×10⁻²⁵); with recoil
-added, every electron should lose energy and none does. In lead of 0.002 radiation lengths, 463.5 of
-10000 electrons should emit a photon and none does. The deterministic ENERGY_DECAY loss is
+Setting FORCE_MCS=1 in MATTER stops all bremsstrahlung and electron-recoil energy loss even when
+NUCLEAR_BREMSSTRAHLUNG and ELECTRON_RECOIL are enabled; the manual describes FORCE_MCS solely as an
+angular-scattering option with no effect above 0.001 radiation lengths. For 60000 electrons at
+momentum 2000 mₑc crossing hydrogen of 4×10⁻⁵ radiation lengths, the implemented photon rate
+predicts 56.92 emitting electrons (probability 1.856×10⁻²⁵ of none), yet 0 emit; with recoil added,
+all 20000 are expected to lose energy, yet 0 do. In lead of 0.002 radiation lengths, 463.5 of 10000
+electrons are expected to emit a photon, yet 0 do. The deterministic ENERGY_DECAY loss is
 unaffected.
 
 The script tracks on-axis electrons at 2000 mₑc through thin hydrogen (4×10⁻⁵ radiation lengths)
 with bremsstrahlung alone and with bremsstrahlung and recoil, and through lead of 0.002 radiation
 lengths with bremsstrahlung, each with FORCE_MCS=0 and FORCE_MCS=1, and counts the electrons that
 lose energy. The expected counts follow from the source's own event rates and slice count; the
-FORCE_MCS=0 runs must match them, and a FORCE_MCS=1 run with ENERGY_DECAY=1 is the control showing
-that forced multiple scattering keeps the deterministic energy loss.
+FORCE_MCS=0 runs serve as the active-rate baseline, and a FORCE_MCS=1 run with ENERGY_DECAY=1 is the
+control showing that forced multiple scattering keeps the deterministic energy loss.
 """
 
 import numpy as np
@@ -25,7 +25,7 @@ SEED, P0 = 135791, 2000.0  # P0 in m_e c
 THRESHOLD = 1e-10  # gamma loss; a photon takes >= 2e-5 and a recoil >= 1e-8, rounding gives < 3e-13
 RHO_PB = 11350.0  # kg/m^3
 # Densities and lengths that give the radiation depths L/X0 = 4e-5 (thin, below the 1e-3 switch of
-# matter.c:115/141) and 2e-3 (thick, where the manual says FORCE_MCS has no effect).
+# matter.c:107/133) and 2e-3 (thick, where the manual says FORCE_MCS has no effect).
 RHO_H = float(4e-5 * radiation_length(1, 1.0, 1.0))  # hydrogen, L = 1 m; X0 scales as 1/rho
 L_PB = float(2e-3 * radiation_length(82, 207.2, RHO_PB))
 
@@ -70,7 +70,7 @@ for mode in modes():
     # Control: the deterministic exponential loss of ENERGY_DECAY survives FORCE_MCS=1.
     element = f"L=1.0,Z=1,A=1.0,RHO={RHO_H!r},ENERGY_DECAY=1,FORCE_MCS=1"
     out = track(mode, element, P0, SEED, 1000)
-    # gamma_out = gamma_in exp(-L/X0) (matter.c:113, 265).
+    # gamma_out = gamma_in exp(-L/X0) (matter.c:105, 257).
     expected_loss = np.sqrt(1 + P0**2) * -np.expm1(-1.0 / radiation_length(1, 1.0, RHO_H))
     loss = gamma_loss(P0, out["p"])
     print(

@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`TouschekRate`, touschekScatter.c:147–148](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/touschekScatter.c#L147-L148)<br>[touschekScatter.c:972](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/touschekScatter.c#L972)<br>[factor, touschekScatter.c:1026–1030](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/touschekScatter.c#L1026-L1030)<br>[rate, touschekScatter.c:626–627](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/touschekScatter.c#L626-L627)<br>[weights, touschekScatter.c:690](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/touschekScatter.c#L690)<br>[`particleRadius`, elegant.c:3333](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.c#L3333)<br>[touschek_scatter, elegant.tex:7711–7715](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L7711-L7715)<br>[change_particle, elegant.tex:1497–1517](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L1497-L1517)<br>[usage, touschekLifetime.c:38](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/elegantTools/touschekLifetime.c#L38) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`TouschekRate`, touschekScatter.c:199–200](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/touschekScatter.c#L199-L200)<br>[touschekScatter.c:1024](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/touschekScatter.c#L1024)<br>[factor, touschekScatter.c:1078–1082](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/touschekScatter.c#L1078-L1082)<br>[rate, touschekScatter.c:678–679](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/touschekScatter.c#L678-L679)<br>[weights, touschekScatter.c:742](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/touschekScatter.c#L742)<br>[`particleRadius`, elegant.c:3337](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.c#L3337)<br>[touschek_scatter, elegant.tex:7987–7991](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L7987-L7991)<br>[change_particle, elegant.tex:1675–1695](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L1675-L1695)<br>[usage, touschekLifetime.c:38](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/elegantTools/touschekLifetime.c#L38) |
 
-After change_particle selects a muon, a proton or a custom species, touschek_scatter computes the Touschek scattering rates at TSCATTER elements with the electron's classical radius rₑ instead of the species' r_c = q²/(4πε₀Mc²). At fixed βγ, beam geometry, particle count and momentum aperture, Piwinski's rate scales as r_c², so the correct rate for a singly charged species is the electron's times (mₑ/M)²; Elegant instead writes the electron's rates, from Piwinski's formula and from the Monte Carlo, 4.275×10⁴ times too large for muons and 3.372×10⁶ for protons. For a 1 nC beam at βγ = 100 with a ±10⁻³ momentum aperture, it reports 5.375×10¹¹ s⁻¹ for protons against 1.594×10⁵ s⁻¹ from an independent evaluation of Piwinski's formula.
+After change_particle selects a muon, a proton, or a custom species of mass M and charge q, touschek_scatter computes Touschek rates at TSCATTER elements with the electron classical radius rₑ instead of the species radius r_c = q²/(4πε₀Mc²). At fixed normalized momentum βγ, beam geometry, particle count, and momentum aperture, Piwinski's rate scales as r_c², giving (mₑ/M)² times the electron rate for singly charged species (mₑ the electron mass). Both Piwinski and Monte Carlo rates instead match the electron value, exceeding the physical rate by 4.275×10⁴ for muons and 3.372×10⁶ for protons. For a 1 nC beam at βγ = 100 with ±10⁻³ momentum aperture, proton rates are 5.375×10¹¹ s⁻¹ instead of 1.594×10⁵ s⁻¹.
 
 Run `python SCT-20.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -26,21 +26,21 @@ Run `python SCT-20.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """SCT-20: Touschek scattering rates use the electron's classical radius for every species
 
-    After change_particle selects a muon, a proton or a custom species, touschek_scatter computes the
-    Touschek scattering rates at TSCATTER elements with the electron's classical radius rₑ instead of
-    the species' r_c = q²/(4πε₀Mc²). At fixed βγ, beam geometry, particle count and momentum aperture,
-    Piwinski's rate scales as r_c², so the correct rate for a singly charged species is the electron's
-    times (mₑ/M)²; Elegant instead writes the electron's rates, from Piwinski's formula and from the
-    Monte Carlo, 4.275×10⁴ times too large for muons and 3.372×10⁶ for protons. For a 1 nC beam at βγ =
-    100 with a ±10⁻³ momentum aperture, it reports 5.375×10¹¹ s⁻¹ for protons against 1.594×10⁵ s⁻¹ from
-    an independent evaluation of Piwinski's formula.
+    After change_particle selects a muon, a proton, or a custom species of mass M and charge q,
+    touschek_scatter computes Touschek rates at TSCATTER elements with the electron classical radius rₑ
+    instead of the species radius r_c = q²/(4πε₀Mc²). At fixed normalized momentum βγ, beam geometry,
+    particle count, and momentum aperture, Piwinski's rate scales as r_c², giving (mₑ/M)² times the
+    electron rate for singly charged species (mₑ the electron mass). Both Piwinski and Monte Carlo rates
+    instead match the electron value, exceeding the physical rate by 4.275×10⁴ for muons and 3.372×10⁶
+    for protons. For a 1 nC beam at βγ = 100 with ±10⁻³ momentum aperture, proton rates are
+    5.375×10¹¹ s⁻¹ instead of 1.594×10⁵ s⁻¹.
 
     The script runs touschek_scatter on a 1 m drift between two TSCATTER elements (βx = 10 m, βy = 5 m,
     αx = αy = 0 at the first, no dispersion) with a ±10⁻³ momentum aperture file, once each for the
     electron, the muon and the proton at βγ = 100, with the same seed. It evaluates Piwinski's formula
     independently by quadrature at the second element for each species' classical radius and compares
-    it with the written Piwinski rate; the electron is the control and must agree to 10⁻⁶. It also
-    checks that the Monte Carlo rate and the per-particle rates of the heavy species equal the
+    it with the written Piwinski rate; the electron serves as the control (agreement within 10⁻⁶). It
+    also checks that the Monte Carlo rate and the per-particle rates of the heavy species equal the
     electron's.
     """
 

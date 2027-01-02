@@ -1,10 +1,11 @@
 """DOC-01: Manual gives the third-order momentum compaction term as δ² instead of δ³
 
 The Elegant manual gives the path length as s = s₀ + αc L δ + αc2 L δ² + αc3 L δ², with δ the
-relative momentum offset, for the Twiss outputs `alphac`, `alphac2` and `alphac3`. The last power
-should be 3: `alphac3` is the coefficient of δ³. For a prescribed one-turn map of length 10 m with
-path 10 m + 2 m·δ² + 7 m·δ³, Elegant writes αc = 0, αc2 = 0.2000 and αc3 = 0.7000, and tracking
-gives 10.01 m at δ = −0.1 and 10.03 m at δ = +0.1; the printed equation predicts 10.09 m at both.
+relative momentum offset, for the Twiss outputs `alphac`, `alphac2` and `alphac3`. The
+implementation defines `alphac3` as the coefficient of δ³. For a prescribed one-turn map of length
+10 m with path 10 m + 2 m·δ² + 7 m·δ³, Elegant writes αc = 0, αc2 = 0.2000 and αc3 = 0.7000, and
+tracking gives 10.01 m at δ = −0.1 and 10.03 m at δ = +0.1; the printed equation predicts 10.09 m at
+both.
 
 Setup: `ELEGANT_SOURCE` set to a clone of rtsoliday/elegant; the script reads the manual's LaTeX
 source from it.

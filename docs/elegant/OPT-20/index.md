@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`computeTuneShiftWithAmplitudeM`, src/twiss.cc:4736–4741](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L4736-L4741)<br>[outputs are derivatives of the tunes with respect to A, doc/elegant.tex:8430–8431](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8430-L8431)<br>[concatenated multi-turn third-order matrix method appears reliable for many cases, doc/elegant.tex:8421–8422](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8421-L8422)<br>[deprecates the command, doc/elegant.tex:8407–8410](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8407-L8410)<br>[the matrix method does not work well with all lattices, doc/elegant.tex:8460–8464](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8460-L8464) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`computeTuneShiftWithAmplitudeM`, src/twiss.cc:4834–4839](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L4834-L4839)<br>[outputs are derivatives of the tunes with respect to A, doc/elegant.tex:8703–8704](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8703-L8704)<br>[concatenated multi-turn third-order matrix method appears reliable for many cases, doc/elegant.tex:8694–8695](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8694-L8695)<br>[deprecates the command, doc/elegant.tex:8680–8683](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8680-L8683)<br>[the matrix method does not work well with all lattices, doc/elegant.tex:8460–8464](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8460-L8464) |
 
-Elegant's `tune_shift_with_amplitude` with `turns=0` averages the multi-turn third-order map over the betatron ellipse with the slope phase written as α sin θ + cos θ instead of sin θ + α cos θ, where α is the Twiss alpha at the start of the ring. The coefficients then depend on the starting point, and the cross terms dνx/dAy and dνy/dAx differ. For eight FODO cells with one thin octupole of K3L = 3 m⁻³, first-order perturbation theory gives dνx/dAx = 1.411, dνx/dAy = dνy/dAx = −7.538 and dνy/dAy = 10.07 m⁻¹; Elegant gives 3.658, −29.47, −19.54 and 39.35 m⁻¹ from one start and 1.416, −86.53, −7.561 and 115.5 m⁻¹ from another. The tracking method (`turns` > 0) agrees with theory.
+Elegant's `tune_shift_with_amplitude turns=0` averages the multi-turn third-order map over the betatron ellipse using slope factor α sin θ + cos θ instead of sin θ + α cos θ, where α is starting Twiss alpha. The tune-shift coefficients dν/dA (tune ν, amplitude A) then depend on the ring start, and dνₓ/dAᵧ differs from dνᵧ/dAₓ. For eight FODO cells with a thin octupole (K₃L = 3 m⁻³), perturbation theory gives dνₓ/dAₓ = 1.411, dνₓ/dAᵧ = dνᵧ/dAₓ = −7.538 and dνᵧ/dAᵧ = 10.07 m⁻¹; Elegant reports 3.658, −29.47, −19.54 and 39.35 m⁻¹ from one start and 1.416, −86.53, −7.561 and 115.5 m⁻¹ from another. Tracking mode (`turns > 0`) agrees with theory.
 
 Run `python OPT-20.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -26,13 +26,13 @@ Run `python OPT-20.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """OPT-20: Matrix-method tune shift with amplitude uses the wrong betatron slope phase
 
-    Elegant's `tune_shift_with_amplitude` with `turns=0` averages the multi-turn third-order map over
-    the betatron ellipse with the slope phase written as α sin θ + cos θ instead of sin θ + α cos θ,
-    where α is the Twiss alpha at the start of the ring. The coefficients then depend on the starting
-    point, and the cross terms dνx/dAy and dνy/dAx differ. For eight FODO cells with one thin octupole
-    of K3L = 3 m⁻³, first-order perturbation theory gives dνx/dAx = 1.411, dνx/dAy = dνy/dAx = −7.538
-    and dνy/dAy = 10.07 m⁻¹; Elegant gives 3.658, −29.47, −19.54 and 39.35 m⁻¹ from one start and 1.416,
-    −86.53, −7.561 and 115.5 m⁻¹ from another. The tracking method (`turns` > 0) agrees with theory.
+    Elegant's `tune_shift_with_amplitude turns=0` averages the multi-turn third-order map over the
+    betatron ellipse using slope factor α sin θ + cos θ instead of sin θ + α cos θ, where α is starting
+    Twiss alpha. The tune-shift coefficients dν/dA (tune ν, amplitude A) then depend on the ring start,
+    and dνₓ/dAᵧ differs from dνᵧ/dAₓ. For eight FODO cells with a thin octupole (K₃L = 3 m⁻³),
+    perturbation theory gives dνₓ/dAₓ = 1.411, dνₓ/dAᵧ = dνᵧ/dAₓ = −7.538 and dνᵧ/dAᵧ = 10.07 m⁻¹;
+    Elegant reports 3.658, −29.47, −19.54 and 39.35 m⁻¹ from one start and 1.416, −86.53, −7.561 and
+    115.5 m⁻¹ from another. Tracking mode (`turns > 0`) agrees with theory.
 
     The script runs serial Elegant `tune_shift_with_amplitude turns=0` with `twiss_output
     concat_order=3` on eight FODO cells of first-order quadrupoles and one thin octupole, starting

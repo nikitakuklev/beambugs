@@ -2,7 +2,7 @@
 
 Tracking a DQCOR with nonunit calibration applies the factors before rotating the steering vector and again in the quadrupole frame. A zero-gradient element with a 230.0 µrad horizontal kick and calibration 1.080 gives horizontal momentum divided by reference momentum of 2.683×10⁻⁴ instead of 2.484×10⁻⁴, an 8.000% excess. With skew gradient, unequal factors can also create cross-plane steering: an input with zero vertical kick acquires a 17.39 µrad-equivalent vertical impulse. Analytic matrices apply calibration once, while tracking-derived matrices inherit the wrong orbit. Independent constant-field impulse calculations and numerical integration establish the discrepancy in serial and MPI tracking.
 
-The script compares tracked impulses with a once-calibrated constant-field oracle and integrates forced normal/skew quadrupoles independently. It checks analytic and tracking-derived affine maps, calibrated-equivalent elements and fixed off-momentum rays; --mpi also runs three-rank Pelegant.
+The script compares tracked impulses with a once-calibrated constant-field oracle and integrates forced normal/skew quadrupoles independently. It checks analytic and tracking-derived affine maps, calibrated-equivalent elements and fixed off-momentum rays.
 """
 
 import numpy as np
@@ -61,7 +61,7 @@ def run(
 def ode(k1, j1, target, steps):
     # Independently solve the driven normal/skew quadrupole. The linear on-axis
     # response to a constant force fixes that force from the requested exit kick.
-    # This uses a matrix exponential, not elegant's trig steering helper.
+    # This uses a matrix exponential independently of Elegant's trigonometric steering helper.
     gradient = np.array([[-k1, -j1], [-j1, k1]])
     augmented = np.zeros((6, 6))
     augmented[:2, 2:4] = np.eye(2)

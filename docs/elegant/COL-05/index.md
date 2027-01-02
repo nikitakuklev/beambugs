@@ -12,10 +12,12 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [uniform prefactor, insertSCeffects.cc:544](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L544)<br>[linear uniform prefactor, insertSCeffects.cc:515](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L515)<br>[Gaussian prefactor, insertSCeffects.cc:546](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L546)<br>[switch description, elegant.tex:4503–4504](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4503-L4504)<br>[scmult.tex:24–39](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/scmult.tex#L24-L39) |
+| Last reproduced | 2026-11-04 on Elegant commit [`0355dd6`](https://github.com/rtsoliday/elegant/commit/0355dd6aca12), committed 2026-11-03 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/5a44799b9223836c2bc052bbcbe1f11aeeab26ab]], fix, opened by others from this evidence |
+| Source | [uniform prefactor, insertSCeffects.cc:544](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L544)<br>[linear uniform prefactor, insertSCeffects.cc:700](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L700)<br>[Gaussian prefactor, insertSCeffects.cc:735](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L735)<br>[switch description, elegant.tex:4503–4504](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4503-L4504)<br>[scmult.tex:24–39](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/scmult.tex#L24-L39) |
 
-With `insert_sceffects`, `nonlinear=1` and `uniform_distribution=1`, SCMULT's unsliced coasting-beam prefactor is 1/√12 = 0.2887 of its correct value for both round and elliptical beams. An independent Gaussian transverse-field integral with uniform number density N/(√12 σₛ), where N is the particle population and σₛ the rms longitudinal length, establishes the missing normalization. In an 8 m ring with 1 nC of electrons at 10 mₑc and 1 mm rms transverse sizes, a sampled round-beam particle after a 1 m drift receives −3.558×10⁻⁷ rad instead of −1.233×10⁻⁶ rad, a 71.13% suppression. Linear controls obey their own force law, and the 1 m round-beam case removes the separate integration-weight error.
+With `insert_sceffects`, `nonlinear=1` and `uniform_distribution=1`, SCMULT's unsliced coasting-beam prefactor is 1/√12 = 0.2887 of its correct value for both round and elliptical beams. An independent Gaussian transverse-field integral with uniform number density N/(√12 σₛ), where N is the particle population and σₛ the rms longitudinal length, establishes the missing normalization. In an 8 m ring with 1 nC of electrons at 10 mₑc and 1 mm rms transverse sizes, a sampled round-beam particle after a 1 m drift receives −3.558×10⁻⁷ rad instead of −1.233×10⁻⁶ rad, a 71.13% reduction. Linear controls match their analytical force, and the 1 m effective length isolates this error from the round-beam integration-weight omission.
 
 Run `python COL-05.py` with [_elegant.py](../helpers/_elegant.py) and [_scring.py](../helpers/_scring.py) in the same directory.
 
@@ -26,15 +28,15 @@ Run `python COL-05.py` with [_elegant.py](../helpers/_elegant.py) and [_scring.p
     ```python
     """COL-05: Uniform nonlinear space charge is too weak by √12
 
-    With `insert_sceffects`, `nonlinear=1` and `uniform_distribution=1`, SCMULT's unsliced coasting-beam prefactor is 1/√12 = 0.2887 of its correct value for both round and elliptical beams. An independent Gaussian transverse-field integral with uniform number density N/(√12 σₛ), where N is the particle population and σₛ the rms longitudinal length, establishes the missing normalization. In an 8 m ring with 1 nC of electrons at 10 mₑc and 1 mm rms transverse sizes, a sampled round-beam particle after a 1 m drift receives −3.558×10⁻⁷ rad instead of −1.233×10⁻⁶ rad, a 71.13% suppression. Linear controls obey their own force law, and the 1 m round-beam case removes the separate integration-weight error.
+    With `insert_sceffects`, `nonlinear=1` and `uniform_distribution=1`, SCMULT's unsliced coasting-beam prefactor is 1/√12 = 0.2887 of its correct value for both round and elliptical beams. An independent Gaussian transverse-field integral with uniform number density N/(√12 σₛ), where N is the particle population and σₛ the rms longitudinal length, establishes the missing normalization. In an 8 m ring with 1 nC of electrons at 10 mₑc and 1 mm rms transverse sizes, a sampled round-beam particle after a 1 m drift receives −3.558×10⁻⁷ rad instead of −1.233×10⁻⁶ rad, a 71.13% reduction. Linear controls match their analytical force, and the 1 m effective length isolates this error from the round-beam integration-weight omission.
 
     The script tracks 512 electrons through one drift of a closed four-bend ring, with an SCMULT after
     the drift, and reads each particle's slope kick. The electrons are spread uniformly in time over
     one revolution. It compares the kicks of round and 2:1 elliptical beams with the Gaussian field
-    from the Poisson integral and the uniform line density, and requires the nonlinear kicks to equal
-    that expectation divided by √12. The controls are the same beams with the linear force, and a 1 m
-    drift, whose effective length of 1 m is checked and gives a round beam its correct integration
-    weight.
+    from the Poisson integral and the uniform line density, and flags any nonlinear mismatch that equals
+    that expectation divided by √12, exiting on any other error. The controls are the same beams with
+    the linear force, and a 1 m drift, whose effective length of 1 m is checked and gives a round beam
+    its correct integration weight.
     """
 
     import sys
@@ -67,14 +69,15 @@ Run `python COL-05.py` with [_elegant.py](../helpers/_elegant.py) and [_scring.p
                     f"1/sqrt(12)={1 / np.sqrt(12):.10f}"
                 )
                 if nonlinear:
-                    # The defect is the extra factor 1/sqrt(12): the kicks must match the expectation
-                    # divided by sqrt(12) and differ from the expectation itself.
+                    # The defect is the extra factor 1/sqrt(12); verify any mismatch follows that scaling.
                     scaled = np.allclose(observed, expected / np.sqrt(12), rtol=RTOL, atol=1e-18)
-                    defect_cases.append(bad and scaled)
+                    if bad and not scaled:
+                        sys.exit("A nonlinear kick is wrong, but not by the factor 1/sqrt(12).")
+                    defect_cases.append(bad)
                 elif bad:
                     sys.exit("The linear control disagrees with the physical kick.")
     print(f"comparison: rtol={RTOL:g}")
-    verdict(bool(defect_cases) and all(defect_cases))
+    verdict(any(defect_cases))
 
     ```
 

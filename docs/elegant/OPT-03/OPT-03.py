@@ -1,19 +1,19 @@
 """OPT-03: CCBEND and LGBEND radiation totals omit repeated periods
 
-With `twiss_output`, `radiation_integrals=1` and `n_periods` greater than 1, Elegant adds, for
-CCBEND (canonical combined-function bend) and LGBEND (multi-segment straight-pole bend) elements,
-the integrals I₁ to I₅ of one period to the totals without multiplying by `n_periods`, although the
-per-element contributions are multiplied. For a cell of two 1 m bends with curvature 0.1 m⁻¹ at
-6000 mₑc, I₂ must be 0.02000 m⁻¹ for one period and 0.04000 m⁻¹ for two, but Elegant writes 0.02000
-m⁻¹ for both. The energy loss per turn then stays at 24.88 keV instead of doubling to 49.77 keV,
-and the damping times double instead of staying unchanged. The same cell with SBEN bends, or
-written out twice with one period, is correct.
+With `twiss_output`, `radiation_integrals=1` and `n_periods > 1`, Elegant adds single-period
+radiation integrals I₁–I₅ of CCBEND (canonical combined-function bend) and LGBEND (multi-segment
+straight-pole bend) elements to the totals without multiplying by `n_periods`, even though
+per-element contributions are scaled. For a cell of two 1 m bends with curvature 0.1 m⁻¹ at
+6000 mₑc, I₂ is 0.02000 m⁻¹ for one period and 0.04000 m⁻¹ for two; Elegant writes 0.02000 m⁻¹ for
+both. Energy loss per turn remains 24.88 keV instead of 49.77 keV, and damping times double when
+physical repetition leaves them unchanged. The same cell with SBEN bends, or written out twice with
+`n_periods=1`, scales correctly.
 
 The script runs the same three-meter cell (two quadrupoles and two 1 m bends, 6000 mₑc) with
 `n_periods` = 1 and 2, in serial Elegant (and with `--mpi` in 3-rank Pelegant), with the bends as
 CCBEND and as a two-segment uniform-field LGBEND whose configuration it writes inline. For one period
 it checks I₂ = Σ L/ρ², the energy loss and the damping times against their closed-form definitions;
-for two periods the totals and the energy loss must double and the damping times be unchanged. The
+for two periods the totals and the energy loss double while the damping times remain unchanged. The
 same cell with SBEN bends, and each CCBEND and LGBEND cell written out twice with one period, are the
 controls; the sum of the written per-element I₂ contributions is printed.
 """
@@ -139,7 +139,7 @@ for mode in modes():
         # 2 E T0/(J U0) is unchanged.
         expected = np.concatenate([2 * one[:6], one[6:]])
         if bend != "SBEN":
-            # Control: the cell written out twice with n_periods = 1 must give the same totals, so
+            # Control: the cell written out twice with n_periods = 1 gives the same totals, so
             # the bend's own integrals add over repetition and only n_periods loses the factor.
             explicit, _ = totals(mode, bend, 1, copies=2)
             if compare(f"{mode} {bend} cell written twice, 1 period", explicit, expected):

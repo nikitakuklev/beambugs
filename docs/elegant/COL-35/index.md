@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [CSRCSBEND condition, csbend.c:3056–3061](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3056-L3061)<br>[CSBEND condition, csbend.c:1327–1331](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1327-L1331)<br>[ISR1PART, track_data.c:2083](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2083)<br>[CSBEND manual, csbend.tex:108–110](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/csbend.tex#L108-L110)<br>[CSRCSBEND manual, csrcsbend.tex:25–28](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/csrcsbend.tex#L25-L28) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [CSRCSBEND condition, csbend.c:3104–3109](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3104-L3109)<br>[CSBEND condition, csbend.c:1340–1344](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L1340-L1344)<br>[ISR1PART, track_data.c:2084](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2084)<br>[CSBEND manual, csbend.tex:108–110](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/csbend.tex#L108-L110)<br>[CSRCSBEND manual, csrcsbend.tex:25–28](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/csrcsbend.tex#L25-L28) |
 
 CSRCSBEND inverts its ISR1PART switch: for a single tracked particle with ISR=1, quantum excitation is applied with ISR1PART=0 and omitted with the default ISR1PART=1. The parameter description includes it for a single-particle beam only if ISR=1 and ISR1PART=1, and CSBEND follows that rule. With a fixed seed, one on-axis electron at p = 10⁴ mₑc in a 0.8 m, 0.12 rad bend keeps its relative momentum deviation δ = 0 with ISR1PART=1 and, with ISR1PART=0, receives exactly the δ = 1.040×10⁻⁵ that CSBEND applies with ISR1PART=1; the expected rms excitation is 1.972×10⁻⁵. Serial runs of more than one particle always receive the excitation and are unaffected.
 
@@ -53,7 +53,7 @@ Run `python COL-35.py` with [_csr.py](../helpers/_csr.py) and [_elegant.py](../h
     observed = {(k, f): delta(k, f) for k in ("CSBEND", "CSRCSBEND") for f in (1, 0)}
     # With SYNCH_RAD=0 and the particle on axis, only quantum excitation changes the momentum. The
     # parameter text of both elements: "Include ISR for single-particle beam only if ISR=1 and
-    # ISR1PART=1". CSBEND (control) must give a nonzero excitation with ISR1PART=1 and none with 0.
+    # ISR1PART=1". CSBEND (control) gives a nonzero excitation with ISR1PART=1 and none with 0.
     control = observed[("CSBEND", 1)] != 0 and observed[("CSBEND", 0)] == 0
     for (kind, flag), value in observed.items():
         expected = "nonzero" if flag == 1 else "0"

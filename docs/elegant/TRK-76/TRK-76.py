@@ -1,11 +1,11 @@
 """TRK-76: Zero-length KQUAD and FMULT turn every spin into NaN
 
-With spin tracking, a KQUAD or FMULT of zero length returns NaN in all three spin components of every particle, even with no strength or kick. A zero kick must leave every spin unchanged, and a vertical field on the horizontal midplane must leave a vertical spin unchanged; the orbit itself follows the thin kick correctly. At 2.000 GeV/c, a zero-length KQUAD without strength, the same with a 1.000 mrad HKICK and a zero-length FMULT of integrated quadrupole strength 0.5000 m⁻¹ each give NaN spins for all four test particles, while 0.3000 m versions of the KQUAD and FMULT leave the expected spins unchanged.
+With spin tracking, a KQUAD or FMULT of zero length returns NaN in all three spin components of every particle, even with no strength or kick. A zero kick leaves every spin unchanged, and a vertical field on the horizontal midplane leaves a vertical spin unchanged; the orbit itself follows the thin kick correctly. At 2.000 GeV/c, a zero-length KQUAD without strength, the same with a 1.000 mrad HKICK and a zero-length FMULT of integrated quadrupole strength 0.5000 m⁻¹ each give NaN spins for all four test particles, while 0.3000 m versions of the KQUAD and FMULT leave the expected spins unchanged.
 
 The script tracks four electrons at 2 GeV/c with spin tracking on: two on the horizontal
 midplane with vertical spins, one on axis with a mixed spin and one on axis with a
-longitudinal spin. A zero kick must leave every spin unchanged, and a vertical field on the
-midplane must leave a vertical spin unchanged whatever the kick, so the expected exit spins
+longitudinal spin. A zero kick leaves every spin unchanged, and a vertical field on the
+midplane leaves a vertical spin unchanged whatever the kick, so the expected exit spins
 follow without integrating Thomas-BMT. The thin cases are a KQUAD of zero length without
 strength, the same with a 1 mrad HKICK, and an FMULT of zero length with an integrated
 quadrupole strength; a 0.3 m KQUAD with the same HKICK and a 0.3 m FMULT are controls. The

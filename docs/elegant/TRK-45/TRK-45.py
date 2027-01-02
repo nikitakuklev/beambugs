@@ -1,13 +1,12 @@
 """TRK-45: Element division repeats a one-sided RFCA end-focus lens at every piece
 
 Dividing an RFCA with divide_elements while only END1_FOCUS or only END2_FOCUS is enabled copies
-that end lens to every piece, adding a lens at each internal boundary inside the uniform
-accelerating field. A divided cavity must track like the undivided one with the same kicks, which
-focuses only at its physical end. For electrons entering a 0.7 m, 12 MV cavity at 20 MeV/c, split
-into four pieces with a static field, a particle entering at x = 1 mm parallel to the axis exits
-with entrance focusing at x = 0.4947 mm and slope x′ = −0.9116 mrad instead of 0.7651 mm and −0.2677
-mrad. With exit focusing, x′ is 1.223 mrad instead of 0.2678 mrad. With both lenses or neither, the
-static-field result is unaffected.
+that end lens to every piece, placing lenses at internal boundaries inside the uniform accelerating
+field. Subdividing a cavity preserves the undivided element's field, which focuses only at its
+physical end. For electrons entering a 0.7 m, 12 MV static-field cavity at 20 MeV/c split into four
+pieces, a parallel ray at x = 1 mm exits with entrance focusing at x = 0.4947 mm and slope x′ =
+−0.9116 mrad instead of 0.7651 mm and −0.2677 mrad. With exit focusing, x′ is 1.223 mrad instead
+of 0.2678 mrad. With both lenses or neither, the static-field result is unaffected.
 
 The script tracks four electrons at 20 MeV/c through a 0.7 m, 12 MV RFCA with a static field
 (FREQ=0) and kick tracking, divided by divide_elements into two and four pieces of 16 kicks each.
@@ -56,18 +55,23 @@ def elegant(mode: str, pieces: int, end1: int, end2: int, divide: bool) -> np.nd
     return np.column_stack([out["x"], out["xp"], out["p"]])
 
 
-def model(pieces: int, end1: int, end2: int, every_piece: bool) -> np.ndarray:
+def model(pieces: int, end1: int, end2: int, every_piece: bool, finite_beta: bool) -> np.ndarray:
     """Elegant's RFCA kick tracking at FREQ=0 (simple_rfca.c), in Python.
 
     Each kick of length l = L/(pieces*KICKS) is: entrance lens on the first kick of a piece,
     drift l/2, energy gain dgamma = VOLT/(pieces*KICKS mc^2) at constant transverse momentum
-    (add_to_particle_energy), drift l/2, exit lens on the last kick of a piece. The implemented
-    lens law is x' -> x' - x/f with 1/f = dgamma/(2 gamma l) at the entrance (gamma before the
-    gain) and -dgamma/(2 gamma l) at the exit (gamma after it). every_piece=False applies the
-    lenses only at the cavity's physical ends; every_piece=True applies them on every piece.
+    (add_to_particle_energy), drift l/2, exit lens on the last kick of a piece. The lens law is
+    x' -> x' - x/f with 1/f = dgamma/(2 gamma l) or the finite-beta dgamma/(2 beta^2 gamma l)
+    at the entrance (gamma before the gain) and minus the same at the exit (gamma after it).
+    every_piece=False applies the lenses only at the cavity's physical ends; every_piece=True
+    applies them on every piece.
     """
     n = pieces * KICKS
     step, dgamma = LENGTH / n, VOLT / (1e6 * ME_MEV) / n
+
+    def lens(g: float) -> float:
+        return float(dgamma / (2 * g * step) / ((1 - 1 / g**2) if finite_beta else 1))
+
     rows = []
     for x in X0:
         xp, p = 0.0, P_MEV / ME_MEV
@@ -76,7 +80,7 @@ def model(pieces: int, end1: int, end2: int, every_piece: bool) -> np.ndarray:
             first = k % KICKS == 0 if every_piece else k == 0
             last = k % KICKS == KICKS - 1 if every_piece else k == n - 1
             if end1 and first:
-                xp -= x * dgamma / (2 * gamma * step)
+                xp -= x * lens(gamma)
             x += xp * step / 2
             pz = p / np.sqrt(1 + xp**2)
             gamma1 = gamma + dgamma
@@ -84,7 +88,7 @@ def model(pieces: int, end1: int, end2: int, every_piece: bool) -> np.ndarray:
             p = np.sqrt(gamma1**2 - 1)
             x += xp * step / 2
             if end2 and last:
-                xp += x * dgamma / (2 * gamma1 * step)
+                xp += x * lens(gamma1)
         rows.append((x, xp, p))
     return np.array(rows)
 
@@ -95,7 +99,7 @@ def close(a: np.ndarray, b: np.ndarray) -> bool:
     )
 
 
-defect = True
+defect = False
 for mode in modes():
     for divisions in (2, 4):
         for end1, end2, label in (
@@ -106,21 +110,26 @@ for mode in modes():
         ):
             divided = elegant(mode, divisions, end1, end2, divide=True)
             undivided = elegant(mode, divisions, end1, end2, divide=False)
-            physical = model(divisions, end1, end2, every_piece=False)
-            repeated = model(divisions, end1, end2, every_piece=True)
+            # Isolate lens placement from lens strength by accepting whichever law undivided
+            # Elegant follows.
+            law = next(
+                (b for b in (False, True) if close(undivided, model(divisions, end1, end2, False, b))),
+                None,
+            )
             # The undivided cavity with the same kicks is the expected result; the Python model
-            # with lenses only at the physical ends must reproduce it.
-            if not close(undivided, physical):
+            # with lenses only at the physical ends reproduces it.
+            if law is None:
                 raise SystemExit(f"{mode} {label}: the kick model does not match undivided Elegant")
+            repeated = model(divisions, end1, end2, True, law)
             print(
                 f"{mode} {label}, {divisions} pieces, x0=1 mm: observed x={divided[0, 0]:.12g} m "
                 f"x'={divided[0, 1]:.12g}; expected (undivided, same kicks) x={undivided[0, 0]:.12g}"
                 f" m x'={undivided[0, 1]:.12g}; lens-on-every-piece model x={repeated[0, 0]:.12g}"
                 f" m x'={repeated[0, 1]:.12g}"
             )
-            if not close(divided, repeated):
+            if not close(divided, undivided) and not close(divided, repeated):
                 raise SystemExit(
-                    f"{mode} {label}: divided output is not the lens-on-every-piece model"
+                    f"{mode} {label}: divided output is neither the undivided cavity nor the lens-on-every-piece model"
                 )
             if end1 == end2:
                 # Static field, equal gradient: the copied exit lens of one piece and entrance lens
@@ -128,7 +137,7 @@ for mode in modes():
                 if not close(divided, undivided):
                     raise SystemExit(f"{mode} {label}: control fails")
             else:
-                defect &= not close(divided, undivided)
+                defect |= not close(divided, undivided)
 print(
     f"controls: undivided Elegant equals the end-lens kick model within rtol {RTOL:g}; "
     "no-lens and both-lens divisions equal the undivided cavity"

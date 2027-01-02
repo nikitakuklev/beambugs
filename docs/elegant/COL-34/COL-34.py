@@ -3,7 +3,7 @@
 With CSRCSBEND's default transient CSR (STEADY_STATE=0, TRAPAZOID_INTEGRATION=1), bins with at
 least two regular samples inside the slippage window receive an incorrect trapezoid endpoint
 correction: the first sample has weight 3/4 instead of 1/2. Once the slippage length exceeds the
-bunch, the transient wake must equal the steady-state wake. For a 35 μm rms Gaussian bunch in a
+bunch, the transient wake equals the steady-state wake. For a 35 μm rms Gaussian bunch in a
 0.6 m, 0.3 rad bend with 400 bins, the steady-state wake matches the analytic Gaussian wake
 within 0.1470% of its peak, while the transient wake differs from it by 1.243% of the peak,
 exactly the extra quarter sample, and from the analytic wake by 1.376%. The excess falls slowly
@@ -12,8 +12,8 @@ with the bin count: 1.968% at 200 bins, 0.7894% at 800.
 The script tracks 240001 electrons (Gaussian quantiles, σ_ct = 35 μm, p = 4000 mₑc, 10⁻¹⁶ C so
 the beam does not change) through a one-slice 0.6 m, 0.3 rad CSRCSBEND with 200, 400 and 800
 bins, once with STEADY_STATE=0 (transient, the default) and once with STEADY_STATE=1, and reads
-both exported wakes. The slippage length 2.250 mm exceeds the binned bunch, so both must equal the
-analytic steady-state Gaussian wake, which the steady-state control does within 0.23%. The
+both exported wakes. The slippage length 2.250 mm exceeds the binned bunch, so both are expected to
+equal the analytic steady-state Gaussian wake, which the steady-state control does within 0.23%. The
 script also rebuilds the transient-minus-steady difference from the exported density derivative
 as a quarter of the first regular trapezoid sample.
 """
@@ -69,10 +69,15 @@ for bins in (200, 400, 800):
     h = info["BinSize"]
     lambda_prime = transient["LinearDensityDeriv"] / (CHARGE * C**2)
     quarter = K * lambda_prime[1:] * h ** (2 / 3) / 4
-    mismatch = np.max(np.abs(difference[:-2] - quarter[:-1])) / np.max(np.abs(difference))
+    mismatch = np.max(np.abs(difference[:-2] - quarter[:-1])) / np.max(np.abs(quarter))
     print(
         f"serial {bins} bins: difference rebuilt as k lambda'(z+h) h^(2/3)/4, max relative residual {mismatch:.3g}"
     )
-    defect |= error_t > TOLERANCE and mismatch < 1e-9
+    if error_t > TOLERANCE:
+        if mismatch >= 1e-9:
+            raise SystemExit(
+                "The transient wake is wrong for a reason other than the quarter sample."
+            )
+        defect = True
 print(f"tolerance {TOLERANCE:.1%} of the analytic peak")
 verdict(defect)

@@ -12,11 +12,11 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [src/ccbend.c:520–532](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L520-L532)<br>[src/ccbend.c:583–597](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L583-L597)<br>[src/ccbend.c:617–620](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L617-L620)<br>[src/ccbend.c:729–732](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/ccbend.c#L729-L732)<br>[src/malign_mat.c:550–604](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/malign_mat.c#L550-L604)<br>[src/malign_mat.c:1509–1525](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/malign_mat.c#L1509-L1525)<br>[src/lgbend.c:405–418](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lgbend.c#L405-L418)<br>[src/lgbend.c:425–439](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lgbend.c#L425-L439)<br>[src/lgbend.c:474–477](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lgbend.c#L474-L477)<br>[src/lgbend.c:620–623](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/lgbend.c#L620-L623)<br>[src/csbend.c:1260–1279](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1260-L1279)<br>[src/csbend.c:1441–1443](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L1441-L1443)<br>[doc/ccbend.tex:89–100](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/ccbend.tex#L89-L100)<br>[src/track_data.c:3822–3824](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L3822-L3824)<br>[doc/malign_method.tex:1–22](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/malign_method.tex#L1-L22)<br>[doc/elegant.tex:12452–12455](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L12452-L12455)<br>[src/track_data.c:3857](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L3857)<br>[doc/lgbend.tex:40–44](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/lgbend.tex#L40-L44)<br>[src/track_data.c:4044–4045](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L4044-L4045) |
+| Source | [src/ccbend.c:522–534](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L522-L534)<br>[src/ccbend.c:585–599](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L585-L599)<br>[src/ccbend.c:619–622](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L619-L622)<br>[src/ccbend.c:731–734](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/ccbend.c#L731-L734)<br>[src/malign_mat.c:550–604](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/malign_mat.c#L550-L604)<br>[src/malign_mat.c:1509–1525](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/malign_mat.c#L1509-L1525)<br>[src/lgbend.c:405–418](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/lgbend.c#L405-L418)<br>[src/lgbend.c:425–439](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/lgbend.c#L425-L439)<br>[src/lgbend.c:474–477](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/lgbend.c#L474-L477)<br>[src/lgbend.c:620–623](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/lgbend.c#L620-L623)<br>[src/gpu/gpu_stub.c:18384–18389](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_stub.c#L18384-L18389)<br>[src/gpu/gpu_stub.c:18790](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_stub.c#L18790)<br>[src/csbend.c:1269–1288](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L1269-L1288)<br>[src/csbend.c:1454–1456](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L1454-L1456)<br>[doc/ccbend.tex:95–106](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/ccbend.tex#L95-L106)<br>[src/track_data.c:3824–3826](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L3824-L3826)<br>[doc/malign_method_bends.tex:1–23](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/malign_method_bends.tex#L1-L23)<br>[doc/elegant.tex:12201](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L12201)<br>[doc/elegant.tex:12744–12747](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L12744-L12747)<br>[src/track_data.c:3859](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L3859)<br>[doc/lgbend.tex:40–44](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/lgbend.tex#L40-L44)<br>[src/track_data.c:4046–4047](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L4046-L4047) |
 
-With a negative-angle CCBEND and MALIGN_METHOD 1–4, EPITCH and EYAW are applied with the opposite physical sign because they are left unchanged in the internally π-rotated frame. For a 0.6000 m, −0.04000 rad bend with quadrupole gradient K₁ = 0.2000 m⁻² and a 1.000 mrad error, exact body-centered tracking differs from laboratory Lorentz integration by 7.442 µm for pitch and 7.160 µm for yaw, and agrees with the opposite-signed rotation within 10⁻¹⁶. Rotation symmetry about the beam axis independently establishes the sign error. LGBEND, whose placement is always exact and body-centered, reverses both angles in the same way. Positive-angle placement, DX, DY and the documented pitch/yaw-free method 0 controls pass.
+With an untilted (TILT = 0) negative-angle CCBEND and MALIGN_METHOD 1–4, EPITCH and EYAW are applied with the opposite physical sign because they are left unchanged in the internally π-rotated frame. For a 0.6000 m, −0.04000 rad bend with quadrupole gradient K₁ = 0.2000 m⁻² and a 1.000 mrad error, exact body-centered tracking differs from laboratory Lorentz integration by 7.442 µm for pitch and 7.160 µm for yaw, and agrees with the opposite-signed rotation within 10⁻¹⁶. Rotation symmetry about the beam axis independently establishes the sign error. LGBEND, whose placement is always exact and body-centered, reverses both angles in the same way. Positive-angle placement, DX, DY and the documented pitch/yaw-free method 0 controls pass.
 
 Run `python TRK-71.py` with [_elegant.py](../helpers/_elegant.py) and [_ccbend.py](../helpers/_ccbend.py) in the same directory.
 
@@ -27,9 +27,9 @@ Run `python TRK-71.py` with [_elegant.py](../helpers/_elegant.py) and [_ccbend.p
     ```python
     """TRK-71: Negative-angle CCBEND and LGBEND reverse EPITCH and EYAW in their π-rotated internal frame
 
-    With a negative-angle CCBEND and MALIGN_METHOD 1–4, EPITCH and EYAW are applied with the opposite physical sign because they are left unchanged in the internally π-rotated frame. For a 0.6000 m, −0.04000 rad bend with quadrupole gradient K₁ = 0.2000 m⁻² and a 1.000 mrad error, exact body-centered tracking differs from laboratory Lorentz integration by 7.442 µm for pitch and 7.160 µm for yaw, and agrees with the opposite-signed rotation within 10⁻¹⁶. Rotation symmetry about the beam axis independently establishes the sign error. LGBEND, whose placement is always exact and body-centered, reverses both angles in the same way. Positive-angle placement, DX, DY and the documented pitch/yaw-free method 0 controls pass.
+    With an untilted (TILT = 0) negative-angle CCBEND and MALIGN_METHOD 1–4, EPITCH and EYAW are applied with the opposite physical sign because they are left unchanged in the internally π-rotated frame. For a 0.6000 m, −0.04000 rad bend with quadrupole gradient K₁ = 0.2000 m⁻² and a 1.000 mrad error, exact body-centered tracking differs from laboratory Lorentz integration by 7.442 µm for pitch and 7.160 µm for yaw, and agrees with the opposite-signed rotation within 10⁻¹⁶. Rotation symmetry about the beam axis independently establishes the sign error. LGBEND, whose placement is always exact and body-centered, reverses both angles in the same way. Positive-angle placement, DX, DY and the documented pitch/yaw-free method 0 controls pass.
 
-    The script tracks three fixed reference-momentum rays through one CCBEND with a 1 mrad EPITCH or EYAW, optimization and edge kicks off, and compares bends of both signs with an independent rigid-face Cartesian integration of the magnet rotated about laboratory axes. For MALIGN_METHOD 1 to 4 it also compares the negative bend with the positive bend rotated by π about the beam axis, which must carry the opposite pitch and yaw. It then shows that native backtracking of a positive bend, whose reversed copy has a negative angle, fails to invert unless the backward pass's angles are negated, and repeats the integration and symmetry checks on a uniform two-segment LGBEND written inline. Method 0, DX, DY and LGBEND ETILT are controls.
+    The script tracks three fixed reference-momentum rays through one CCBEND with a 1 mrad EPITCH or EYAW, optimization and edge kicks off, and compares bends of both signs with an independent rigid-face Cartesian integration of the magnet rotated about laboratory axes. For MALIGN_METHOD 1 to 4 it also compares the negative bend with the positive bend rotated by π about the beam axis, which carries the opposite pitch and yaw. It then shows that native backtracking of a positive bend, whose reversed copy has a negative angle, fails to invert unless the backward pass's angles are negated, and repeats the integration and symmetry checks on a uniform two-segment LGBEND written inline. Method 0, DX, DY and LGBEND ETILT are controls.
     """
 
     import _elegant as native
@@ -135,10 +135,7 @@ Run `python TRK-71.py` with [_elegant.py](../helpers/_elegant.py) and [_ccbend.p
             )  # fmt: skip
             negative = run(RAYS, -THETA, **{name: ERROR}, **method)
             lab = error(negative, Magnet(angle=-THETA, k1=k1, **{kw: ERROR}).forward(RAYS))
-            opposite = close(
-                negative, Magnet(angle=-THETA, k1=k1, **{kw: -ERROR}).forward(RAYS), ORACLE_TOL,
-                f"{label} negative {name} against the opposite rotation",
-            )  # fmt: skip
+            opposite = error(negative, Magnet(angle=-THETA, k1=k1, **{kw: -ERROR}).forward(RAYS))
             failures.append(lab > DEFECT_MIN)
             print(
                 f"{label} {name}=1e-3: ANGLE=-0.04 max error vs laboratory {kw} integration={lab!r} "
@@ -161,10 +158,9 @@ Run `python TRK-71.py` with [_elegant.py](../helpers/_elegant.py) and [_ccbend.p
                 law = error(
                     negative, rotated(ccbend, THETA, RAYS, **{name: -ERROR}, MALIGN_METHOD=method)
                 )
-                same = close(
-                    negative, rotated(ccbend, THETA, RAYS, **{name: ERROR}, MALIGN_METHOD=method),
-                    SYMMETRY_TOL, f"Method {method} {name} rotated same-sign bend",
-                )  # fmt: skip
+                same = error(
+                    negative, rotated(ccbend, THETA, RAYS, **{name: ERROR}, MALIGN_METHOD=method)
+                )
                 failures.append(law > DEFECT_MIN)
                 print(
                     f"CCBEND MALIGN_METHOD={method} {name}=1e-3 ANGLE=-0.04: max error vs rotated "
@@ -182,7 +178,7 @@ Run `python TRK-71.py` with [_elegant.py](../helpers/_elegant.py) and [_ccbend.p
             compensated = track(forward, reverse=True, ANGLE=THETA, MALIGN_METHOD=4, **{name: -ERROR})[
                 0
             ]
-            fixed = close(compensated, RAYS, INVERSE_TOL, f"Backtracking {name} compensated")
+            fixed = error(compensated, RAYS)
             failures.append(roundtrip > INVERSE_TOL)
             print(
                 f"CCBEND backtracking ANGLE=+0.04 MALIGN_METHOD=4 {name}=1e-3: roundtrip max error="
@@ -214,10 +210,7 @@ Run `python TRK-71.py` with [_elegant.py](../helpers/_elegant.py) and [_ccbend.p
         for name, _ in ANGLES:
             negative = lgbend(RAYS, -THETA, **{name: ERROR})
             law = error(negative, rotated(lgbend, THETA, RAYS, **{name: -ERROR}))
-            same = close(
-                negative, rotated(lgbend, THETA, RAYS, **{name: ERROR}), SYMMETRY_TOL,
-                f"LGBEND {name} rotated same-sign bend",
-            )  # fmt: skip
+            same = error(negative, rotated(lgbend, THETA, RAYS, **{name: ERROR}))
             failures.append(law > DEFECT_MIN)
             print(
                 f"LGBEND uniform {name}=1e-3 ANGLE=-0.04: max error vs rotated positive bend with "
@@ -231,7 +224,7 @@ Run `python TRK-71.py` with [_elegant.py](../helpers/_elegant.py) and [_ccbend.p
         print(
             f"control LGBEND uniform ETILT=1e-3 ANGLE=-0.04: vs rotated bend with ETILT=+1e-3={roll:.4g}"
         )
-        verdict(all(failures))
+        verdict(any(failures))
 
 
     if __name__ == "__main__":

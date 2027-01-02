@@ -12,10 +12,12 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [applySCKick, insertSCeffects.cc:53–67](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L53-L67)<br>[unconditional kicks, insertSCeffects.cc:64–65](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L64-L65)<br>[nonlinearSCKick, insertSCeffects.cc:530–604](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L530-L604)<br>[switch storage, insertSCeffects.cc:124–125](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L124-L125)<br>[linear gating, insertSCeffects.cc:520–526](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L520-L526)<br>[switch description, elegant.tex:4499–4502](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4499-L4502)<br>[namelist defaults, insertSCeffects.nl:16–19](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.nl#L16-L19) |
+| Last reproduced | 2026-11-04 on Elegant commit [`0355dd6`](https://github.com/rtsoliday/elegant/commit/0355dd6aca12), committed 2026-11-03 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f) (head build) |
+| Commit | [[gh:https://github.com/rtsoliday/elegant/commit/5a44799b9223836c2bc052bbcbe1f11aeeab26ab]], fix, opened by others from this evidence |
+| Source | [applySCKick, insertSCeffects.cc:53–67](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L53-L67)<br>[unconditional kicks, insertSCeffects.cc:64–65](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L64-L65)<br>[nonlinearSCKick, insertSCeffects.cc:530–604](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L530-L604)<br>[switch storage, insertSCeffects.cc:178–179](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.cc#L178-L179)<br>[linear gating, insertSCeffects.cc:520–526](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/insertSCeffects.cc#L520-L526)<br>[switch description, elegant.tex:4499–4502](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L4499-L4502)<br>[namelist defaults, insertSCeffects.nl:16–19](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/insertSCeffects.nl#L16-L19) |
 
-With `insert_sceffects` set to `nonlinear=1`, SCMULT ignores the `horizontal` and `vertical` switches that enable space charge in each plane. For unsliced Gaussian bunches, successful nonlinear evaluations give the same kicks with either or both planes disabled; linear controls obey the switches. In the round-beam reproduction with 1 nC of electrons at 10 mₑc and 1 mm rms transverse sizes, a sampled particle receives −3.309×10⁻⁵ rad in each plane after a 0.5 m drift even with both switches off, instead of zero.
+With `insert_sceffects` set to `nonlinear=1`, SCMULT ignores the `horizontal` and `vertical` switches that enable space charge in each plane. For unsliced Gaussian bunches, successful nonlinear evaluations give the same kicks with either or both planes disabled; linear controls obey the switches. For a round beam of 1 nC electrons at 10 mₑc with 1 mm rms transverse sizes, a sampled particle receives −3.309×10⁻⁵ rad in each plane after a 0.5 m drift even with both switches off, instead of zero.
 
 Run `python COL-04.py` with [_elegant.py](../helpers/_elegant.py) and [_scring.py](../helpers/_scring.py) in the same directory.
 
@@ -26,15 +28,15 @@ Run `python COL-04.py` with [_elegant.py](../helpers/_elegant.py) and [_scring.p
     ```python
     """COL-04: Nonlinear space charge ignores the horizontal and vertical plane switches
 
-    With `insert_sceffects` set to `nonlinear=1`, SCMULT ignores the `horizontal` and `vertical` switches that enable space charge in each plane. For unsliced Gaussian bunches, successful nonlinear evaluations give the same kicks with either or both planes disabled; linear controls obey the switches. In the round-beam reproduction with 1 nC of electrons at 10 mₑc and 1 mm rms transverse sizes, a sampled particle receives −3.309×10⁻⁵ rad in each plane after a 0.5 m drift even with both switches off, instead of zero.
+    With `insert_sceffects` set to `nonlinear=1`, SCMULT ignores the `horizontal` and `vertical` switches that enable space charge in each plane. For unsliced Gaussian bunches, successful nonlinear evaluations give the same kicks with either or both planes disabled; linear controls obey the switches. For a round beam of 1 nC electrons at 10 mₑc with 1 mm rms transverse sizes, a sampled particle receives −3.309×10⁻⁵ rad in each plane after a 0.5 m drift even with both switches off, instead of zero.
 
     The script tracks 512 electrons through one drift of a closed four-bend ring with an SCMULT after
     it, with round and 2:1 elliptical beams and each plane selection, and reads each particle's slope
-    kick. For every nonlinear run with a plane disabled it requires a finite, nonzero kick in each
-    disabled component that equals the kick measured with both planes enabled for the same beam. The
-    controls are the physical Gaussian field from the Poisson integral for the enabled components of
-    the elliptical beam, the linear force with the same plane selections, and the all-enabled
-    nonlinear run.
+    kick. For every nonlinear run with a plane disabled it verifies that each disabled component is zero, or
+    records the defect when it equals the kick measured with both planes enabled for the same beam,
+    exiting on any other nonzero value. The controls are the physical Gaussian field from the Poisson
+    integral for the enabled components of the elliptical beam, the linear force with the same plane
+    selections, and the all-enabled nonlinear run.
     """
 
     import sys
@@ -92,14 +94,13 @@ Run `python COL-04.py` with [_elegant.py](../helpers/_elegant.py) and [_scring.p
                 sys.exit("An enabled component disagrees with the physical kick.")
             if nonlinear and planes != (1, 1):
                 disabled = observed[:, ~enabled]
-                leaks.append(
-                    bool(
-                        np.all(disabled != 0)
-                        and np.allclose(disabled, reference[ratio][:, ~enabled], rtol=RTOL, atol=ATOL)
-                    )
-                )
+                full = reference[ratio][:, ~enabled]
+                leak = bool(np.all(disabled != 0) and np.allclose(disabled, full, rtol=RTOL, atol=ATOL))
+                if not leak and np.any(np.abs(disabled) > ATOL):
+                    sys.exit("A disabled component is neither zero nor the full kick.")
+                leaks.append(leak)
     print(f"comparison: rtol={RTOL:g}, atol={ATOL:g}")
-    verdict(bool(leaks) and all(leaks))
+    verdict(any(leaks))
 
     ```
 

@@ -12,11 +12,11 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`set_up_derivatives`, T_TMCF fiducial, motion.cc:687–694](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/motion.cc#L687-L694)<br>[`add_to_particle_energy`, simple_rfca.c:1167](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L1167)<br>[setup comment, motion.cc:679–684](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/motion.cc#L679-L684)<br>[`FIDUCIAL` dictionary entry, track_data.c:881](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L881)<br>[fields are spatially constant, track_data.c:860–862](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L860-L862)<br>[bare `average` mode, motion.cc:1610–1636](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/motion.cc#L1610-L1636)<br>[`t,median`, track.h:1419–1423](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track.h#L1419-L1423) |
+| Source | [`set_up_derivatives`, T_TMCF fiducial, motion.cc:687–694](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/motion.cc#L687-L694)<br>[`add_to_particle_energy`, simple_rfca.c:1732](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1732)<br>[setup comment, motion.cc:679–684](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/motion.cc#L679-L684)<br>[`FIDUCIAL` dictionary entry, track_data.c:882](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L882)<br>[fields are spatially constant, track_data.c:861–863](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L861-L863)<br>[bare `average` mode, motion.cc:1610–1636](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/motion.cc#L1610-L1636)<br>[`t,median`, track.h:1428–1432](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track.h#L1428-L1432) |
 
-A TMCF cavity using a particle fiducial, including the serial default t,median, estimates transit time using transverse positions instead of slopes. Translating a parallel beam through a transversely uniform field must leave its energy unchanged. For electrons of momentum p = 17 mₑc in a 0.16 m, 0.9 GHz, 250 kV/m cavity, translation by (0.12, −0.08) m produces a 0.01597 rad phase error and increases exit momentum by 7.643×10⁻⁴ mₑc; adding the analytic phase correction restores the on-axis result. For small offsets, the leading error is quadratic: 1.512 μrad at x = y = 1 mm. Bare average and light-speed fiducials remain invariant.
+A TMCF cavity using a particle fiducial, including the serial default t,median, estimates transit time using transverse positions instead of slopes. Translating a parallel beam through a transversely uniform field leaves its energy unchanged. For electrons of momentum p = 17 mₑc in a 0.16 m, 0.9 GHz, 250 kV/m cavity, translation by (0.12, −0.08) m produces a 0.01597 rad phase error and increases exit momentum by 7.643×10⁻⁴ mₑc; adding the analytic phase correction restores the on-axis result. For small offsets, the leading error is quadratic: 1.512 μrad at transverse offsets x = y = 1 mm. Bare average and light-speed fiducials remain invariant.
 
 Run `python TRK-19.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -29,11 +29,11 @@ Run `python TRK-19.py` with [_elegant.py](../helpers/_elegant.py) in the same di
 
     A TMCF cavity using a particle fiducial, including the serial default t,median, estimates transit
     time using transverse positions instead of slopes. Translating a parallel beam through a
-    transversely uniform field must leave its energy unchanged. For electrons of momentum p = 17 mₑc in
-    a 0.16 m, 0.9 GHz, 250 kV/m cavity, translation by (0.12, −0.08) m produces a 0.01597 rad phase
-    error and increases exit momentum by 7.643×10⁻⁴ mₑc; adding the analytic phase correction restores
-    the on-axis result. For small offsets, the leading error is quadratic: 1.512 μrad at x = y = 1 mm.
-    Bare average and light-speed fiducials remain invariant.
+    transversely uniform field leaves its energy unchanged. For electrons of momentum p = 17 mₑc in a
+    0.16 m, 0.9 GHz, 250 kV/m cavity, translation by (0.12, −0.08) m produces a 0.01597 rad phase error
+    and increases exit momentum by 7.643×10⁻⁴ mₑc; adding the analytic phase correction restores the
+    on-axis result. For small offsets, the leading error is quadratic: 1.512 μrad at transverse offsets
+    x = y = 1 mm. Bare average and light-speed fiducials remain invariant.
 
     The script sends twelve identical electrons parallel to the axis through a TMCF with a uniform
     longitudinal field, on the axis and translated by (0.12, −0.08) m, and compares the exit momentum,

@@ -12,11 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`trackRfCavityWithWakes`, simple_rfca.c:772–795](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L772-L795)<br>[simple_rfca.c:831–834](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L831-L834)<br>[simple_rfca.c:1046–1051](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L1046-L1051)<br>[1099–1103](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/simple_rfca.c#L1099-L1103)<br>[`rf_cavity_matrix`, compute_matrices.c:2604–2610](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/compute_matrices.c#L2604-L2610)<br>[parameter table, track_data.c:608–609](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L608-L609)<br>[RFCA manual, rfca.tex](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/rfca.tex) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`rfcaLgTrackParticle`, rfcaLinearGain.h:157–162](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/rfcaLinearGain.h#L157-L162)<br>[rfcaLinearGain.h:203–207](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/rfcaLinearGain.h#L203-L207)<br>[`trackRfCavityWithWakes`, simple_rfca.c:1291–1314](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1291-L1314)<br>[simple_rfca.c:1350–1353](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1350-L1353)<br>[simple_rfca.c:1430](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1430)<br>[1489](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1489)<br>[simple_rfca.c:1611–1616](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1611-L1616)<br>[1664–1668](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/simple_rfca.c#L1664-L1668)<br>[gpu_cuda_runtime.cu:7116–7160](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/gpu/gpu_cuda_runtime.cu#L7116-L7160)<br>[`rf_cavity_matrix`, compute_matrices.c:3129–3134](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L3129-L3134)<br>[`rfcaExitLensStrength` and `rfcaEdgeLensDerivatives`, compute_matrices.c:2534–2570](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/compute_matrices.c#L2534-L2570)<br>[parameter table, track_data.c:608–609](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L608-L609)<br>[RFCA manual, rfca.tex:218–220](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/rfca.tex#L218-L220) |
 
-RFCA's END1_FOCUS and END2_FOCUS edge lenses, in tracking and in the transfer matrix, have inverse focal length γ′/(2γ), where γ′ is the energy gain per length in units of mc². Integrating the radial field −(r/2)∂E_z/∂z of a hard field edge over the transit time dz/(βc) gives γ′/(2β²γ) at the local β and γ, so both lenses are too weak by the factor β². For electrons entering a 0.7 m cavity that adds 12 MeV at 1.5 MeV kinetic energy, the entrance lens is 4.262 m⁻¹ instead of 4.556 m⁻¹, 6.457% weak; at 5 MeV it is 0.8598% weak and at 20 MeV 0.06207% weak.
+RFCA's END1_FOCUS and END2_FOCUS edge lenses, in tracking and in the transfer matrix, have inverse focal length γ′/(2γ), where γ is the Lorentz factor and γ′ is the energy gain per length in units of mc². Integrating the radial field −(r/2)∂E_z/∂z of a hard field edge over the transit time dz/(βc), with β the normalized speed, gives γ′/(2β²γ) at the local β and γ, so both lenses are too weak by the factor β². For electrons entering a 0.7 m cavity that adds 12 MeV at 1.5 MeV kinetic energy, the entrance lens is 4.262 m⁻¹ instead of 4.556 m⁻¹, 6.457% weak; at 5 MeV it is 0.8598% weak and at 20 MeV 0.06207% weak.
 
 Run `python TRK-42.py` with [_elegant.py](../helpers/_elegant.py) and [_rfca_lens.py](../helpers/_rfca_lens.py) in the same directory.
 
@@ -28,17 +27,18 @@ Run `python TRK-42.py` with [_elegant.py](../helpers/_elegant.py) and [_rfca_len
     """TRK-42: RFCA END1_FOCUS and END2_FOCUS edge lenses omit the 1/β² factor
 
     RFCA's END1_FOCUS and END2_FOCUS edge lenses, in tracking and in the transfer matrix, have inverse
-    focal length γ′/(2γ), where γ′ is the energy gain per length in units of mc². Integrating the radial
-    field −(r/2)∂E_z/∂z of a hard field edge over the transit time dz/(βc) gives γ′/(2β²γ) at the local
-    β and γ, so both lenses are too weak by the factor β². For electrons entering a 0.7 m cavity that
-    adds 12 MeV at 1.5 MeV kinetic energy, the entrance lens is 4.262 m⁻¹ instead of 4.556 m⁻¹, 6.457%
-    weak; at 5 MeV it is 0.8598% weak and at 20 MeV 0.06207% weak.
+    focal length γ′/(2γ), where γ is the Lorentz factor and γ′ is the energy gain per length in units
+    of mc². Integrating the radial field −(r/2)∂E_z/∂z of a hard field edge over the transit time
+    dz/(βc), with β the normalized speed, gives γ′/(2β²γ) at the local β and γ, so both lenses are too
+    weak by the factor β². For electrons entering a 0.7 m cavity that adds 12 MeV at 1.5 MeV kinetic
+    energy, the entrance lens is 4.262 m⁻¹ instead of 4.556 m⁻¹, 6.457% weak; at 5 MeV it is 0.8598%
+    weak and at 20 MeV 0.06207% weak.
 
     The script sends electrons of 1.5, 5 and 20 MeV kinetic energy through a 0.7 m RFCA that adds 12 MeV
     in a static field (FREQ=0), with each edge lens alone and with none, in matrix-method tracking
     (N_KICKS = 0), one-kick tracking and Elegant's own transfer matrix. The lens strengths follow from
     the tracked and matrix maps and are compared with the finite-β hard-edge impulse. The control is the
-    cavity without edge lenses, whose map must conserve transverse momentum.
+    cavity without edge lenses, whose map conserves transverse momentum.
     """
 
     import numpy as np
@@ -99,7 +99,7 @@ Run `python TRK-42.py` with [_elegant.py](../helpers/_elegant.py) and [_rfca_len
                         f"(rel {e1:+.6e}, -1/gamma_in^2 = {-1 / gamma_i**2:+.6e}); exit 1/f "
                         f"observed={k2:.12g} expected={k2_phys:.12g} /m (rel {e2:+.6e})"
                     )
-                    defect |= abs(e1) > 1e-6 and kinetic < 10
+                    defect |= max(abs(e1), abs(e2)) > 1e-6
     print(f"control: edge-free maps give R21 = 0 and R22 = p_in/p_out within {RTOL:g}")
     verdict(defect)
 

@@ -12,9 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [src/fringe.c:53–79](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/fringe.c#L53-L79)<br>[src/fringe.c:99–102](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/fringe.c#L99-L102)<br>[src/fringe.c:154–157](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/fringe.c#L154-L157)<br>[src/fringe.c:304–322](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/fringe.c#L304-L322)<br>[src/multipole.c:1175–1177](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1175-L1177)<br>[src/multipole.c:1268–1270](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1268-L1270)<br>[doc/kquad.tex:86–113](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/kquad.tex#L86-L113)<br>[doc/elegant.tex:7301–7305](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L7301-L7305) |
+| Source | [src/fringe.c:53–79](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/fringe.c#L53-L79)<br>[src/fringe.c:99–102](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/fringe.c#L99-L102)<br>[src/fringe.c:154–157](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/fringe.c#L154-L157)<br>[src/fringe.c:304–322](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/fringe.c#L304-L322)<br>[src/multipole.c:1175–1177](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1175-L1177)<br>[src/multipole.c:1268–1270](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/multipole.c#L1268-L1270)<br>[doc/kquad.tex:86–113](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/kquad.tex#L86-L113)<br>[doc/elegant.tex:7565–7569](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L7565-L7569) |
 
 Backtracking a KQUAD with noncommuting inner and outer linear fringe factors fails to invert its forward fringe map. The tracker inverts the two factors but retains their forward order, while the inverse of their product requires the opposite order. For a 0.3000 m quadrupole with K₁ = 8.000 m⁻² and a smooth 0.1200 m fringe transition, the reverse vertical focusing coefficient differs from the inverse forward map by 1.043×10⁻⁶ m⁻¹. A finite particle acquires a 2.089 nrad horizontal slope error after a round trip. Single-factor controls and the analytic backward matrix pass.
 
@@ -100,7 +100,7 @@ Run `python TRK-50.py` with [_elegant.py](../helpers/_elegant.py) and [_slicing.
                 for h in (2e-5, 1e-5):
                     maps = {}
                     # Measure the two separate factors through forward tracking.
-                    # The full inverse must reverse their order. No native reverse
+                    # The full inverse reverses their order. No native reverse
                     # fringe formula is used to compute the expected result.
                     for part in ("body", "inner", "outer", "both"):
                         values = {

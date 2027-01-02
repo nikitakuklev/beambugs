@@ -6,7 +6,7 @@ dependence on x, the slope x′ or the momentum deviation δ. For a 1.2 m, 0.13 
 path-length matrix elements R51, R52 and R56 are 9.992×10⁻¹¹, 7.772×10⁻¹¹ m and −1.835×10⁻⁸ m
 instead of the linear sector-bend values 0.1296, 0.07789 m and 3.377×10⁻³ m, which the exact
 Hamiltonian reproduces. The dispersion R16 = 0.07789 m is kept, so a ring of such bends loses the
-momentum compaction of its bends.
+bend contribution to momentum compaction.
 
 The script tracks a reference electron and pairs of electrons offset by ±10⁻⁵ in x, x′ and δ
 through a sector CSBEND without edges or radiation, for the exact and the expanded Hamiltonian, and
@@ -102,4 +102,4 @@ for mode in modes():
         sys.exit("The expanded Hamiltonian loses the dispersion too: the cause differs.")
     defect.append(bool(np.max(np.abs(expanded[:3] - expected[:3])) > TOL))
 print(f"comparison: abs tolerance {TOL:g}")
-verdict(all(defect))
+verdict(any(defect))

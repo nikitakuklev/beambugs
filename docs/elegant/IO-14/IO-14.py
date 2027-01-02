@@ -1,8 +1,8 @@
 """IO-14: Sector-bend loss directions discard slopes and use an incorrect global angle
 
-With EXPAND_HAMILTONIAN=0 and global loss coordinates enabled, CSBEND internal-aperture losses report a horizontal direction that omits the traversed bend and particle slope. With a horizontal entrance, a particle lost 0.3375 m into a 0.9000 m, 0.2400 rad bend is reported at zero instead of −0.08109 rad. The shared sector conversion also reverses SBEN exit-loss angles and corrupts CSBEND global-obstruction loss angles. Exact uniform-field circle intersections establish the expected directions, and a downstream RCOL returns the correct convention. Correcting the converter alone cannot recover slopes discarded by the CSBEND aperture writer.
+With EXPAND_HAMILTONIAN=0 and global loss coordinates enabled, CSBEND internal-aperture losses report a horizontal direction that omits the traversed bend and particle slope. With a horizontal entrance, a particle lost 0.3375 m into a 0.9000 m, 0.2400 rad bend is reported at zero instead of −0.08109 rad. The shared sector conversion also reverses SBEN exit-loss angles and corrupts CSBEND global-obstruction loss angles. Exact uniform-field circle intersections establish the expected directions, and a downstream RCOL returns the correct convention. The error combines an incorrect sector-angle formula in the shared converter with zeroed particle slopes in the CSBEND aperture writer.
 
-Intersect an exact uniform-field orbit circle with each rejected sector sample and compare its tangent with the stored direction. Check final-sample CSBEND losses, persistent-MAXAMP SBEN exit losses, downstream RCOL controls and global obstructions.
+The script intersects an exact uniform-field orbit circle with each rejected sector sample and compares its tangent with the stored direction. It checks final-sample CSBEND losses, persistent-MAXAMP SBEN exit losses, downstream RCOL controls and global obstructions.
 """
 
 import math

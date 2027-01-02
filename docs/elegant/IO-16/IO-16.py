@@ -4,7 +4,7 @@ Exporting a reflected asymmetric bend with elegantto retains its original entran
 
 Setup: `elegantto` of the Elegant build on `PATH`; the script exports lattices with it.
 
-Export four bend types to MAD8 and compare their reloaded linear maps with independent ODE integration and ordered edge kicks. Check forward, reflected, double-reflected, mixed and symmetric cases, native saving, SAD serialization and an unsupported-element warning.
+The script exports four bend types to MAD8 and compares their reloaded linear maps against independent ODE integration with ordered edge kicks. It checks forward, reflected, double-reflected, mixed-orientation and symmetric-face cases, native saving, SAD face-fraction serialization, and an unsupported-element warning.
 """
 
 import re

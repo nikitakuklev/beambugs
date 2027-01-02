@@ -41,6 +41,9 @@ for mode in modes():
         predicted = CHARGE / COUNT * (RS / Q) * X.sum() / (n_bins * DT * P * ELECTRON_EV)
         excess = broadband - expected
         show(mode, f"N={n_bins} broadband excess", excess, np.full(2, predicted))
-        defect |= bool(np.all(np.abs(excess - predicted) < ATOL) and np.all(excess > MIN_ERROR))
+        matched = bool(np.all(np.abs(excess - predicted) < ATOL) and np.all(excess > MIN_ERROR))
+        if not matched and not np.allclose(broadband, expected, rtol=0, atol=ATOL):
+            sys.exit("broadband kick matches neither the series nor the DC prediction")
+        defect |= matched
 print(f"tolerance {ATOL:g} rad; defect if the excess exceeds {MIN_ERROR:g} rad")
 verdict(defect)

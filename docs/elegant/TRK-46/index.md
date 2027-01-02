@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [`main` (`run_setup`), elegant.c:1036–1041](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.c#L1036-L1041)<br>[`process_particle_command`, elegant.c:3317–3333](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/elegant.c#L3317-L3333)<br>[`change_particle`, elegant.tex:1497–1517](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L1497-L1517)<br>[`run_setup`, elegant.tex:7277–7280](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L7277-L7280) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`main` (`run_setup`), elegant.c:1040–1045](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.c#L1040-L1045)<br>[`process_particle_command`, elegant.c:3321–3337](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/elegant.c#L3321-L3337)<br>[`change_particle`, elegant.tex:1675–1695](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L1675-L1695)<br>[`run_setup`, elegant.tex:7541–7544](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L7541-L7544) |
 
 Selecting a custom species with charge magnitude Q in units of the elementary charge and setting run_setup.p_central_mev selects a reference momentum Q times the requested value. The conversion divides by rest energy per charge instead of the rest energy in MeV required by relativistic kinematics. A particle with approximately the helium nucleus mass and Q = 2 requested at 200.0 MeV/c is tracked at 400.0 MeV/c, crossing a 1.000 m drift in 31.26 ns instead of 62.26 ns. Supplying the equivalent dimensionless p_central, or using a singly charged species, gives the correct momentum and arrival time.
 
@@ -28,7 +28,7 @@ Run `python TRK-46.py` with [_elegant.py](../helpers/_elegant.py) in the same di
 
     Selecting a custom species with charge magnitude Q in units of the elementary charge and setting run_setup.p_central_mev selects a reference momentum Q times the requested value. The conversion divides by rest energy per charge instead of the rest energy in MeV required by relativistic kinematics. A particle with approximately the helium nucleus mass and Q = 2 requested at 200.0 MeV/c is tracked at 400.0 MeV/c, crossing a 1.000 m drift in 31.26 ns instead of 62.26 ns. Supplying the equivalent dimensionless p_central, or using a singly charged species, gives the correct momentum and arrival time.
 
-    The script tracks six identical on-axis particles through an exact drift and compares momentum and flight time with relativistic mass-shell kinematics. Singly charged input, both charge signs and direct dimensionless momentum provide controls, with the same mass constants used in the simulation and oracle. Each case starts a fresh native process with a fixed seed; --mpi also runs three-rank Pelegant.
+    The script tracks six identical on-axis particles through an exact drift and compares momentum and flight time with relativistic mass-shell kinematics. Singly charged input, both charge signs and direct dimensionless momentum provide controls, using the same mass constants in the simulation and oracle.
     """
 
     import math
@@ -92,7 +92,7 @@ Run `python TRK-46.py` with [_elegant.py](../helpers/_elegant.py) in the same di
                     if not correct:
                         raise RuntimeError("A reference-momentum control failed")
                     continue
-                # Check the precise faulty conversion, not merely any discrepancy.
+                # Check the exact charge-scaled conversion.
                 wrong_p = abs(charge) * EXPECTED_P
                 wrong_t = LENGTH * math.hypot(1, wrong_p) / (C * wrong_p)
                 faulty = math.isclose(p, wrong_p, rel_tol=TOLERANCE) and math.isclose(

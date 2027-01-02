@@ -2,7 +2,7 @@
 
 The CCBEND and RFTMEZ0 parameter descriptions interchange the axes of EPITCH and EYAW. They describe EPITCH as rotation about the vertical axis and EYAW as rotation about the horizontal axis, while the implemented rotations use horizontal-axis pitch and vertical-axis yaw. The reversed descriptions appear in the native parameter dictionary, which supplies the manual's element listing. Rotation matrices establish the axes, and independent positive-angle CCBEND transport agrees with them. The parameter storage and argument association remain correct; the defect is in the descriptions.
 
-Generate the native SDDS parameter dictionary and compare CCBEND and RFTMEZ0 with correctly labelled CSBEND and KQUAD controls. Derive the axes from elementary rotation matrices, then compare positive-angle CCBEND transport with independently placed rigid magnets. RFTMEZ0's implemented axes are established by source comparison.
+The script generates the native SDDS parameter dictionary and compares CCBEND and RFTMEZ0 with correctly labelled CSBEND and KQUAD controls. It derives the axes from elementary rotation matrices and compares positive-angle CCBEND transport with independently placed rigid magnets; RFTMEZ0's implemented axes are established by source comparison.
 """
 
 import re

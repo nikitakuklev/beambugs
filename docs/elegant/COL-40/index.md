@@ -12,8 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Source | [rebinning, csbend.c:3479–3487](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3479-L3487)<br>[histogram and growth, csbend.c:3531–3546](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3531-L3546)<br>[IGF allocation, csbend.c:3636–3646](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3636-L3646)<br>[IGF fill, csbend.c:3649–3664](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3649-L3664)<br>[BIN_SIZE, track_data.c:2059](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2059)<br>[IGF, track_data.c:2071](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/track_data.c#L2071) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [rebinning, csbend.c:3527–3535](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3527-L3535)<br>[histogram and growth, csbend.c:3531–3546](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/csbend.c#L3531-L3546)<br>[IGF allocation, csbend.c:3711–3721](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3711-L3721)<br>[IGF fill, csbend.c:3724–3739](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/csbend.c#L3724-L3739)<br>[BIN_SIZE, track_data.c:2060](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2060)<br>[IGF, track_data.c:2072](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/track_data.c#L2072) |
 
 With IGF=1 and BIN_SIZE, CSRCSBEND sizes its integrated-Green-function arrays for the bin count of its first slice and fills them up to the current bin count in every later slice. When a chirped bunch lengthens in the bend, the bin count grows and these writes run past the allocation. For 5001 electrons whose histogram grows from 89 to 2912 bins over the 24 slices of a 0.8 m, 0.4 rad bend, the run ends with a segmentation fault, and Valgrind reports an invalid write just past the 89-element array. The same bend with IGF=0, or with IGF=1 and a fixed bin count, completes.
 
@@ -71,7 +71,7 @@ Run `python COL-40.py` with [_csr.py](../helpers/_csr.py) and [_elegant.py](../h
     if fixed:
         raise SystemExit("The fixed-bin IGF control fails.")
 
-    # The case: IGF=1 with BIN_SIZE. The Green-function arrays must follow the bin count; any
+    # The case: IGF=1 with BIN_SIZE. Expected: valid memory access as the bin count grows; any
     # invalid access or abnormal exit is the defect.
     LATTICE = CHARGE + f"B: CSRCSBEND,{BEND},IGF=1,BIN_SIZE=4e-15"
     exit_status, log = 0, ""

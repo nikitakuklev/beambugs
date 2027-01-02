@@ -1,12 +1,12 @@
 """SCT-10: CBSCAT computes a negative Klein–Nishina total cross section just above its Thomson cutoff
 
-When Elegant's CBSCAT element, which models laser Compton scattering, uses its default Klein–Nishina
-cross section, the total cross section it evaluates just above ε = 10⁻⁶ can be negative, where ε is
-the laser photon energy in the electron rest frame divided by mₑc². Cancellation between large terms
-destroys the result, and then no electron scatters. For 25 mₑc electrons, a head-on laser and a
-Thomson probability of 0.025, the code's total is −28.95 times the Thomson value at ε = 1.200×10⁻⁶
-instead of 1.000, and none of 24000 electrons scatters instead of about 600; at ε = 5.000×10⁻⁶ the
-ratio is 0.6069 and 345 scatter.
+When CBSCAT, Elegant's laser Compton scattering element, uses its default Klein–Nishina cross
+section, the total cross section evaluated just above ε = 10⁻⁶ can be negative, where ε is the laser
+photon energy in the electron rest frame divided by mₑc². Cancellation between large terms corrupts
+the result and suppresses scattering. For 25 mₑc electrons, a head-on laser, and a Thomson
+probability of 0.025, the evaluated total is −28.95 times the Thomson cross section at
+ε = 1.200×10⁻⁶ instead of 1.000, and 0 of 24000 electrons scatter instead of about 600; at
+ε = 5.000×10⁻⁶ the ratio is 0.6069 and 345 scatter.
 
 The script tracks 24000 electrons of momentum 25 mₑc through a CBSCAT element with a head-on laser
 whose wavelength sets ε to 1.2×10⁻⁶, 5×10⁻⁶ or 1×10⁻⁴, with the number of laser photons chosen so

@@ -78,7 +78,7 @@ def experiment(counts):
         if result.returncode and not rejected:
             raise RunFailure(program, result.returncode, log)
         # Count actual completion markers, then validate the corresponding output
-        # pages. A file created by run_setup alone does not prove tracking completed.
+        # pages, since run_setup creates the output file before tracking finishes.
         completed = log.count("Post-tracking output completed.")
         max_change = 0.0
         # LRWAKE calls the energy updater even for zero voltage. Its p -> gamma

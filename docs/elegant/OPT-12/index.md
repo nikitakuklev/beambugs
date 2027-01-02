@@ -12,11 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on Elegant commit [`5643c5b`](https://github.com/rtsoliday/elegant/commit/5643c5b1344e), committed 2026-11-16 |
-| Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`computeChromaticities`, chrom.c:839–844](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/chrom.c#L839-L844)<br>[`computeChromaticDerivRElem`, chrom.c:962–990](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/chrom.c#L962-L990)<br>[`compute_twiss_parameters`, twiss.cc:2329–2331](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/src/twiss.cc#L2329-L2331)<br>[`matched=0` starts the calculation from the given initial values, elegant.tex:8094–8096](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8094-L8096)<br>[initial values of the X plane, elegant.tex:8148–8149](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8148-L8149)<br>[chromatic derivatives of the beta functions, elegant.tex:8250–8251](https://github.com/rtsoliday/elegant/blob/5643c5b1344e035aaab0967daf4b5600f0a73b81/doc/elegant.tex#L8250-L8251) |
+| Last reproduced | 2027-01-01 on Elegant commit [`d67483e`](https://github.com/rtsoliday/elegant/commit/d67483e7887f), committed 2026-12-22 |
+| Source | [`computeChromaticities`, chrom.c:839–844](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/chrom.c#L839-L844)<br>[`computeChromaticDerivRElem`, chrom.c:962–990](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/chrom.c#L962-L990)<br>[`compute_twiss_parameters`, twiss.cc:2339–2341](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/twiss.cc#L2339-L2341)<br>[`analyze.c:2465–2468`](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/src/analyze.c#L2465-L2468)<br>[`matched=0` starts the calculation from the given initial values, elegant.tex:8370–8372](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8370-L8372)<br>[initial values of the X plane, elegant.tex:8424–8425](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8424-L8425)<br>[chromatic derivatives of the beta functions, elegant.tex:8526–8527](https://github.com/rtsoliday/elegant/blob/d67483e7887f14cefe78f2aab327086bc31641a4/doc/elegant.tex#L8526-L8527) |
 
-With `twiss_output matched=0`, Elegant uses exit dispersion where the chain rule requires entrance dispersion to compute chromatic beta functions and phase advances. For a thin sextupole of integrated strength 1 m⁻² followed by a 1 m drift, take entrance beta functions βₓ = 3 m and βᵧ = 2 m, alpha αₓ = 0.4, horizontal dispersion ηₓ = 0 and slope ηₓ′ = 0.2. The analytic drift Jacobian and tracking give zero derivatives with respect to relative momentum offset δ, but the output gives dβₓ/dδ = −1.040 m, dβᵧ/dδ = 0.8000 m, dνₓ/dδ = 0.01231 and dνᵧ/dδ = −0.01273, where ν is phase advance in cycles.
+With `twiss_output matched=0` or `analyze_map periodic=0`, Elegant contracts the second-order map with exit dispersion η instead of entrance dispersion for chromatic beta functions β and phase advances ν (cycles). Even from zero entrance dispersion, a 1 m, 0.1 rad `CSBEND` and 1 m drift give dβₓ/dδ = 0.1394 m and dνₓ/dδ = −0.002468 against tracked 0.08985 m and −0.001929, where δ is relative momentum offset. A thin 1 m⁻² sextupole and 1 m drift (entrance βₓ = 3 m, βᵧ = 2 m, αₓ = 0.4, ηₓ = 0, ηₓ′ = 0.2) have zero derivatives, yet both commands report dβₓ/dδ = −1.040 m, dβᵧ/dδ = 0.8000 m, dνₓ/dδ = 0.01231 and dνᵧ/dδ = −0.01273.
 
 Run `python OPT-12.py` with [_elegant.py](../helpers/_elegant.py) in the same directory.
 
@@ -27,20 +26,20 @@ Run `python OPT-12.py` with [_elegant.py](../helpers/_elegant.py) in the same di
     ```python
     """OPT-12: Unmatched chromatic derivatives use exit dispersion instead of entrance dispersion
 
-    With `twiss_output matched=0`, Elegant uses exit dispersion where the chain rule requires entrance
-    dispersion to compute chromatic beta functions and phase advances. For a thin sextupole of
-    integrated strength 1 m⁻² followed by a 1 m drift, take entrance beta functions βₓ = 3 m and
-    βᵧ = 2 m, alpha αₓ = 0.4, horizontal dispersion ηₓ = 0 and slope ηₓ′ = 0.2. The analytic drift
-    Jacobian and tracking give zero derivatives with respect to relative momentum offset δ, but the
-    output gives dβₓ/dδ = −1.040 m, dβᵧ/dδ = 0.8000 m, dνₓ/dδ = 0.01231 and dνᵧ/dδ = −0.01273, where ν
-    is phase advance in cycles.
+    With `twiss_output matched=0` or `analyze_map periodic=0`, Elegant contracts the second-order map
+    with exit dispersion η instead of entrance dispersion for chromatic beta functions β and phase
+    advances ν (cycles). Even from zero entrance dispersion, a 1 m, 0.1 rad `CSBEND` and 1 m drift give
+    dβₓ/dδ = 0.1394 m and dνₓ/dδ = −0.002468 against tracked 0.08985 m and −0.001929, where δ is
+    relative momentum offset. A thin 1 m⁻² sextupole and 1 m drift (entrance βₓ = 3 m, βᵧ = 2 m, αₓ =
+    0.4, ηₓ = 0, ηₓ′ = 0.2) have zero derivatives, yet both commands report dβₓ/dδ = −1.040 m, dβᵧ/dδ =
+    0.8000 m, dνₓ/dδ = 0.01231 and dνᵧ/dδ = −0.01273.
 
     The script transports the entrance optics through the sextupole and drift in serial Elegant (and
     with `--mpi` in 3-rank Pelegant), and compares the four written derivatives with those of the beta
     functions and phase advances reconstructed from tracked particle pairs around the dispersive
     reference orbit at δ = -0.01, 0 and 0.01. Two controls, a zero-strength sextupole and a zero
     entrance dispersion slope, remove the product of dispersion and quadratic focusing that the
-    contraction needs; both must give zero.
+    contraction needs; both give zero.
     """
 
     import sys

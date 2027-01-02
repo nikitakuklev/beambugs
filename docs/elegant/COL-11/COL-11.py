@@ -1,10 +1,8 @@
 """COL-11: BIN_ONCE clears the grid required by attenuation-mode CSRDRIFT
 
-With `BIN_ONCE=1`, a CSRCSBEND passes zero wake-grid spacing to a following exponential-attenuation CSRDRIFT. In the reproduction the drift bins no particles and applies no kick, warning at every step; the zero-spacing failure can behave differently on other builds. For a one-slice 0.5 m, 50 mrad bend followed by a 0.1 m drift with 1000 m attenuation length, a 1 nC, 1 mm rms Gaussian electron bunch at 2000 mₑc should lose a further 681.0 eV per electron on average, as integration of the exported wake confirms, but loses zero. A drift with `USE_STUPAKOV=1` gives identical nonzero kicks for both binning settings.
+With `BIN_ONCE=1`, a CSRCSBEND passes zero wake-grid spacing to a following non-Stupakov CSRDRIFT, so the drift applies no CSR wake. The bend warns when a downstream non-Stupakov drift follows, and the drift tracks as a plain drift rather than reusing the bend's cached wake. For a one-slice 0.5 m, 50 mrad bend followed by a 0.1 m attenuation-mode drift with 1000 m attenuation length, a 1 nC, 1 mm rms Gaussian electron bunch at 2000 mₑc should lose a further 681.0 eV per electron on average, as integration of the exported wake confirms, but loses zero. A drift with `USE_STUPAKOV=1` gives identical nonzero kicks for both binning settings.
 
-The script tracks 16384 electrons (p = 2000 m_e c, 1 nC, 1 mm rms) through a one-slice CSRCSBEND (0.5 m, 50 mrad) and a 0.1 m CSRDRIFT with exponential attenuation, once with BIN_ONCE=0 and once with BIN_ONCE=1. The drift kick of the BIN_ONCE=0 run is compared with an independent integration of the wake the bend exports, and the BIN_ONCE=1 run with it. The BIN_ONCE=1 drift must leave the momenta at the bend exit, which is the same for both settings, while
-the oracle's kick is nonzero. The control is a Stupakov-model drift, which builds its own grid and must
-not depend on BIN_ONCE.
+The script tracks 16384 electrons (p = 2000 m_e c, 1 nC, 1 mm rms) through a one-slice CSRCSBEND (0.5 m, 50 mrad) and a 0.1 m CSRDRIFT with exponential attenuation, once with BIN_ONCE=0 and once with BIN_ONCE=1. The drift kick of the BIN_ONCE=0 run is compared with an independent integration of the wake the bend exports, and the BIN_ONCE=1 run is checked against the same oracle. The script checks whether the BIN_ONCE=1 drift leaves momenta unchanged at the bend-exit values while the oracle kick is nonzero. The control is a Stupakov-model drift, which builds its own grid and gives identical nonzero kicks for both BIN_ONCE settings.
 """
 
 import sys
@@ -112,8 +110,8 @@ ATTENUATION_DRIFT = f"CSRDRIFT,L={DRIFT_L!r},N_KICKS={KICKS},ATTENUATION_LENGTH=
 STUPAKOV_DRIFT = f"CSRDRIFT,L={DRIFT_L!r},N_KICKS={KICKS},USE_STUPAKOV=1"
 defect = False
 for mode in modes():
-    # Bend exit (zero-length drift) and the wake the bend exports. The bend exit must not depend on
-    # BIN_ONCE: with it the momenta of the BIN_ONCE=1 attenuation drift are compared below.
+    # Bend exit (zero-length drift) and the wake the bend exports. Both BIN_ONCE settings give the
+    # same bend exit, which is compared against the BIN_ONCE=1 attenuation drift below.
     exit_beam, wake, _ = track(mode, 0, "DRIFT,L=0", output=True)
     if not np.array_equal(track(mode, 1, "DRIFT,L=0")[0]["p"], exit_beam["p"]):
         sys.exit("The bend exit depends on BIN_ONCE.")
@@ -131,6 +129,7 @@ for mode in modes():
         show(mode, label, mean_gain, mean_oracle)
         print(
             f"{mode} attenuation drift, BIN_ONCE={bin_once}: max |p - oracle|={error:.10g} m_e c; "
+            f"'provides no CSR wake' warnings: {log.count('provides no CSR wake')}; "
             f"'particles binned' warnings: {log.count('only 0 of')}"
         )
         if bin_once == 0 and not np.allclose(out["p"], oracle, rtol=0, atol=ATOL_P):
