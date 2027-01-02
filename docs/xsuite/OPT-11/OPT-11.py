@@ -1,18 +1,17 @@
-"""OPT-11: Variable weights distort physical maximum steps
+"""OPT-11: Variable weights rescale physical maximum steps
 
-Giving a matching variable a `weight` other than one changes its effective `max_step` in the
-variable's own units. The solver works in weighted coordinates, so converting back to the variable
-must convert the maximum step too, leaving the accepted physical bound independent of weight. For a
-dimensionless variable starting at 3, targeting 20 and limited to `max_step` = 0.2, one accepted
-`Line.match()` iteration changes it by 2.000 with weight 10 and by 0.02000 with weight 0.1, instead
-of 0.2000. Weighted variables can therefore exceed the requested bound or be needlessly restricted;
-unit weight is correct, and a single variable suffices to trigger the error.
+Giving a matching variable in `Line.match()` a `weight` other than one rescales its effective
+`max_step` in physical variable units by that weight. Because the solver steps in weighted
+coordinates `x = k/w` for variable value `k` and weight `w`, applying `max_step` directly in solver
+coordinates yields a physical bound of `w · max_step` instead of `max_step`. For a single
+dimensionless variable starting at 3, targeting 20, and limited to `max_step` = 0.2, one accepted
+iteration changes it by 2.000 with weight 10 and by 0.02000 with weight 0.1 instead of 0.2000. With
+unit weight, the accepted change matches 0.2000.
 
 The script takes one accepted `Line.match()` iteration on an empty line with a single variable, read
 back as the target by a tracking-free action, for weights w = 0.1, 1 and 10. Solver coordinates x
-relate to the variable k by k = w·x, so the bound in solver units must be `max_step`/w; the script
-checks that conversion and shows that the physical change is w × 0.2 instead. Unit weight is the
-control.
+relate to the variable k by k = w·x, so the bound in solver units is `max_step`/w; the script checks
+that conversion and shows that the physical change is w × 0.2 instead. Unit weight is the control.
 """
 
 from _matching import optimizer

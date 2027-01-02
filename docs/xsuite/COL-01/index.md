@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
+| Last reproduced | 2027-01-01 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
 | Source | [`LongitudinalProfileQGaussian.cq_from_q`, qgaussian.py:45–58](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/longitudinal_profiles/qgaussian.py#L45-L58)<br>[manual's q-Gaussian formula](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xfields.tex#L411-L439) |
 
-`LongitudinalProfileQGaussian` normalizes the q-Gaussian line density with gamma functions whose numerator and denominator overflow separately, so for an index `q` near, but not equal to, 1 the density and the space-charge kicks it drives are NaN. The normalization is finite, as a log-beta-function evaluation and adaptive quadrature confirm. For a unit-population, unit-RMS profile at `q` = 0.999 and 1.001, the centre density is NaN instead of 0.3988 and 0.3991 m⁻¹, and a 1 GeV/c proton at x = 1 mm in a Gaussian space-charge lens gets `px` NaN instead of 2.561 × 10⁻⁵ and 2.562 × 10⁻⁵. Values from 0.995 to 1.005 fail except within 10⁻⁶ of 1, where an intentional Gaussian approximation applies; 0.99 and 1.01 are correct.
+`LongitudinalProfileQGaussian` normalizes the q-Gaussian line density with gamma functions whose numerator and denominator overflow separately, so for an index `q` near 1 the density and the space-charge kicks it drives become NaN. The normalization itself is finite, as a log-beta evaluation and adaptive quadrature confirm. For a unit-population, unit-RMS profile at `q` = 0.999 and 1.001, the centre density is NaN instead of 0.3988 and 0.3991 m⁻¹, and a 1 GeV/c proton at x = 1 mm in a Gaussian space-charge lens gets `px` NaN instead of 2.561 × 10⁻⁵ and 2.562 × 10⁻⁵. Values from 0.995 to 1.005 return NaN outside the 10⁻⁶ Gaussian-approximation band around 1; 0.99 and 1.01 agree.
 
 Run `python COL-01.py` with [_common.py](../helpers/_common.py) in the same directory.
 
@@ -27,13 +27,13 @@ Run `python COL-01.py` with [_common.py](../helpers/_common.py) in the same dire
     """COL-01: q-Gaussian normalization overflows near the Gaussian limit
 
     `LongitudinalProfileQGaussian` normalizes the q-Gaussian line density with gamma functions whose
-    numerator and denominator overflow separately, so for an index `q` near, but not equal to, 1 the
-    density and the space-charge kicks it drives are NaN. The normalization is finite, as a
-    log-beta-function evaluation and adaptive quadrature confirm. For a unit-population, unit-RMS
-    profile at `q` = 0.999 and 1.001, the centre density is NaN instead of 0.3988 and 0.3991 m⁻¹, and a
-    1 GeV/c proton at x = 1 mm in a Gaussian space-charge lens gets `px` NaN instead of 2.561 × 10⁻⁵ and
-    2.562 × 10⁻⁵. Values from 0.995 to 1.005 fail except within 10⁻⁶ of 1, where an intentional Gaussian
-    approximation applies; 0.99 and 1.01 are correct.
+    numerator and denominator overflow separately, so for an index `q` near 1 the density and the
+    space-charge kicks it drives become NaN. The normalization itself is finite, as a log-beta
+    evaluation and adaptive quadrature confirm. For a unit-population, unit-RMS profile at `q` = 0.999
+    and 1.001, the centre density is NaN instead of 0.3988 and 0.3991 m⁻¹, and a 1 GeV/c proton at x =
+    1 mm in a Gaussian space-charge lens gets `px` NaN instead of 2.561 × 10⁻⁵ and 2.562 × 10⁻⁵. Values
+    from 0.995 to 1.005 return NaN outside the 10⁻⁶ Gaussian-approximation band around 1; 0.99 and 1.01
+    agree.
 
     The script builds unit-population, unit-RMS profiles for `q` = 0.9, 0.999, 1, 1.001 and 1.1 and
     compares the line density and its derivative at z = 0 and ±0.5 with a log-beta normalization that

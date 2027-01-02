@@ -1,10 +1,10 @@
 ---
-title: "IO-14: MAD-X export loses embedded quadrupole dipole steering"
+title: "IO-14: MAD-X export writes embedded quadrupole dipole kicks that TWISS and TRACK ignore"
 hide:
   - toc
 ---
 
-# IO-14 — MAD-X export loses embedded quadrupole dipole steering
+# IO-14 — MAD-X export writes embedded quadrupole dipole kicks that TWISS and TRACK ignore
 
 | | |
 |---|---|
@@ -12,10 +12,11 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
+| Tags | <span class="bb-tag">contract-unsettled</span> [?](../../methodology.md#tags) |
 | Source | [`quadrupole_to_mad_str`, mad_writer.py:566–574](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/mad_writer.py#L566-L574)<br>[array serializer, lines 96–112](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/mad_writer.py#L96-L112)<br>[tokens, lines 125–126](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/mad_writer.py#L125-L126)<br>[additional-multipole contract, _common.py:405–412](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/_common.py#L405-L412)<br>[Quadrupole API, quadrupole.py:55–62](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/quadrupole.py#L55-L62)<br>[`Line.to_madx_sequence`, line.py:877–894](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/line.py#L877-L894)<br>[QUADRUPOLE attributes, elements.tex:284–354](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/3865cb633e66fb4cf53d2f37b00c919dbd6ab495/doc/latexuguide/elements.tex#L284-L354)<br>[PTC additional options, ptc-general.tex:472–533](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/3865cb633e66fb4cf53d2f37b00c919dbd6ab495/doc/latexuguide/ptc-general.tex#L472-L533)<br>[Twiss quadrupole dispatch, twiss.f90:3711–3712](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/3865cb633e66fb4cf53d2f37b00c919dbd6ab495/src/twiss.f90#L3711-L3712)<br>[`tmquad`, lines 6167–6175](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/3865cb633e66fb4cf53d2f37b00c919dbd6ab495/src/twiss.f90#L6167-L6175)<br>[TRACK dispatch, trrun.f90:748–749](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/3865cb633e66fb4cf53d2f37b00c919dbd6ab495/src/trrun.f90#L748-L749)<br>[`tttquad`, lines 4462–4487](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/3865cb633e66fb4cf53d2f37b00c919dbd6ab495/src/trrun.f90#L4462-L4487)<br>[PTC quadrupole translation, madx_ptc_module.f90:983–1050](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/3865cb633e66fb4cf53d2f37b00c919dbd6ab495/src/madx_ptc_module.f90#L983-L1050) |
 
-Exporting a line to a MAD-X sequence writes the embedded normal or skew dipole kick of a thick quadrupole as KNL or KSL on the thick QUADRUPOLE, which MAD-X's own Twiss and TRACK ignore, also after MAKETHIN; only PTC applies it. A centered 3 GeV/c proton crossing a 1.2 m quadrupole with normalized gradient k₁ = 0.3000 m⁻² and integrated normal dipole strength 50.00 μrad then exits at zero horizontal position and momentum instead of x = −29.46 μm and pₓ = −4.732×10⁻⁵. Independent integration and an equivalent sequence with an explicit midpoint corrector establish the missing steering. The quadrupole's length and focusing remain intact.
+Exporting a line to a MAD-X sequence writes a thick quadrupole's embedded normal or skew dipole kick into `knl` or `ksl` on the thick `QUADRUPOLE`, without warning. While MAD-NG, MAD-X PTC, and Xtrack's own reload preserve those thick-element arrays, MAD-X's own `TWISS` and `TRACK` engines ignore them, including after `MAKETHIN`. For a centered 3 GeV/c proton crossing a 1.2 m quadrupole with normalized gradient k₁ = 0.3000 m⁻² and integrated normal dipole strength 50.00 μrad, `TWISS` and `TRACK` return zero exit coordinates instead of horizontal position x = −29.46 μm and momentum pₓ = −4.732×10⁻⁵. Independent integration and an explicit midpoint corrector establish the expected steering; the quadrupole's length and focusing remain intact.
 
 Run `python IO-14.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -24,11 +25,23 @@ Run `python IO-14.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.
     [Download IO-14.py](IO-14.py)
 
     ```python
-    """IO-14: MAD-X export loses embedded quadrupole dipole steering
+    """IO-14: MAD-X export writes embedded quadrupole dipole kicks that TWISS and TRACK ignore
 
-    Exporting a line to a MAD-X sequence writes the embedded normal or skew dipole kick of a thick quadrupole as KNL or KSL on the thick QUADRUPOLE, which MAD-X's own Twiss and TRACK ignore, also after MAKETHIN; only PTC applies it. A centered 3 GeV/c proton crossing a 1.2 m quadrupole with normalized gradient k₁ = 0.3000 m⁻² and integrated normal dipole strength 50.00 μrad then exits at zero horizontal position and momentum instead of x = −29.46 μm and pₓ = −4.732×10⁻⁵. Independent integration and an equivalent sequence with an explicit midpoint corrector establish the missing steering. The quadrupole's length and focusing remain intact.
+    Exporting a line to a MAD-X sequence writes a thick quadrupole's embedded normal or skew dipole kick
+    into `knl` or `ksl` on the thick `QUADRUPOLE`, without warning. While MAD-NG, MAD-X PTC, and
+    Xtrack's own reload preserve those thick-element arrays, MAD-X's own `TWISS` and `TRACK` engines
+    ignore them, including after `MAKETHIN`. For a centered 3 GeV/c proton crossing a 1.2 m quadrupole
+    with normalized gradient k₁ = 0.3000 m⁻² and integrated normal dipole strength 50.00 μrad, `TWISS`
+    and `TRACK` return zero exit coordinates instead of horizontal position x = −29.46 μm and momentum
+    pₓ = −4.732×10⁻⁵. Independent integration and an explicit midpoint corrector establish the expected
+    steering; the quadrupole's length and focusing remain intact.
 
-    Integrate the linear transverse equations independently around a midpoint dipole impulse and compare native tracking with ordinary MAD-X Twiss and TRACK. Exercise normal, skew and combined steering, a zero-gradient case, an explicit-corrector representation, MAKETHIN and an off-axis zero-steering control; a PTC control tracks the combined export against a uniform body dipole field. The script uses cpymad and installed serial prebuilt Xtrack kernels with compilation forbidden; MAD-X trajectory tables are read from memory. MAD-X scratch files are confined to an automatically removed directory beside the script.
+    Integrate the linear transverse equations independently around a midpoint dipole impulse and compare
+    native tracking with MAD-X `TWISS` and `TRACK`. Exercise normal, skew, and combined steering, a
+    zero-gradient case, an explicit-corrector representation, `MAKETHIN`, and an off-axis zero-steering
+    control; a PTC control tracks the combined export against a uniform body dipole field. The script
+    uses cpymad and installed serial prebuilt Xtrack kernels with compilation disabled; MAD-X trajectory
+    tables are read from memory, and scratch files are removed automatically.
     """
 
     from pathlib import Path
@@ -36,7 +49,7 @@ Run `python IO-14.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.
 
     from _prebuilt import CTX, identity, kernels, np, xt
 
-    # Import after the helper caps numerical threads and forbids compilation.
+    # Import after the helper caps numerical threads and disables compilation.
     # isort: split
     import cpymad
     from cpymad.madx import Madx

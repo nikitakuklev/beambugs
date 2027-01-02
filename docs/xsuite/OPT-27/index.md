@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [TwissInit._finish_initialization](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/twiss/twiss_init.py#L194-L202)<br>[_build_twiss_init_from_inputs](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/twiss/twiss_init.py#L627-L659)<br>[Twiss input contract](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/twiss/twiss.py#L130-L172) |
 
-Open Twiss with reverse=True and scalar initial optics on an uncoupled line returns negative transverse phase advances when the line's reverse default is absent or false. The transverse envelopes propagate correctly, but relative-phase matching receives the wrong sign. An 80.00 m eight-cell focusing channel gives −0.7759 instead of +0.7759 turns in both planes, a −200.0% error established by the analytic cell matrix. Independent envelope integration and native particle backtracking confirm the sign in a finite-length quadrupole channel. Forward and periodic Twiss, table-derived initialization, and scalar reversal selected through the line default give the required phases.
+Open Twiss with explicit `reverse=True` and scalar initial optics returns negative phase advances when the line's reverse default is unset or false, negating transverse phases, longitudinal phase `muzeta` in 6D, and chromaticities `dqx`/`dqy` with `chrom=True` (table-derived initialization with `chrom=True` also flips `dqx` and yields second-order chromaticity `ddqx` = −1.24 × 10⁹). Analytic cell matrices, envelope integration, and native particle backtracking establish positive phase advances in the reverse frame. An 80.00 m eight-cell focusing channel gives −0.7759 instead of +0.7759 turns in both planes (−200.0% error) and negates `dqx`/`dqy` (+0.1793 instead of −0.1793), while beta functions agree. Forward Twiss, periodic Twiss, and reversal via the line default give the expected results.
 
 Run `python OPT-27.py`.
 
@@ -26,7 +26,7 @@ Run `python OPT-27.py`.
     ```python
     """OPT-27: Explicit scalar-open reverse Twiss negates transverse phase advances
 
-    Open Twiss with reverse=True and scalar initial optics on an uncoupled line returns negative transverse phase advances when the line's reverse default is absent or false. The transverse envelopes propagate correctly, but relative-phase matching receives the wrong sign. An 80.00 m eight-cell focusing channel gives −0.7759 instead of +0.7759 turns in both planes, a −200.0% error established by the analytic cell matrix. Independent envelope integration and native particle backtracking confirm the sign in a finite-length quadrupole channel. Forward and periodic Twiss, table-derived initialization, and scalar reversal selected through the line default give the required phases.
+    Open Twiss with explicit `reverse=True` and scalar initial optics returns negative phase advances when the line's reverse default is unset or false, negating transverse phases, longitudinal phase `muzeta` in 6D, and chromaticities `dqx`/`dqy` with `chrom=True` (table-derived initialization with `chrom=True` also flips `dqx` and yields second-order chromaticity `ddqx` = −1.24 × 10⁹). Analytic cell matrices, envelope integration, and native particle backtracking establish positive phase advances in the reverse frame. An 80.00 m eight-cell focusing channel gives −0.7759 instead of +0.7759 turns in both planes (−200.0% error) and negates `dqx`/`dqy` (+0.1793 instead of −0.1793), while beta functions agree. Forward Twiss, periodic Twiss, and reversal via the line default give the expected results.
 
     Setup: Run on Linux so the script can verify loaded prebuilt libraries through /proc/self/maps.
 

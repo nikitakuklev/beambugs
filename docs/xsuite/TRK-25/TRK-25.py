@@ -189,7 +189,6 @@ for representation in ("native-taper", "external"):
     run_case("rect", representation, 0.05, roll=0.31)
     run_case("rect", representation, 0.05, dr=5e-6, ds=0.01, ntheta=256)
     run_case("rect", representation, 0.05, rmax=0.065)
-# Separate reproduction of the discovery's magnitude, with the same independent
-# straight-wall predicate and newly built line rather than its discovery script.
+# Additional case at shift 0.1 m matching the Summary geometry.
 run_case("rect", "external", 0.1, rmax=0.2, ds=0.01, s0=0.1, span=1.0, width=0.01, slope=0.01979)
 finish(records)

@@ -12,11 +12,11 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
+| Last reproduced | 2027-01-01 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Source | [`_ConvData.track`, convolution.py:185–198](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/beam_elements/waketracker/convolution.py#L185-L198)<br>[Source products, lines 200–216](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/beam_elements/waketracker/convolution.py#L200-L216)<br>[number populations and means, element_with_slicer.py:192–211](https://github.com/xsuite/xfields/blob/223b4fa134a1435be9b45ef21ae8903f96c5f685/xfields/beam_elements/element_with_slicer.py#L192-L211)<br>[number weight, uniform_bin_slicer.h:79–82](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/slicers/slicers_src/uniform_bin_slicer.h#L79-L82)<br>[accumulates number-weighted moments, lines 130–150](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/slicers/slicers_src/uniform_bin_slicer.h#L130-L150)<br>[Particles species and number-weight definitions, particles.py:209–235](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/particles/particles.py#L209-L235)<br>[mixed-species ensemble and δ, xtrack.tex:327–350](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/physics_manual/xtrack.tex#L327-L350)<br>[mass-scaled transverse momenta, lines 393–403](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xtrack.tex#L393-L403)<br>[transverse, xfields.tex:2128–2144](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xfields.tex#L2128-L2144)<br>[longitudinal wake equations, lines 2233–2237](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xfields.tex#L2233-L2237) |
 
-When source charges or witness charge-to-mass ratios differ from their reference values, wake kicks use the wrong species normalization. The code uses the reference charge squared instead of each source–witness charge product and omits the witness mass ratio required by the stored momentum coordinates. With a causal longitudinal wake, an opposite-charge witness at 2.100 GeV/c receives Δδ = −9.066 × 10⁻⁷ instead of +9.066 × 10⁻⁷, where δ is relative momentum deviation. A direct sum over source–witness pairs also finds wrong transverse kicks and a nonzero wake from exactly cancelling opposite-charge sources. Matching-reference homogeneous beams have the correct species normalization.
+When source charges or witness charge-to-mass ratios differ from the reference species, `WakeTracker` scales kicks by the reference charge squared instead of each source–witness charge product and omits the witness mass ratio of Xtrack's momentum coordinates. For a causal longitudinal wake at 2.100 GeV/c, an opposite-charge witness receives Δδ = −9.066 × 10⁻⁷ instead of +9.066 × 10⁻⁷, where δ is relative momentum deviation. A direct sum over source–witness pairs shows the same missing factors in transverse kicks and a nonzero wake from coincident equal-weight opposite-charge sources whose physical wake cancels. Matching-reference homogeneous beams are unaffected.
 
 Run `python COL-21.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -27,9 +27,19 @@ Run `python COL-21.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     ```python
     """COL-21: Wake kicks omit source charge and witness charge-to-mass scaling
 
-    When source charges or witness charge-to-mass ratios differ from their reference values, wake kicks use the wrong species normalization. The code uses the reference charge squared instead of each source–witness charge product and omits the witness mass ratio required by the stored momentum coordinates. With a causal longitudinal wake, an opposite-charge witness at 2.100 GeV/c receives Δδ = −9.066 × 10⁻⁷ instead of +9.066 × 10⁻⁷, where δ is relative momentum deviation. A direct sum over source–witness pairs also finds wrong transverse kicks and a nonzero wake from exactly cancelling opposite-charge sources. Matching-reference homogeneous beams have the correct species normalization.
+    When source charges or witness charge-to-mass ratios differ from the reference species, `WakeTracker`
+    scales kicks by the reference charge squared instead of each source–witness charge product and omits
+    the witness mass ratio of Xtrack's momentum coordinates. For a causal longitudinal wake at 2.100 GeV/c,
+    an opposite-charge witness receives Δδ = −9.066 × 10⁻⁷ instead of +9.066 × 10⁻⁷, where δ is relative
+    momentum deviation. A direct sum over source–witness pairs shows the same missing factors in
+    transverse kicks and a nonzero wake from coincident equal-weight opposite-charge sources whose
+    physical wake cancels. Matching-reference homogeneous beams are unaffected.
 
-    An exponentially decaying causal wake and sources on slice centers give exact sampled pair forces without a bin or self-wake endpoint ambiguity. A direct sum over physical source charges and witness species momenta supplies the expectation independently of the FFT implementation. It uses serial CPU execution with one numerical thread and installed prebuilt kernels, with compilation forbidden.
+    The script uses an exponentially decaying causal wake with sources and witnesses on slice centers to
+    avoid bin-edge and self-wake ambiguities. It compares tracked longitudinal monopole, horizontal
+    driving dipole and vertical detuning quadrupole kicks against a direct sum over physical source
+    charges and witness species momenta across sign, reference-species, witness-mass and
+    cancelling-source cases, with matching-reference and zero-wake controls.
     """
 
     from _prebuilt import CTX, identity, kernels, np, xt
@@ -115,7 +125,7 @@ Run `python COL-21.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
             signed_source = pair_wake @ (weights * charges * source_coordinate)
             sign = -1 if plane == "z" else 1
             expected = sign * e * charges * witness_coordinate * signed_source / (ratios * p0c * beta)
-            # Independent number-source formula predicts exactly the faulty path.
+            # Number-source formula corresponding to the unscaled implementation.
             faulty = (
                 sign
                 * e

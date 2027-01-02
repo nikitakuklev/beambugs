@@ -12,14 +12,14 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
-| Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
+| Last reproduced | 2026-11-06 on xtrack release [v0.118.2](https://github.com/xsuite/xtrack/tree/v0.118.2) (`ad5e808`) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) (head build) |
 | Issue | [[gh:https://github.com/xsuite/xsuite/issues/1023]] |
 | Pull request | [[gh:https://github.com/xsuite/xtrack/pull/969]], fix |
 | Discussed in | [[gh:https://github.com/xsuite/xsuite/issues/860]] |
 | Source | [`magnet_spin`, track_magnet_radiation.h:128–139](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_magnet_radiation.h#L128-L139)<br>[this rigidity, lines 169–176](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_magnet_radiation.h#L169-L176)<br>[Field reconstruction, track_magnet_kick.h:423–427](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_magnet_kick.h#L423-L427)<br>[track_magnet.h:104–163](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_magnet.h#L104-L163)<br>[reference-mass momentum, lines 82–92](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_legacy_solenoid_radiation.h#L82-L92)<br>[spin rigidity, lines 145–154](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_legacy_solenoid_radiation.h#L145-L154)<br>[mixed-species ensembles and χ, xtrack.tex:327–350](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/physics_manual/xtrack.tex#L327-L350)<br>[Thomas–BMT equation, lines 6649–6657](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xtrack.tex#L6649-L6657)<br>[UniformSolenoid contract, uniform_solenoid.py:26–36](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/uniform_solenoid.py#L26-L36) |
 
-Tracking a particle whose charge-to-mass ratio differs from the reference gives incorrect spin precession in magnetic elements. The precession generator omits χ = (q/q₀)/(m/m₀), where q and m are particle charge and rest mass and q₀ and m₀ are their reference values. A 1.700 GeV/c proton crossing a 0.3100 T, 0.8000 m solenoid on an equal-mass negative-charge reference exits with vertical spin +0.1218 instead of −0.1218, starting with spin along x. Independent integration of the Thomas–BMT equation and an analytic sector-bend check establish the missing factor. Particles with χ = 1 have the correct normalization.
+Tracking a particle whose charge-to-mass ratio differs from the reference scales its spin precession in magnetic elements by the reference rigidity instead of the particle's rigidity. The precession generator omits χ = (q/q₀)/(m/m₀), where q and m are particle charge and rest mass and q₀ and m₀ are their reference values. A 1.700 GeV/c proton crossing a 0.3100 T, 0.8000 m solenoid on an equal-mass negative-charge reference exits with vertical spin +0.1218 instead of −0.1218, starting with spin along x. Independent integration of the Thomas–BMT equation and an analytic sector-bend check establish the missing factor. Particles with χ = 1 match the expected normalization.
 
 Run `python TRK-19.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -30,9 +30,9 @@ Run `python TRK-19.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     ```python
     """TRK-19: Spin precession omits tracked charge-to-mass scaling
 
-    Tracking a particle whose charge-to-mass ratio differs from the reference gives incorrect spin precession in magnetic elements. The precession generator omits χ = (q/q₀)/(m/m₀), where q and m are particle charge and rest mass and q₀ and m₀ are their reference values. A 1.700 GeV/c proton crossing a 0.3100 T, 0.8000 m solenoid on an equal-mass negative-charge reference exits with vertical spin +0.1218 instead of −0.1218, starting with spin along x. Independent integration of the Thomas–BMT equation and an analytic sector-bend check establish the missing factor. Particles with χ = 1 have the correct normalization.
+    Tracking a particle whose charge-to-mass ratio differs from the reference scales its spin precession in magnetic elements by the reference rigidity instead of the particle's rigidity. The precession generator omits χ = (q/q₀)/(m/m₀), where q and m are particle charge and rest mass and q₀ and m₀ are their reference values. A 1.700 GeV/c proton crossing a 0.3100 T, 0.8000 m solenoid on an equal-mass negative-charge reference exits with vertical spin +0.1218 instead of −0.1218, starting with spin along x. Independent integration of the Thomas–BMT equation and an analytic sector-bend check establish the missing factor. Particles with χ = 1 match the expected normalization.
 
-    The solenoid test integrates the Thomas–BMT equation in physical SI units with independently specified particle mass, charge and flight time. A sector bend checks transverse-field spin relative to a trajectory exactly on the reference orbit. It uses serial CPU execution with one numerical thread and installed prebuilt kernels, with compilation forbidden.
+    The solenoid test integrates the Thomas–BMT equation in physical SI units with independently specified particle mass, charge and flight time. A sector bend checks transverse-field spin relative to a trajectory on the reference orbit.
     """
 
     from _prebuilt import CTX, identity, kernels, np, xt
@@ -160,7 +160,7 @@ Run `python TRK-19.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     def bend():
         # At 1+delta=chi the orbit curvature chi*k0/(1+delta) equals h.
         # In the co-rotating frame the exact transverse BMT angle is -G*gamma*h*L.
-        # This tests B_perp rather than the solenoid's B_parallel term.
+        # This tests the perpendicular-field B_perp term.
         print("DERIVATION bend: local-frame angle phi=-G*gamma*h*L at 1+delta=chi")
         h, length = 0.11, 0.85
         for qr, mr in ((1.0, 1.0), (2.0, 1.0), (1.0, 2.0)):

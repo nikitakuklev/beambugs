@@ -12,7 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2026-10-28 on xtrack release [v0.118.2](https://github.com/xsuite/xtrack/tree/v0.118.2) (`ad5e808`) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) (head build) |
 | Pull request | [[gh:https://github.com/xsuite/xtrack/pull/968]], fix |
 | Discussed in | [[gh:https://github.com/xsuite/xsuite/issues/1025]] |
 | Source | [`synrad_average_number_of_photons`, synrad_spectrum.h:209–219](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/headers/synrad_spectrum.h#L209-L219)<br>[total-energy sampler](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/headers/synrad_spectrum.h#L409-L433)<br>[individual-photon sampler](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/headers/synrad_spectrum.h#L463-L499)<br>[radiation laws](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xtrack.tex#L5872-L5917) |
@@ -42,8 +43,7 @@ Run `python TRK-16.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     photon counts and energies with the Liénard power divided by the mean photon energy from
     Bessel-function quadrature of the spectrum. It then compares the mean energy loss in an unsliced
     `Bend` in the `mean`, `quantum` and `quantum-kick` modes with the same power. Unit-charge counts and
-    spectra must agree within six standard errors, and so must the mean mode for all charges. It runs
-    serially on the installed prebuilt CPU kernels with kernel compilation forbidden.
+    spectra must agree within six standard errors, and so must the mean mode for all charges.
     """
 
     from _prebuilt import CTX, identity, kernels, np, xt
@@ -122,7 +122,7 @@ Run `python TRK-16.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
         angle = curv * length
         lattice = line(xt.Multipole(knl=[angle], hxl=angle, length=length))
         lattice.configure_radiation(model="quantum")
-        capacity = 1_000_000
+        capacity = max(1_000_000, int(2 * expected["photons"] * n) + 100_000)
         record = lattice.start_internal_logging_for_elements_of_type(xt.Multipole, capacity=capacity)
         p = particles(charge)
         lattice.track(p)
@@ -137,16 +137,17 @@ Run `python TRK-16.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
         sem = np.sqrt(count) / n
         spectral_sem = np.std(photon_energy, ddof=1) / np.sqrt(count)
         assert abs(photon_energy.mean() - expected["mean_photon_eV"]) < 6 * spectral_sem
-        assert abs(rate - expected["photons"] / charge**2) < 6 * sem
         zeros = float(np.mean(per_particle == 0))
-        zero_sem = np.sqrt(zeros * (1 - zeros) / n)
-        model_zeros = np.exp(-expected["photons"] / charge**2)
-        assert abs(zeros - model_zeros) < 6 * zero_sem
-        if abs(charge) != 1:
-            assert abs(rate - expected["photons"]) > 100 * sem
+        rate_ok = abs(rate - expected["photons"]) < 6 * sem
+        if abs(charge) == 1:
+            assert rate_ok
+            zero_sem = np.sqrt(zeros * (1 - zeros) / n)
+            assert abs(zeros - np.exp(-expected["photons"])) < 6 * zero_sem
+        else:
+            failures.append(not rate_ok)
         print(
             f"PHOTONS {label} q0={charge} count={count} rate={rate:.12g} "
-            f"expected={expected['photons']:.12g} sem={sem:.12g}"
+            f"expected={expected['photons']:.12g} sem={sem:.12g} match={rate_ok}"
         )
         print(
             f"SPECTRUM q0={charge} mean_eV={photon_energy.mean():.12g} "
@@ -157,16 +158,9 @@ Run `python TRK-16.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
         return per_particle, photon_energy
 
 
-    previous_counts = None
-    previous_energies = None
+    failures = []
     for charge in (1, 2, 6):
-        counts, energies = count_case(charge, curvature, "fixed curvature")
-        if previous_counts is not None:
-            assert previous_energies is not None
-            np.testing.assert_array_equal(counts, previous_counts)
-            np.testing.assert_allclose(energies, previous_energies, rtol=3e-15, atol=0)
-        previous_counts, previous_energies = counts, energies
-    print("FIXED_CURVATURE_IDENTICAL_PHOTON_COUNTS_AND_ENERGIES", [1, 2, 6])
+        count_case(charge, curvature, "fixed curvature")
 
     for charge in (1, 2, 6):
         curv = 0.75 * charge * c / p0c
@@ -195,22 +189,24 @@ Run `python TRK-16.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
             losses = -(np.asarray(p.ptau) - before_ptau) * p0c
             measured = float(losses.mean())
             sem = float(losses.std(ddof=1) / np.sqrt(n))
-            target = expected["loss_eV"] if mode == "mean" else expected["loss_eV"] / charge**2
             # Updating normalized momentum quantizes these tiny relative losses.
             rounding_bound = 3 * np.finfo(float).eps * p0c
-            assert abs(measured - target) < 6 * sem + rounding_bound
-            if charge != 1 and mode != "mean":
-                assert abs(measured - expected["loss_eV"]) > 100 * sem
+            loss_ok = abs(measured - expected["loss_eV"]) < 6 * sem + rounding_bound
+            if charge == 1 or mode == "mean":
+                assert loss_ok
+            else:
+                failures.append(not loss_ok)
             print(
                 f"BEND q0={charge} mode={mode} loss_eV={measured:.12g} "
                 f"expected_eV={expected['loss_eV']:.12g} sem_eV={sem:.12g} "
-                f"ratio={measured / expected['loss_eV']:.12g}"
+                f"ratio={measured / expected['loss_eV']:.12g} match={loss_ok}"
             )
 
     print("CONTROLS unit-charge photon rates and spectra within 6 sampling standard errors")
     print("ENERGY_ROUNDING_BOUND_eV", 3 * np.finfo(float).eps * p0c)
     kernels()
-    print("DEFECT REPRODUCED")
+    print(f"COMPARISONS failing={sum(failures)} of {len(failures)} non-unit-charge quantum cases")
+    print("DEFECT REPRODUCED" if any(failures) else "NOT REPRODUCED")
 
     ```
 

@@ -1,22 +1,22 @@
 ---
-title: "COL-06: 2.5D FFT space charge: the longitudinal kick of a nonuniform bunch violates geometric similarity"
+title: "COL-06: 2.5D FFT space charge longitudinal kick depends on a fixed 1 m reference length"
 hide:
   - toc
 ---
 
-# COL-06 — 2.5D FFT space charge: the longitudinal kick of a nonuniform bunch violates geometric similarity
+# COL-06 — 2.5D FFT space charge longitudinal kick depends on a fixed 1 m reference length
 
 | | |
 |---|---|
 | Code | [Xsuite](../index.md) · Collective effects |
-| Priority | P2 |
+| Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
+| Last reproduced | 2027-01-01 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
 | Tags | <span class="bb-tag">contract-unsettled</span> [?](../../methodology.md#tags) |
 | Source | [`primitive_func_2p5d`, fftsolvers.py:321–327](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/solvers/fftsolvers.py#L321-L327)<br>[:173](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/solvers/fftsolvers.py#L173)<br>[:230](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/solvers/fftsolvers.py#L230)<br>[`SpaceCharge3D_track_local_particle`, spacecharge3d.h:55–60](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/beam_elements/spacecharge_src/spacecharge3d.h#L55-L60)<br>[manual's modulated-2D kick](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xfields.tex#L302-L310)<br>[xfields.tex:3907–3936](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xfields.tex#L3907-L3936) |
 
-With either 2.5D FFT solver and `apply_z_kick=True`, `SpaceCharge3D` differentiates slice potentials whose transverse reference length is fixed at 1 m. Changing this reference adds a longitudinal force wherever the line density varies. Doubling every length of an electron bunch with Lorentz factor γ = 10 should leave the scaled longitudinal kick unchanged by free-space Coulomb similarity, but changes it by 7.868%. For a γ = 7 electron bunch with transverse RMS size 0.4 mm and longitudinal RMS 20 mm, the on-axis kick in the relative momentum deviation δ at 0.75 longitudinal RMS is 9.177 × 10⁻¹⁰, versus 6.680 × 10⁻¹⁰ from the exact 3D field, a 37.38% discrepancy. Transverse kicks are unaffected; constant line density or `apply_z_kick=False` removes it.
+With either 2.5D FFT solver and `apply_z_kick=True` (direct `SpaceCharge3D` default; `PICCollection` disables it), `SpaceCharge3D` differentiates slice potentials referenced to 1 m, adding a reference-dependent longitudinal force where line density varies. Doubling all lengths of a Lorentz-factor γ = 10 electron bunch changes the scaled longitudinal kick by 7.868% instead of 0 under free-space Coulomb similarity. For a γ = 7 electron bunch (0.4 mm transverse, 20 mm longitudinal RMS), the on-axis kick in relative momentum deviation δ at 0.75 longitudinal RMS is 9.177 × 10⁻¹⁰ versus 6.680 × 10⁻¹⁰ from the exact 3D field (+37.38%). The error changes sign across machines (+24% linac, −21% to −36% synchrotrons); transverse kicks, constant line density and `apply_z_kick=False` are unaffected.
 
 Run `python COL-06.py` with [_common.py](../helpers/_common.py) in the same directory.
 
@@ -25,24 +25,24 @@ Run `python COL-06.py` with [_common.py](../helpers/_common.py) in the same dire
     [Download COL-06.py](COL-06.py)
 
     ```python
-    """COL-06: 2.5D FFT space charge: the longitudinal kick of a nonuniform bunch violates geometric
-    similarity
+    """COL-06: 2.5D FFT space charge longitudinal kick depends on a fixed 1 m reference length
 
-    With either 2.5D FFT solver and `apply_z_kick=True`, `SpaceCharge3D` differentiates slice potentials
-    whose transverse reference length is fixed at 1 m. Changing this reference adds a longitudinal force
-    wherever the line density varies. Doubling every length of an electron bunch with Lorentz factor γ =
-    10 should leave the scaled longitudinal kick unchanged by free-space Coulomb similarity, but changes
-    it by 7.868%. For a γ = 7 electron bunch with transverse RMS size 0.4 mm and longitudinal RMS 20 mm,
-    the on-axis kick in the relative momentum deviation δ at 0.75 longitudinal RMS is 9.177 × 10⁻¹⁰,
-    versus 6.680 × 10⁻¹⁰ from the exact 3D field, a 37.38% discrepancy. Transverse kicks are unaffected;
-    constant line density or `apply_z_kick=False` removes it.
+    With either 2.5D FFT solver and `apply_z_kick=True` (direct `SpaceCharge3D` default; `PICCollection`
+    disables it), `SpaceCharge3D` differentiates slice potentials referenced to 1 m, adding a
+    reference-dependent longitudinal force where line density varies. Doubling all lengths of a
+    Lorentz-factor γ = 10 electron bunch changes the scaled longitudinal kick by 7.868% instead of 0
+    under free-space Coulomb similarity. For a γ = 7 electron bunch (0.4 mm transverse, 20 mm longitudinal
+    RMS), the on-axis kick in relative momentum deviation δ at 0.75 longitudinal RMS is 9.177 × 10⁻¹⁰
+    versus 6.680 × 10⁻¹⁰ from the exact 3D field (+37.38%). The error changes sign across machines
+    (+24% linac, −21% to −36% synchrotrons); transverse kicks, constant line density and
+    `apply_z_kick=False` are unaffected.
 
     The script applies one `SpaceCharge3D` kick (`FFTSolver2p5D`, 64³ mesh, kick length 1 mm) to a
     20,000-macroparticle, 1 pC electron bunch at γ = 10 with transverse RMS sizes 0.1 mm and
     longitudinal RMS 1 mm, then repeats it with the bunch, mesh ranges and kick length all doubled.
     Scaling every length by a at fixed charge and energy scales Coulomb fields by 1/a² and the kick
-    length by a, so a times each kick must not change: the transverse kick passes as the control, and
-    the longitudinal kick shows the bug.
+    length by a, so a times each kick is invariant: the transverse kick passes as the control, and the
+    longitudinal kick exhibits the reference-length discrepancy.
     """
 
     import numpy as np

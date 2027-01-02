@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xcoll commit [`e1b41d3`](https://github.com/xsuite/xcoll/commit/e1b41d333142), committed 2026-11-18 |
+| Last reproduced | 2027-01-01 on xcoll release [v0.13.4](https://github.com/xsuite/xcoll/tree/v0.13.4) (`06d0ce0`) |
 | Source | [`LossMap._create_aperture_pos_dict`, lossmap.py:881–885](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/lossmap.py#L881-L885) |
 
-For a reversed line (`line_is_reversed=True`), a non-interpolated loss map computes the reflected aperture position L − s, with L the circumference, and then overwrites it with the unreflected expression, so the flag has no effect on aperture positions. The intended reflection is explicit in the code. An interior aperture at 4 m, with neighbour midpoints at 2.5 and 6.5 m, has centre 4.5 m, which must become 7.5 m in a reversed 12 m ring; the reversed map reports 4.5 m.
+For a reversed line (`line_is_reversed=True`), a non-interpolated loss map computes the reflected aperture position L − s, with L the circumference and s the longitudinal position, and then overwrites it with the unreflected expression, so the flag has no effect on aperture positions. The intended reflection is explicit in the preceding branch. An interior aperture at 4 m, with neighbour midpoints at 2.5 and 6.5 m, has centre 4.5 m, which reflects to 7.5 m in a reversed 12 m ring; the reversed map reports 4.5 m.
 
 Run `python COL-10.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -27,10 +27,11 @@ Run `python COL-10.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     """COL-10: Noninterpolated loss maps discard coordinate reversal
 
     For a reversed line (`line_is_reversed=True`), a non-interpolated loss map computes the reflected
-    aperture position L − s, with L the circumference, and then overwrites it with the unreflected
-    expression, so the flag has no effect on aperture positions. The intended reflection is explicit in
-    the code. An interior aperture at 4 m, with neighbour midpoints at 2.5 and 6.5 m, has centre 4.5 m,
-    which must become 7.5 m in a reversed 12 m ring; the reversed map reports 4.5 m.
+    aperture position L − s, with L the circumference and s the longitudinal position, and then
+    overwrites it with the unreflected expression, so the flag has no effect on aperture positions. The
+    intended reflection is explicit in the preceding branch. An interior aperture at 4 m, with neighbour
+    midpoints at 2.5 and 6.5 m, has centre 4.5 m, which reflects to 7.5 m in a reversed 12 m ring; the
+    reversed map reports 4.5 m.
 
     The script tracks three protons into apertures at 1, 4 and 9 m and builds forward and reversed loss
     maps from these losses. It checks the forward centre of the interior aperture `ap1`, whose cell does

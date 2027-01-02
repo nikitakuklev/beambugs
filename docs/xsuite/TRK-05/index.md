@@ -12,10 +12,12 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2026-10-26 on xtrack release [v0.118.2](https://github.com/xsuite/xtrack/tree/v0.118.2) (`ad5e808`) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) (head build) |
+| Pull request | [[gh:https://github.com/xsuite/xtrack/pull/981]], fix |
 | Source | [`thin_slice_multipole.h`](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/thin_slice_multipole.h#L22-L48)<br>[`track_magnet_particles`](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_magnet.h#L338-L369)<br>[reference-frame kick](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_magnet_kick.h#L151-L160) |
 
-Thin slicing of a `Multipole(isthick=True)` applies the element's full reference bend angle `hxl` in every slice, so each extra slice adds spurious bending. At the reference momentum, a dipole kick `knl[0]` equal to `hxl` cancels the reference-frame kick exactly, so a particle starting on the reference orbit must stay there for any number of slices. For a 1 m element with `knl[0]` = `hxl` = 0.01 rad and a 1 GeV/c proton, four slices give x = 15.00 mm and normalized horizontal momentum `px` = 0.03000 instead of zero for both. The unsliced element and a single slice keep the particle on axis.
+Thin slicing of a `Multipole(isthick=True)` applies the element's full reference bend angle `hxl` in every slice, so each additional slice adds an extra reference bend. At the reference momentum, a dipole kick `knl[0]` equal to `hxl` cancels the reference-frame kick exactly, leaving a particle starting on the reference orbit on axis for any slice count. For a 1 m element with `knl[0]` = `hxl` = 0.01 rad and a 1 GeV/c proton, four slices give x = 15.00 mm and normalized horizontal momentum `px` = 0.03000 instead of zero for both. The unsliced element and a single slice keep the particle on axis.
 
 Run `python TRK-05.py` with [_common.py](../helpers/_common.py) in the same directory.
 
@@ -27,17 +29,17 @@ Run `python TRK-05.py` with [_common.py](../helpers/_common.py) in the same dire
     """TRK-05: Sliced thick Multipole repeats the full reference bend angle
 
     Thin slicing of a `Multipole(isthick=True)` applies the element's full reference bend angle `hxl` in
-    every slice, so each extra slice adds spurious bending. At the reference momentum, a dipole kick
-    `knl[0]` equal to `hxl` cancels the reference-frame kick exactly, so a particle starting on the
-    reference orbit must stay there for any number of slices. For a 1 m element with `knl[0]` = `hxl` =
-    0.01 rad and a 1 GeV/c proton, four slices give x = 15.00 mm and normalized horizontal momentum `px`
-    = 0.03000 instead of zero for both. The unsliced element and a single slice keep the particle on
-    axis.
+    every slice, so each additional slice adds an extra reference bend. At the reference momentum, a
+    dipole kick `knl[0]` equal to `hxl` cancels the reference-frame kick exactly, leaving a particle
+    starting on the reference orbit on axis for any slice count. For a 1 m element with `knl[0]` = `hxl`
+    = 0.01 rad and a 1 GeV/c proton, four slices give x = 15.00 mm and normalized horizontal momentum
+    `px` = 0.03000 instead of zero for both. The unsliced element and a single slice keep the particle
+    on axis.
 
     The script tracks the reference proton from the origin through the element unsliced and with
     `Teapot(1)`, `Teapot(2)` and `Teapot(4)` slicing, and expects x = `px` = 0 each time to an absolute
     tolerance of 2 × 10⁻¹⁵. The unsliced and single-slice cases must pass; two and four slices show the
-    bug.
+    discrepancy.
     """
 
     import numpy as np

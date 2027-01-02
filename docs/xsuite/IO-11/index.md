@@ -1,10 +1,10 @@
 ---
-title: "IO-11: Survey assigns fictitious physical exits to thin elements"
+title: "IO-11: Survey separates physical entrances and exits of thin elements"
 hide:
   - toc
 ---
 
-# IO-11 — Survey assigns fictitious physical exits to thin elements
+# IO-11 — Survey separates physical entrances and exits of thin elements
 
 | | |
 |---|---|
@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [`get_misaligned_element_survey`, misalignment_survey.py:368–405](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/survey/misalignment_survey.py#L368-L405)<br>[thin-slice declaration, slice_elements_thin.py:18–23](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/slice_elements_thin.py#L18-L23)<br>[tracking wrapper, track_local_particle_with_transformations.h:99–107](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/headers/track_local_particle_with_transformations.h#L99-L107)<br>[nominal survey, survey.py:439–441](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/survey/survey.py#L439-L441)<br>[length and thickness contract, multipole.py:42–46](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/multipole.py#L42-L46)<br>[actual entrance and exit frames including misalignments, survey.rst:38–43](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/survey.rst#L38-L43)<br>[rotation matrices, xtrack.tex:3735–3760](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xtrack.tex#L3735-L3760) |
 
-Surveying thin elements with yaw or pitch reports a fictitious separation between their physical entrance and exit. The survey uses a thin slice's integrated-strength weight as a geometric length and also mishandles complete thin Multipoles carrying a nonzero length field. A 0.8000 m quadrupole with 1.700 mrad yaw and four equal kicks acquires a 0.3400 mm horizontal exit error per kick. Independent rigid geometry requires coincident endpoints; thick elements and thick slices give the correct positions.
+Surveying thin elements with nonzero yaw or pitch separates their reported physical entrance and exit positions, although zero-length elements occupy a single physical plane. The misaligned survey computes geometric length from `length * weight` without checking `isthick`, applying a thin slice's strength weight as a physical length and doing the same for standalone thin `Multipole` elements carrying a nonzero `length` field. For a 0.8000 m quadrupole with 1.700 mrad yaw and four equal thin kicks, each kick's reported horizontal exit is displaced by 0.3400 mm from its entrance. Rigid-body geometry requires coincident endpoints; nominal survey columns, thick elements, thick slices, and zero-strength native kick tracking agree with the geometry.
 
 Run `python IO-11.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -24,11 +24,22 @@ Run `python IO-11.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.
     [Download IO-11.py](IO-11.py)
 
     ```python
-    """IO-11: Survey assigns fictitious physical exits to thin elements
+    """IO-11: Survey separates physical entrances and exits of thin elements
 
-    Surveying thin elements with yaw or pitch reports a fictitious separation between their physical entrance and exit. The survey uses a thin slice's integrated-strength weight as a geometric length and also mishandles complete thin Multipoles carrying a nonzero length field. A 0.8000 m quadrupole with 1.700 mrad yaw and four equal kicks acquires a 0.3400 mm horizontal exit error per kick. Independent rigid geometry requires coincident endpoints; thick elements and thick slices give the correct positions.
+    Surveying thin elements with nonzero yaw or pitch separates their reported physical entrance and
+    exit positions, although zero-length elements occupy a single physical plane. The misaligned survey
+    computes geometric length from `length * weight` without checking `isthick`, applying a thin
+    slice's strength weight as a physical length and doing the same for standalone thin `Multipole`
+    elements carrying a nonzero `length` field. For a 0.8000 m quadrupole with 1.700 mrad yaw and four
+    equal thin kicks, each kick's reported horizontal exit is displaced by 0.3400 mm from its entrance.
+    Rigid-body geometry requires coincident endpoints; nominal survey columns, thick elements, thick
+    slices, and zero-strength native kick tracking agree with the geometry.
 
-    The script compares physical survey endpoints with a straight rigid axis derived from the documented rotation matrices. It checks four magnetic and two RF families, thick controls, standalone thin Multipoles and reversed survey endpoints. Zero-strength native kick maps independently check that the supported thin elements have no geometric advance, using serial prebuilt kernels with compilation forbidden.
+    The script compares physical survey endpoints with a straight rigid axis derived from the documented
+    rotation matrices. It checks four magnetic and two RF families, thick controls, standalone thin
+    Multipoles, and reversed survey endpoints. Zero-strength native kick maps independently check that
+    the thin elements have no geometric advance, using serial prebuilt kernels with compilation
+    disabled.
     """
 
     import math

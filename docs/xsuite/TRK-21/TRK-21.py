@@ -1,6 +1,6 @@
 """TRK-21: Dipole wedge returns NaNs for valid near-grazing momenta
 
-A dipole wedge returns NaN coordinates for a valid particle almost tangent to its entrance plane. For wedge angle −0.1000 rad and normalized dipole strength 0.2500 m⁻¹, rounding pushes an inverse-sine argument above one, although the stored momenta give positive squared longitudinal momentum. High-precision circle-plane geometry gives a finite 6.805 mm flight path and arrival coordinate ζ = −6.805 mm. The particle remains marked alive, and reversing the horizontal coordinates, field and wedge angle produces the same failure.
+A dipole wedge returns NaN coordinates for a valid particle almost tangent to its entrance plane. For wedge angle −0.1000 rad and normalized dipole strength 0.2500 m⁻¹, intermediate floating-point rounding pushes a domain-restricted argument outside its real range, although the stored transverse momenta give positive squared longitudinal momentum. High-precision circle-plane geometry gives a finite 6.805 mm flight path and arrival coordinate ζ = −6.805 mm. The particle remains marked alive, and reversing the horizontal coordinates, field and wedge angle produces the same result; ordinary momenta pass.
 
 Track fixed valid protons through both public Wedge map orderings and their horizontal reflections. Solve the Lorentz circle intersection with the rotated plane at 80 decimal digits using a rationalized half-angle quadratic. Check ordinary momenta and distinguish the adjacent valid and invalid stored inputs.
 """
@@ -55,7 +55,7 @@ def main():
             matches.append(case("grazing", sign, px, py, order))
         case("ordinary_control", sign, 0.4, 0.8, 0, control=True)
         case("inside_neighbor", sign, math.nextafter(px, 0), py, 0)
-        # Exclude genuinely invalid input instead of silently clipping its domain.
+        # Verify that the next outward neighbor is genuinely invalid and exclude it.
         outside = math.nextafter(px, math.inf)
         pz2 = 1 - mp.mpf(outside) ** 2 - mp.mpf(py) ** 2
         assert pz2 < 0

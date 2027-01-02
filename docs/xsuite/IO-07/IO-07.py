@@ -1,19 +1,18 @@
 """IO-07: Manager.copy disconnects containers from dependency tasks
 
-In Xdeps, the dependency-graph library behind Xtrack's deferred expressions, `Manager.copy`
-deep-copies the containers, the tasks (expressions computing dependent values) and the dependency
-maps separately, so the returned containers and tasks refer to different copies and references into
-the copy stay bound to a hidden manager. `Manager.set_value` promises to update the target and run
-its dependent tasks, and `copy.deepcopy` of the whole manager keeps the copied graph connected. With
-`a.output = a.input * b.gain`, `a.input` = 4 and `b.gain` = 2.5, setting the copied gain to 7 leaves
-the copied output at 10 instead of 28; redefining it as `9 * a.input` and setting the input to 6
-then gives 42 instead of 54.
+In Xdeps, `Manager.copy` deep-copies its containers, tasks (dependent expressions), and dependency
+maps in separate calls, so the returned containers and tasks refer to different copies while
+references stay bound to a separate internal manager. `Manager.set_value` is expected to update the
+target and evaluate dependent tasks, and `copy.deepcopy` on the manager keeps the copied graph
+connected. With `a.output = a.input * b.gain`, `a.input` = 4, and `b.gain` = 2.5, setting the
+copied gain to 7 leaves the copied output at 10 instead of 28. Redefining the output as
+`9 * a.input` and setting `a.input` to 6 then yields 42 instead of 54.
 
 The script builds a manager with containers `a = {input: 4}` and `b = {gain: 2.5}` linked by
 `a.output = a.input * b.gain` and copies it with `Manager.copy`. In the copy it sets the gain to 7
 (expected output 28), then redefines the output as `9 * a.input` and sets the input to 6 through its
-reference (expected 54). Copying with `copy.deepcopy` is the control, and the original graph must
-stay unchanged in both cases.
+reference (expected 54). Copying with `copy.deepcopy` is the control, and the original graph stays
+unchanged in both cases.
 """
 
 from copy import deepcopy

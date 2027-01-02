@@ -1,12 +1,12 @@
 """COL-12: ElectronCloud applies inconsistent reference-charge factors
 
-`ElectronCloud` multiplies its longitudinal kick by the reference charge `q0` but not its transverse
-kicks, so for `q0` ≠ 1 the kicks no longer derive from one scalar potential and the map is not
-symplectic. Kicks from a single potential have equal mixed derivatives, ∂(Δpx)/∂ζ = ∂(Δpζ)/∂x, and
-the canonical energy coordinate `pzeta` (pζ) carries no charge factor. For a 3 GeV/c reference in a
-0.7 m element with potential 0.031·xζ − 0.017·yζ, ∂(Δpx)/∂ζ is −0.02170, while ∂(Δpζ)/∂x is −0.04340
-for `q0` = 2 and +0.04340 for `q0` = −2 instead of −0.02170. A negative reference charge reverses
-only the longitudinal kick; references with `q0` = 1 are unaffected.
+`ElectronCloud` multiplies its longitudinal kick by the reference charge `q0` without applying `q0`
+to its transverse kicks, so for `q0` ≠ 1 the kicks do not derive from a single scalar potential and
+the map is not symplectic. Kicks from one potential satisfy ∂(Δpx)/∂ζ = ∂(Δpζ)/∂x, with ζ the
+longitudinal coordinate and `pzeta` (pζ) the canonical energy coordinate, which carries no charge
+factor. For a 3 GeV/c reference in a 0.7 m element with potential 0.031·xζ − 0.017·yζ, ∂(Δpx)/∂ζ is
+−0.02170, while ∂(Δpζ)/∂x is −0.04340 for `q0` = 2 and +0.04340 for `q0` = −2 instead of −0.02170.
+A negative `q0` reverses only the longitudinal kick; `q0` = 1 is unaffected.
 
 The script loads exact tricubic Taylor data for that potential and tracks a 3 GeV/c reference
 particle with `charge_ratio` = 1 from (x, y, ζ) = (0.12, −0.08, 0.18) m for `q0` = 1, 2 and −2. It

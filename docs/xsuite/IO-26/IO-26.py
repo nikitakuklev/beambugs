@@ -1,8 +1,10 @@
 """IO-26: Exported Cavity slices each repeat the parent's full voltage
 
-Exporting native Cavity slices to MAD-X or MAD-NG writes the parent's full RF voltage on every piece instead of multiplying it by the slice weight. Four equal slices of a 1 MV cavity therefore carry 4 MV in total rather than 1 MV. Thick slices preserve the cavity's length, so their export loads successfully and gives a crest energy gain of 4.000 MeV instead of 1.000 MeV for a unit-charge particle. The integrated RF-kick law, native tracking and independently weighted external elements establish the intended gain. Unsliced and weight-one exports preserve the voltage.
+Exporting native `Cavity` slices to MAD-X or MAD-NG writes the parent's full RF voltage on every piece instead of multiplying it by the slice weight. Four equal slices of a 1 MV cavity therefore carry 4 MV in total. Thick slices preserve the cavity's length, so the export loads without error, giving a crest energy gain of 4.000 MeV instead of 1.000 MeV in MAD-NG and a 4.00× longitudinal transfer-matrix element R₆₅ in MAD-X `TWISS` for a unit-charge particle. The integrated RF-kick law, native tracking, and independently weighted elements establish the expected gain. Unsliced and weight-one exports preserve the voltage.
 
-Slice a 1.2 m, 1 MV Cavity in Uniform and Teapot thin and thick mode, export every slice in both writer dialects and compare each written voltage with the slice weight times the parent voltage. MAD-X then parses the whole thick-sliced export and its voltages are read back, and MAD-NG loads whole thick-sliced lines through Line.to_madng and tracks a reference proton at crest, against the integrated RF-kick law Delta E = q V sin(phi); each failing case is also compared with the sum of repeated full voltages. Controls are unsliced and weight-one exports, native tracking of the slices and a natively built line of four independently weighted 0.3 m, 0.25 MV cavities exported to MAD-NG. The script uses cpymad, pymadng and installed serial prebuilt Xtrack kernels with compilation forbidden; scratch files stay in automatically removed directories beside the script.
+Setup: Requires `cpymad` (MAD-X) and `pymadng` (MAD-NG).
+
+Slice a 1.2 m, 1 MV `Cavity` in `Uniform` and `Teapot` thin and thick modes, export every slice in both writer dialects, and compare each written voltage against the slice weight times the parent voltage. MAD-X parses the whole thick-sliced export for voltage readback, and MAD-NG loads whole thick-sliced lines through `Line.to_madng` to track a crest reference proton against ΔE = qV sin φ and against repeated full voltages. Controls cover unsliced and weight-one exports, native slice tracking, and a line of four ordinary 0.3 m, 0.25 MV cavities exported to MAD-NG.
 """
 
 import re
@@ -69,8 +71,8 @@ def text_checks():
     for label, scheme in schemes.items():
         line = line_of({"m": cavity()}, scheme)
         names = cavity_names(line)
-        # A slice of weight w carries the integrated voltage w V (native kernels and
-        # ThinSliceCavity.get_equivalent_element both apply voltage * weight).
+        # A slice of weight w carries the integrated voltage w V (native RF kernel
+        # track_rf.h:333-334 applies body_length * weight and voltage * weight).
         expected = [weight(line, nn) * VOLTAGE * 1e-6 for nn in names]
         for dialect in (writer.MadType.MADX, writer.MadType.MADNG):
             written = []

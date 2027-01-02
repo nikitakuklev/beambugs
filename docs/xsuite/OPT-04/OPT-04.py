@@ -1,13 +1,13 @@
 """OPT-04: Finite-difference transfer matrices reset the supplied RF clock
 
-The finite-difference transfer matrix (`get_R_matrix`) and open Twiss propagation drop the supplied
-orbit's clock `time_s`, resetting the RF clock of an absolute-time cavity. Shifting the clock while
-compensating with the cavity phase leaves tracking and its derivatives unchanged, as the analytic RF
-focusing and central differences that keep the full particle state confirm. For a 1 GeV/c proton and
-a 1 MV, 100 MHz cavity with a compensated clock phase of π/3 rad, the longitudinal focusing term,
-the change of momentum coordinate `pzeta` per longitudinal offset `zeta`, is −1.970 × 10⁻³ m⁻¹
-instead of −3.941 × 10⁻³ m⁻¹, and open Twiss generates `pzeta` = −1.188 × 10⁻³ instead of zero.
-Zero-clock controls pass.
+Finite-difference transfer matrices (`get_R_matrix`), open Twiss propagation, and periodic
+`twiss6d()` drop the orbit clock `time_s`, resetting the RF phase of an absolute-time cavity.
+Shifting `time_s` with a compensating cavity phase leaves tracking and its derivatives invariant,
+as the analytic RF focusing and central differences preserving the full particle state confirm. For
+a 1 GeV/c proton and a 1 MV, 100 MHz cavity at compensated clock phase π/3 rad, the longitudinal
+focusing term (change of momentum coordinate `pzeta` per longitudinal offset `zeta`) is −1.970 ×
+10⁻³ m⁻¹ instead of −3.941 × 10⁻³ m⁻¹, and open Twiss gives `pzeta` = −1.188 × 10⁻³ instead of
+zero. Zero-clock controls match the analytic values.
 
 The script builds a ring of one absolute-time `Cavity` (1 MV, 100 MHz, phase equal to minus the
 clock phase) and a drift of one RF wavelength, and checks that a 1 GeV/c proton orbit with clock

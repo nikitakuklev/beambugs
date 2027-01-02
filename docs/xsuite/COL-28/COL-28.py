@@ -1,6 +1,13 @@
 """COL-28: IBS Coulomb-log widths apply an extra β₀² to momentum dispersion
 
-Analytical intrabeam-scattering (IBS) rates in the Nagaitsev and Bjorken–Mtingwa formalisms compute the Coulomb logarithm from beam widths whose dispersive part is Dσδβ₀² instead of Dσδ, where D is the momentum dispersion, σδ the rms relative momentum spread and β₀ the reference speed over c. Below the ultrarelativistic limit, whenever a dispersive width enters the cutoff, this shrinks the maximum impact parameter and reduces every growth rate in magnitude. Tracked closed-orbit derivatives establish the dispersive displacement Dδ. For a coasting beam of 3.000×10⁷ antiprotons at β₀ = 0.1060 on ring-averaged ELENA optics with D = 1.242 m, 5.000 µm geometric emittances and σδ = 0.002000, the logarithm falls 0.7997% short of native MAD-X IBS, shrinking every growth rate by 0.7997%.
+Analytical intrabeam-scattering (IBS) calculations in the Nagaitsev and Bjorken–Mtingwa formalisms
+compute the Coulomb logarithm from beam widths whose dispersive part is Dσδβ₀² instead of Dσδ, where
+D is momentum dispersion, σδ the RMS relative momentum spread and β₀ the reference speed over c.
+Below β₀ = 1, whenever a dispersive width enters the cutoff, this shrinks the maximum impact
+parameter and scales every growth rate and IBS kick downward. Tracked closed-orbit derivatives
+confirm the momentum-dispersion convention. For 3.000 × 10⁷ coasting antiprotons at β₀ = 0.1060 on
+ring-averaged ELENA optics (D = 1.242 m, 5.000 µm geometric emittances, σδ = 0.002000), the logarithm
+and growth rates fall 0.7997% below native MAD-X IBS; zero dispersion and β₀ → 1 are unaffected.
 
 Setup: Run on Linux so the script can list the loaded prebuilt libraries through /proc/self/maps.
 

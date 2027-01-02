@@ -1,13 +1,13 @@
 """TRK-18: Radiation tracking omits the field wedges of angled dipole faces
 
 With synchrotron radiation, tracking through a bend with angled hard-edge faces, including a
-rectangular `RBend`, radiates only in the curved body and omits the field wedge at each face, whose
-length varies with horizontal position x. In a rectangular magnet a displaced ray slides along
-parallel faces, so its energy loss U cannot depend on x; for a 1.5 m, π/32 rad bend at 3 GeV/c,
-U⁻¹dU/dx is 0.06550 m⁻¹ instead of zero, and quantum emission shifts likewise. In a 132 m, 3 GeV
-electron ring of rectangular bends with a 5 MV cavity, the tracked horizontal damping partition
-number is 0.7879 instead of 0.9906 from an independent radiation integration, and the equilibrium
-emittance is 25.63% too large. Perpendicular faces are unaffected.
+rectangular `RBend`, radiates only in the curved body and omits each face's field wedge, whose
+length varies with horizontal position x. Translating a ray along a rectangular bend's parallel
+faces leaves its energy loss U unchanged, yet for a 1.5 m, π/32 rad bend at 3 GeV/c, U⁻¹dU/dx is
+0.06550 m⁻¹ instead of zero, and quantum emission shifts likewise. In a 132 m, 3 GeV ring (momentum
+compaction α_c = 0.100), tracked horizontal damping partition is 0.7879 instead of 0.9906 from
+independent integration (+25.63% emittance); in low-compaction rings the shift scales with α_c
+(~10⁻³ to 10⁻⁵). Perpendicular faces are unaffected.
 
 The script tracks 3 GeV/c electrons through one rectangular 1.5 m bend at x = 0 and ±0.1 mm with
 mean radiation, for `Bend` and curved-body `RBend` with default, `linear` and `full` edges, unsliced

@@ -1,8 +1,8 @@
-"""TRK-26: Backtracking silently skips spin transport and its rejection
+"""TRK-26: Backtracking skips spin transport and its rejection
 
-Backtracking a spin-enabled solenoid or bend silently leaves the spin unchanged while returning a live particle. Unsupported spin reversal should return the documented rejection state, or apply the inverse Thomas–BMT rotation. For a 3 GeV/c proton in a 0.9000 m solenoid of strength 0.6500 m⁻¹, forward and backward tracking leaves spin (−0.03779, −0.5988, 0.8000) instead of its initial (0.6000, 0, 0.8000). An analytic axial-field rotation and an opposite-field control establish the discrepancy; a SplineBoris field-map solenoid correctly rejects reversal.
+Backtracking a spin-enabled solenoid or bend leaves the spin unchanged while returning a live particle, neither applying the inverse Thomas–BMT rotation nor raising an error or rejection state. For a 3 GeV/c proton in a 0.9000 m solenoid of strength 0.6500 m⁻¹, forward and backward tracking leaves spin (−0.03779, −0.5988, 0.8000) instead of its initial (0.6000, 0, 0.8000). Backward open Twiss with `spin=True` enters the same path, giving spin-component discrepancies of 0.4377 in a bend and 0.6378 in a solenoid. An analytic axial-field rotation and an opposite-field control establish the discrepancy; `SplineBoris` explicitly rejects reversal.
 
-Track axial protons through unsliced and thick-sliced solenoids and compare with a signed analytic Thomas–BMT rotation. Check the inverse map or documented rejection, an opposite-field inverse control, a bend, and a field-map solenoid.
+Track axial protons through unsliced and thick-sliced solenoids and compare with a signed analytic Thomas–BMT rotation. Check the inverse map or explicit rejection, an opposite-field inverse control, a bend, and a field-map solenoid.
 """
 
 import math

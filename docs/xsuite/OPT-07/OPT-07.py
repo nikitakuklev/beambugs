@@ -1,13 +1,13 @@
 """OPT-07: Periodic subrange slip factor uses the full parent line length
 
-Periodic Twiss on a subrange of a line divides the longitudinal response by the length of the whole
-parent line, corrupting the reported slip factor η and momentum compaction. Both are defined with
-the length of the selected periodic map, and the computed transfer matrix agrees with that local
-map. For a 2 m `LineSegmentMap` with momentum compaction 0.02, zero RF voltage and a 1 GeV/c proton
-reference, adding an untracked 10 m prefix changes η from −0.4482 to −0.07470 and the momentum
-compaction from 0.02000 to 0.3935, although these dimensionless quantities should not change. This
-occurs for constant-energy 4D periodic subranges with unused prefixes or suffixes; the selected
-matrix itself stays correct.
+Periodic Twiss on a subrange of a line divides the longitudinal response and coupling average by
+the full parent line length instead of the subrange length, rescaling the slip factor η, momentum
+compaction, and closest-tune-approach coefficient `c_minus`. These quantities are defined over the
+selected periodic map, which the computed transfer matrix reproduces. For a 2 m `LineSegmentMap`
+with momentum compaction 0.02, zero RF voltage, and a 1 GeV/c proton reference, adding an untracked
+10 m prefix changes η from −0.4482 to −0.07470 and momentum compaction from 0.02000 to 0.3935. Both
+4D and 6D periodic subranges with unused prefixes or suffixes are affected; full-line calculations
+and the transfer matrix itself agree with the local map.
 
 The script places that `LineSegmentMap` after a drift of length 0 or 10 m, ending at a marker, and
 runs a periodic `twiss4d` over the segment alone. It first checks that the matrix element R₅₆

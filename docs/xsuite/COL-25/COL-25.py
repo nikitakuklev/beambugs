@@ -1,8 +1,21 @@
 """COL-25: Rounded CIC indices discard strictly interior upper-edge particles
 
-Cloud-in-cell deposition and trilinear field gathering can classify a strictly interior particle as outside the mesh when rounded index arithmetic selects the last node as the lower neighbor. On nine-node axes spanning −1 to 1 m, the representable value immediately below the upper endpoint deposits zero instead of its full charge and gathers zero instead of a constant field. With a 1 V/m tangential field over 0.6 m, a γ₀=2 proton receives zero normalized kick instead of 1.066×10⁻¹⁰. Exact nodal basis weights establish the valid stencil. Full PIC tracking also loses the source; averaged 2.5D normalization produces NaNs if no deposited source remains.
+Cloud-in-cell deposition and trilinear field gathering classify a strictly interior particle as
+outside the mesh when rounded index arithmetic selects the last node as the lower neighbour. On
+nine-node axes spanning −1 to 1 m, the representable value immediately below the upper endpoint
+deposits 0 instead of its full charge and gathers 0 instead of a constant field. With a 1 V/m
+tangential field over 0.6 m, a proton at reference Lorentz factor γ₀ = 2 receives a normalized kick
+of 0 instead of 1.066 × 10⁻¹⁰, compared against exact nodal basis weights. Full PIC tracking
+likewise omits the source, and averaged 2.5D slice normalization yields NaNs when no deposited
+charge remains.
 
-Evaluate tensor-product nodal hat functions at 80 digits on exact stored binary64 inputs, without computing cell indices. Compare both deposition APIs, public gathering and frozen-map kicks on all upper faces using explicit and range/count grids, with endpoint and padding controls. Supply the independent density to each native PIC solver to isolate the source omission from its discrete field approximation.
+Setup: Run on Linux so the script can hash loaded prebuilt libraries through /proc/self/maps.
+
+The script evaluates tensor-product nodal hat functions at 80 digits on exact stored binary64
+inputs without computing cell indices. It compares both deposition APIs, public gathering and
+frozen-map kicks on all upper faces using explicit and range/count grids, with endpoint and padding
+controls, and supplies the independent density to each native PIC solver to isolate source omission
+from the discrete field approximation.
 """
 
 import hashlib

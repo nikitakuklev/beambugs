@@ -1,12 +1,11 @@
 """COL-14: Loss-map primary energy uses secondary deposits
 
 The collimator summary of `LossMap` computes the primary energy `e_prim` from the absorbed primary
-energy plus the secondary-particle deposit counter, instead of the primary one. The Everest kernel
-accumulates primary and secondary deposits separately, so without absorption `e_prim` must equal the
+energy plus the secondary-particle deposit counter instead of the primary one. The Everest kernel
+accumulates primary and secondary deposits separately, so without absorption `e_prim` equals the
 primary counter. For 20 protons at 400 GeV/c through 0.6 mm of carbon-fibre composite without
 absorption, an all-primary batch reports `e_prim` = 0 instead of 2.865 × 10⁶ eV, and an
-all-secondary batch 2.865 × 10⁶ eV instead of 0. The total collimator energy is correct; its split
-into primary and secondary deposits is wrong.
+all-secondary batch reports 2.865 × 10⁶ eV instead of 0. The total collimator energy is unaffected.
 
 The script tracks two unit-weight batches of 20 protons from x = 3 mm through the collimator (jaw 1
 mm, seeds 7001–7020), all surviving: one batch starts as primary particles, the other in state
@@ -53,7 +52,7 @@ def run(label, weights, state):
     recorded = primary + secondary
     physical = np.dot(energy_loss, np.array(particles.weight))
     # At these energies one energy subtraction has O(1e-4 eV) roundoff.
-    # Use a conservative bound from the floating-point spacing, not a percent tolerance.
+    # Conservative bound from the floating-point spacing.
     atol = n * 4 * np.spacing(p0c)
     np.testing.assert_allclose(recorded, energy_loss.sum(), rtol=0, atol=atol)
     lossmap = xc.LossMap(

@@ -12,11 +12,11 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
+| Last reproduced | 2027-01-01 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Source | [`p2m_rectmesh3d_one_particle`, charge_deposition.h:29–61](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/fieldmaps/interpolated_src/charge_deposition.h#L29-L61)<br>[Gather indices and weights, linear_interpolators.h:52–79](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/fieldmaps/interpolated_src/linear_interpolators.h#L52-L79)<br>[scalar gathering, lines 85–106](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/fieldmaps/interpolated_src/linear_interpolators.h#L85-L106)<br>[linear 3D field-map and equispaced-node API, interpolated.py:83–116](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/fieldmaps/interpolated.py#L83-L116)<br>[public gathering contract, lines 246–249](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/fieldmaps/interpolated.py#L246-L249)<br>[particle/array deposition contract, lines 315–333](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/fieldmaps/interpolated.py#L315-L333)<br>[dispatch, lines 350–387](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/fieldmaps/interpolated.py#L350-L387)<br>[the first-pair spacing, lines 605–625](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/fieldmaps/interpolated.py#L605-L625)<br>[explicit nodes or inclusive range/count construction, lines 656–681](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/fieldmaps/interpolated.py#L656-L681) |
 
-Cloud-in-cell deposition and trilinear field gathering can classify a strictly interior particle as outside the mesh when rounded index arithmetic selects the last node as the lower neighbor. On nine-node axes spanning −1 to 1 m, the representable value immediately below the upper endpoint deposits zero instead of its full charge and gathers zero instead of a constant field. With a 1 V/m tangential field over 0.6 m, a γ₀=2 proton receives zero normalized kick instead of 1.066×10⁻¹⁰. Exact nodal basis weights establish the valid stencil. Full PIC tracking also loses the source; averaged 2.5D normalization produces NaNs if no deposited source remains.
+Cloud-in-cell deposition and trilinear field gathering classify a strictly interior particle as outside the mesh when rounded index arithmetic selects the last node as the lower neighbour. On nine-node axes spanning −1 to 1 m, the representable value immediately below the upper endpoint deposits 0 instead of its full charge and gathers 0 instead of a constant field. With a 1 V/m tangential field over 0.6 m, a proton at reference Lorentz factor γ₀ = 2 receives a normalized kick of 0 instead of 1.066 × 10⁻¹⁰, compared against exact nodal basis weights. Full PIC tracking likewise omits the source, and averaged 2.5D slice normalization yields NaNs when no deposited charge remains.
 
 Run `python COL-25.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -27,9 +27,22 @@ Run `python COL-25.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     ```python
     """COL-25: Rounded CIC indices discard strictly interior upper-edge particles
 
-    Cloud-in-cell deposition and trilinear field gathering can classify a strictly interior particle as outside the mesh when rounded index arithmetic selects the last node as the lower neighbor. On nine-node axes spanning −1 to 1 m, the representable value immediately below the upper endpoint deposits zero instead of its full charge and gathers zero instead of a constant field. With a 1 V/m tangential field over 0.6 m, a γ₀=2 proton receives zero normalized kick instead of 1.066×10⁻¹⁰. Exact nodal basis weights establish the valid stencil. Full PIC tracking also loses the source; averaged 2.5D normalization produces NaNs if no deposited source remains.
+    Cloud-in-cell deposition and trilinear field gathering classify a strictly interior particle as
+    outside the mesh when rounded index arithmetic selects the last node as the lower neighbour. On
+    nine-node axes spanning −1 to 1 m, the representable value immediately below the upper endpoint
+    deposits 0 instead of its full charge and gathers 0 instead of a constant field. With a 1 V/m
+    tangential field over 0.6 m, a proton at reference Lorentz factor γ₀ = 2 receives a normalized kick
+    of 0 instead of 1.066 × 10⁻¹⁰, compared against exact nodal basis weights. Full PIC tracking
+    likewise omits the source, and averaged 2.5D slice normalization yields NaNs when no deposited
+    charge remains.
 
-    Evaluate tensor-product nodal hat functions at 80 digits on exact stored binary64 inputs, without computing cell indices. Compare both deposition APIs, public gathering and frozen-map kicks on all upper faces using explicit and range/count grids, with endpoint and padding controls. Supply the independent density to each native PIC solver to isolate the source omission from its discrete field approximation.
+    Setup: Run on Linux so the script can hash loaded prebuilt libraries through /proc/self/maps.
+
+    The script evaluates tensor-product nodal hat functions at 80 digits on exact stored binary64
+    inputs without computing cell indices. It compares both deposition APIs, public gathering and
+    frozen-map kicks on all upper faces using explicit and range/count grids, with endpoint and padding
+    controls, and supplies the independent density to each native PIC solver to isolate source omission
+    from the discrete field approximation.
     """
 
     import hashlib

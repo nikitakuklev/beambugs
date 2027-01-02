@@ -12,7 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2026-11-06 on xtrack release [v0.118.2](https://github.com/xsuite/xtrack/tree/v0.118.2) (`ad5e808`) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) (head build) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Issue | [[gh:https://github.com/xsuite/xsuite/issues/1014]] |
 | Pull request | [[gh:https://github.com/xsuite/xtrack/pull/960]], fix |
@@ -31,7 +32,7 @@ Run `python TRK-29.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
 
     With `absolute_time=True`, Cavity and CrabCavity read a simulation clock that tracking advances by adding the revolution period once per turn, so its rounding error accumulates and depends on how the turns are split into calls. In a 26.66 km ring with 450.0 GeV/c protons and a 400.8 MHz (harmonic 35640) cavity, one 60.00 s tracking call drifts the clock by 5.096×10⁻¹⁰ s, an RF phase error of 1.283 rad. An initially synchronous particle in a 6.000 MV longitudinal model ends that call at longitudinal coordinate ζ = 0.1528 m instead of 0, and resuming tracking kicks it by 5.754 MeV instead of 0. Exact integer-turn clocks establish these values; relative-time cavities and an exactly representable revolution period remain accurate.
 
-    A 26658.8832 m ring at 450.0 GeV/c carries a harmonic-35640 absolute-time Cavity followed by a one-turn map. With a 1 V cavity and frozen longitudinal motion, the kick on the last turn reads the RF phase the kernel used; the expected phase is computed in exact rational arithmetic from the integer turn count times the stored revolution period, with whole RF periods removed exactly, and a binary64 replay of the per-turn addition attributes the difference to the clock. One long call, the same turns in 1000-turn calls, one-turn calls and a CrabCavity are compared; a 6 MV cavity with momentum slip shows the synchronous particle displaced and kicked on resumption. A relative-time cavity, an exactly representable revolution period and a fresh event at the reconstructed clock are passing controls; installed serial prebuilt kernels run with compilation forbidden.
+    A 26658.8832 m ring at 450.0 GeV/c carries a harmonic-35640 absolute-time Cavity followed by a one-turn map. With a 1 V cavity and frozen longitudinal motion, the kick on the last turn reads the RF phase the kernel used; the expected phase is computed in exact rational arithmetic from the integer turn count times the stored revolution period, with whole RF periods removed exactly, and a binary64 replay of the per-turn addition attributes the difference to the clock. One long call, the same turns in 1000-turn calls, one-turn calls and a CrabCavity are compared; a 6 MV cavity with momentum slip shows the synchronous particle displaced and kicked on resumption. A relative-time cavity, an exactly representable revolution period and a fresh event at the reconstructed clock are passing controls.
     """
 
     import math
@@ -127,14 +128,14 @@ Run `python TRK-29.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
         attr = "ptau" if kind == "Cavity" else "px"
         observed = (float(getattr(p, attr)[0]) - float(getattr(monitor, attr)[0, -1])) * P0C
         n = turns - 1
-        event, stored = replay_clock(turns, calls, period)
-        assert float(p.time_s) == stored
+        event, _stored = replay_clock(turns, calls, period)
+        clock_total = float(Fraction(float(p.time_s)) + Fraction(float(getattr(p, "time_s_error", 0.0))))
         if absolute:
             expected = math.sin(exact_phase(frequency, n * Fraction(period)))
             drift = float(Fraction(event) - n * Fraction(period))
             extra = (f"clock_drift={drift:.4g} s beta0*c*drift={beta0 * C * drift:.4g} m "
                      f"replayed_kick={math.sin(exact_phase(frequency, Fraction(event)))!r} "
-                     f"stored_time_s_error={float(Fraction(stored) - turns * Fraction(period)):.3g} s ")
+                     f"stored_clock_error={float(Fraction(clock_total) - turns * Fraction(period)):.3g} s ")
             tol = bound(frequency, n * period)
             derivation = "sin(2*pi*frac(f*n*T)), exact rational n*T"
         else:
@@ -169,7 +170,8 @@ Run `python TRK-29.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
         # integer harmonic the manual's turn identity removes 2*pi*h per turn, so
         # zeta = delta = 0 is an exact synchronous solution with zero kick.
         beta0 = float(xt.Particles(p0c=P0C).beta0[0])
-        frequency = HARMONIC / (LENGTH / (beta0 * C))
+        period = LENGTH / (beta0 * C)
+        frequency = HARMONIC / period
         line = build([
             xt.Cavity(voltage=6e6, harmonic=HARMONIC, phase=math.pi, absolute_time=absolute),
             xt.LineSegmentMap(length=LENGTH, qx=0.31, qy=0.32, longitudinal_mode="nonlinear",
@@ -184,10 +186,22 @@ Run `python TRK-29.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
         kick = (float(p.ptau[0]) - before) * P0C
         assert int(np.asarray(p.state)[0]) == 1
         mode = "absolute time" if absolute else "relative time (control)"
+        # Binary64 rounding of frequency = HARMONIC / period shifts the exact synchronous
+        # phase over TURNS turns by (frequency * period - HARMONIC) * TURNS cycles (~-1.56e-7 m),
+        # six orders of magnitude below the 0.1528 m uncompensated clock drift.
+        expected_zeta = (
+            float((Fraction(frequency) * Fraction(period) - HARMONIC) * TURNS)
+            * beta0 * C / frequency
+            if absolute else 0.0
+        )
+        zeta_tol = 1e-8 if absolute else 1e-12
+        kick_tol = 1e-2 if absolute else 1e-3
         compare(f"synchronous particle, {mode}, zeta after one {TURNS}-turn call [m]",
-                zeta, 0.0, 1e-12, "exact synchronous solution", control=not absolute)
+                zeta, expected_zeta, zeta_tol,
+                "synchronous solution including binary64 rounding of h/T" if absolute else "exact synchronous solution",
+                control=not absolute)
         compare(f"synchronous particle, {mode}, energy kick on resuming [eV]",
-                kick, 0.0, 1e-3, "sin(pi) at the synchronous position", control=not absolute)
+                kick, 0.0, kick_tol, "sin(pi) at the synchronous position", control=not absolute)
 
 
     identity()

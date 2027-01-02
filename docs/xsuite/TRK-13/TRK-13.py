@@ -6,15 +6,15 @@ arrival time, require no excitation before then. With `start_turn` = 5, revoluti
 sampling frequency 0.25 MHz, `knl=[2.5e-6]` and first sample 0.75, the reference particle receives
 normalized horizontal momentum −1.875 × 10⁻⁶ at turn 4 instead of zero. When sampling is slower than
 revolution, the kick can start a whole turn early; samples within the waveform, arrivals more than
-one sample period early and times after the waveform ends are handled correctly.
+one sample period early and times after the waveform ends behave as expected.
 
 The script scans arrival times from 1.25 sample periods before the start to 3.25 after it, through
 an exciter with three single-precision samples at 400 MHz, and compares each horizontal kick with
 zero-order hold applied only where the real-valued sample index lies inside the waveform. A second
 exciter, sampled at a quarter of the revolution frequency, kicks the reference particle one turn
 before `start_turn`. Arrivals inside the waveform, after it and more than one period early must
-match; the three arrivals just before the start and the early reference particle show the bug. It
-runs serially on the installed prebuilt CPU kernels with kernel compilation forbidden.
+match; the three arrivals just before the start and the early reference particle show the
+discrepancy.
 """
 
 from _prebuilt import CTX, identity, kernels, np, particles, report, xt
@@ -54,7 +54,7 @@ cases["before-start px"] = (np.asarray(p.px)[1:4], expected[1:4])
 np.testing.assert_array_equal(expected[1:4], [0.0, 0.0, 0.0])
 
 # The same early kick occurs with zeta=0 one full revolution before start
-# when sampling is slower than the revolution frequency. No oversized zeta.
+# when sampling is slower than the revolution frequency.
 slow = xt.Exciter(
     _context=CTX,
     knl=[k],

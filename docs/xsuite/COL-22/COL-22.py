@@ -1,8 +1,16 @@
 """COL-22: Compound atom density counts formula units instead of atoms
 
-Defining a compound by `n_atoms` makes `atoms_per_volume` divide by the mass of a formula unit without restoring the atoms per formula unit. Equivalent mass-fraction input gives the correct atom density. Water at 1.000 g/cm³ reports 3.343 × 10²⁸ rather than 1.003 × 10²⁹ atoms/m³. With explicit per-atom nuclear parameters, a 450.0 GeV/c silicon carbide example has an Everest nuclear interaction length of 0.4153 m instead of 0.2077 m. Multiplying all stoichiometric counts by two doubles this erroneous interaction length again.
+Defining a compound by `n_atoms` makes `atoms_per_volume` divide by the molar mass of one formula
+unit without multiplying by the number of atoms per formula unit. Equivalent mass-fraction input
+gives the elemental mass-balance atom density. Water at 1.000 g/cm³ reports 3.343 × 10²⁸ instead of
+1.003 × 10²⁹ atoms/m³. With explicit per-atom nuclear parameters, a 450.0 GeV/c silicon carbide
+example has an Everest nuclear interaction length of 0.4153 m instead of 0.2077 m, and doubling all
+stoichiometric counts doubles the reported interaction length again.
 
-The script counts each elemental population with a 50-digit mass balance and compares equivalent water and silicon carbide inputs. Sixteen seeded protons traverse a native EverestBlock with explicit per-atom nuclear parameters; an independent scalar RNG and elemental collision-rate sum predict every first nuclear flight. It uses the installed serial CPU prebuilt kernels with compilation forbidden.
+The script counts each elemental population with a 50-digit mass balance and compares equivalent
+water and silicon carbide inputs. Sixteen seeded protons traverse a native EverestBlock with
+explicit per-atom nuclear parameters, and an independent scalar RNG and elemental collision-rate sum
+predict every first nuclear flight.
 """
 
 import math

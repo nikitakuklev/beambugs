@@ -1,14 +1,13 @@
 """TRK-08: SplineBoris omits species factors in physical charge and momentum
 
-`SplineBoris` omits the particle's charge and mass ratios when converting normalized coordinates to
-physical charge and momentum, so non-reference species get wrong deflections and flight times. The
-Lorentz impulse in a uniform field scales with the charge-to-mass ratio relative to the reference
-species, χ, and relativistic kinematics gives field-free particles of equal normalized velocity
-equal arrival times. Over 0.5 m in a 0.1 T vertical field at reference momentum 1 GeV/c, a particle
-with twice the reference charge and the same mass (χ = 2) gets normalized horizontal momentum
-−0.01499 instead of −0.02998. Field-free, doubling both mass and charge gives a longitudinal
-displacement of −0.5000 m instead of zero. Reference-species particles are tracked correctly, and
-finer integration removes neither error.
+`SplineBoris` omits per-particle charge and mass ratios when converting normalized coordinates to
+physical charge and momentum, giving non-reference species discrepant deflections and flight times.
+The uniform-field Lorentz impulse scales with the charge-to-mass ratio relative to the reference
+species, χ, and field-free particles of equal normalized velocity have equal arrival times. Over
+0.5 m in a 0.1 T vertical field at 1 GeV/c, a particle with doubled charge and reference mass
+(χ = 2) gets normalized horizontal momentum −0.01499 instead of −0.02998. Field-free, doubling both
+mass and charge gives longitudinal displacement −0.5000 m instead of zero. Reference-species
+particles are unaffected, and finer stepping leaves both errors unchanged.
 
 The script tracks particles of equal mass with χ = 0.5, 1 and 2 through a 0.5 m `SplineBoris` with a
 uniform 0.1 T vertical field and compares their horizontal momenta with the exact impulse

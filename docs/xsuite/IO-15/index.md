@@ -12,11 +12,11 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Discussed in | [[gh:https://github.com/xsuite/xsuite/issues/481]] |
 | Source | [to_madx_sequence, mad_writer.py:720–745](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/mad_writer.py#L720-L745)<br>[public export contract, line.py:877–894](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/line.py#L877-L894) |
 
-Exporting a line with repeated references to an ordinary element raises KeyError instead of producing its MAD-X sequence. The writer stores positions under occurrence-specific names but retrieves them using the shared element name. Two 0.4000 m drifts separated by 0.7000 m should occupy centres 0.2000 and 1.300 m, as an independently written MAD-X sequence confirms. Distinct native identifiers export successfully; repeated markers and multipoles also fail.
+Exporting a line that references the same named element more than once raises `KeyError` during MAD-X sequence export. The writer stores longitudinal positions in `s_dict` keyed by occurrence-specific table names (such as `r::0`, `r::1`), then indexes `s_dict` using the bare element name. Two 0.4000 m drifts separated by a 0.7000 m gap occupy centres 0.2000 m and 1.300 m, as an independently written MAD-X sequence confirms. Repeated `Marker` and `Multipole` references fail at the same lookup, whereas uniquely named elements export and parse in MAD-X.
 
 Run `python IO-15.py` with [_madx_io.py](../helpers/_madx_io.py), [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -27,9 +27,16 @@ Run `python IO-15.py` with [_madx_io.py](../helpers/_madx_io.py), [_prebuilt.py]
     ```python
     """IO-15: Repeated element occurrences fail MAD-X sequence export
 
-    Exporting a line with repeated references to an ordinary element raises KeyError instead of producing its MAD-X sequence. The writer stores positions under occurrence-specific names but retrieves them using the shared element name. Two 0.4000 m drifts separated by 0.7000 m should occupy centres 0.2000 and 1.300 m, as an independently written MAD-X sequence confirms. Distinct native identifiers export successfully; repeated markers and multipoles also fail.
+    Exporting a line that references the same named element more than once raises `KeyError` during
+    MAD-X sequence export. The writer stores longitudinal positions in `s_dict` keyed by
+    occurrence-specific table names (such as `r::0`, `r::1`), then indexes `s_dict` using the bare
+    element name. Two 0.4000 m drifts separated by a 0.7000 m gap occupy centres 0.2000 m and 1.300 m,
+    as an independently written MAD-X sequence confirms. Repeated `Marker` and `Multipole` references
+    fail at the same lookup, whereas uniquely named elements export and parse in MAD-X.
 
-    Export repeated drifts, markers and multipoles and compare with independently specified occurrence positions. Parse a handwritten sequence and a uniquely named native control in MAD-X, using the same ordered physical bodies.
+    Export repeated drifts, markers, and multipoles and compare with independently specified occurrence
+    positions. Parse a handwritten sequence and a uniquely named native control in MAD-X, using the same
+    ordered physical bodies.
     """
 
     from _madx_io import consume

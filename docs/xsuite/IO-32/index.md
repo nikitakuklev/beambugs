@@ -1,10 +1,10 @@
 ---
-title: "IO-32: MAD-X export leaves embedded multipoles of thick magnets inactive"
+title: "IO-32: MAD-X export writes thick-magnet multipoles that TWISS and TRACK ignore"
 hide:
   - toc
 ---
 
-# IO-32 — MAD-X export leaves embedded multipoles of thick magnets inactive
+# IO-32 — MAD-X export writes thick-magnet multipoles that TWISS and TRACK ignore
 
 | | |
 |---|---|
@@ -12,11 +12,11 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Source | [`_knl_ksl_to_mad`, mad_writer.py:96–128](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/mad_writer.py#L96-L128)<br>[Bend](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/mad_writer.py#L479)<br>[Sextupole](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/mad_writer.py#L512)<br>[Octupole](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/mad_writer.py#L541)<br>[Quadrupole](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/mad_writer.py#L570)<br>[`_HasKnlKsl`, _common.py:398–412](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/_common.py#L398-L412)<br>[`Line.to_madx_sequence`, line.py:883–902](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/line.py#L883-L902)<br>[reserves thick-element KNL/KSL for PTC, which spreads them over the length, ptc-general.tex:472–516](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/3865cb633e66fb4cf53d2f37b00c919dbd6ab495/doc/latexuguide/ptc-general.tex#L472-L516) |
 
-Exporting a line to a MAD-X sequence writes the integrated additional multipoles (KNL/KSL) of a thick Bend, Sextupole or Octupole, and every order above the dipole of a thick Quadrupole, as attributes of the thick MAD-X element; MAD-X TWISS, and direct TRACK of a quadrupole or bend, ignore them, while PTC applies them. In a 1.400 m quadrupole with k₁ = 0.4000 m⁻² and an integrated sextupole error KNL[2] = 0.02000 m⁻², a 7.000 GeV/c proton launched at (x, y) = (3.000, 2.000) mm should exit with pᵧ changed by 0.1311 μrad, as native tracking and an equivalent split-quadrupole MAD-X sequence give; exported TWISS and TRACK return the clean quadrupole's orbit. Normal and skew orders 0 to 5 behave alike.
+Exporting a line to a MAD-X sequence writes integrated additional multipoles (`KNL`, `KSL`) of thick `Bend`, `RBend`, `Sextupole`, `Octupole`, and `Multipole` elements, and higher orders of thick `Quadrupole` elements, onto the thick MAD-X element without warning. MAD-X PTC applies these arrays, while MAD-X `TWISS` and direct `TRACK` ignore them. For a 7.000 GeV/c proton at (x, y) = (3.000, 2.000) mm entering a 1.400 m quadrupole with gradient k₁ = 0.4000 m⁻² and `KNL[2]` = 0.02000 m⁻², native tracking and an explicit thin-lens MAD-X sequence shift exit vertical normalized momentum pᵧ by 0.1311 μrad, whereas exported `TWISS` and `TRACK` return the clean quadrupole orbit. Normal and skew orders 0 to 5 behave alike.
 
 Run `python IO-32.py`.
 
@@ -25,13 +25,13 @@ Run `python IO-32.py`.
     [Download IO-32.py](IO-32.py)
 
     ```python
-    """IO-32: MAD-X export leaves embedded multipoles of thick magnets inactive
+    """IO-32: MAD-X export writes thick-magnet multipoles that TWISS and TRACK ignore
 
-    Exporting a line to a MAD-X sequence writes the integrated additional multipoles (KNL/KSL) of a thick Bend, Sextupole or Octupole, and every order above the dipole of a thick Quadrupole, as attributes of the thick MAD-X element; MAD-X TWISS, and direct TRACK of a quadrupole or bend, ignore them, while PTC applies them. In a 1.400 m quadrupole with k₁ = 0.4000 m⁻² and an integrated sextupole error KNL[2] = 0.02000 m⁻², a 7.000 GeV/c proton launched at (x, y) = (3.000, 2.000) mm should exit with pᵧ changed by 0.1311 μrad, as native tracking and an equivalent split-quadrupole MAD-X sequence give; exported TWISS and TRACK return the clean quadrupole's orbit. Normal and skew orders 0 to 5 behave alike.
+    Exporting a line to a MAD-X sequence writes integrated additional multipoles (`KNL`, `KSL`) of thick `Bend`, `RBend`, `Sextupole`, `Octupole`, and `Multipole` elements, and higher orders of thick `Quadrupole` elements, onto the thick MAD-X element without warning. MAD-X PTC applies these arrays, while MAD-X `TWISS` and direct `TRACK` ignore them. For a 7.000 GeV/c proton at (x, y) = (3.000, 2.000) mm entering a 1.400 m quadrupole with gradient k₁ = 0.4000 m⁻² and `KNL[2]` = 0.02000 m⁻², native tracking and an explicit thin-lens MAD-X sequence shift exit vertical normalized momentum pᵧ by 0.1311 μrad, whereas exported `TWISS` and `TRACK` return the clean quadrupole orbit. Normal and skew orders 0 to 5 behave alike.
 
-    Setup: Needs cpymad (MAD-X) and SciPy, and runs on Linux so the script can list the loaded prebuilt libraries through /proc/self/maps.
+    Setup: Requires `cpymad` (MAD-X) and SciPy, and runs on Linux so the script can list loaded prebuilt libraries through `/proc/self/maps`.
 
-    For each family, order and polarity the script exports a field-free thick host carrying one embedded coefficient and tracks one ray in MAD-X TWISS, direct TRACK (Quadrupole and Bend) and PTC. The expected exit comes from the analytic multipole impulse between half bodies, which native tracking and a handwritten MAD-X sequence with an explicit thin lens reproduce; PTC is compared with DOP853 integration of the uniformly distributed field. A finite-gradient quadrupole with an embedded normal or skew sextupole error gives the realistic magnitude.
+    For each family, order, and polarity, the script exports a field-free thick host carrying one embedded coefficient and tracks one ray in MAD-X `TWISS`, direct `TRACK` (`Quadrupole` and `Bend`), and PTC. The expected exit comes from the analytic multipole impulse between half bodies, which native tracking and a handwritten thin-lens MAD-X sequence reproduce; PTC is compared against DOP853 integration of the uniformly distributed field. A finite-gradient quadrupole with an embedded normal or skew sextupole error checks the realistic magnitude.
     """
 
     import importlib

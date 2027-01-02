@@ -7,14 +7,14 @@ about the field axis and no longitudinal spin. A 1 GeV/c proton (anomalous magne
 1.793) entering a 0.7 m solenoid with `ks` = 0.8 m⁻¹ at (x, y) = (50, 20) mm, with zero transverse
 kinetic momentum and spin along x, exits with longitudinal spin −0.007126 instead of zero. Edge maps
 are off, and sixteen body pieces give the same result; orbit, spin length and the G = 0 case are
-correct.
+unaffected.
 
 The script gives the proton canonical momenta equal to the vector potential, so that it moves
 straight along the axis, and tracks it through the body-only solenoid in one piece and in sixteen,
 for G = 0 and G = 1.793. It compares the spin with the exact rotation about the axis by φ =
 −`ks`·L·(1 + G) and checks that position, kinetic momentum and spin length are unchanged. The G = 0
 case must agree and checks field normalization, rotation sign and path length; G = 1.793 shows the
-bug.
+discrepancy.
 """
 
 import numpy as np
@@ -83,7 +83,7 @@ if __name__ == "__main__":
     from _common import prepare, report
 
     prepare()
-    print("Spin enabled, radiation off; body-only solenoid, no fringe spin model involved.")
+    print("Spin enabled, radiation off; body-only solenoid (edges disabled).")
     print(
         "Expected: kinetic momentum parallel to B gives spin rotation -ks*L*(1+G) about z, with spin_z=0."
     )

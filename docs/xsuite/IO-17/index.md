@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [LINE parser components, loader.py:365–371](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/mad_parser/loader.py#L365-L371)<br>[reverse loader, lines 806–835](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/mad_parser/loader.py#L806-L835)<br>[load signature](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/load.py#L49-L55)<br>[MAD-X-only reverse_lines restriction](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/load.py#L80-L81)<br>[MAD-X dispatch](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/load.py#L104-L105)<br>[the reverse-loader test](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/tests/test_native_madloader.py#L584-L610)<br>[expressly supports native MAD-X lines and sequences](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/environment.rst#L1093-L1097)<br>[identifies this import path as supported](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/environment.rst#L1138-L1138) |
 
-Loading MAD-X input with reverse_lines can crash when any imported LINE has string composer components. The reverse loader treats every component as a placement object, including components in lines not selected for reversal. A valid 0.7300 m drift–quadrupole–drift LINE raises AttributeError, while the equivalent SEQUENCE reverses successfully with the expected order and fields. Forward loading succeeds for both representations.
+Loading MAD-X input with `reverse_lines` raises `AttributeError` when any imported `LINE` contains string components. The reverse loader treats every composer component across all imported lines as a placement object and accesses `.name` and `.from_`, even on lines not selected for reversal. A 0.7300 m drift–quadrupole–drift `LINE` fails with `AttributeError`, and an unselected `LINE` causes reversal of a selected `SEQUENCE` to fail with the same error. Equivalent `SEQUENCE`-only input reverses with the expected element order and quadrupole strength parity, and forward loading succeeds for both `LINE` and `SEQUENCE` inputs.
 
 Run `python IO-17.py` with [_madx_io.py](../helpers/_madx_io.py), [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,9 +26,17 @@ Run `python IO-17.py` with [_madx_io.py](../helpers/_madx_io.py), [_prebuilt.py]
     ```python
     """IO-17: Reverse MAD-X loading crashes on string LINE components
 
-    Loading MAD-X input with reverse_lines can crash when any imported LINE has string composer components. The reverse loader treats every component as a placement object, including components in lines not selected for reversal. A valid 0.7300 m drift–quadrupole–drift LINE raises AttributeError, while the equivalent SEQUENCE reverses successfully with the expected order and fields. Forward loading succeeds for both representations.
+    Loading MAD-X input with `reverse_lines` raises `AttributeError` when any imported `LINE` contains
+    string components. The reverse loader treats every composer component across all imported lines as a
+    placement object and accesses `.name` and `.from_`, even on lines not selected for reversal. A
+    0.7300 m drift–quadrupole–drift `LINE` fails with `AttributeError`, and an unselected `LINE` causes
+    reversal of a selected `SEQUENCE` to fail with the same error. Equivalent `SEQUENCE`-only input
+    reverses with the expected element order and quadrupole strength parity, and forward loading
+    succeeds for both `LINE` and `SEQUENCE` inputs.
 
-    Independently validate LINE and SEQUENCE inputs in MAD-X, then load both forward and reversed in Xtrack. Check nested LINE input and a reverse SEQUENCE with a separate unselected LINE, comparing order, total length and quadrupole field parity.
+    Independently validate `LINE` and `SEQUENCE` inputs in MAD-X, then load both forward and reversed in
+    Xtrack. Check nested `LINE` input and a reverse `SEQUENCE` with a separate unselected `LINE`,
+    comparing order, total length, and quadrupole field parity.
     """
 
     from _madx_io import consume

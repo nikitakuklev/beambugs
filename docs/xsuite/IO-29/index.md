@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [LineSegmentMap.__init__](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/line_segment_map.py#L303-L332)<br>[HybridClass serialization](https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/hybrid_class.py#L293-L353)<br>[constructor contract](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/line_segment_map.py#L151-L183)<br>[save/load contract](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/environment.rst#L1055-L1084) |
 
-Saving a LineSegmentMap with a prescribed synchrotron tune and reloading its dictionary or JSON raises AssertionError. For nonzero tune, the serializer retains four zero RF arrays that the fixed-tune constructor requires to be absent; at zero tune, omitted defaults also select the wrong mode. Reloading should preserve the element and its parameters, as required by the dictionary and JSON interfaces. A documented 26.00 km, 7.000 TeV/c proton-ring model saves successfully but restores zero of one lines. Nonlinear-RF round trips and the fixed-tune element's ordinary in-memory copy succeed.
+Saving a `LineSegmentMap` with a prescribed synchrotron tune (`qs`) and reloading its dictionary or JSON raises `AssertionError`. For nonzero tune, the serializer emits four zero RF arrays that the fixed-tune constructor rejects; at zero tune, omitted defaults select nonlinear mode and fail on the missing momentum-compaction factor. The dictionary and JSON interfaces are documented to reconstruct saved elements, lines, and environments with their parameters intact. A documented 26.00 km, 7.000 TeV/c proton-ring model saves without error, but the saved line fails to reload. Nonlinear-RF round trips and in-memory copies of the fixed-tune element succeed.
 
 Run `python IO-29.py`.
 
@@ -26,9 +26,9 @@ Run `python IO-29.py`.
     ```python
     """IO-29: Fixed-qs LineSegmentMap fails dictionary and JSON round trips
 
-    Saving a LineSegmentMap with a prescribed synchrotron tune and reloading its dictionary or JSON raises AssertionError. For nonzero tune, the serializer retains four zero RF arrays that the fixed-tune constructor requires to be absent; at zero tune, omitted defaults also select the wrong mode. Reloading should preserve the element and its parameters, as required by the dictionary and JSON interfaces. A documented 26.00 km, 7.000 TeV/c proton-ring model saves successfully but restores zero of one lines. Nonlinear-RF round trips and the fixed-tune element's ordinary in-memory copy succeed.
+    Saving a `LineSegmentMap` with a prescribed synchrotron tune (`qs`) and reloading its dictionary or JSON raises `AssertionError`. For nonzero tune, the serializer emits four zero RF arrays that the fixed-tune constructor rejects; at zero tune, omitted defaults select nonlinear mode and fail on the missing momentum-compaction factor. The dictionary and JSON interfaces are documented to reconstruct saved elements, lines, and environments with their parameters intact. A documented 26.00 km, 7.000 TeV/c proton-ring model saves without error, but the saved line fails to reload. Nonlinear-RF round trips and in-memory copies of the fixed-tune element succeed.
 
-    The script builds a fixed-tune element and a documented one-turn ring map inline. It checks element dictionaries and public Line and Environment reloads against exact field preservation. Removing the four inactive RF fields isolates the nonzero-tune conflict, while zero-tune and other-mode cases expose the mode-selection boundary.
+    The script builds a fixed-tune element and a documented one-turn ring map inline. It checks element dictionaries and public `Line` and `Environment` reloads against exact field preservation. Removing the four inactive RF fields isolates the nonzero-tune conflict, while zero-tune and other-mode cases expose the mode-selection boundary.
     """
 
     import os

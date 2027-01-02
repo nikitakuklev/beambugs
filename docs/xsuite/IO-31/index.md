@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xcoll commit [`e1b41d3`](https://github.com/xsuite/xcoll/commit/e1b41d333142), committed 2026-11-18 |
+| Last reproduced | 2027-01-01 on xcoll release [v0.13.4](https://github.com/xsuite/xcoll/tree/v0.13.4) (`06d0ce0`) |
 | Source | [BaseCollimator serialization and constructor](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/beam_elements/base.py#L270-L314)<br>[Gap getters](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/beam_elements/base.py#L991-L1016)<br>[BaseCrystal](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/beam_elements/base.py#L1225-L1275)<br>[HybridClass.to_dict and _static_from_dict](https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/hybrid_class.py#L293-L343)<br>[save/load contract](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/environment.rst#L1055-L1084) |
 
-Saving a finite-jaw collimator after assigning reference optics produces both physical jaw positions and gaps in beam-size units. Reloading raises ValueError because the constructor forbids both representations, although the save/load contract requires preservation of the physical geometry. For a 0.6000 m absorber with jaws at ±2.000 mm, in a 7.000 TeV/c proton beam with 3.500 µm normalized emittance at a 100.0 m horizontal β function, the saved gap is 9.234 beam sizes and neither the element nor its line reloads. BlackAbsorber, BlackCrystal, EverestCollimator and EverestCrystal dictionaries all exhibit the conflict. Unassigned zero-tilt jaw-only absorbers and assigned fully open jaws reload successfully.
+Saving a finite-jaw collimator after assigning reference optics writes both physical jaw positions (`jaw`) and beam-size gaps (`gap`). Reloading the saved dictionary or JSON raises `ValueError` because the constructor rejects payloads containing both fields, whereas the save/load interface is documented to reconstruct saved elements, lines, and environments. For a 0.6000 m absorber with jaws at ±2.000 mm in a 7.000 TeV/c proton beam with 3.500 µm normalized emittance at horizontal β function 100.0 m, the saved gap is 9.234 beam sizes and neither the element nor its line reloads. `BlackAbsorber`, `BlackCrystal`, `EverestCollimator`, and `EverestCrystal` dictionaries all exhibit the conflict. Unassigned zero-tilt jaw-only absorbers and assigned fully open jaws reload without error.
 
 Run `python IO-31.py`.
 
@@ -26,9 +26,9 @@ Run `python IO-31.py`.
     ```python
     """IO-31: Optics-assigned collimators serialize mutually exclusive jaw and gap fields
 
-    Saving a finite-jaw collimator after assigning reference optics produces both physical jaw positions and gaps in beam-size units. Reloading raises ValueError because the constructor forbids both representations, although the save/load contract requires preservation of the physical geometry. For a 0.6000 m absorber with jaws at ±2.000 mm, in a 7.000 TeV/c proton beam with 3.500 µm normalized emittance at a 100.0 m horizontal β function, the saved gap is 9.234 beam sizes and neither the element nor its line reloads. BlackAbsorber, BlackCrystal, EverestCollimator and EverestCrystal dictionaries all exhibit the conflict. Unassigned zero-tilt jaw-only absorbers and assigned fully open jaws reload successfully.
+    Saving a finite-jaw collimator after assigning reference optics writes both physical jaw positions (`jaw`) and beam-size gaps (`gap`). Reloading the saved dictionary or JSON raises `ValueError` because the constructor rejects payloads containing both fields, whereas the save/load interface is documented to reconstruct saved elements, lines, and environments. For a 0.6000 m absorber with jaws at ±2.000 mm in a 7.000 TeV/c proton beam with 3.500 µm normalized emittance at horizontal β function 100.0 m, the saved gap is 9.234 beam sizes and neither the element nor its line reloads. `BlackAbsorber`, `BlackCrystal`, `EverestCollimator`, and `EverestCrystal` dictionaries all exhibit the conflict. Unassigned zero-tilt jaw-only absorbers and assigned fully open jaws reload without error.
 
-    The script assigns analytic drift optics to an absorber and checks element dictionaries and line JSON reloads against physical-geometry preservation. Controls cover unassigned zero-tilt jaws, pending gaps, open jaws, copying and removal of the derived gap. Additional cases exercise a gap-origin setting, one-sided jaws, inactive elements and transverse rotation.
+    The script assigns analytic drift optics to an absorber and checks element dictionaries and line JSON reloads against physical-geometry preservation. Controls cover unassigned zero-tilt jaws, pending gaps, open jaws, copying, and removal of the derived gap. Additional cases exercise a gap-origin setting, one-sided jaws, inactive elements, and transverse rotation.
     """
 
     import contextlib
@@ -202,7 +202,7 @@ Run `python IO-31.py`.
     ```python
     """IO-31: Independent covariance, public reloads and four collimator classes
 
-    Setup: Pass --api modern for Xcoll 0.13.1 or --api legacy for Xcoll 0.12.5.
+    Setup: Pass `--api modern` for Xcoll >= 0.13.1 or `--api legacy` for Xcoll 0.12.5.
 
     The script propagates covariance matrices and orbit vectors analytically before assigning optics through the public line API. It checks element, line and environment reconstruction, four element classes on the modern API, and geometry-preserving controls.
     """
@@ -380,7 +380,7 @@ Run `python IO-31.py`.
         print("CONTROL_remove_gap: observed=element_and_line_geometry_equal expected=same")
 
         # A gap-only wire record is accepted; reassigning its optics recovers the jaws
-        # to the getter's six-decimal gap precision, rather than exact physical jaws.
+        # to the getter's six-decimal gap precision.
         gap_only = copy.deepcopy(saved)
         del gap_only["jaw"]
         restored = type(raw).from_dict(gap_only)

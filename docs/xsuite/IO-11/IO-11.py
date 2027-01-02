@@ -1,8 +1,19 @@
-"""IO-11: Survey assigns fictitious physical exits to thin elements
+"""IO-11: Survey separates physical entrances and exits of thin elements
 
-Surveying thin elements with yaw or pitch reports a fictitious separation between their physical entrance and exit. The survey uses a thin slice's integrated-strength weight as a geometric length and also mishandles complete thin Multipoles carrying a nonzero length field. A 0.8000 m quadrupole with 1.700 mrad yaw and four equal kicks acquires a 0.3400 mm horizontal exit error per kick. Independent rigid geometry requires coincident endpoints; thick elements and thick slices give the correct positions.
+Surveying thin elements with nonzero yaw or pitch separates their reported physical entrance and
+exit positions, although zero-length elements occupy a single physical plane. The misaligned survey
+computes geometric length from `length * weight` without checking `isthick`, applying a thin
+slice's strength weight as a physical length and doing the same for standalone thin `Multipole`
+elements carrying a nonzero `length` field. For a 0.8000 m quadrupole with 1.700 mrad yaw and four
+equal thin kicks, each kick's reported horizontal exit is displaced by 0.3400 mm from its entrance.
+Rigid-body geometry requires coincident endpoints; nominal survey columns, thick elements, thick
+slices, and zero-strength native kick tracking agree with the geometry.
 
-The script compares physical survey endpoints with a straight rigid axis derived from the documented rotation matrices. It checks four magnetic and two RF families, thick controls, standalone thin Multipoles and reversed survey endpoints. Zero-strength native kick maps independently check that the supported thin elements have no geometric advance, using serial prebuilt kernels with compilation forbidden.
+The script compares physical survey endpoints with a straight rigid axis derived from the documented
+rotation matrices. It checks four magnetic and two RF families, thick controls, standalone thin
+Multipoles, and reversed survey endpoints. Zero-strength native kick maps independently check that
+the thin elements have no geometric advance, using serial prebuilt kernels with compilation
+disabled.
 """
 
 import math

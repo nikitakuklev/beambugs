@@ -1,17 +1,17 @@
 """TRK-07: Optimization disables radiation in curved-body RBend slices
 
-`Line.optimize_for_tracking()` silently turns off the configured mean synchrotron radiation in thin
-slices of a curved-body `RBend`. The classical radiated power predicts a finite energy loss, the
-unoptimized slices reproduce it, and an equivalent sector `Bend` keeps it after optimization. For a
-3 GeV/c electron in a rectangular bend with 1 m arc length, bend angle 0.01 rad and `Teapot(1)`
-slicing, optimization changes the energy loss from 114.0 eV to zero. The `straight-body` model
-bypasses this conversion.
+`Line.optimize_for_tracking()` disables configured mean synchrotron radiation in thin slices of a
+curved-body `RBend`. The classical radiated power predicts a finite energy loss, the unoptimized
+slices reproduce it, and an equivalent sector `Bend` retains it after optimization. For a 3 GeV/c
+electron in a rectangular bend with 1 m arc length, bend angle 0.01 rad and `Teapot(1)` slicing,
+optimization changes the energy loss from 114.0 eV to zero. The `straight-body` model bypasses this
+conversion.
 
 The script builds a sector `Bend` and an `RBend` of equal arc length and angle, slices each with
 `Teapot(1)`, enables mean radiation and tracks the reference electron before and after optimization.
 The loss before optimization must match the classical radiated energy U, applied as in the mean-kick
 model by scaling the momentum by 1 − U/E₀ with E₀ the reference energy, and optimization must leave
-the particle's energy unchanged. The sector bend is the control; the `RBend` shows the bug.
+the particle's energy unchanged. The sector bend is the control; the `RBend` shows the discrepancy.
 """
 
 import numpy as np
@@ -36,7 +36,7 @@ def evaluate():
         loss_before = -float(before.ptau[0]) * p0c
         # Independent Larmor power, using the physical constants of the C model.
         # U = (2/3) r_e gamma^2 p0c^2 angle^2 / (m L). The mean-kick model scales
-        # momentum by 1-U/E0 rather than subtracting U.
+        # momentum by 1-U/E0.
         mass = xt.ELECTRON_MASS_EV
         energy0 = np.hypot(p0c, mass)
         gamma0 = energy0 / mass

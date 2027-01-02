@@ -9,13 +9,13 @@ hide:
 | | |
 |---|---|
 | Code | [Xsuite](../index.md) · Collective effects |
-| Priority | P2 |
+| Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
+| Last reproduced | 2027-01-01 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
 | Source | [SpaceChargeBiGaussian.to_dict, spacecharge.py:197–206](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/beam_elements/spacecharge.py#L197-L206)<br>[The constructor, lines 208–257](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/beam_elements/spacecharge.py#L208-L257)<br>[base_element.py:412–420](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/base_element.py#L412-L420)<br>[BeamElement.from_dict, lines 872–879](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/base_element.py#L872-L879)<br>[line element reconstruction, line.py:7935–7941](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/line.py#L7935-L7941)<br>[HybridClass._static_from_dict, hybrid_class.py:325–332](https://github.com/xsuite/xobjects/blob/dfe34ae824bd8b202015f4350e655238b5bb9511/xobjects/hybrid_class.py#L325-L332)<br>[environment and line JSON round trips, environment.rst:1058–1083](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/environment.rst#L1058-L1083)<br>[placement definitions, apireference.rst:683–710](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/apireference.rst#L683-L710)<br>[frozen/quasi-frozen Gaussian modes, spacechargeauto.rst:4–9](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/spacechargeauto.rst#L4-L9) |
 
-Constructing a Gaussian space-charge lens (`SpaceChargeBiGaussian`) with placement keywords, or reloading a placed lens from a dictionary or JSON, silently resets its placement. Stored shifts, rotations and rotation anchor are discarded by the constructor. For a 0.3000 m frozen round lens with 1.400 mm transverse rms size, 120.0 mm longitudinal rms size, population 1.200×10¹⁰ and shifts (4.000, −3.000) mm, a 2.100 GeV/c proton at the lens center receives normalized transverse momentum kicks (4.778×10⁻⁷, −3.584×10⁻⁷) instead of (0, 0). Gauss's law and explicitly assigned alignment agree; unaligned reloads preserve the kick.
+Constructing a frozen Gaussian space-charge lens (`SpaceChargeBiGaussian` with `update_on_track=False`) with placement keywords, or reloading a placed frozen lens from a dictionary or JSON, resets its inherited shifts, rotations and rotation anchor to zero. For a 0.3000 m frozen round lens with 1.400 mm transverse RMS size, 120.0 mm longitudinal RMS size, population 1.200 × 10¹⁰ and shifts (4.000, −3.000) mm, a 2.100 GeV/c proton at the lens centre receives normalized transverse momentum kicks (4.778 × 10⁻⁷, −3.584 × 10⁻⁷) instead of (0, 0). Gauss's law and post-construction placement assignment agree. Field-map centroids `mean_x` and `mean_y` survive reload for translations, whereas roll has no equivalent field; unaligned reloads and `copy()` are unaffected.
 
 Run `python COL-23.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,9 +26,20 @@ Run `python COL-23.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     ```python
     """COL-23: Gaussian space-charge construction and reload discard placement
 
-    Constructing a Gaussian space-charge lens (`SpaceChargeBiGaussian`) with placement keywords, or reloading a placed lens from a dictionary or JSON, silently resets its placement. Stored shifts, rotations and rotation anchor are discarded by the constructor. For a 0.3000 m frozen round lens with 1.400 mm transverse rms size, 120.0 mm longitudinal rms size, population 1.200×10¹⁰ and shifts (4.000, −3.000) mm, a 2.100 GeV/c proton at the lens center receives normalized transverse momentum kicks (4.778×10⁻⁷, −3.584×10⁻⁷) instead of (0, 0). Gauss's law and explicitly assigned alignment agree; unaligned reloads preserve the kick.
+    Constructing a frozen Gaussian space-charge lens (`SpaceChargeBiGaussian` with
+    `update_on_track=False`) with placement keywords, or reloading a placed frozen lens from a
+    dictionary or JSON, resets its inherited shifts, rotations and rotation anchor to zero. For a
+    0.3000 m frozen round lens with 1.400 mm transverse RMS size, 120.0 mm longitudinal RMS size,
+    population 1.200 × 10¹⁰ and shifts (4.000, −3.000) mm, a 2.100 GeV/c proton at the lens centre
+    receives normalized transverse momentum kicks (4.778 × 10⁻⁷, −3.584 × 10⁻⁷) instead of (0, 0).
+    Gauss's law and post-construction placement assignment agree. Field-map centroids `mean_x` and
+    `mean_y` survive reload for translations, whereas roll has no equivalent field; unaligned reloads
+    and `copy()` are unaffected.
 
-    Track round and elliptical frozen lenses through direct construction, dictionary and JSON reconstruction, with explicitly assigned placement and unaligned controls. Compare their kicks with Gauss's law or an independent Poisson integral, and check all eight inherited placement fields. JSON round trips use in-memory streams.
+    The script tracks round and elliptical frozen lenses through direct construction, dictionary and
+    JSON reconstruction (using in-memory streams), with post-construction placement, `copy()`,
+    unaligned reloads and `mean_x`/`mean_y` centroids as controls. It compares kicks with Gauss's law
+    or an independent Poisson integral and inspects all eight inherited placement fields.
     """
 
     import copy
@@ -190,8 +201,7 @@ Run `python COL-23.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
                 )
             )
 
-    # Scalar reconstruction scope: all eight inherited placement fields are real
-    # serialized xofields, not arbitrary Python metadata.
+    # Check scalar reconstruction of all eight inherited placement xofields.
     fields = dict(
         shift_x=0.002,
         shift_y=-0.001,

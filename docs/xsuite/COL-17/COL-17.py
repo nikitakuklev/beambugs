@@ -1,12 +1,11 @@
 """COL-17: All-lost tracking calls freeze wake history
 
 `WakeTracker.track` returns early when no particle is alive, before advancing the stored wake-source
-history, so a turn in which the whole bunch is lost does not age the history. A turn without sources
-must still age it, as calls with live particles outside the slicing window or with zero weight do,
-and direct convolution gives the expected delays and expiry. With a three-turn history in a 20 m
-ring and a 1.4 GeV/c proton source of weight 5, a witness one empty turn later receives `px` = 4.024
-× 10⁻⁹ instead of 2.441 × 10⁻⁹, and two empty turns later 4.024 × 10⁻⁹ instead of 0, after the
-source should have expired.
+history, so a turn with no surviving particles does not age previous source moments. Calls with live
+particles outside the slicing window or with zero weight do age the history, matching direct
+convolution and `num_turns` expiry. With a three-turn history in a 20 m ring and a 1.4 GeV/c proton
+source of weight 5, a witness one empty turn later receives `px` = 4.024 × 10⁻⁹ instead of 2.441 ×
+10⁻⁹, and two empty turns later 4.024 × 10⁻⁹ instead of 0 once the three-turn window has elapsed.
 
 The script uses four slices over [−1, 1] m and a causal transverse wake W(d) = 10¹⁹·exp(d/40) for d
 < −5 m and zero otherwise, so no kick arises within the same turn. A source at ζ = 0.75 m is

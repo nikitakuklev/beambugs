@@ -1,8 +1,18 @@
 """IO-18: MAD-X LINE export calls converters with obsolete arguments
 
-Exporting a line with `Line.to_madx_sequence(..., mode="line")` raises exceptions for ordinary elements instead of returning the documented MAD-X LINE. The branch passes element names and the Line object to converters that now expect an element reference, causing duplicate-argument TypeErrors for quadrupoles, drifts and other types; bends raise a ValueError. Thirteen of fourteen registered element types that serialize in sequence mode fail in line mode. Marker-only lines succeed. A separately handwritten MAD-X LINE preserves a 2.625 m test lattice and its quadrupole parameters exactly, as does default sequence export.
+Exporting a line with `Line.to_madx_sequence(..., mode="line")` raises `TypeError` or `ValueError`
+for most registered element classes instead of returning a MAD-X `LINE`. The `mode="line"` branch
+bypasses the generic element dispatcher and passes `(name, line, mad_type=...)` to element
+converters whose signatures expect an element reference, producing duplicate-argument `TypeError`
+for quadrupoles, drifts, and other classes and `ValueError` for bends. Thirteen of fourteen
+registered element classes that serialize in sequence mode fail in line mode, while marker-only
+lines succeed because the `Marker` converter retains the older signature. Default sequence export
+and a handwritten MAD-X `LINE` preserve a 2.625 m test lattice and its quadrupole parameters
+exactly.
 
-Export every registered element type in both modes and independently inspect converter argument binding. Validate a handwritten 2.625 m MAD-X LINE against sequence export, and check marker-only, replica, aperture and sliced controls.
+Export every registered element type in both modes and independently inspect converter argument
+binding. Validate a handwritten 2.625 m MAD-X `LINE` against sequence export, and check marker-only,
+replica, aperture, and sliced controls.
 """
 
 import inspect

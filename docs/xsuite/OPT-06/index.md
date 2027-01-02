@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [`_get_chromatic_functions`, chromatic_functions.py:110–134](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/chromatic_functions.py#L110-L134) |
 
-A periodic Twiss over a named subrange of a line reports a second-order chromaticity that depends on the range's absolute longitudinal position s. Differentiating the prescribed tune polynomial twice gives the correct value, and moving an otherwise unchanged range along s cannot change it. For a 2 m `LineSegmentMap` with horizontal tune Qₓ(δ) = 0.2 + 1.2δ + 1.2δ², δ being the relative momentum deviation, a 10 m drift placed before it, outside the selected range and not tracked, changes the reported `ddqx` (d²Qₓ/dδ²) from 2.400 to 86.40, a factor of 36.00 for both finite-difference steps tried. The error arises for constant-energy periodic ranges that start after s = 0; the tune, the first-order chromaticity and the drift-free control are correct.
+Computing chromaticity (`chrom=True`) over a named subrange of a line scales second-order chromaticity by the squared ratio of the range's absolute end position to its length, in both periodic and open Twiss. Differentiating the prescribed tune polynomial twice gives the exact value, which is invariant under shifting the range along longitudinal coordinate s. For a 2 m `LineSegmentMap` with horizontal tune Qₓ(δ) = 0.2 + 1.2δ + 1.2δ², where δ is the relative momentum deviation, placing an untracked 10 m drift before it changes `ddqx` (d²Qₓ/dδ²) from 2.400 to 86.40, a factor of 36.00 at both finite-difference steps. Tune, first-order chromaticity, and subranges starting at s = 0 agree with the analytic values.
 
 Run `python OPT-06.py` with [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,14 +26,14 @@ Run `python OPT-06.py` with [_common.py](../helpers/_common.py) in the same dire
     ```python
     """OPT-06: A subrange's second-order chromaticity depends on its absolute s position
 
-    A periodic Twiss over a named subrange of a line reports a second-order chromaticity that depends on
-    the range's absolute longitudinal position s. Differentiating the prescribed tune polynomial twice
-    gives the correct value, and moving an otherwise unchanged range along s cannot change it. For a 2 m
-    `LineSegmentMap` with horizontal tune Qₓ(δ) = 0.2 + 1.2δ + 1.2δ², δ being the relative momentum
-    deviation, a 10 m drift placed before it, outside the selected range and not tracked, changes the
-    reported `ddqx` (d²Qₓ/dδ²) from 2.400 to 86.40, a factor of 36.00 for both finite-difference steps
-    tried. The error arises for constant-energy periodic ranges that start after s = 0; the tune, the
-    first-order chromaticity and the drift-free control are correct.
+    Computing chromaticity (`chrom=True`) over a named subrange of a line scales second-order
+    chromaticity by the squared ratio of the range's absolute end position to its length, in both
+    periodic and open Twiss. Differentiating the prescribed tune polynomial twice gives the exact value,
+    which is invariant under shifting the range along longitudinal coordinate s. For a 2 m
+    `LineSegmentMap` with horizontal tune Qₓ(δ) = 0.2 + 1.2δ + 1.2δ², where δ is the relative momentum
+    deviation, placing an untracked 10 m drift before it changes `ddqx` (d²Qₓ/dδ²) from 2.400 to 86.40,
+    a factor of 36.00 at both finite-difference steps. Tune, first-order chromaticity, and subranges
+    starting at s = 0 agree with the analytic values.
 
     The script places that `LineSegmentMap` after a drift of length 0 or 10 m, ending at a marker, and
     runs a periodic `twiss4d` over the segment alone with finite-difference steps `delta_chrom` = 10⁻³

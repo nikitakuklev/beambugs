@@ -12,11 +12,11 @@ hide:
 | Priority | P3 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Tags | <span class="bb-tag">extreme-regime</span> <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Source | [`Wedge_single_particle`, track_wedge.h:23–51](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_wedge.h#L23-L51)<br>[public Wedge API, wedge.py:9–23](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/wedge.py#L9-L23)<br>[both orderings, wedge.h:23–32](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/wedge.h#L23-L32)<br>[dipole-wedge map, xtrack.tex:2754–2782](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xtrack.tex#L2754-L2782)<br>[track_wedge.h:92–97](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_wedge.h#L92-L97) |
 
-A dipole wedge returns NaN coordinates for a valid particle almost tangent to its entrance plane. For wedge angle −0.1000 rad and normalized dipole strength 0.2500 m⁻¹, rounding pushes an inverse-sine argument above one, although the stored momenta give positive squared longitudinal momentum. High-precision circle-plane geometry gives a finite 6.805 mm flight path and arrival coordinate ζ = −6.805 mm. The particle remains marked alive, and reversing the horizontal coordinates, field and wedge angle produces the same failure.
+A dipole wedge returns NaN coordinates for a valid particle almost tangent to its entrance plane. For wedge angle −0.1000 rad and normalized dipole strength 0.2500 m⁻¹, intermediate floating-point rounding pushes a domain-restricted argument outside its real range, although the stored transverse momenta give positive squared longitudinal momentum. High-precision circle-plane geometry gives a finite 6.805 mm flight path and arrival coordinate ζ = −6.805 mm. The particle remains marked alive, and reversing the horizontal coordinates, field and wedge angle produces the same result; ordinary momenta pass.
 
 Run `python TRK-21.py` with [_prebuilt.py](../helpers/_prebuilt.py), [_wedge_geometry.py](../helpers/_wedge_geometry.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -27,7 +27,7 @@ Run `python TRK-21.py` with [_prebuilt.py](../helpers/_prebuilt.py), [_wedge_geo
     ```python
     """TRK-21: Dipole wedge returns NaNs for valid near-grazing momenta
 
-    A dipole wedge returns NaN coordinates for a valid particle almost tangent to its entrance plane. For wedge angle −0.1000 rad and normalized dipole strength 0.2500 m⁻¹, rounding pushes an inverse-sine argument above one, although the stored momenta give positive squared longitudinal momentum. High-precision circle-plane geometry gives a finite 6.805 mm flight path and arrival coordinate ζ = −6.805 mm. The particle remains marked alive, and reversing the horizontal coordinates, field and wedge angle produces the same failure.
+    A dipole wedge returns NaN coordinates for a valid particle almost tangent to its entrance plane. For wedge angle −0.1000 rad and normalized dipole strength 0.2500 m⁻¹, intermediate floating-point rounding pushes a domain-restricted argument outside its real range, although the stored transverse momenta give positive squared longitudinal momentum. High-precision circle-plane geometry gives a finite 6.805 mm flight path and arrival coordinate ζ = −6.805 mm. The particle remains marked alive, and reversing the horizontal coordinates, field and wedge angle produces the same result; ordinary momenta pass.
 
     Track fixed valid protons through both public Wedge map orderings and their horizontal reflections. Solve the Lorentz circle intersection with the rotated plane at 80 decimal digits using a rationalized half-angle quadratic. Check ordinary momenta and distinguish the adjacent valid and invalid stored inputs.
     """
@@ -82,7 +82,7 @@ Run `python TRK-21.py` with [_prebuilt.py](../helpers/_prebuilt.py), [_wedge_geo
                 matches.append(case("grazing", sign, px, py, order))
             case("ordinary_control", sign, 0.4, 0.8, 0, control=True)
             case("inside_neighbor", sign, math.nextafter(px, 0), py, 0)
-            # Exclude genuinely invalid input instead of silently clipping its domain.
+            # Verify that the next outward neighbor is genuinely invalid and exclude it.
             outside = math.nextafter(px, math.inf)
             pz2 = 1 - mp.mpf(outside) ** 2 - mp.mpf(py) ** 2
             assert pz2 < 0

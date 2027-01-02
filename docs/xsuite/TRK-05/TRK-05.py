@@ -1,17 +1,17 @@
 """TRK-05: Sliced thick Multipole repeats the full reference bend angle
 
 Thin slicing of a `Multipole(isthick=True)` applies the element's full reference bend angle `hxl` in
-every slice, so each extra slice adds spurious bending. At the reference momentum, a dipole kick
-`knl[0]` equal to `hxl` cancels the reference-frame kick exactly, so a particle starting on the
-reference orbit must stay there for any number of slices. For a 1 m element with `knl[0]` = `hxl` =
-0.01 rad and a 1 GeV/c proton, four slices give x = 15.00 mm and normalized horizontal momentum `px`
-= 0.03000 instead of zero for both. The unsliced element and a single slice keep the particle on
-axis.
+every slice, so each additional slice adds an extra reference bend. At the reference momentum, a
+dipole kick `knl[0]` equal to `hxl` cancels the reference-frame kick exactly, leaving a particle
+starting on the reference orbit on axis for any slice count. For a 1 m element with `knl[0]` = `hxl`
+= 0.01 rad and a 1 GeV/c proton, four slices give x = 15.00 mm and normalized horizontal momentum
+`px` = 0.03000 instead of zero for both. The unsliced element and a single slice keep the particle
+on axis.
 
 The script tracks the reference proton from the origin through the element unsliced and with
 `Teapot(1)`, `Teapot(2)` and `Teapot(4)` slicing, and expects x = `px` = 0 each time to an absolute
 tolerance of 2 × 10⁻¹⁵. The unsliced and single-slice cases must pass; two and four slices show the
-bug.
+discrepancy.
 """
 
 import numpy as np

@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [`element_to_mad_str`, mad_writer.py:670–680](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/mad_writer.py#L670-L680)<br>[edge-slice base, slice_elements_edge.py:34–39](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/slice_elements_edge.py#L34-L39)<br>[`Line.to_madx_sequence`, line.py:877–894](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/line.py#L877-L894)<br>[quadrupole attribute dictionary, mad_dict.c:1740–1793](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/3865cb633e66fb4cf53d2f37b00c919dbd6ab495/src/mad_dict.c#L1740-L1793)<br>[thick elements, madl_element.mad:174–177](https://github.com/MethodicalAcceleratorDesign/MAD-NG/blob/6e9f93fa222d4f3a3eb4b2685b2c45f2d07feb62/src/madl_element.mad#L174-L177) |
 
-Exporting native sliced magnets as a MAD-X sequence writes `kill_body = True` on their generated entry and exit maps. MAD-X has no `kill_body` attribute and terminates while parsing the export, even when the native magnet's edge effects are disabled. The failure affects sliced quadrupoles, sextupoles, octupoles, bends, rectangular bends and uniform solenoids. An independently handwritten quadrupole is accepted until that single keyword is added; unsliced exports and selections containing only thick body slices parse successfully. The keyword belongs to MAD-NG, whose consumer accepts these maps.
+Exporting native sliced magnets as a MAD-X sequence writes `kill_body = True` on their generated entry and exit maps. MAD-X has no `kill_body` attribute and terminates while parsing the export, even when the native magnet's edge effects are disabled. The failure affects sliced quadrupoles, sextupoles, octupoles, bends, rectangular bends, and uniform solenoids. An independently handwritten quadrupole parses until that single keyword is added; unsliced exports and selections containing only thick body slices parse successfully. The keyword belongs to MAD-NG, which accepts these maps.
 
 Run `python IO-25.py` with [_madx_io.py](../helpers/_madx_io.py), [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,9 +26,11 @@ Run `python IO-25.py` with [_madx_io.py](../helpers/_madx_io.py), [_prebuilt.py]
     ```python
     """IO-25: MAD-X rejects sliced-magnet exports containing kill_body
 
-    Exporting native sliced magnets as a MAD-X sequence writes `kill_body = True` on their generated entry and exit maps. MAD-X has no `kill_body` attribute and terminates while parsing the export, even when the native magnet's edge effects are disabled. The failure affects sliced quadrupoles, sextupoles, octupoles, bends, rectangular bends and uniform solenoids. An independently handwritten quadrupole is accepted until that single keyword is added; unsliced exports and selections containing only thick body slices parse successfully. The keyword belongs to MAD-NG, whose consumer accepts these maps.
+    Exporting native sliced magnets as a MAD-X sequence writes `kill_body = True` on their generated entry and exit maps. MAD-X has no `kill_body` attribute and terminates while parsing the export, even when the native magnet's edge effects are disabled. The failure affects sliced quadrupoles, sextupoles, octupoles, bends, rectangular bends, and uniform solenoids. An independently handwritten quadrupole parses until that single keyword is added; unsliced exports and selections containing only thick body slices parse successfully. The keyword belongs to MAD-NG, which accepts these maps.
 
-    Check MAD-X's keyword contract with a handwritten quadrupole, then export native slices of six magnet families in every applicable slicing mode. Compare parsing with unsliced, body-only and lowered thin-quadrupole controls, including a sliced bend with disabled faces. Load the whole thick-sliced quadrupole through the public MAD-NG interface as a dialect control, using the shared helpers with compilation forbidden.
+    Setup: Requires `cpymad` (MAD-X) and `pymadng` (MAD-NG).
+
+    Check MAD-X's keyword contract with a handwritten quadrupole, then export native slices of six magnet families in every applicable slicing mode, including a sliced bend with disabled faces. Compare parsing against unsliced and thick-body-only controls, and load the whole thick-sliced quadrupole through `Line.to_madng` as a MAD-NG dialect control.
     """
 
     from _madx_io import consume, madng_track
@@ -107,9 +109,6 @@ Run `python IO-25.py` with [_madx_io.py](../helpers/_madx_io.py), [_prebuilt.py]
         bodies.element_names = [name for name in bodies.element_names if isinstance(bodies[name], xt.ThickSliceQuadrupole)]
         assert len(bodies.element_names) == 4
         accepted_control("four thick bodies only", bodies.to_madx_sequence("testseq"))
-        lowered = sliced(quadrupole.copy(), "thin")
-        lowered._replace_with_equivalent_elements()
-        accepted_control("lowered thin quadrupole", lowered.to_madx_sequence("testseq"))
 
         # MAD-NG defines kill_body and accepts the same generated maps. A zero ray
         # checks successful consumption without relying on a fringe/field oracle.

@@ -6,13 +6,13 @@ kick has the opposite sign, and an explicit inverse element with both residual k
 restores the initial state exactly. For a 1.4 m, 3 A, 12 kV lens with radii 1 and 4 mm and residual
 normalized kicks (2.3, −4.1) × 10⁻⁷, a 1 GeV/c proton in the core returns with normalized transverse
 momenta (`px`, `py`) = (4.600, −8.200) × 10⁻⁷ instead of zero. The annular electron-lens force
-round-trips correctly.
+round-trips as expected.
 
 The script tracks two 1 GeV/c protons, one inside the core and one in the annulus, forward through
 the lens and back with `Line.track(backtrack=True)`, and expects their transverse momenta to return
 to exactly zero with positions and momentum deviation unchanged. As controls, the annular proton
 must round-trip, and an explicit inverse with negated length and residual kicks must restore both
-protons. It runs serially on the installed prebuilt CPU kernels with kernel compilation forbidden.
+protons.
 """
 
 from _prebuilt import CTX, identity, kernels, np, particles, report, xt

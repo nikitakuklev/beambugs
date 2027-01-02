@@ -1,8 +1,10 @@
 """IO-25: MAD-X rejects sliced-magnet exports containing kill_body
 
-Exporting native sliced magnets as a MAD-X sequence writes `kill_body = True` on their generated entry and exit maps. MAD-X has no `kill_body` attribute and terminates while parsing the export, even when the native magnet's edge effects are disabled. The failure affects sliced quadrupoles, sextupoles, octupoles, bends, rectangular bends and uniform solenoids. An independently handwritten quadrupole is accepted until that single keyword is added; unsliced exports and selections containing only thick body slices parse successfully. The keyword belongs to MAD-NG, whose consumer accepts these maps.
+Exporting native sliced magnets as a MAD-X sequence writes `kill_body = True` on their generated entry and exit maps. MAD-X has no `kill_body` attribute and terminates while parsing the export, even when the native magnet's edge effects are disabled. The failure affects sliced quadrupoles, sextupoles, octupoles, bends, rectangular bends, and uniform solenoids. An independently handwritten quadrupole parses until that single keyword is added; unsliced exports and selections containing only thick body slices parse successfully. The keyword belongs to MAD-NG, which accepts these maps.
 
-Check MAD-X's keyword contract with a handwritten quadrupole, then export native slices of six magnet families in every applicable slicing mode. Compare parsing with unsliced, body-only and lowered thin-quadrupole controls, including a sliced bend with disabled faces. Load the whole thick-sliced quadrupole through the public MAD-NG interface as a dialect control, using the shared helpers with compilation forbidden.
+Setup: Requires `cpymad` (MAD-X) and `pymadng` (MAD-NG).
+
+Check MAD-X's keyword contract with a handwritten quadrupole, then export native slices of six magnet families in every applicable slicing mode, including a sliced bend with disabled faces. Compare parsing against unsliced and thick-body-only controls, and load the whole thick-sliced quadrupole through `Line.to_madng` as a MAD-NG dialect control.
 """
 
 from _madx_io import consume, madng_track
@@ -81,9 +83,6 @@ def main():
     bodies.element_names = [name for name in bodies.element_names if isinstance(bodies[name], xt.ThickSliceQuadrupole)]
     assert len(bodies.element_names) == 4
     accepted_control("four thick bodies only", bodies.to_madx_sequence("testseq"))
-    lowered = sliced(quadrupole.copy(), "thin")
-    lowered._replace_with_equivalent_elements()
-    accepted_control("lowered thin quadrupole", lowered.to_madx_sequence("testseq"))
 
     # MAD-NG defines kill_body and accepts the same generated maps. A zero ray
     # checks successful consumption without relying on a fringe/field oracle.

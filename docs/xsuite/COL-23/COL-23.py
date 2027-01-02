@@ -1,8 +1,19 @@
 """COL-23: Gaussian space-charge construction and reload discard placement
 
-Constructing a Gaussian space-charge lens (`SpaceChargeBiGaussian`) with placement keywords, or reloading a placed lens from a dictionary or JSON, silently resets its placement. Stored shifts, rotations and rotation anchor are discarded by the constructor. For a 0.3000 m frozen round lens with 1.400 mm transverse rms size, 120.0 mm longitudinal rms size, population 1.200×10¹⁰ and shifts (4.000, −3.000) mm, a 2.100 GeV/c proton at the lens center receives normalized transverse momentum kicks (4.778×10⁻⁷, −3.584×10⁻⁷) instead of (0, 0). Gauss's law and explicitly assigned alignment agree; unaligned reloads preserve the kick.
+Constructing a frozen Gaussian space-charge lens (`SpaceChargeBiGaussian` with
+`update_on_track=False`) with placement keywords, or reloading a placed frozen lens from a
+dictionary or JSON, resets its inherited shifts, rotations and rotation anchor to zero. For a
+0.3000 m frozen round lens with 1.400 mm transverse RMS size, 120.0 mm longitudinal RMS size,
+population 1.200 × 10¹⁰ and shifts (4.000, −3.000) mm, a 2.100 GeV/c proton at the lens centre
+receives normalized transverse momentum kicks (4.778 × 10⁻⁷, −3.584 × 10⁻⁷) instead of (0, 0).
+Gauss's law and post-construction placement assignment agree. Field-map centroids `mean_x` and
+`mean_y` survive reload for translations, whereas roll has no equivalent field; unaligned reloads
+and `copy()` are unaffected.
 
-Track round and elliptical frozen lenses through direct construction, dictionary and JSON reconstruction, with explicitly assigned placement and unaligned controls. Compare their kicks with Gauss's law or an independent Poisson integral, and check all eight inherited placement fields. JSON round trips use in-memory streams.
+The script tracks round and elliptical frozen lenses through direct construction, dictionary and
+JSON reconstruction (using in-memory streams), with post-construction placement, `copy()`,
+unaligned reloads and `mean_x`/`mean_y` centroids as controls. It compares kicks with Gauss's law
+or an independent Poisson integral and inspects all eight inherited placement fields.
 """
 
 import copy
@@ -164,8 +175,7 @@ for label, sigmas, shift, roll in [
             )
         )
 
-# Scalar reconstruction scope: all eight inherited placement fields are real
-# serialized xofields, not arbitrary Python metadata.
+# Check scalar reconstruction of all eight inherited placement xofields.
 fields = dict(
     shift_x=0.002,
     shift_y=-0.001,

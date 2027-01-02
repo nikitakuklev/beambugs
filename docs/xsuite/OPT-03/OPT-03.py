@@ -1,19 +1,18 @@
 """OPT-03: Solenoid Taylor map has zero strength sensitivity at zero field
 
-Expanding a `UniformSolenoid` about zero field, with its normalized strength `ks` as a parameter of
-the experimental `ParticlesTpsa` API for native truncated-power-series (Taylor) maps, returns zero
-orbit sensitivity to that strength. Differentiating the exact solenoid map gives a nonzero response,
-confirmed by central differences of ordinary particle tracking. For a 0.7 m solenoid and a 1 GeV/c
-proton starting at x = 3 mm with all other coordinates zero, the derivative of vertical position y
-with respect to `ks` is 0 instead of −1.050 × 10⁻³ m². A calculation using this derivative, such as
-an optimizer starting from a switched-off solenoid, sees no response; tested expansions about
-nonzero field agree with numerical differentiation.
+Expanding a `UniformSolenoid` about zero field with its normalized strength `ks` as a parameter in
+the experimental `ParticlesTpsa` API, which propagates native truncated-power-series (Taylor) maps,
+returns zero orbit sensitivity to `ks`. Differentiating the exact solenoid map predicts a nonzero
+first-order response, confirmed by central differences of ordinary scalar tracking. For a 0.7 m
+solenoid and a 1 GeV/c proton starting at horizontal position x = 3 mm with all other coordinates
+zero, the derivative of vertical position y with respect to `ks` is 0 instead of −1.050 × 10⁻³ m².
+Expansions about nonzero field agree with numerical differentiation.
 
 The script gives a 0.7 m `UniformSolenoid` a first-order `ks` parameter with zero constant part and
 reads ∂y/∂`ks` from the `ParticlesTpsa` map of a 1 GeV/c proton at x₀ = 3 mm. The exact map y = −x₀
 cos θ sin θ with θ = `ks`·L / (2√(1 − (`ks`·x₀/2)²)) gives −L·x₀/2 at zero field; central
-differences of ordinary tracking at `ks` = ±10⁻⁵ and ±5 × 10⁻⁶ m⁻¹ must agree with it before the map
-coefficient is compared.
+differences of ordinary tracking at `ks` = ±10⁻⁵ and ±5 × 10⁻⁶ m⁻¹ are checked against it before
+the map coefficient is compared.
 """
 
 import madng_tpsa
@@ -38,14 +37,18 @@ def evaluate():
         # Central-difference truncation is O(step**2); both steps test the limit.
         np.testing.assert_allclose(derivative, expected, rtol=1e-10, atol=2e-15)
     element = xt.UniformSolenoid(length=length, ks=0)
-    line = xt.Line(elements=[element])  # Parameter storage requires line ownership.
-    descriptor = madng_tpsa.Descriptor(6, 1, num_params=1, param_order=1)
-    # Xobjects creates the public field descriptor dynamically.
-    element.ks = descriptor.param(1, 0.0)  # ty: ignore[unresolved-attribute]
-    series = ParticlesTpsa(order=1, descriptor=descriptor, p0c=1e9, x=x0)
-    element.track(series)
+    line = xt.Line(elements={"sol": element})  # Parameter storage requires line ownership.
+    descriptor = madng_tpsa.Descriptor(
+        var_names=xt.tpsa.COORDS, order=1, param_names=["ks"], param_order=1
+    )
+    ks_param = madng_tpsa.Tpsa(descriptor)
+    ks_param[(0, 0, 0, 0, 0, 0, 1)] = 1.0
+    line.vars["ks"] = ks_param
+    line["sol"].ks = "ks"
+    series = ParticlesTpsa(truncation_order=1, descriptor=descriptor, p0c=1e9, x=x0)
+    line.track(series)
     assert series._xobject.state == 1
-    return {"dy/dks at ks=0": (series.param_jacobian()[2, 0], expected)}
+    return {"dy/dks at ks=0": (float(series.y[(0, 0, 0, 0, 0, 0, 1)]), expected)}
 
 
 if __name__ == "__main__":

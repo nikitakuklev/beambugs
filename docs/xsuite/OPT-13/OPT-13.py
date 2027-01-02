@@ -1,13 +1,14 @@
 """OPT-13: Reversed Twiss tables reconstruct incorrect transverse transfer maps
 
-Transverse transfer matrices reconstructed from `TwissTable.reverse()` or `Line.twiss(reverse=True)`
-give the wrong reversed transport, including spurious focusing in a drift. Analytic drift and
-thin-lens matrices, transformed into the documented reverse frame, agree with native backtracking
-and require a reversed drift to keep a positive length. For a 1.7 GeV/c proton line containing
-0.7600 m of drift, with initial horizontal beta function 0.7 m and alpha −0.8, the reconstructed
-response of position to normalized momentum, R₁₂, is −0.7600 m instead of +0.7600 m, and the
-response of momentum to position, R₂₁, is 2.035 m⁻¹ instead of zero. It also appears over marker
-subintervals, in the uncoupled channels; forward reconstruction passes.
+Transfer matrices reconstructed from `TwissTable.reverse()` or `Line.twiss(reverse=True)` negate the
+phase advances in the reverse frame, reversing the drift length and introducing nonzero focusing in
+a pure drift. Transforming analytic drift and thin-lens matrices into the documented reverse frame
+matches native backtracking and preserves a positive drift length. For a 1.7 GeV/c proton line with
+0.7600 m of drift, initial horizontal beta function 0.7 m, and alpha −0.8, the reconstructed
+response of position to normalized momentum, R₁₂, is −0.7600 m instead of +0.7600 m, and momentum to
+position, R₂₁, is 2.035 m⁻¹ instead of zero. Coupled and 6D tables, marker subintervals, and
+`TargetRmatrix` inherit the discrepancy; forward reconstruction and double reversal match the
+analytic map.
 
 The script builds four open 1.7 GeV/c proton lines with drifts L, 0.7L and 0.2L, thin lenses of
 strength k and −0.4k (k = 0, +0.27 and −0.19 m⁻¹) and three markers. In the reverse frame, with F =

@@ -1,12 +1,12 @@
 """OPT-09: Sliced decelerating cavities are counted as synchrotron-radiation loss
 
 With `radiation_analysis=True`, Twiss counts the kicks of decelerating `ThinSliceCavity` elements as
-synchrotron-radiation energy loss, although it excludes the equivalent unsliced `Cavity`. Monitoring
-the energy change element by element isolates the bend's radiation and shows that slicing leaves it
+synchrotron-radiation energy loss, whereas it excludes the equivalent unsliced `Cavity`. Monitoring
+energy changes element by element isolates the bend's radiation and shows that slicing leaves it
 unchanged. In a 3 GeV/c electron ring with a 1 m, 0.01 rad bend and a 10 kV decelerating cavity,
-slicing each cavity into one Teapot slice changes the reported loss from 114.0 eV to 10.11 keV
-instead of keeping 114.0 eV; the excess is the full 10.00 keV RF deceleration. Accelerating kicks
-and zero-deceleration controls show no such excess.
+slicing each cavity into one Teapot slice changes the reported `energy_loss` from 114.0 eV to 10.11
+keV, adding the full 10.00 keV RF deceleration. Accelerating kicks and zero-deceleration controls
+show no excess.
 
 The script builds that ring from a `LineSegmentMap` for focusing and damping, the bend, the
 decelerating cavity and an accelerating cavity that compensates the losses (both cavities 0.4 m
@@ -92,5 +92,5 @@ if __name__ == "__main__":
     print(
         "Expected: radiation loss equals the independently tracked bend loss; the -10 keV RF kick is not radiation."
     )
-    print("The sliced and unsliced one-turn matrices must agree before comparing loss accounting.")
+    print("The sliced and unsliced one-turn matrices are checked to agree before comparing loss accounting.")
     report(evaluate(), rtol=RTOL, atol=ATOL)

@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xcoll commit [`e1b41d3`](https://github.com/xsuite/xcoll/commit/e1b41d333142), committed 2026-11-18 |
+| Last reproduced | 2027-01-01 on xcoll release [v0.13.4](https://github.com/xsuite/xcoll/tree/v0.13.4) (`06d0ce0`) |
 | Source | [`LossMap.lossmap`, lossmap.py:161–172](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/lossmap.py#L161-L172) |
 
-`LossMap` exports a collimator row only when particles were absorbed in it (`summary.n` > 0), so energy deposited by particles that leave the collimator is lost through `to_json` and `from_json`. The summary holds that energy before export, and a round trip must preserve it. For 20 protons at 400 GeV/c through 0.6 mm of carbon-fibre composite with no absorption, the collimator's 2.865 × 10⁶ eV becomes 0 after export and reload. The restored map still compares equal to the original, because equality compares the same filtered export. Saved loss maps miss the deposits of every collimator in which no particle was absorbed.
+`LossMap` exports a collimator row only when particles were absorbed in it (`summary.n` > 0), so energy deposited by particles that leave the collimator is omitted by `to_json` and `from_json`. Before export, the collimator summary holds that deposited energy and matches the particle energy-loss sum. For 20 protons at 400 GeV/c through 0.6 mm of carbon-fibre composite with no absorption, the collimator's 2.865 × 10⁶ eV becomes 0 after export and reload. The restored map still compares equal to the original, because `__eq__` compares the same filtered export.
 
 Run `python COL-15.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -27,12 +27,11 @@ Run `python COL-15.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     """COL-15: Loss-map export drops deposits without absorbed particles
 
     `LossMap` exports a collimator row only when particles were absorbed in it (`summary.n` > 0), so
-    energy deposited by particles that leave the collimator is lost through `to_json` and `from_json`.
-    The summary holds that energy before export, and a round trip must preserve it. For 20 protons at
-    400 GeV/c through 0.6 mm of carbon-fibre composite with no absorption, the collimator's 2.865 × 10⁶
-    eV becomes 0 after export and reload. The restored map still compares equal to the original, because
-    equality compares the same filtered export. Saved loss maps miss the deposits of every collimator in
-    which no particle was absorbed.
+    energy deposited by particles that leave the collimator is omitted by `to_json` and `from_json`.
+    Before export, the collimator summary holds that deposited energy and matches the particle
+    energy-loss sum. For 20 protons at 400 GeV/c through 0.6 mm of carbon-fibre composite with no
+    absorption, the collimator's 2.865 × 10⁶ eV becomes 0 after export and reload. The restored map
+    still compares equal to the original, because `__eq__` compares the same filtered export.
 
     The script tracks 20 unit-weight protons from x = 3 mm through the collimator (jaw 1 mm, seeds
     7001–7020), all surviving, and checks the in-memory collimator energy against the kernel's deposit
@@ -82,7 +81,7 @@ Run `python COL-15.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
         recorded = primary + secondary
         physical = np.dot(energy_loss, np.array(particles.weight))
         # At these energies one energy subtraction has O(1e-4 eV) roundoff.
-        # Use a conservative bound from the floating-point spacing, not a percent tolerance.
+        # Conservative bound from the floating-point spacing.
         atol = n * 4 * np.spacing(p0c)
         np.testing.assert_allclose(recorded, energy_loss.sum(), rtol=0, atol=atol)
         lossmap = xc.LossMap(
@@ -107,7 +106,7 @@ Run `python COL-15.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
         )
         assert len(lossmap.lossmap["collimator"]["name"]) == 0
         assert restored.tot_energy_collimator == 0
-        # Equality itself uses the filtered export and therefore misses the loss.
+        # __eq__ compares the filtered export and therefore treats the two maps as equal.
         assert restored == lossmap
 
 

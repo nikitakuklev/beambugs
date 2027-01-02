@@ -1,12 +1,13 @@
 """OPT-14: Full radiation equilibrium covariance omits accumulated diffusion
 
-Full radiation analysis transports the reported equilibrium beam covariance with damping alone,
-omitting the accumulated photon diffusion, so beam variances differ at the two ends of the same
-periodic boundary. At equilibrium, damped transport plus diffusion must reproduce the starting
-covariance, whatever its absolute normalization. In a 144 m, 24-cell electron ring at 7 GeV/c with
+Full radiation analysis propagates the reported equilibrium beam covariance with damping alone,
+omitting accumulated photon diffusion, so beam variances differ at the two ends of a periodic ring.
+At equilibrium, damped linear transport plus accumulated diffusion reproduces the starting
+covariance regardless of absolute normalization. In a 144 m, 24-cell electron ring at 7 GeV/c with
 48 bends and a 50 MV cavity, the horizontal variance ends at 7.660 × 10⁻⁵ m² instead of its starting
-7.695 × 10⁻⁵ m², a 0.4538% deficit. The defect affects `eq_beam_covariance_matrix` from
-`radiation_method='full'`, also with lattice functions disabled.
+7.695 × 10⁻⁵ m², a 0.4538% deficit. This occurs in `eq_beam_covariance_matrix` under
+`radiation_method='full'`, including with `compute_lattice_functions=False`; a radiation-free drift
+obeys pure linear transport.
 
 The script builds that ring of FODO cells (thick bends, thin quadrupoles, one harmonic-36 cavity,
 mean radiation with compensated energy loss) at 3, 5 and 7 GeV/c and compares the last row of the
@@ -69,7 +70,7 @@ for energy in (3e9, 5e9, 7e9):
     assert orbit_closure < 2e-11
     assert np.all(tw.damping_constants_turns > 0)
     assert np.all(np.diag(sigma[0])[[0, 4, 5]] > 0)
-    # Equilibrium: Sigma0 = A_turn Sigma0 A_turn.T + Q_turn, so the last row must equal the first.
+    # Equilibrium: Sigma0 = A_turn Sigma0 A_turn.T + Q_turn, so the last row equals the first.
     closure = (np.diag(sigma[-1]) - np.diag(sigma[0]))[[0, 4, 5]] / np.diag(sigma[0])[[0, 4, 5]]
     assert np.max(np.abs(closure)) > 1e-4
     # Measure every element's Jacobian about the same closed orbit with +/- rays.
@@ -114,7 +115,7 @@ for energy in (3e9, 5e9, 7e9):
     matrix_convergence = float(np.max(np.abs(matrices[0] - rr)))
     # Independently integrate positive photon second moments at bend exits.
     # This is a specified quadrature of a stochastic linear model. Its exact
-    # equilibrium must be periodic for every normalization of the source term.
+    # equilibrium is periodic for every normalization of the source term.
     re = elementary_charge**2 / (4 * np.pi * epsilon_0 * m_e * c**2)
     lambdabar = hbar / (m_e * c)
     gamma = np.hypot(energy, xt.ELECTRON_MASS_EV) / xt.ELECTRON_MASS_EV

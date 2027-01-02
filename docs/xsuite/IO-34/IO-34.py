@@ -1,10 +1,10 @@
-"""IO-34: LineSegmentMap fixed-RF reload silently switches to nonlinear longitudinal tracking
+"""IO-34: LineSegmentMap fixed-RF reload switches to nonlinear longitudinal tracking
 
-Saving a LineSegmentMap in `linear_fixed_rf` mode and reloading its dictionary or JSON, alone or within a Line or Environment, returns an element in `nonlinear` mode, so the selected linear synchrotron rotation becomes sinusoidal RF kicks between half slippages. Reloading must preserve the chosen model; the harmonic map of the documented smooth longitudinal equations reproduces the original element's tracking. In a 26.66 km ring at 450.0 GeV/c with momentum-compaction factor αₚ = 3.225×10⁻⁴ and 6.000 MV of 400.8 MHz RF at phase π, an on-energy proton at longitudinal offset ζ = 15.00 cm receives a 24.43% smaller energy kick, and after 1,000 turns its ζ differs from the original model's by 0.2577 m. In-memory copies and nonlinear-mode reloads preserve tracking.
+Saving a `LineSegmentMap` in `linear_fixed_rf` mode and reloading its dictionary or JSON—alone or in a `Line` or `Environment`—returns a `nonlinear` element without warning, replacing the linear harmonic rotation with sinusoidal RF kicks between half slippages. The harmonic map of the smooth longitudinal equations reproduces the original element's tracking. In a 26.66 km, 450.0 GeV/c proton ring with momentum-compaction factor αₚ = 3.225×10⁻⁴ and 6.000 MV of 400.8 MHz RF at phase π, the energy-kick difference grows with longitudinal offset ζ (0.1% at 1 cm, 24.43% at 15.00 cm / 2σ), shifting ζ by 0.2577 m after 1,000 turns. In-memory copies and nonlinear-mode reloads preserve tracking.
 
-Setup: Run on Linux so the script can list the loaded prebuilt libraries through /proc/self/maps.
+Setup: Requires SciPy, and runs on Linux so the script can list loaded prebuilt libraries through `/proc/self/maps`.
 
-The script builds fixed-RF segments for two proton rings above transition with stable phase π, and derives the expected one-turn map as the exponential of the smooth longitudinal generator. It reloads each segment through element, Line and Environment dictionaries and JSON, and identifies the reloaded motion with an independent mass-shell drift–kick–drift calculation. A 1,000-turn run compares the harmonic invariant before and after reload; copying, a payload that names the mode, and nonlinear-mode round trips are controls.
+The script builds fixed-RF segments for two proton rings above transition with stable phase π and computes the expected one-turn map as the exponential of the smooth longitudinal generator. It reloads each segment through element, `Line`, and `Environment` dictionaries and JSON, comparing the reloaded motion with an independent mass-shell drift–kick–drift calculation. A 1,000-turn run compares the harmonic invariant before and after reload; copying, an explicit-mode payload, and nonlinear-mode round trips serve as controls.
 """
 
 import importlib

@@ -12,10 +12,11 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
+| Issue | [[gh:https://github.com/xsuite/xsuite/issues/1060]] |
 | Source | [`_get_equilibrium_emittance_full`, radiation.py:244–357](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/radiation.py#L244-L357)<br>[public analysis caller](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/twiss_postprocess_and_complem_results.py#L168-L231)<br>[equilibrium balance](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xtrack.tex#L6064-L6094)<br>[FCC-ee local beam-size comparison](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/examples/fcc_ee/001_match_emittance.py#L83-L110) |
 
-Full radiation analysis transports the reported equilibrium beam covariance with damping alone, omitting the accumulated photon diffusion, so beam variances differ at the two ends of the same periodic boundary. At equilibrium, damped transport plus diffusion must reproduce the starting covariance, whatever its absolute normalization. In a 144 m, 24-cell electron ring at 7 GeV/c with 48 bends and a 50 MV cavity, the horizontal variance ends at 7.660 × 10⁻⁵ m² instead of its starting 7.695 × 10⁻⁵ m², a 0.4538% deficit. The defect affects `eq_beam_covariance_matrix` from `radiation_method='full'`, also with lattice functions disabled.
+Full radiation analysis propagates the reported equilibrium beam covariance with damping alone, omitting accumulated photon diffusion, so beam variances differ at the two ends of a periodic ring. At equilibrium, damped linear transport plus accumulated diffusion reproduces the starting covariance regardless of absolute normalization. In a 144 m, 24-cell electron ring at 7 GeV/c with 48 bends and a 50 MV cavity, the horizontal variance ends at 7.660 × 10⁻⁵ m² instead of its starting 7.695 × 10⁻⁵ m², a 0.4538% deficit. This occurs in `eq_beam_covariance_matrix` under `radiation_method='full'`, including with `compute_lattice_functions=False`; a radiation-free drift obeys pure linear transport.
 
 Run `python OPT-14.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,13 +27,14 @@ Run `python OPT-14.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     ```python
     """OPT-14: Full radiation equilibrium covariance omits accumulated diffusion
 
-    Full radiation analysis transports the reported equilibrium beam covariance with damping alone,
-    omitting the accumulated photon diffusion, so beam variances differ at the two ends of the same
-    periodic boundary. At equilibrium, damped transport plus diffusion must reproduce the starting
-    covariance, whatever its absolute normalization. In a 144 m, 24-cell electron ring at 7 GeV/c with
+    Full radiation analysis propagates the reported equilibrium beam covariance with damping alone,
+    omitting accumulated photon diffusion, so beam variances differ at the two ends of a periodic ring.
+    At equilibrium, damped linear transport plus accumulated diffusion reproduces the starting
+    covariance regardless of absolute normalization. In a 144 m, 24-cell electron ring at 7 GeV/c with
     48 bends and a 50 MV cavity, the horizontal variance ends at 7.660 × 10⁻⁵ m² instead of its starting
-    7.695 × 10⁻⁵ m², a 0.4538% deficit. The defect affects `eq_beam_covariance_matrix` from
-    `radiation_method='full'`, also with lattice functions disabled.
+    7.695 × 10⁻⁵ m², a 0.4538% deficit. This occurs in `eq_beam_covariance_matrix` under
+    `radiation_method='full'`, including with `compute_lattice_functions=False`; a radiation-free drift
+    obeys pure linear transport.
 
     The script builds that ring of FODO cells (thick bends, thin quadrupoles, one harmonic-36 cavity,
     mean radiation with compensated energy loss) at 3, 5 and 7 GeV/c and compares the last row of the
@@ -95,7 +97,7 @@ Run `python OPT-14.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
         assert orbit_closure < 2e-11
         assert np.all(tw.damping_constants_turns > 0)
         assert np.all(np.diag(sigma[0])[[0, 4, 5]] > 0)
-        # Equilibrium: Sigma0 = A_turn Sigma0 A_turn.T + Q_turn, so the last row must equal the first.
+        # Equilibrium: Sigma0 = A_turn Sigma0 A_turn.T + Q_turn, so the last row equals the first.
         closure = (np.diag(sigma[-1]) - np.diag(sigma[0]))[[0, 4, 5]] / np.diag(sigma[0])[[0, 4, 5]]
         assert np.max(np.abs(closure)) > 1e-4
         # Measure every element's Jacobian about the same closed orbit with +/- rays.
@@ -140,7 +142,7 @@ Run `python OPT-14.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
         matrix_convergence = float(np.max(np.abs(matrices[0] - rr)))
         # Independently integrate positive photon second moments at bend exits.
         # This is a specified quadrature of a stochastic linear model. Its exact
-        # equilibrium must be periodic for every normalization of the source term.
+        # equilibrium is periodic for every normalization of the source term.
         re = elementary_charge**2 / (4 * np.pi * epsilon_0 * m_e * c**2)
         lambdabar = hbar / (m_e * c)
         gamma = np.hypot(energy, xt.ELECTRON_MASS_EV) / xt.ELECTRON_MASS_EV

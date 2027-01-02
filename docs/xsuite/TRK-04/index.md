@@ -12,10 +12,12 @@ hide:
 | Priority | P1 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2026-10-26 on xtrack release [v0.118.2](https://github.com/xsuite/xtrack/tree/v0.118.2) (`ad5e808`) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) (head build) |
+| Pull request | [[gh:https://github.com/xsuite/xtrack/pull/981]], fix |
 | Source | [`ThinSliceCrabCavity.get_equivalent_element`, slice_elements_thin.py:162–173](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/slice_elements_thin.py#L162-L173)<br>[`ThinSliceCavity` converter](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/slice_elements_thin.py#L139-L149) |
 
-`Line.optimize_for_tracking()` drops the roll of sliced `CrabCavity` elements and the `phase_taper` of sliced `Cavity` elements. Rotating the transverse kick by the roll angle and applying the RF sine law to the tapered phase give the correct kicks, and the unoptimized slices reproduce them. A 1 GeV/c proton through a 1 m, 1 MV crab cavity at zero frequency, phase π/2 and roll π/2 exits displaced 0.5000 mm horizontally instead of vertically. Through a 1 MV accelerating cavity at zero frequency with phase 0.2 rad and taper 0.3 rad, it gains 198.7 keV instead of 479.4 keV. The taper matters when the mean-radiation configuration enables it.
+`Line.optimize_for_tracking()` drops the roll of sliced `CrabCavity` elements and the `phase_taper` of sliced `Cavity` elements. Rotating the transverse kick by the roll angle and applying the RF sine law to the tapered phase give the expected kicks, and the unoptimized slices reproduce them. A 1 GeV/c proton through a 1 m, 1 MV crab cavity at zero frequency, phase π/2 and roll π/2 exits displaced 0.5000 mm horizontally instead of vertically. Through a 1 MV accelerating cavity at zero frequency with phase 0.2 rad and taper 0.3 rad, it gains 198.7 keV instead of 479.4 keV. The taper term is active when the mean-radiation configuration enables it.
 
 Run `python TRK-04.py` with [_common.py](../helpers/_common.py) in the same directory.
 
@@ -28,11 +30,11 @@ Run `python TRK-04.py` with [_common.py](../helpers/_common.py) in the same dire
 
     `Line.optimize_for_tracking()` drops the roll of sliced `CrabCavity` elements and the `phase_taper`
     of sliced `Cavity` elements. Rotating the transverse kick by the roll angle and applying the RF sine
-    law to the tapered phase give the correct kicks, and the unoptimized slices reproduce them. A 1
+    law to the tapered phase give the expected kicks, and the unoptimized slices reproduce them. A 1
     GeV/c proton through a 1 m, 1 MV crab cavity at zero frequency, phase π/2 and roll π/2 exits
     displaced 0.5000 mm horizontally instead of vertically. Through a 1 MV accelerating cavity at zero
     frequency with phase 0.2 rad and taper 0.3 rad, it gains 198.7 keV instead of 479.4 keV. The taper
-    matters when the mean-radiation configuration enables it.
+    term is active when the mean-radiation configuration enables it.
 
     The script slices each cavity with `Teapot(1)` and tracks a proton through it before and after
     optimization. For the crab cavity it expects the kick V/p0c·(cos roll, sin roll) at mid-element

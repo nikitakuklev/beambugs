@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [`_add_periodic_solution_data_to_twiss_result`, twiss_postprocess_and_complem_results.py:99–148](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/twiss_postprocess_and_complem_results.py#L99-L148)<br>[closest tune approach coefficient](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/twiss.py#L333-L337)<br>[coupling manual](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/physics_manual/linear_coupling.tex#L139-L174) |
 
-Twiss inflates `c_minus`, the closest-tune-approach coefficient, when two nearby eigentunes straddle an integer. An analytic coupled-oscillator calculation and an independent eigenfrequency scan show that shifting both tunes together must preserve their minimum separation. For eigentunes 0.9920 and 1.006, mixing angle 0.07 rad and modal beta function 2.7 m, `c_minus` is 0.1376 instead of 0.001954, too large by a factor 70.43; shifting both tunes by ±0.09 restores the correct value. The error appears in the 4D and 6D periodic calculations with positive line length and pure difference coupling, including the complex coupling magnitudes; tracking maps, eigentunes and projected beta functions remain correct.
+Periodic Twiss reports an inflated closest-tune-approach coefficient `c_minus` when two nearby eigentunes straddle an integer. An analytic coupled-oscillator calculation and an independent eigenfrequency scan show that shifting both tunes by a common amount preserves their minimum separation. For a pure difference-coupled ring with eigentunes 0.9920 and 1.006, mixing angle 0.07 rad, and modal beta function 2.7 m, `c_minus` is 0.1376 instead of 0.001954 (a factor of 70.43); shifting both tunes by ±0.09 yields the expected value. Both 4D and 6D periodic calculations and their complex coupling magnitudes share the discrepancy, whereas tracking maps, eigentunes, and projected beta functions agree with the analytic model.
 
 Run `python OPT-15.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,14 +26,14 @@ Run `python OPT-15.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     ```python
     """OPT-15: Closest tune approach is inflated across an integer boundary
 
-    Twiss inflates `c_minus`, the closest-tune-approach coefficient, when two nearby eigentunes straddle
-    an integer. An analytic coupled-oscillator calculation and an independent eigenfrequency scan show
-    that shifting both tunes together must preserve their minimum separation. For eigentunes 0.9920 and
-    1.006, mixing angle 0.07 rad and modal beta function 2.7 m, `c_minus` is 0.1376 instead of 0.001954,
-    too large by a factor 70.43; shifting both tunes by ±0.09 restores the correct value. The error
-    appears in the 4D and 6D periodic calculations with positive line length and pure difference
-    coupling, including the complex coupling magnitudes; tracking maps, eigentunes and projected beta
-    functions remain correct.
+    Periodic Twiss reports an inflated closest-tune-approach coefficient `c_minus` when two nearby
+    eigentunes straddle an integer. An analytic coupled-oscillator calculation and an independent
+    eigenfrequency scan show that shifting both tunes by a common amount preserves their minimum
+    separation. For a pure difference-coupled ring with eigentunes 0.9920 and 1.006, mixing angle
+    0.07 rad, and modal beta function 2.7 m, `c_minus` is 0.1376 instead of 0.001954 (a factor of
+    70.43); shifting both tunes by ±0.09 yields the expected value. Both 4D and 6D periodic
+    calculations and their complex coupling magnitudes share the discrepancy, whereas tracking maps,
+    eigentunes, and projected beta functions agree with the analytic model.
 
     The script builds rings of 24 or 48 rotated `LineSegmentMap` elements (modal beta 2.7 m, 0.8 GeV/c
     protons) with pure difference coupling at mixing angles θ = 0.07, 0.31 and 0.53 rad, shifts both

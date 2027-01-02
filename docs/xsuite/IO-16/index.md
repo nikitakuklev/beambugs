@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [MAD-X name mapping, mad_writer.py:743–745](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/mad_writer.py#L743-L745)<br>[public corresponding-sequence contract](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/line.py#L877-L894)<br>[colon/slash input-name tests](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/tests/test_mad_writer.py#L73-L89) |
 
-MAD-X sequence export can map distinct native elements to the same target name and return text that MAD-X refuses to parse. Colon and slash replacements make q:one, q/one and q__one collide; case-only native differences also collide in MAD-X. Two quadrupoles of lengths 0.2000 and 0.4000 m become duplicate declarations despite having different gradients. Independently parsing a uniquely named control preserves both bodies and their expected positions.
+MAD-X sequence export can map distinct native element names to the same MAD-X identifier, producing duplicate declarations that MAD-X refuses to parse. Replacing both `:` and `/` with `__` makes `q:one`, `q/one`, and `q__one` collide, and case-only name pairs such as `Qone` and `qone` collide under MAD-X's case-insensitive naming rules. Two quadrupoles of lengths 0.2000 m and 0.4000 m with different gradients therefore become duplicate definitions in the exported sequence. Uniquely named controls export and parse in MAD-X with both bodies and their expected positions preserved.
 
 Run `python IO-16.py` with [_madx_io.py](../helpers/_madx_io.py), [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,9 +26,16 @@ Run `python IO-16.py` with [_madx_io.py](../helpers/_madx_io.py), [_prebuilt.py]
     ```python
     """IO-16: Distinct native names collide after MAD-X escaping
 
-    MAD-X sequence export can map distinct native elements to the same target name and return text that MAD-X refuses to parse. Colon and slash replacements make q:one, q/one and q__one collide; case-only native differences also collide in MAD-X. Two quadrupoles of lengths 0.2000 and 0.4000 m become duplicate declarations despite having different gradients. Independently parsing a uniquely named control preserves both bodies and their expected positions.
+    MAD-X sequence export can map distinct native element names to the same MAD-X identifier, producing
+    duplicate declarations that MAD-X refuses to parse. Replacing both `:` and `/` with `__` makes
+    `q:one`, `q/one`, and `q__one` collide, and case-only name pairs such as `Qone` and `qone` collide
+    under MAD-X's case-insensitive naming rules. Two quadrupoles of lengths 0.2000 m and 0.4000 m with
+    different gradients therefore become duplicate definitions in the exported sequence. Uniquely named
+    controls export and parse in MAD-X with both bodies and their expected positions preserved.
 
-    Export quadrupoles with distinct native names that collide after escaping or case folding, then parse the text in MAD-X. Compare a uniquely named control with independently specified lengths, gradients and centre positions.
+    Export quadrupoles with distinct native names that collide after escaping or case folding, then
+    parse the text in MAD-X. Compare a uniquely named control with independently specified lengths,
+    gradients, and centre positions.
     """
 
     from _madx_io import consume

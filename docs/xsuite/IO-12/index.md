@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [XYShift's documented map and zero defaults, xy_shift.py:13–26](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/xy_shift.py#L13-L26)<br>[constructor and survey transform, lines 42–52](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/xy_shift.py#L42-L52)<br>[tracking subtraction, track_xyshift.h:9–15](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/track_xyshift.h#L9-L15)<br>[backtracking sign, xyshift.h:15–25](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/xyshift.h#L15-L25)<br>[XYShift, apireference.rst:454–459](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/apireference.rst#L454-L459)<br>[Field.value_from_args, struct.py:153–157](https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/struct.py#L153-L157)<br>[NumpyScalar, scalar.py:31–36](https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/scalar.py#L31-L36)<br>[zero-eliding serialization and reconstruction, hybrid_class.py:295–332](https://github.com/xsuite/xobjects/blob/dfe34ae824bd8b202015f4350e655238b5bb9511/xobjects/hybrid_class.py#L295-L332)<br>[Line.from_json, line.py:549–556](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/line.py#L549-L556)<br>[Line.to_json, lines 943–960](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/line.py#L943-L960) |
 
-Constructing the deprecated XYShift element with either transverse offset omitted stores NaN instead of its documented zero default. A 2.500 mm horizontal shift turns a finite vertical coordinate into NaN; subsequent line tracking marks the particle lost. Saving and reloading an explicitly valid element also introduces NaN whenever serialization omits a zero offset. Direct coordinate subtraction and round-trip preservation establish the expected values. Supplying both offsets works before serialization, and Translation preserves omitted coordinates.
+Constructing the deprecated `XYShift` element with either transverse offset omitted stores NaN instead of its documented zero default. With a 2.500 mm horizontal offset and omitted vertical offset, tracking turns a finite vertical coordinate into NaN, and a subsequent drift marks the particle lost. Saving and reloading an explicitly initialized `XYShift` also introduces NaN whenever zero-eliding serialization omits a zero offset and reconstruction re-enters the constructor. Direct coordinate subtraction and round-trip preservation establish the expected finite offsets; supplying both offsets works prior to serialization, direct copies preserve explicit zeros, and `Translation` initializes omitted offsets to zero.
 
 Run `python IO-12.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,9 +26,19 @@ Run `python IO-12.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.
     ```python
     """IO-12: XYShift stores NaN for omitted zero offsets
 
-    Constructing the deprecated XYShift element with either transverse offset omitted stores NaN instead of its documented zero default. A 2.500 mm horizontal shift turns a finite vertical coordinate into NaN; subsequent line tracking marks the particle lost. Saving and reloading an explicitly valid element also introduces NaN whenever serialization omits a zero offset. Direct coordinate subtraction and round-trip preservation establish the expected values. Supplying both offsets works before serialization, and Translation preserves omitted coordinates.
+    Constructing the deprecated `XYShift` element with either transverse offset omitted stores NaN
+    instead of its documented zero default. With a 2.500 mm horizontal offset and omitted vertical
+    offset, tracking turns a finite vertical coordinate into NaN, and a subsequent drift marks the
+    particle lost. Saving and reloading an explicitly initialized `XYShift` also introduces NaN whenever
+    zero-eliding serialization omits a zero offset and reconstruction re-enters the constructor. Direct
+    coordinate subtraction and round-trip preservation establish the expected finite offsets; supplying
+    both offsets works prior to serialization, direct copies preserve explicit zeros, and `Translation`
+    initializes omitted offsets to zero.
 
-    The script applies the documented coordinate subtraction to fixed finite particles and checks omitted arguments, explicit offsets, survey and backtracking. It reloads valid zero-offset elements through element dictionaries, line dictionaries and an in-memory JSON file, with copy and Translation controls. It uses serial prebuilt kernels with compilation forbidden.
+    The script applies the documented coordinate subtraction to fixed finite particles and checks
+    omitted arguments, explicit offsets, survey, and backtracking. It reloads explicitly initialized
+    zero-offset elements through element dictionaries, line dictionaries, and an in-memory JSON file,
+    with copy and `Translation` controls. It uses serial prebuilt kernels with compilation disabled.
     """
 
     import io
@@ -118,8 +128,8 @@ Run `python IO-12.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.
                 control=explicit,
             )
             if explicit:
-                # Serialization legitimately elides scalar zeros. Reconstruction must
-                # restore the documented defaults, preserving this finite map.
+                # Serialization elides zero-valued fields; reloading re-enters the
+                # constructor with omitted arguments.
                 saved = element.to_dict()
                 print(f"{name}/serialized: {saved}")
                 saved_line = xt.Line(elements=[element], element_names=["shift"])

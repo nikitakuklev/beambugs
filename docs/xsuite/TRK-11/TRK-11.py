@@ -6,14 +6,13 @@ electron beam require the normalized kick to scale with the particle's charge-to
 to the reference species, χ, and the physical velocity factor. For a 3.7 A, 1.3 m, 10 kV lens with
 radii 1 and 4 mm, a 1 GeV/c particle at (x, y) = (2, 0.4) mm with twice the reference charge and the
 same mass gets normalized horizontal momentum −1.173 × 10⁻⁴ instead of −4.693 × 10⁻⁴. At δ = +20%
-the reference-species kick is 1.200 times too large.
+the reference-species kick is 1.200 times the expected value.
 
 The script tracks particles with several charge and mass ratios, one of them at δ = 0.2, through the
 lens and compares both transverse kicks with the Lorentz force of the enclosed electron current
 integrated over the transit time. It also encodes the doubled charge through `q0` instead of
 `charge_ratio`, and compares the kick at δ = 0.2 with that at δ = 0 for reference particles. The
-reference particle and the `q0` = 2 particle must agree; the others show the bug. It runs serially
-on the installed prebuilt CPU kernels with kernel compilation forbidden.
+reference particle and the `q0` = 2 particle must agree; the others show the discrepancy.
 """
 
 from _prebuilt import CTX, identity, kernels, np, particles, report, xt
@@ -21,7 +20,7 @@ from _prebuilt import CTX, identity, kernels, np, particles, report, xt
 identity()
 cases = {}
 c = 299792458.0
-eps0 = 8.854187817620e-12  # Match the executed header, not a newer SI constant.
+eps0 = 8.854187817620e-12  # Matches the constant in the executed header.
 I, length, voltage = 3.7, 1.3, 10000.0
 rin, rout = 0.001, 0.004
 x, y = 0.002, 0.0004

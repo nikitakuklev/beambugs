@@ -1,6 +1,6 @@
 """TRK-20: Nearly cancelled bend focusing corrupts the expanded matrix map
 
-With the mat-kick-mat model, a combined-function bend near cancellation of horizontal focusing can give incorrect horizontal positions and arrival coordinates. A 1.000 m bend with curvature h = 0.2000 m⁻¹, dipole strength k₀ = 0.2000 m⁻¹, quadrupole strength k₁ = −0.04000 m⁻² and normalized horizontal momentum pₓ = 0.001000 gives arrival coordinate ζ = −110.5 µm instead of −160.5 µm. A 0.4% dipole-field mismatch with nearly cancelled focusing also gives a 122.5 µm horizontal error in a 0.7000 m bend. High-precision integration of the prescribed split map establishes the finite limiting result.
+With the `mat-kick-mat` model, a combined-function bend near cancellation of horizontal focusing loses accuracy in horizontal position and arrival coordinate ζ. A 1.000 m bend with curvature h = 0.2000 m⁻¹, dipole strength k₀ = 0.2000 m⁻¹, quadrupole strength k₁ = −0.04000 m⁻² and normalized horizontal momentum pₓ = 0.001000 gives ζ = −110.5 µm instead of −160.5 µm. A 0.4% dipole-field mismatch with nearly cancelled focusing also gives a 122.5 µm horizontal discrepancy in a 0.7000 m bend. High-precision integration of the prescribed split map establishes the finite limiting result; the default `rot-kick-rot` model is unaffected.
 
 Track fixed protons through the public mat-kick-mat Bend with disabled edges and the uniform integrator. Integrate its prescribed differential equations at 80 decimal digits, including both matrix fragments and the curvature kick. Compare ordinary decimal designs and neighboring gradients with exactly zero and ordinary focusing controls.
 """
@@ -82,7 +82,7 @@ def case(label, initial, length, h, k0, k1, *, control=False, kicks=1):
     element.track(p)
     assert p.state[0] == 1
     observed = np.array([getattr(p, key)[0] for key in ("x", "px", "y", "py", "zeta")])
-    # Read the actual stored curvature, rather than assuming angle/length is exact.
+    # Read the actual stored curvature from the element.
     args = (initial, length, float(element.h), k0, k1, kicks)
     expected_mp = oracle(*args)
     with mp.workdps(100):

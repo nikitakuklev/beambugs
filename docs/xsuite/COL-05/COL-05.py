@@ -1,13 +1,13 @@
-"""COL-05: Strong-strong 2D beam-beam moments include lost particles
+"""COL-05: Strong-strong 2D beam-beam moments include lost and unused particle rows
 
-In 2D strong-strong beam-beam, `BeamBeamBiGaussian2D.compute_spacial_moments` sums every stored
-particle row without checking `particles.state`, so lost particles enter the population, centroid
-and size passed to the opposing beam. Removing a lost particle cannot change the collision, and with
-lost rows excluded the kicks agree with the analytic round-Gaussian field and the manual's beam-beam
-Lorentz factor. For four live 1 GeV/c protons at x, y = ±1 mm (weight 10¹⁰ each) plus one lost
-particle at x = 20 mm, the exchanged population is 5 × 10¹⁰ instead of 4 × 10¹⁰, the horizontal
-variance 6.480 × 10⁻⁵ m² instead of 1.000 × 10⁻⁶ m², and one opposing particle's horizontal kick
-+6.845 × 10⁻⁶ instead of −1.994 × 10⁻⁵.
+In 2D strong-strong beam-beam, `BeamBeamBiGaussian2D.compute_spacial_moments` sums every stored row
+without checking `particles.state`, so lost particles and unused capacity rows (sentinel −999999999)
+enter the moments sent to the opposing beam. Excluding inactive rows matches the analytic
+round-Gaussian kick. For four live 1 GeV/c protons at x, y = ±1 mm (weight 10¹⁰ each) plus one lost
+row at x = 20 mm, the population is 5 × 10¹⁰ instead of 4 × 10¹⁰, horizontal variance 6.480 × 10⁻⁵
+m² instead of 1.000 × 10⁻⁶ m², and an opposing horizontal kick +6.845 × 10⁻⁶ instead of −1.994 ×
+10⁻⁵. Even without losses, spare capacity rows alter the moments and kicks; the 3D CPU kernel
+filters `state > 0`.
 
 The script collides two bunches for one turn through a two-branch pipeline. The source bunch holds
 the four live corner particles; one run adds the lost particle (state 0) and the control omits it,

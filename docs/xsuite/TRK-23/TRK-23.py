@@ -2,7 +2,7 @@
 
 Optimizing eligible thin dipoles, including dipoles obtained by slicing bends, changes arrival times for particles with a different charge-to-mass ratio from the reference species. The optimized map multiplies the geometric arrival-coordinate shift Δζ by χ, the relative charge-to-mass ratio, although this path-length term of the curved reference frame is independent of χ. With a 1 GeV/c proton reference, a 10 mrad bend, 2 mm horizontal offset and 1% momentum offset, χ = 0.5 gives Δζ = −9.954 μm instead of −19.91 μm. Independent path-length and canonical-derivative checks establish the correct result. Unoptimized tracking and the χ = 1 control preserve the geometric term.
 
-Compute the geometric flight time from physical momentum and rest energy, then compare native and optimized thin bends at several charge states and originating lengths. Perturb physical energy to check the reciprocal canonical derivatives independently of Xtrack's energy conversion. Check ordinary Bend slicing, reference-species particles and zero reference angle using installed serial prebuilt kernels with compilation forbidden.
+Compute the geometric flight time from physical momentum and rest energy, then compare native and optimized thin bends at several charge states and originating lengths. Perturb physical energy to check the reciprocal canonical derivatives independently of Xtrack's energy conversion. Check ordinary Bend slicing, reference-species particles and zero reference angle.
 """
 
 import math

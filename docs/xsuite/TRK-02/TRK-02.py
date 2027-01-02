@@ -1,19 +1,20 @@
 """TRK-02: Tracking optimization drops a full bend's multipole fringe
 
 `Line.optimize_for_tracking()` replaces the full edge of a sliced `Bend` with a dipole-only edge,
-silently dropping the fringe field of the bend's quadrupole component. Optimization should leave the
-sliced map unchanged, and the unoptimized line agrees with the manual's multipole-fringe generating
+omitting the fringe field of the bend's quadrupole component. Optimization is expected to preserve
+the sliced map, and the unoptimized line matches the physics manual's multipole-fringe generating
 function. For a straight 0.4 m `Bend` with no dipole field, quadrupole strength `k1` = 0.7 m⁻², a
 full entrance edge and `Teapot(1)` slicing, a particle entering at (x, y) = (20, 10) mm with
-normalized momenta (`px`, `py`) = (0.001, −0.002) exits at y = 9.738 mm instead of 9.737 mm, 0.9015
-µm too high. Entrance and exit edges with a normal quadrupole component are both affected; without
-one, optimization preserves the map.
+normalized momenta (`px`, `py`) = (0.001, −0.002) exits at y = 9.738 mm instead of 9.737 mm, a
+0.9015 µm offset. Entrance and exit edges with a normal quadrupole component are both affected;
+without one, optimization preserves the map.
 
 The script builds this bend, and a control with `k1` = 0, slices it with `Teapot(1)` and tracks the
 particle before and after optimization. The expected exit coordinates come from the
 quadrupole-fringe generating function followed by the same `Teapot(1)` body of half drift, thin
 quadrupole kick and half drift; the entrance edge alone and the unoptimized line must match them.
-After optimization the `k1` = 0 control still matches, and the `k1` = 0.7 m⁻² bend shows the bug.
+After optimization the `k1` = 0 control still matches, and the `k1` = 0.7 m⁻² bend shows the
+discrepancy.
 """
 
 import numpy as np

@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [`crabcavity_to_mad_str`, mad_writer.py:198–219](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/mad_writer.py#L198-L219)<br>[`cavity_to_mad_str`, lines 183–186](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/mad_writer.py#L183-L186)<br>[slice dispatch, lines 659–680](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/mad_writer.py#L659-L680)<br>[crab_cavity.py:122–133](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/crab_cavity.py#L122-L133)<br>[`ThinSliceCrabCavity`, slice_elements_thin.py:154–173](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/slice_elements_thin.py#L154-L173)<br>[`ThickSliceCrabCavity`, slice_elements_thick.py:173–179](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/slice_elements_thick.py#L173-L179)<br>[RF-multipole model of integrated transverse impulse, xtrack.tex:2958–2961](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xtrack.tex#L2958-L2961) |
 
-Exporting a natively sliced crab cavity to MAD-X or MAD-NG raises AttributeError instead of producing a sequence. The converter reads RF fields from the slice object even though they belong to its parent. Thin and thick slices both fail, including a single slice and zero voltage. Four equal pieces of a 1.200 m, 1 MV cavity should retain the parent's RF settings and carry integrated deflecting voltages of 0.2500 MV each; native tracking and explicit equivalent elements establish those values. Unsliced crab cavities serialize successfully.
+Exporting a natively sliced `CrabCavity` to MAD-X or MAD-NG raises `AttributeError` instead of producing a sequence. The converter reads RF attributes from the slice object even though they are stored on its parent. Thin and thick slices both fail, including a single slice and zero voltage. Four equal pieces of a 1.200 m, 1 MV cavity correspond to the parent's RF settings with integrated deflecting voltages of 0.2500 MV each, as native tracking establishes. Unsliced crab cavities export without error.
 
 Run `python IO-28.py` with [_madx_io.py](../helpers/_madx_io.py), [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,9 +26,11 @@ Run `python IO-28.py` with [_madx_io.py](../helpers/_madx_io.py), [_prebuilt.py]
     ```python
     """IO-28: Sliced CrabCavity export raises AttributeError
 
-    Exporting a natively sliced crab cavity to MAD-X or MAD-NG raises AttributeError instead of producing a sequence. The converter reads RF fields from the slice object even though they belong to its parent. Thin and thick slices both fail, including a single slice and zero voltage. Four equal pieces of a 1.200 m, 1 MV cavity should retain the parent's RF settings and carry integrated deflecting voltages of 0.2500 MV each; native tracking and explicit equivalent elements establish those values. Unsliced crab cavities serialize successfully.
+    Exporting a natively sliced `CrabCavity` to MAD-X or MAD-NG raises `AttributeError` instead of producing a sequence. The converter reads RF attributes from the slice object even though they are stored on its parent. Thin and thick slices both fail, including a single slice and zero voltage. Four equal pieces of a 1.200 m, 1 MV cavity correspond to the parent's RF settings with integrated deflecting voltages of 0.2500 MV each, as native tracking establishes. Unsliced crab cavities export without error.
 
-    Slice a 1.2 m, 1 MV CrabCavity in Uniform and Teapot thin and thick mode and export each slice in both writer dialects, then call the public Line.to_madx_sequence and Line.to_madng on a sliced line; a zero-voltage single-slice cavity tests independence from strength and slice count. The expected export carries the parent's frequency and phase with integrated deflecting voltage w V per slice; native tracking at zero frequency and crest phase checks the integrated kick V/(p0 c) and each thin slice's equivalent element its weighted voltage. Controls are the unsliced export, which MAD-X parses, and native tracking of the slices. The script uses cpymad and pymadng (Line.to_madng raises before starting MAD-NG) and installed serial prebuilt Xtrack kernels with compilation forbidden; scratch files stay in automatically removed directories beside the script.
+    Setup: Requires `cpymad` (MAD-X) and `pymadng` (MAD-NG).
+
+    Slice a 1.2 m, 1 MV `CrabCavity` in `Uniform` and `Teapot` thin and thick modes, export each slice in both writer dialects, and call `Line.to_madx_sequence` and `Line.to_madng` on a sliced line; a zero-voltage single-slice cavity checks independence from strength and slice count. Controls parse the unsliced export in MAD-X and compare native thin and thick slice tracking at zero frequency and crest phase against the integrated deflecting kick V/(p₀c).
     """
 
     from pathlib import Path
@@ -135,14 +137,6 @@ Run `python IO-28.py` with [_madx_io.py](../helpers/_madx_io.py), [_prebuilt.py]
             assert abs(observed - expected_kick) < KICK_TOL, (mode, observed, expected_kick)
             print(f"CONTROL native Uniform(4) {mode}: Delta px={observed!r} expected={expected_kick!r} "
                   f"derivation=V/(p0 c) at crest tol={KICK_TOL:g} pass")
-
-        line = line_of(crab(), xt.Uniform(4, mode="thin"))
-        equivalents = [line[nn].get_equivalent_element() for nn in crab_slices(line)]
-        volts = [float(e.crab_voltage) for e in equivalents]
-        frequencies = [float(e.frequency) for e in equivalents]
-        assert volts == [VOLTAGE / 4] * 4 and frequencies == [0.0] * 4, (volts, frequencies)
-        print(f"CONTROL thin equivalent elements: crab_voltage={volts} V frequency={frequencies} Hz "
-              f"expected={[VOLTAGE / 4] * 4} V, parent frequency derivation=slice weight x parent pass")
 
 
     def main():

@@ -1,8 +1,8 @@
 """TRK-19: Spin precession omits tracked charge-to-mass scaling
 
-Tracking a particle whose charge-to-mass ratio differs from the reference gives incorrect spin precession in magnetic elements. The precession generator omits χ = (q/q₀)/(m/m₀), where q and m are particle charge and rest mass and q₀ and m₀ are their reference values. A 1.700 GeV/c proton crossing a 0.3100 T, 0.8000 m solenoid on an equal-mass negative-charge reference exits with vertical spin +0.1218 instead of −0.1218, starting with spin along x. Independent integration of the Thomas–BMT equation and an analytic sector-bend check establish the missing factor. Particles with χ = 1 have the correct normalization.
+Tracking a particle whose charge-to-mass ratio differs from the reference scales its spin precession in magnetic elements by the reference rigidity instead of the particle's rigidity. The precession generator omits χ = (q/q₀)/(m/m₀), where q and m are particle charge and rest mass and q₀ and m₀ are their reference values. A 1.700 GeV/c proton crossing a 0.3100 T, 0.8000 m solenoid on an equal-mass negative-charge reference exits with vertical spin +0.1218 instead of −0.1218, starting with spin along x. Independent integration of the Thomas–BMT equation and an analytic sector-bend check establish the missing factor. Particles with χ = 1 match the expected normalization.
 
-The solenoid test integrates the Thomas–BMT equation in physical SI units with independently specified particle mass, charge and flight time. A sector bend checks transverse-field spin relative to a trajectory exactly on the reference orbit. It uses serial CPU execution with one numerical thread and installed prebuilt kernels, with compilation forbidden.
+The solenoid test integrates the Thomas–BMT equation in physical SI units with independently specified particle mass, charge and flight time. A sector bend checks transverse-field spin relative to a trajectory on the reference orbit.
 """
 
 from _prebuilt import CTX, identity, kernels, np, xt
@@ -130,7 +130,7 @@ def axial():
 def bend():
     # At 1+delta=chi the orbit curvature chi*k0/(1+delta) equals h.
     # In the co-rotating frame the exact transverse BMT angle is -G*gamma*h*L.
-    # This tests B_perp rather than the solenoid's B_parallel term.
+    # This tests the perpendicular-field B_perp term.
     print("DERIVATION bend: local-frame angle phi=-G*gamma*h*L at 1+delta=chi")
     h, length = 0.11, 0.85
     for qr, mr in ((1.0, 1.0), (2.0, 1.0), (1.0, 2.0)):

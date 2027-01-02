@@ -1,14 +1,14 @@
 """IO-10: Linear longitudinal matching omits position-momentum correlation
 
 The linear engine of `generate_longitudinal_coordinates` samples independent Gaussian `zeta` and
-`delta` with RMS momentum spread σ_δ = σ_z/|β_z|, where σ_z is the RMS bunch length and β_z
-(`bets0`) the periodic longitudinal beta function, discarding the position-momentum correlation and
-momentum variance required by a nonzero periodic longitudinal alpha. An independent covariance solve
-establishes the stationary ellipse. For 3 GeV/c protons on segments with (`bets`, `qs`) = (7 m,
-0.045) and (21 m, 0.08), and σ_z = 3×10⁻⁴ m, the sampled bunch-length variance after one turn is
-0.8108 of its initial value instead of 1. The matched-Gaussian-bunch wrapper reproduces the
-mismatch. A weak synchrotron tune of 1.429×10⁻³ still gives a relative variance change of
-3.790×10⁻⁵.
+relative momentum deviation `delta` with RMS spread σ_δ = σ_z/|β_z| (for RMS bunch length σ_z and
+periodic longitudinal beta function β_z, `bets0`), omitting the position-momentum correlation and
+momentum variance required when periodic longitudinal alpha is nonzero. An independent covariance
+solve for the one-turn linear map establishes the stationary ellipse. For 3 GeV/c protons on
+segments with (`bets`, `qs`) = (7 m, 0.045) and (21 m, 0.08) and σ_z = 3×10⁻⁴ m, the one-turn
+bunch-length variance ratio is 0.8108 instead of 1, and `generate_matched_gaussian_bunch`
+reproduces this mismatch. Equal-beta segments remain stationary, and a weak synchrotron tune of
+1.429×10⁻³ gives a relative variance change of 3.790×10⁻⁵.
 
 The script builds two linear segments with (`bets`, `qs`) = (7 m, 0.045) and (21 m, 0.08) and
 lengths 40 and 50 m for 3 GeV/c protons with σ_z = 3×10⁻⁴ m, and replaces the random normals by 36
@@ -195,7 +195,7 @@ def check_case(label, betas, tunes, sigma_z, p0c=3e9, *, wrapper=False):
         control_after / covariance_units, target / covariance_units, rtol=0, atol=5e-14
     )
 
-    # Public normalized construction checks the discovery's W-based alternative.
+    # Control: public W-matrix normalized construction reproduces the stationary covariance.
     normalized = xp.build_particles(
         _context=CTX,
         line=line,

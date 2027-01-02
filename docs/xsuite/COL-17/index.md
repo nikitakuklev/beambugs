@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
+| Last reproduced | 2027-01-01 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
 | Source | [`WakeTracker.track`, waketracker.py:125–150](https://github.com/xsuite/xfields/blob/223b4fa134a1435be9b45ef21ae8903f96c5f685/xfields/beam_elements/waketracker/waketracker.py#L125-L150)<br>[advancing its moments history](https://github.com/xsuite/xfields/blob/223b4fa134a1435be9b45ef21ae8903f96c5f685/xfields/beam_elements/element_with_slicer.py#L213) |
 
-`WakeTracker.track` returns early when no particle is alive, before advancing the stored wake-source history, so a turn in which the whole bunch is lost does not age the history. A turn without sources must still age it, as calls with live particles outside the slicing window or with zero weight do, and direct convolution gives the expected delays and expiry. With a three-turn history in a 20 m ring and a 1.4 GeV/c proton source of weight 5, a witness one empty turn later receives `px` = 4.024 × 10⁻⁹ instead of 2.441 × 10⁻⁹, and two empty turns later 4.024 × 10⁻⁹ instead of 0, after the source should have expired.
+`WakeTracker.track` returns early when no particle is alive, before advancing the stored wake-source history, so a turn with no surviving particles does not age previous source moments. Calls with live particles outside the slicing window or with zero weight do age the history, matching direct convolution and `num_turns` expiry. With a three-turn history in a 20 m ring and a 1.4 GeV/c proton source of weight 5, a witness one empty turn later receives `px` = 4.024 × 10⁻⁹ instead of 2.441 × 10⁻⁹, and two empty turns later 4.024 × 10⁻⁹ instead of 0 once the three-turn window has elapsed.
 
 Run `python COL-17.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -27,12 +27,11 @@ Run `python COL-17.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     """COL-17: All-lost tracking calls freeze wake history
 
     `WakeTracker.track` returns early when no particle is alive, before advancing the stored wake-source
-    history, so a turn in which the whole bunch is lost does not age the history. A turn without sources
-    must still age it, as calls with live particles outside the slicing window or with zero weight do,
-    and direct convolution gives the expected delays and expiry. With a three-turn history in a 20 m
-    ring and a 1.4 GeV/c proton source of weight 5, a witness one empty turn later receives `px` = 4.024
-    × 10⁻⁹ instead of 2.441 × 10⁻⁹, and two empty turns later 4.024 × 10⁻⁹ instead of 0, after the
-    source should have expired.
+    history, so a turn with no surviving particles does not age previous source moments. Calls with live
+    particles outside the slicing window or with zero weight do age the history, matching direct
+    convolution and `num_turns` expiry. With a three-turn history in a 20 m ring and a 1.4 GeV/c proton
+    source of weight 5, a witness one empty turn later receives `px` = 4.024 × 10⁻⁹ instead of 2.441 ×
+    10⁻⁹, and two empty turns later 4.024 × 10⁻⁹ instead of 0 once the three-turn window has elapsed.
 
     The script uses four slices over [−1, 1] m and a causal transverse wake W(d) = 10¹⁹·exp(d/40) for d
     < −5 m and zero otherwise, so no kick arises within the same turn. A source at ζ = 0.75 m is

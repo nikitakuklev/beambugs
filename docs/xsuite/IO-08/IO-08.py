@@ -1,14 +1,14 @@
 """IO-08: Accelerating RF contour emittance uses symmetric turning points
 
-With an explicit `z`, `RFBucket.emittance_single_particle` computes a contour's longitudinal
-emittance assuming turning points symmetric about the stable point, although acceleration makes them
-asymmetric. Solving the tilted single-harmonic potential for both turning points and integrating
-with two independent quadratures gives the closed-contour area. For a 100 m proton bucket with
-Lorentz factor γ = 10, harmonic 10, voltage 1 MV and momentum compaction 0.001, requesting `z` = 0.6
-m with the default `sigma` = 2 gives 1.238 eV·s instead of 1.288 eV·s (3.882% low) at acceleration
-fraction a = +0.5, and 0.9808 eV·s instead of 0.9465 eV·s (3.620% high) at a = −0.5. Here a is the
-energy gain per turn divided by the peak RF energy gain. The stationary single-harmonic control
-passes.
+With an explicit longitudinal coordinate `z`, `RFBucket.emittance_single_particle` integrates a
+contour between turning points symmetric about the stable point, whereas acceleration makes the
+equal-Hamiltonian turning points asymmetric. Solving the tilted single-harmonic potential for both
+turning points and integrating with two independent quadratures gives the closed-contour area. For
+a 100 m proton bucket (Lorentz factor γ = 10, harmonic 10, voltage 1 MV, momentum compaction
+0.001), `z` = 0.6 m with default `sigma` = 2 gives 1.238 eV·s instead of 1.288 eV·s (3.882% low)
+at acceleration fraction a = +0.5, and 0.9808 eV·s instead of 0.9465 eV·s (3.620% high) at
+a = −0.5, where a is the turn energy gain divided by peak RF energy gain. The stationary case a = 0
+agrees.
 
 The script builds a 100 m proton bucket with γ = 10, harmonic 10, voltage 1 MV and momentum
 compaction 0.001 at a = 0 and ±0.5, where a = Δp·βc/(eV) with Δp the momentum gain per turn

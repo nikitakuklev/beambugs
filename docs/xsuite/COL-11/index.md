@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
+| Last reproduced | 2027-01-01 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
 | Source | [`ElectronLensInterpolated_track_local_particle`, electronlens_interpolated.h:46–57](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/beam_elements/electronlens_src/electronlens_interpolated.h#L46-L57) |
 
-`ElectronLensInterpolated` omits the inverse particle-speed factor from the transit time and uses the reference speed throughout, so kicks are too small by the factor β₀, the reference speed over c, already at zero relative momentum deviation δ. Integrating the Lorentz force of the counter-propagating electrons over the transit time L/(βc), with the same stored field derivative, gives the correct impulse. For a 0.6 A, 15 kV, 0.8 m lens and a 600 MeV/c proton (β₀ = 0.5387), `px` is −3.870 × 10⁻⁵ instead of −7.184 × 10⁻⁵, and at δ = 0.25 the kick stays unchanged instead of becoming 0.8784 times the reference kick.
+`ElectronLensInterpolated` omits the inverse particle-speed factor from the transit time and uses the reference speed throughout, so kicks are scaled by β₀ (the reference speed over c) even at zero relative momentum deviation δ. Integrating the Lorentz force of the counter-propagating electrons over the transit time L/(βc), with lens length L and particle speed βc, gives the expected impulse from the same stored field derivative. For a 0.6 A, 15 kV, 0.8 m lens and a 600 MeV/c proton (β₀ = 0.5387), `px` is −3.870 × 10⁻⁵ instead of −7.184 × 10⁻⁵, and at δ = 0.25 the kick stays unchanged instead of becoming 0.8784 times the reference kick.
 
 Run `python COL-11.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -27,12 +27,12 @@ Run `python COL-11.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     """COL-11: Interpolated electron lens omits the transit-speed factor
 
     `ElectronLensInterpolated` omits the inverse particle-speed factor from the transit time and uses
-    the reference speed throughout, so kicks are too small by the factor β₀, the reference speed over c,
-    already at zero relative momentum deviation δ. Integrating the Lorentz force of the
-    counter-propagating electrons over the transit time L/(βc), with the same stored field derivative,
-    gives the correct impulse. For a 0.6 A, 15 kV, 0.8 m lens and a 600 MeV/c proton (β₀ = 0.5387), `px`
-    is −3.870 × 10⁻⁵ instead of −7.184 × 10⁻⁵, and at δ = 0.25 the kick stays unchanged instead of
-    becoming 0.8784 times the reference kick.
+    the reference speed throughout, so kicks are scaled by β₀ (the reference speed over c) even at zero
+    relative momentum deviation δ. Integrating the Lorentz force of the counter-propagating electrons
+    over the transit time L/(βc), with lens length L and particle speed βc, gives the expected impulse
+    from the same stored field derivative. For a 0.6 A, 15 kV, 0.8 m lens and a 600 MeV/c proton (β₀ =
+    0.5387), `px` is −3.870 × 10⁻⁵ instead of −7.184 × 10⁻⁵, and at δ = 0.25 the kick stays unchanged
+    instead of becoming 0.8784 times the reference kick.
 
     The script builds a lens from a normalized Gaussian density on a 49 × 49 grid and tracks positive
     unit-charge particles with electron and proton masses at 0.6 and 1.7 GeV/c from a grid vertex, where

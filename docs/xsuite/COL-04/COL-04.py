@@ -4,9 +4,10 @@
 the covariance instead of its square. The RMS emittance is the square root of the covariance-matrix
 determinant, which an area-preserving shear leaves unchanged, and the slicer's own variances and
 covariance give that value directly. For four 1 GeV/c protons with x = ±1 mm, `px` = ±2 × 10⁻⁴ and a
-shear `px` → `px` + a·x, the normalized emittance is 2.132 × 10⁻⁷ m for every a, but the monitor
-reports 4.766 × 10⁻⁴ m, about 2236 times too large, at a = −0.2 and NaN with a warning at a = +0.2.
-The error appears in x, y and ζ; uncorrelated slices and the slice moments are correct.
+shear `px` → `px` + a·x, the normalized emittance is 2.132 × 10⁻⁷ m for every a, whereas the monitor
+reports 4.766 × 10⁻⁴ m (2236 times larger) at a = −0.2 and NaN with a warning at a = +0.2. The
+discrepancy appears in x, y and the longitudinal coordinate ζ; uncorrelated slices and the slice
+moments agree.
 
 The script tracks four particles per bunch, x = 10⁻³·(−1, −1, 1, 1) and `px` = 2 × 10⁻⁴·(−1, 1, −1,
 1) + a·x for a = 0, 0.2 and −0.2, through a one-slice monitor with one and with two bunches. It

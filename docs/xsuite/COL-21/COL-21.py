@@ -1,8 +1,18 @@
 """COL-21: Wake kicks omit source charge and witness charge-to-mass scaling
 
-When source charges or witness charge-to-mass ratios differ from their reference values, wake kicks use the wrong species normalization. The code uses the reference charge squared instead of each source–witness charge product and omits the witness mass ratio required by the stored momentum coordinates. With a causal longitudinal wake, an opposite-charge witness at 2.100 GeV/c receives Δδ = −9.066 × 10⁻⁷ instead of +9.066 × 10⁻⁷, where δ is relative momentum deviation. A direct sum over source–witness pairs also finds wrong transverse kicks and a nonzero wake from exactly cancelling opposite-charge sources. Matching-reference homogeneous beams have the correct species normalization.
+When source charges or witness charge-to-mass ratios differ from the reference species, `WakeTracker`
+scales kicks by the reference charge squared instead of each source–witness charge product and omits
+the witness mass ratio of Xtrack's momentum coordinates. For a causal longitudinal wake at 2.100 GeV/c,
+an opposite-charge witness receives Δδ = −9.066 × 10⁻⁷ instead of +9.066 × 10⁻⁷, where δ is relative
+momentum deviation. A direct sum over source–witness pairs shows the same missing factors in
+transverse kicks and a nonzero wake from coincident equal-weight opposite-charge sources whose
+physical wake cancels. Matching-reference homogeneous beams are unaffected.
 
-An exponentially decaying causal wake and sources on slice centers give exact sampled pair forces without a bin or self-wake endpoint ambiguity. A direct sum over physical source charges and witness species momenta supplies the expectation independently of the FFT implementation. It uses serial CPU execution with one numerical thread and installed prebuilt kernels, with compilation forbidden.
+The script uses an exponentially decaying causal wake with sources and witnesses on slice centers to
+avoid bin-edge and self-wake ambiguities. It compares tracked longitudinal monopole, horizontal
+driving dipole and vertical detuning quadrupole kicks against a direct sum over physical source
+charges and witness species momenta across sign, reference-species, witness-mass and
+cancelling-source cases, with matching-reference and zero-wake controls.
 """
 
 from _prebuilt import CTX, identity, kernels, np, xt
@@ -88,7 +98,7 @@ def run(
         signed_source = pair_wake @ (weights * charges * source_coordinate)
         sign = -1 if plane == "z" else 1
         expected = sign * e * charges * witness_coordinate * signed_source / (ratios * p0c * beta)
-        # Independent number-source formula predicts exactly the faulty path.
+        # Number-source formula corresponding to the unscaled implementation.
         faulty = (
             sign
             * e

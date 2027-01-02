@@ -1,17 +1,17 @@
-"""OPT-01: Native Taylor maps silently omit RFMultipole and CrabCavity kicks
+"""OPT-01: Native Taylor maps omit RFMultipole and CrabCavity kicks
 
 Tracking an `RFMultipole` or `CrabCavity` with the experimental `ParticlesTpsa` API, which
-propagates native truncated-power-series (Taylor) maps, silently drops the element's transverse kick
-and the energy change that goes with it. The RF potential predicts both kicks, and ordinary particle
-tracking reproduces them. For a 1 GeV/c proton at x = 3 mm crossing a 1 MV, 100 MHz crab cavity at
-phase π/4 rad, the map gives zero normalized horizontal momentum pₓ and relative momentum change δ
-instead of 7.071 × 10⁻⁴ and −6.097 × 10⁻⁶; an RF dipole with `knl[0]` = 0.001 likewise loses its
-opposite kick. Ordinary finite-difference `Line.twiss()` is not shown to fail.
+propagates native truncated-power-series (Taylor) maps, omits both the transverse kick and the
+accompanying energy change. The RF potential predicts both kicks, and ordinary scalar tracking
+reproduces them. For a 1 GeV/c proton at horizontal offset x = 3 mm crossing a 1 MV, 100 MHz crab
+cavity at phase π/4 rad, the map yields zero normalized horizontal momentum pₓ and relative
+momentum deviation δ instead of 7.071 × 10⁻⁴ and −6.097 × 10⁻⁶. An RF dipole with `knl[0]` = 0.001
+omits the opposite transverse kick and the same energy change.
 
 The script tracks a 1 GeV/c proton at x = 3 mm through an `RFMultipole` (`knl[0]` = 0.001) and a 1
 MV `CrabCavity`, both at 100 MHz and phase π/4, once as an ordinary particle and once as a
-first-order `ParticlesTpsa` map. The ordinary particle must first match the analytic kick of the
-order-zero RF potential, with δ from the exact relativistic conversion of the energy change; the
+first-order `ParticlesTpsa` map. The ordinary particle is first checked against the analytic kick of
+the order-zero RF potential, with δ from the exact relativistic conversion of the energy change; the
 constant part of the map is then compared with the same values.
 """
 
@@ -40,12 +40,16 @@ def evaluate():
     ):
         expected = np.array([px, delta])
         scalar = xt.Particles(p0c=p0c, x=x)
-        series = ParticlesTpsa(order=1, p0c=p0c, x=x)
+        series = ParticlesTpsa(truncation_order=1, p0c=p0c, x=x)
         element.track(scalar)
         np.testing.assert_allclose([scalar.px[0], scalar.delta[0]], expected, rtol=RTOL, atol=ATOL)
         element.track(series)
         assert series._xobject.state == 1
-        cases[f"{type(element).__name__} TPSA px,delta"] = series.const_part[[1, 5]], expected
+        extracted = series.to_particles()
+        cases[f"{type(element).__name__} TPSA px,delta"] = (
+            np.array([extracted.px[0], extracted.delta[0]]),
+            expected,
+        )
     return cases
 
 
@@ -54,5 +58,5 @@ if __name__ == "__main__":
 
     prepare()
     print("Expected: RF dipole potential, including its longitudinal energy derivative.")
-    print("Scalar controls must match the analytic kick before testing the TPSA constant part.")
+    print("Scalar controls are checked against the analytic kick before comparing the TPSA constant part.")
     report(evaluate(), rtol=RTOL, atol=ATOL)

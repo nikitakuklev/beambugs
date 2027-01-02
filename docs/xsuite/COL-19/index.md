@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
+| Last reproduced | 2027-01-01 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
 | Source | [`BjorkenMtingwaIBS._a`, _analytical.py:898–921](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/ibs/_analytical.py#L898-L921)<br>[`_constants`](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/ibs/_analytical.py#L1418-L1458)<br>[segment map](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/linesegmentmap.h#L44-L81)<br>[off-momentum differences](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/chromatic_functions.py#L124-L135)<br>[manual's collision matrices](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xfields.tex#L2637-L2700) |
 
-`BjorkenMtingwaIBS`, the Bjorken–Mtingwa model of intrabeam-scattering growth rates, multiplies the dispersions and their slopes in both planes by the relativistic reference speed β₀. Xtrack supplies them as derivatives with respect to the relative momentum deviation δ, which the manual's collision matrices use unscaled; integrating the collision matrix with Carlson elliptic integrals gives the correct rates and agrees with Xfields' Nagaitsev model at zero vertical dispersion. For protons at β₀ = 0.45 with beta function βₓ = 8 m, dispersion Dₓ = 1.7 m and slope Dₓ′ = 0.11, the longitudinal cooling rate is −2.890 × 10⁻³ s⁻¹ instead of −2.596 × 10⁻³ s⁻¹, 11.36% too large in magnitude; at β₀ = 0.75 the error is 22.43%.
+`BjorkenMtingwaIBS`, the Bjorken–Mtingwa intrabeam-scattering model, multiplies dispersions and their slopes in both planes by the reference speed β₀ (in units of c), although Xtrack supplies momentum dispersions with respect to relative momentum deviation δ. The manual's collision matrices use momentum dispersion unscaled, matching Carlson elliptic-integral evaluation, Xfields' Nagaitsev model at zero vertical dispersion, and native MAD-X IBS. For protons at β₀ = 0.45 (beta function βₓ = 8 m, dispersion Dₓ = 1.7 m, slope Dₓ′ = 0.11), the longitudinal rate is −2.890 × 10⁻³ s⁻¹ instead of −2.596 × 10⁻³ s⁻¹ (+11.36% in magnitude; 22.43% at β₀ = 0.75). On ELENA at β₀ = 0.106, rate ratios to MAD-X are 0.043 in x, 0.050 in y and −1.79 in z.
 
 Run `python COL-19.py` with [_ibs.py](../helpers/_ibs.py), [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,14 +26,14 @@ Run `python COL-19.py` with [_ibs.py](../helpers/_ibs.py), [_prebuilt.py](../hel
     ```python
     """COL-19: B&M applies an extra beta factor to momentum dispersion
 
-    `BjorkenMtingwaIBS`, the Bjorken–Mtingwa model of intrabeam-scattering growth rates, multiplies the
-    dispersions and their slopes in both planes by the relativistic reference speed β₀. Xtrack supplies
-    them as derivatives with respect to the relative momentum deviation δ, which the manual's collision
-    matrices use unscaled; integrating the collision matrix with Carlson elliptic integrals gives the
-    correct rates and agrees with Xfields' Nagaitsev model at zero vertical dispersion. For protons at
-    β₀ = 0.45 with beta function βₓ = 8 m, dispersion Dₓ = 1.7 m and slope Dₓ′ = 0.11, the longitudinal
-    cooling rate is −2.890 × 10⁻³ s⁻¹ instead of −2.596 × 10⁻³ s⁻¹, 11.36% too large in magnitude; at
-    β₀ = 0.75 the error is 22.43%.
+    `BjorkenMtingwaIBS`, the Bjorken–Mtingwa intrabeam-scattering model, multiplies dispersions and their
+    slopes in both planes by the reference speed β₀ (in units of c), although Xtrack supplies momentum
+    dispersions with respect to relative momentum deviation δ. The manual's collision matrices use
+    momentum dispersion unscaled, matching Carlson elliptic-integral evaluation, Xfields' Nagaitsev
+    model at zero vertical dispersion, and native MAD-X IBS. For protons at β₀ = 0.45 (beta function
+    βₓ = 8 m, dispersion Dₓ = 1.7 m, slope Dₓ′ = 0.11), the longitudinal rate is −2.890 × 10⁻³ s⁻¹
+    instead of −2.596 × 10⁻³ s⁻¹ (+11.36% in magnitude; 22.43% at β₀ = 0.75). On ELENA at β₀ = 0.106,
+    rate ratios to MAD-X are 0.043 in x, 0.050 in y and −1.79 in z.
 
     The shared helper `_ibs.py` builds each periodic 59 m segment from `LineSegmentMap` elements,
     confirms with tracked off-momentum closed orbits that the Twiss dispersion is dx/dδ, and computes
@@ -41,7 +41,7 @@ Run `python COL-19.py` with [_ibs.py](../helpers/_ibs.py), [_prebuilt.py](../hel
     six cases (β₀ = 0.45, 0.75 and 0.999, plus reversed, vertical, varying and very small dispersion)
     and checks that Xfields' B&M rates equal that calculation with the dispersions multiplied by β₀ and
     differ from it without the factor. With very small dispersion the factor no longer matters, so there
-    the rates must also match the unscaled calculation.
+    the rates also match the unscaled calculation.
     """
 
     from _ibs import PARAMS, run_case

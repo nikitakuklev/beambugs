@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [`Particles._update_refs`, particles.py:1704–1708](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/particles/particles.py#L1704-L1708)<br>[`rigidity0` getter and linked setter](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/particles/particles.py#L1342-L1360) |
 
-Constructing `Particles` from the reference rigidity `rigidity0` computes the momentum from `rigidity0`·|q₀|·c, while the `rigidity0` getter and setter use the signed reference charge q₀, so a negative-charge reference's own reported rigidity reconstructs a negative momentum. The manual defines signed rigidity, and property-to-constructor round trips must preserve the reference state. For electron-mass references with q₀ = −1 or −2 at 1 GeV/c, the constructor returns the reference momentum `p0c` = −1.000×10⁹ eV and reference speed β₀ = v/c = −1.000, while the particle remains alive; the correct momentum and speed are positive. Positive-charge construction, the linked rigidity setter, and construction from `p0c` or `energy0` pass their controls.
+Constructing `Particles` from the reference rigidity `rigidity0` computes the reference momentum `p0c` as `rigidity0`·|q₀|·c (with reference charge q₀ and speed of light c), whereas the `rigidity0` getter and setter use signed q₀, so passing a negative-charge particle's own reported rigidity back to the constructor yields a negative momentum. The physics manual defines signed rigidity, and property-to-constructor round trips preserve the reference state for positive charges. For electron-mass references with q₀ = −1 or −2 at 1 GeV/c, the constructor produces `p0c` = −1.000×10⁹ eV and reference speed β₀ = v/c = −1.000 while keeping the particle active, whereas the expected momentum and speed are positive. The linked `rigidity0` setter and construction from `p0c` or `energy0` preserve the positive reference state.
 
 Run `python IO-06.py` with [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,19 +26,20 @@ Run `python IO-06.py` with [_common.py](../helpers/_common.py) in the same direc
     ```python
     """IO-06: Negative-charge reference rigidity fails a constructor round trip
 
-    Constructing `Particles` from the reference rigidity `rigidity0` computes the momentum from
-    `rigidity0`·|q₀|·c, while the `rigidity0` getter and setter use the signed reference charge q₀, so a
-    negative-charge reference's own reported rigidity reconstructs a negative momentum. The manual
-    defines signed rigidity, and property-to-constructor round trips must preserve the reference state.
-    For electron-mass references with q₀ = −1 or −2 at 1 GeV/c, the constructor returns the reference
-    momentum `p0c` = −1.000×10⁹ eV and reference speed β₀ = v/c = −1.000, while the particle remains
-    alive; the correct momentum and speed are positive. Positive-charge construction, the linked
-    rigidity setter, and construction from `p0c` or `energy0` pass their controls.
+    Constructing `Particles` from the reference rigidity `rigidity0` computes the reference momentum
+    `p0c` as `rigidity0`·|q₀|·c (with reference charge q₀ and speed of light c), whereas the
+    `rigidity0` getter and setter use signed q₀, so passing a negative-charge particle's own reported
+    rigidity back to the constructor yields a negative momentum. The physics manual defines signed
+    rigidity, and property-to-constructor round trips preserve the reference state for positive charges.
+    For electron-mass references with q₀ = −1 or −2 at 1 GeV/c, the constructor produces `p0c` =
+    −1.000×10⁹ eV and reference speed β₀ = v/c = −1.000 while keeping the particle active, whereas the
+    expected momentum and speed are positive. The linked `rigidity0` setter and construction from `p0c`
+    or `energy0` preserve the positive reference state.
 
     For electron-mass references with q₀ = ±1 and ±2 at 1 GeV/c, the script reads `rigidity0`, checks it
-    against the signed value p₀c/(c·q₀), assigns it back through the linked setter and passes it to a
-    new `Particles` with unchanged mass and charge. The rebuilt `p0c` and `beta0` must equal the
-    originals. The setter and the positive charges are controls; the negative charges show the bug.
+    against the signed value p₀c/(c·q₀), assigns it back through the linked setter, and passes it to a
+    new `Particles` with unchanged mass and charge. The rebuilt `p0c` and `beta0` are compared with the
+    originals. The setter and positive charges are controls; the negative charges show the discrepancy.
     """
 
     import numpy as np
@@ -76,9 +77,7 @@ Run `python IO-06.py` with [_common.py](../helpers/_common.py) in the same direc
         print(
             "Expected: constructing from the same object's rigidity0 preserves p0c and beta0, as assigning that property does."
         )
-        print(
-            "Signed Lorentz rigidity and positive-charge controls are checked first; no convention change can justify a failed round trip."
-        )
+        print("Signed Lorentz rigidity and positive-charge controls are checked first.")
         report(evaluate(), rtol=RTOL, atol=ATOL)
 
     ```

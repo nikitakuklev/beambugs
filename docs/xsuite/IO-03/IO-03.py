@@ -1,20 +1,20 @@
 """IO-03: Checkpoint loading restores RNG words onto reordered particle coordinates
 
 On CPU, loading a checkpoint with `Particles.from_dict(load_rng_state=True)` and default options
-reorders the coordinates into active-then-lost order but restores the saved random-number-generator
-(RNG) words in their original slot order. In checkpoints with lost rows before live rows, some live
-particles therefore continue another particle's saved random stream, while the persistence contract
-and an uninterrupted copy require each particle to keep its own. With seeds 11, 22, 33 and 44 and
-particle 1 lost, live particle 2 draws 0.1720 instead of 0.6269, and particle 3 draws 0.6269 instead
-of 0.1897. Coordinates keep their particle IDs, but restarted stochastic trajectories change;
-all-active checkpoints and loading with `_no_reorganize=True` preserve the associations.
+reorders particle coordinates into active-then-lost order while restoring the saved
+random-number-generator (RNG) state words in their original slot order. When lost rows precede
+active rows in the checkpoint, active particles continue a different particle's saved random
+stream, whereas the persistence interface and an uninterrupted copy keep each particle's own
+stream. With seeds 11, 22, 33, and 44 and particle 1 lost, active particle 2 draws 0.1720 instead
+of 0.6269, and particle 3 draws 0.6269 instead of 0.1897. Coordinates retain their particle IDs;
+all-active checkpoints and loading with `_no_reorganize=True` preserve the saved RNG associations.
 
 The script gives four particles with IDs 0–3 the explicit RNG seeds 11, 22, 33 and 44, saves them to
 JSON with `to_dict(keep_rng_state=True)` and loads them with `from_dict(load_rng_state=True)`. It
 compares the restored RNG words and the next `RandomUniform` value of each particle ID exactly with
 the saved record and with an uninterrupted copy. An all-active round trip is the control; with
-particle 1 lost, loading reorders the coordinates to [0, 2, 3, 1] but leaves the RNG words in [0, 1,
-2, 3] order.
+particle 1 lost, loading reorders the coordinates to [0, 2, 3, 1] while leaving the RNG words in
+[0, 1, 2, 3] order.
 """
 
 import json

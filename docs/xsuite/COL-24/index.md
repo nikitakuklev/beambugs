@@ -12,11 +12,11 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
+| Last reproduced | 2027-01-01 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Source | [FFTSolver3D construction and public Poisson contract, fftsolvers.py:37–114](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/solvers/fftsolvers.py#L37-L114)<br>[primitive_func_3d, lines 309–318](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/solvers/fftsolvers.py#L309-L318)<br>[field-map derivative, interpolated.py:438–470](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/fieldmaps/interpolated.py#L438-L470)<br>[Coulomb convolution and uniform-cell integral, xfields.tex:3830–3896](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xfields.tex#L3830-L3896)<br>[TriLinearInterpolatedFieldMap solver construction, interpolated.py:510–518](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/fieldmaps/interpolated.py#L510-L518)<br>[SpaceCharge3D longitudinal scaling, spacecharge.py:110–119](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/beam_elements/spacecharge.py#L110-L119)<br>[upstream PIC regression, test_spacecharge.py:140–206](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/tests/test_spacecharge.py#L140-L206) |
 
-On sparse, strongly anisotropic 3D Poisson meshes, subtraction of integrated Green-function corner values can corrupt weak far-cell electric fields. Eight positive cells carrying 1.000 nC on a 33³ mesh with spacings 100.0 µm, 0.1000 µm and 100.0 µm give a vertical field of 145.5 V/m instead of 184.1 V/m, a 20.97% deficit. Direct volume quadrature of the implemented centered stencil establishes the expected result, while direct native-kernel summation locates the error before the FFT. Smooth Gaussian long-bunch controls remain accurate.
+On sparse, strongly anisotropic 3D Poisson meshes, catastrophic cancellation in the eight-corner integrated Green-function difference reduces weak far-cell electric fields. Eight positive cells carrying 1.000 nC on a 33³ mesh with spacings 100.0 µm, 0.1000 µm and 100.0 µm give a vertical field of 145.5 V/m instead of 184.1 V/m, a 20.97% deficit. Direct volume quadrature of the implemented centred stencil establishes the expected field, and direct summation of the native kernel locates the discrepancy before the FFT. Smooth Gaussian long-bunch controls remain accurate.
 
 Run `python COL-24.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -27,9 +27,17 @@ Run `python COL-24.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     ```python
     """COL-24: 3D FFT Green-function corner subtraction corrupts sparse far-cell fields
 
-    On sparse, strongly anisotropic 3D Poisson meshes, subtraction of integrated Green-function corner values can corrupt weak far-cell electric fields. Eight positive cells carrying 1.000 nC on a 33³ mesh with spacings 100.0 µm, 0.1000 µm and 100.0 µm give a vertical field of 145.5 V/m instead of 184.1 V/m, a 20.97% deficit. Direct volume quadrature of the implemented centered stencil establishes the expected result, while direct native-kernel summation locates the error before the FFT. Smooth Gaussian long-bunch controls remain accurate.
+    On sparse, strongly anisotropic 3D Poisson meshes, catastrophic cancellation in the eight-corner
+    integrated Green-function difference reduces weak far-cell electric fields. Eight positive cells
+    carrying 1.000 nC on a 33³ mesh with spacings 100.0 µm, 0.1000 µm and 100.0 µm give a vertical
+    field of 145.5 V/m instead of 184.1 V/m, a 20.97% deficit. Direct volume quadrature of the
+    implemented centred stencil establishes the expected field, and direct summation of the native
+    kernel locates the discrepancy before the FFT. Smooth Gaussian long-bunch controls remain accurate.
 
-    Compare a positive eight-cell mesh with independent tensor Gauss quadrature of the implemented centered field stencil. Direct native-kernel summation and integration of its exact rounded cell endpoints isolate the cancellation before the FFT. A populated Gaussian long bunch supplies a passing control using an independent Laplace-space integral.
+    The script compares a positive eight-cell mesh with independent tensor Gauss quadrature of the
+    implemented centred field stencil. Direct native-kernel summation and integration of its exact
+    rounded cell endpoints isolate the cancellation before the FFT, and a populated Gaussian long bunch
+    supplies a passing control using an independent Laplace-space integral.
     """
 
     import itertools

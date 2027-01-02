@@ -9,13 +9,14 @@ hide:
 | | |
 |---|---|
 | Code | [Xsuite](../index.md) · Contexts and kernels |
-| Priority | P1 |
+| Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xobjects release [v0.7.3](https://github.com/xsuite/xobjects/tree/v0.7.3) (`fa6d954`) |
+| Last reproduced | 2027-01-01 on xobjects release [v0.8.0](https://github.com/xsuite/xobjects/tree/v0.8.0) (`9db0fd9`) |
+| Tags | <span class="bb-tag">contract-unsettled</span> [?](../../methodology.md#tags) |
 | Source | [`LinkedArrayCpu`, context_cpu.py:172–187](https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/context_cpu.py#L172-L187)<br>[`BaseLinkedArray.__setitem__`, linkedarray.py:27–36](https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/linkedarray.py#L27-L36)<br>[`Particles.delta` setter](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/particles/particles.py#L1213-L1225) |
 
-Writing through a shared CPU slice of `Particles.delta` changes the relative momentum deviation δ without updating the dependent energy and momentum fields, so subsequent tracking uses inconsistent coordinates. Relativistic kinematics and the expanded-drift map require those fields to change together, as direct indexed assignment does. Setting a 1 GeV/c proton to δ = 0.3 through a view, then tracking 1.7 m with normalized horizontal momentum `px` = 0.0008, gives x = 1.360 mm instead of 1.046 mm. Strided views, the output of NumPy universal functions (`out=`) and aliased in-place writes also bypass updates, and slices of read-only arrays accept prohibited writes. Direct indexed assignment preserves the required consistency.
+Writing through a shared CPU view of `Particles.delta` changes the relative momentum deviation δ without updating the dependent energy and momentum fields, leaving tracked coordinates inconsistent. Setting a 1 GeV/c proton to δ = 0.3 through a slice view and tracking a 1.7 m expanded drift with normalized horizontal momentum `px` = 0.0008 gives x = 1.360 mm against 1.046 mm from relativistic kinematics. Strided views, NumPy `out=` writes, aliased in-place updates, `.fill`, and `.put` also bypass updates on `delta`, `ptau`, and `pzeta`, and slices of read-only arrays such as `rpp` accept writes. Direct indexed and in-place assignments on the particle attribute (`p.delta[...]`, `p.delta += ...`) update the dependent fields consistently.
 
 Run `python CTX-01.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,21 +27,21 @@ Run `python CTX-01.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     ```python
     """CTX-01: CPU linked-array views bypass dependent-state updates
 
-    Writing through a shared CPU slice of `Particles.delta` changes the relative momentum deviation δ
-    without updating the dependent energy and momentum fields, so subsequent tracking uses inconsistent
-    coordinates. Relativistic kinematics and the expanded-drift map require those fields to change
-    together, as direct indexed assignment does. Setting a 1 GeV/c proton to δ = 0.3 through a view,
-    then tracking 1.7 m with normalized horizontal momentum `px` = 0.0008, gives x = 1.360 mm instead of
-    1.046 mm. Strided views, the output of NumPy universal functions (`out=`) and aliased in-place
-    writes also bypass updates, and slices of read-only arrays accept prohibited writes. Direct indexed
-    assignment preserves the required consistency.
+    Writing through a shared CPU view of `Particles.delta` changes the relative momentum deviation δ
+    without updating the dependent energy and momentum fields, leaving tracked coordinates inconsistent.
+    Setting a 1 GeV/c proton to δ = 0.3 through a slice view and tracking a 1.7 m expanded drift with
+    normalized horizontal momentum `px` = 0.0008 gives x = 1.360 mm against 1.046 mm from relativistic
+    kinematics. Strided views, NumPy `out=` writes, aliased in-place updates, `.fill`, and `.put` also
+    bypass updates on `delta`, `ptau`, and `pzeta`, and slices of read-only arrays such as `rpp` accept
+    writes. Direct indexed and in-place assignments on the particle attribute (`p.delta[...]`,
+    `p.delta += ...`) update the dependent fields consistently.
 
     The script sets δ = 0.3 on the second of four 1 GeV/c protons with `px` = 0.0008 through five paths
     (direct indexed assignment, a slice view, a strided view, a universal function with `out=`, and an
     aliased in-place add) and tracks each through a 1.7 m expanded drift. It compares the resulting
-    `rpp`, `ptau` and x with 1/(1 + δ), the relativistic mass-shell value of p_τ and L·`px`/(1 + δ);
-    direct assignment is the control. It also writes through a slice of the read-only `rpp` array, which
-    must be rejected as direct indexing is.
+    `rpp`, `ptau` and x with 1/(1 + δ), the relativistic mass-shell value of `ptau` and L·`px`/(1 + δ);
+    direct assignment is the control. It also writes through a slice of the read-only `rpp` array,
+    where direct indexing raises `ValueError`.
     """
 
     from _prebuilt import CTX, identity, kernels, np, particles, report, xt
@@ -96,8 +97,7 @@ Run `python CTX-01.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
                 [expected_rpp, expected_ptau, expected_x],
             )
 
-    # No subtle energy-coordinate contract is needed to demonstrate that the same
-    # ndarray subclass silently loses its explicit readonly setting through a view.
+    # Read-only control: a sliced view of `rpp` also loses the array's read-only mode.
     p = particles(delta=[0.0, 0.0])
     try:
         p.rpp[1] = 0.5

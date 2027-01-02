@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xcoll commit [`e1b41d3`](https://github.com/xsuite/xcoll/commit/e1b41d333142), committed 2026-11-18 |
+| Last reproduced | 2027-01-01 on xcoll release [v0.13.4](https://github.com/xsuite/xcoll/tree/v0.13.4) (`06d0ce0`) |
 | Source | [`LossMap.add_particles`, lossmap.py:496–497](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/lossmap.py#L496-L497) |
 
-`LossMap.add_particles` adds the energy of the whole accumulated population to `tot_energy_initial` on every call, so a loss map built from several batches counts the earlier batches again. The initial energy is additive: splitting an ensemble into batches or reordering them must not change it. For seven primary protons at 3 TeV/c, the merged map reports 2.100 × 10¹³ eV, batches of 2 then 5 report 2.700 × 10¹³ eV and 5 then 2 report 3.600 × 10¹³ eV; two equal batches report 3 times one batch's energy instead of 2. `num_initial` is correct, and loss maps filled in a single call are unaffected.
+`LossMap.add_particles` adds the energy of the whole accumulated population to `tot_energy_initial` on every call, so a loss map built from several batches counts earlier batches again. The initial energy is additive: splitting an ensemble into batches or reordering them leaves it invariant. For seven primary protons at 3 TeV/c, the merged map reports 2.100 × 10¹³ eV, batches of 2 then 5 report 2.700 × 10¹³ eV and 5 then 2 report 3.600 × 10¹³ eV; two equal batches report 3 times one batch's energy instead of 2. `num_initial` is unchanged by splitting, and loss maps filled in a single call are unaffected.
 
 Run `python COL-08.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -27,12 +27,12 @@ Run `python COL-08.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     """COL-08: Loss-map initial energy double-counts preceding batches
 
     `LossMap.add_particles` adds the energy of the whole accumulated population to `tot_energy_initial`
-    on every call, so a loss map built from several batches counts the earlier batches again. The
-    initial energy is additive: splitting an ensemble into batches or reordering them must not change
-    it. For seven primary protons at 3 TeV/c, the merged map reports 2.100 × 10¹³ eV, batches of 2 then
-    5 report 2.700 × 10¹³ eV and 5 then 2 report 3.600 × 10¹³ eV; two equal batches report 3 times one
-    batch's energy instead of 2. `num_initial` is correct, and loss maps filled in a single call are
-    unaffected.
+    on every call, so a loss map built from several batches counts earlier batches again. The initial
+    energy is additive: splitting an ensemble into batches or reordering them leaves it invariant. For
+    seven primary protons at 3 TeV/c, the merged map reports 2.100 × 10¹³ eV, batches of 2 then 5 report
+    2.700 × 10¹³ eV and 5 then 2 report 3.600 × 10¹³ eV; two equal batches report 3 times one batch's
+    energy instead of 2. `num_initial` is unchanged by splitting, and loss maps filled in a single call
+    are unaffected.
 
     The script builds batches of two and five primary protons with disjoint particle IDs and no losses,
     and adds them to loss maps merged, as 2 then 5, as 5 then 2, and as two equal batches. It compares

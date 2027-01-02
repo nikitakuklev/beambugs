@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xsuite commit [`54569d7`](https://github.com/xsuite/xsuite/commit/54569d740823), committed 2026-11-27 |
+| Last reproduced | 2027-01-01 on xsuite release [v0.72.1](https://github.com/xsuite/xsuite/tree/v0.72.1) (`a1ba222`) |
 | Source | [particle-coordinate definitions and exact conversions, xtrack.tex:334–358](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xtrack.tex#L334-L358)<br>[small-offset expansion, lines 383–390](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xtrack.tex#L383-L390)<br>[physics_man.tex:143](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/physics_manual/physics_man.tex#L143)<br>[particles.py:1740–1777](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/particles/particles.py#L1740-L1777) |
 
-The physics manual’s exact conversion from normalized energy deviation pτ to particle speed β uses 1−β₀ where 1−β₀² is required, with β₀ the reference speed in units of c. At pτ = 0 and β₀ = 0.6000, the printed equation gives β = 0.7746 instead of 0.6000, an excess of 29.10%. The relativistic mass shell requires the squared reference speed and agrees with native particle state. The error is confined to the documented equation; native energy-to-speed conversion is correct.
+The physics manual's exact conversion from normalized energy deviation pτ to particle speed β uses 1 − β₀ where 1 − β₀² is required, with β₀ the reference speed in units of c. At pτ = 0 and β₀ = 0.6000, the printed equation gives β = 0.7746 instead of 0.6000, an excess of 29.10%. The relativistic mass shell requires the squared reference speed and agrees with native particle state. Native energy-to-speed conversion is unaffected.
 
 Run `python IO-22.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,15 +26,11 @@ Run `python IO-22.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.
     ```python
     """IO-22: Physics manual omits the squared reference speed in the exact speed equation
 
-    The physics manual’s exact conversion from normalized energy deviation pτ to particle speed β uses 1−β₀ where 1−β₀² is required, with β₀ the reference speed in units of c. At pτ = 0 and β₀ = 0.6000, the printed equation gives β = 0.7746 instead of 0.6000, an excess of 29.10%. The relativistic mass shell requires the squared reference speed and agrees with native particle state. The error is confined to the documented equation; native energy-to-speed conversion is correct.
+    The physics manual's exact conversion from normalized energy deviation pτ to particle speed β uses 1 − β₀ where 1 − β₀² is required, with β₀ the reference speed in units of c. At pτ = 0 and β₀ = 0.6000, the printed equation gives β = 0.7746 instead of 0.6000, an excess of 29.10%. The relativistic mass shell requires the squared reference speed and agrees with native particle state. Native energy-to-speed conversion is unaffected.
 
-    Setup: `XSUITE_SOURCE` set to a clone of xsuite/xsuite at release 0.66.3 (`e0913e0a1802`); the
-    script reads the physics manual's `docs/physics_manual/xtrack.tex` from it.
+    Setup: Set `XSUITE_SOURCE` to an `xsuite/xsuite` source checkout; the script reads `docs/physics_manual/xtrack.tex` from it and requires `mpmath`.
 
-    Read the uniquely identified β(pτ) equality from the manual and evaluate its numerator as written
-    for nine fixed proton states. Compare with a 70-digit relativistic mass-shell calculation and native
-    beta0*rvv, checking the squared-numerator formula as a control. All states and offsets are fixed,
-    and particle conversion runs in serial CPU Python.
+    Read the uniquely identified β(pτ) equality from the manual and evaluate its numerator as written for nine fixed proton states. Compare with a 70-digit relativistic mass-shell calculation and native `beta0*rvv`, checking the squared-numerator formula as a control.
     """
 
     import importlib.metadata

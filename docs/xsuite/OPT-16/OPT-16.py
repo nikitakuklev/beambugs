@@ -1,13 +1,13 @@
 """OPT-16: Radiation integrals omit the dipole-face term of I₄
 
-With `radiation_integrals=True`, Twiss computes the fourth radiation integral I₄ of a bend with
-angled hard-edge faces, including a rectangular `RBend`, from its body alone, omitting the face term
-−h²(D₁ tan e₁ + D₂ tan e₂); h is the curvature, D₁, D₂ the horizontal dispersion and e₁, e₂ the
-angles at the two faces. The exact path length ℓ between the inclined field boundaries of a ray with
-momentum offset δ gives I₄ = h² dℓ/dδ, which contains this term. In a 132 m electron ring of
-rectangular bends, I₄ is 0.1157 m⁻¹ instead of −8.403 × 10⁻⁴ m⁻¹, so the horizontal damping
-partition number is 0.8030 instead of 1.001 and the integral-based equilibrium emittance is 24.71%
-too large. Perpendicular faces are unaffected.
+With `radiation_integrals=True`, Twiss evaluates the fourth radiation integral I₄ of an
+angled-face bend, including a `curved-body` `RBend`, from its body alone, omitting the face term
+−h²(D₁ tan e₁ + D₂ tan e₂) (curvature h, horizontal dispersions D₁, D₂, face angles e₁, e₂). The
+exact off-momentum path length ℓ(δ) between inclined field boundaries gives I₄ = h² dℓ/dδ, with
+relative momentum deviation δ, which contains this term. In a 132 m electron ring of rectangular
+bends, I₄ is 0.1157 m⁻¹ instead of −8.403 × 10⁻⁴ m⁻¹, giving horizontal damping partition 0.8030
+instead of 1.001 and an integral-based equilibrium emittance 24.71% larger. Perpendicular faces
+are unaffected, and `straight-body` `RBend` rings do not show this deficit.
 
 The script builds 3 GeV/c electron lines of uniform-field `Bend` and `RBend` magnets with linear
 hard edges, slices each bend into 256 thin Teapot kicks and runs 4D Twiss with

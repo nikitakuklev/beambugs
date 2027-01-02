@@ -53,7 +53,7 @@ def run(label, weights, state):
     recorded = primary + secondary
     physical = np.dot(energy_loss, np.array(particles.weight))
     # At these energies one energy subtraction has O(1e-4 eV) roundoff.
-    # Use a conservative bound from the floating-point spacing, not a percent tolerance.
+    # Conservative bound from the floating-point spacing.
     atol = n * 4 * np.spacing(p0c)
     np.testing.assert_allclose(recorded, energy_loss.sum(), rtol=0, atol=atol)
     lossmap = xc.LossMap(

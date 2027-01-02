@@ -1,13 +1,13 @@
 """COL-01: q-Gaussian normalization overflows near the Gaussian limit
 
 `LongitudinalProfileQGaussian` normalizes the q-Gaussian line density with gamma functions whose
-numerator and denominator overflow separately, so for an index `q` near, but not equal to, 1 the
-density and the space-charge kicks it drives are NaN. The normalization is finite, as a
-log-beta-function evaluation and adaptive quadrature confirm. For a unit-population, unit-RMS
-profile at `q` = 0.999 and 1.001, the centre density is NaN instead of 0.3988 and 0.3991 m⁻¹, and a
-1 GeV/c proton at x = 1 mm in a Gaussian space-charge lens gets `px` NaN instead of 2.561 × 10⁻⁵ and
-2.562 × 10⁻⁵. Values from 0.995 to 1.005 fail except within 10⁻⁶ of 1, where an intentional Gaussian
-approximation applies; 0.99 and 1.01 are correct.
+numerator and denominator overflow separately, so for an index `q` near 1 the density and the
+space-charge kicks it drives become NaN. The normalization itself is finite, as a log-beta
+evaluation and adaptive quadrature confirm. For a unit-population, unit-RMS profile at `q` = 0.999
+and 1.001, the centre density is NaN instead of 0.3988 and 0.3991 m⁻¹, and a 1 GeV/c proton at x =
+1 mm in a Gaussian space-charge lens gets `px` NaN instead of 2.561 × 10⁻⁵ and 2.562 × 10⁻⁵. Values
+from 0.995 to 1.005 return NaN outside the 10⁻⁶ Gaussian-approximation band around 1; 0.99 and 1.01
+agree.
 
 The script builds unit-population, unit-RMS profiles for `q` = 0.9, 0.999, 1, 1.001 and 1.1 and
 compares the line density and its derivative at z = 0 and ±0.5 with a log-beta normalization that

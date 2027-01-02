@@ -12,7 +12,7 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [`longitudinal_motion`, linesegmentmap.h:282–304](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/beam_elements/elements_src/linesegmentmap.h#L282-L304) |
 
 `LineSegmentMap` with `longitudinal_mode='linear_fixed_rf'` gives an electron NaN longitudinal coordinates at a valid, stable RF phase. Xsuite's RF convention uses the magnitude of the reference charge, so the analytic linear synchrotron rotation is the same for electrons and positrons of equal momentum. For a 1 GeV/c electron starting 1 mm ahead of the reference in a 1 m segment with 1 MV at 100 MHz, momentum compaction 0.01 and RF phase π, the expected exit position `zeta` is 1.000 mm and its normalized conjugate momentum `pzeta` is 2.096 × 10⁻⁶; both come out NaN. Tracking the element on its own leaves the particle alive, while the default `Line.track()` marks it lost; positrons are tracked correctly.
@@ -38,7 +38,7 @@ Run `python TRK-03.py` with [_common.py](../helpers/_common.py) in the same dire
     The script tracks an electron and a positron (reference charge −1 and +1, electron mass) through the
     segment and compares (`zeta`, `pzeta`) with the linear synchrotron rotation whose tune follows from
     the charge magnitude, the slip factor and the RF parameters. The positron must match and checks the
-    convention; the electron shows the bug.
+    convention; the electron shows the discrepancy.
     """
 
     import numpy as np

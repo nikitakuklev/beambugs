@@ -1,13 +1,13 @@
 """COL-03: Particle-to-mesh deposition omits source charge ratios
 
 When `update_from_particles` deposits an Xtrack `Particles` object onto a particle-in-cell mesh,
-each macroparticle contributes `weight`·`q0`·e without its `charge_ratio` (q/`q0`, its charge
-relative to the reference charge). Cloud-in-cell deposition must conserve the physical charge e·Σ
-`weight`·`q0`·`charge_ratio`, as the explicit-array input path does. For live particles of weights 3
-and 7 on a 9³ mesh with `q0` = 1, charge ratios 0.5, 1 and 2 all deposit 10 elementary charges
-instead of 5, 10 and 20. Mesh space-charge and beam-beam solvers receive this wrong source density;
-particles with the reference charge are unaffected, and a source comment acknowledges the missing
-charge ratios.
+each macroparticle contributes `weight`·`q0`·e (with e the elementary charge) without its
+`charge_ratio` (q/`q0`, its charge relative to the reference charge). Cloud-in-cell deposition
+conserves physical charge e·Σ `weight`·`q0`·`charge_ratio`, as the explicit-array input path does.
+For live particles of weights 3 and 7 on a 9³ mesh with `q0` = 1, charge ratios 0.5, 1 and 2 all
+deposit 10 elementary charges instead of 5, 10 and 20. Mesh space-charge and beam-beam solvers
+consume this unscaled density; particles with `charge_ratio` = 1 are unaffected, and a source
+comment notes the omitted factor.
 
 The script deposits two live particles (weights 3 and 7) and one lost particle (weight 11) on a 9 ×
 9 × 9 mesh spanning [−1, 1] on each axis, all strictly inside, for `charge_ratio` = 0.5, 1 and 2.

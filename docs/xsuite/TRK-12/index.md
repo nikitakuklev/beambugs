@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [`Wire_track_local_particle`, wire.h:33–50](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/wire.h#L33-L50)<br>[species-coordinate Hamiltonian](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xtrack.tex#L321-L466) |
 
-`Wire` gives every particle the reference-species kick regardless of its charge or mass, so even opposite charges bend the same way. Integrating the Biot–Savart field of the finite wire shows that the normalized kick must scale with the particle's charge-to-mass ratio relative to the reference species, χ. For a 7 A wire of physical length 0.7 m and interaction length 1.1 m at (x, y) = (−1, 0.2) mm, a 1 GeV/c particle at (2, 0.5) mm with twice the reference charge and the same mass gets normalized horizontal momentum −9.696 × 10⁻⁵ instead of −1.939 × 10⁻⁴. Reference-species and off-momentum particles are tracked correctly.
+`Wire` gives every particle the reference-species kick regardless of its charge or mass, so opposite charges deflect in the same direction. Integrating the Biot–Savart field of the finite wire shows that the normalized kick scales with the particle's charge-to-mass ratio relative to the reference species, χ. For a 7 A wire of physical length 0.7 m and interaction length 1.1 m at (x, y) = (−1, 0.2) mm, a 1 GeV/c particle at (2, 0.5) mm with twice the reference charge and the same mass gets normalized horizontal momentum −9.696 × 10⁻⁵ instead of −1.939 × 10⁻⁴. Reference-species and off-momentum particles are unaffected.
 
 Run `python TRK-12.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,19 +26,18 @@ Run `python TRK-12.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     ```python
     """TRK-12: Wire kicks omit particle charge-to-mass scaling
 
-    `Wire` gives every particle the reference-species kick regardless of its charge or mass, so even
-    opposite charges bend the same way. Integrating the Biot–Savart field of the finite wire shows that
-    the normalized kick must scale with the particle's charge-to-mass ratio relative to the reference
+    `Wire` gives every particle the reference-species kick regardless of its charge or mass, so opposite
+    charges deflect in the same direction. Integrating the Biot–Savart field of the finite wire shows
+    that the normalized kick scales with the particle's charge-to-mass ratio relative to the reference
     species, χ. For a 7 A wire of physical length 0.7 m and interaction length 1.1 m at (x, y) = (−1,
     0.2) mm, a 1 GeV/c particle at (2, 0.5) mm with twice the reference charge and the same mass gets
     normalized horizontal momentum −9.696 × 10⁻⁵ instead of −1.939 × 10⁻⁴. Reference-species and
-    off-momentum particles are tracked correctly.
+    off-momentum particles are unaffected.
 
     The script tracks particles with χ = 1, 2, −1 and 0.5 past the wire and compares their horizontal
     kicks with the Biot–Savart result scaled by χ. Three controls must agree: the reference particle in
     both planes, a particle whose doubled charge is set through `q0` instead of `charge_ratio`, and a
-    reference particle at relative momentum deviation 0.35, whose kick must not change. It runs serially
-    on the installed prebuilt CPU kernels with kernel compilation forbidden.
+    reference particle at relative momentum deviation 0.35, whose kick must not change.
     """
 
     from _prebuilt import CTX, identity, kernels, np, particles, report, xt

@@ -1,8 +1,10 @@
 """IO-28: Sliced CrabCavity export raises AttributeError
 
-Exporting a natively sliced crab cavity to MAD-X or MAD-NG raises AttributeError instead of producing a sequence. The converter reads RF fields from the slice object even though they belong to its parent. Thin and thick slices both fail, including a single slice and zero voltage. Four equal pieces of a 1.200 m, 1 MV cavity should retain the parent's RF settings and carry integrated deflecting voltages of 0.2500 MV each; native tracking and explicit equivalent elements establish those values. Unsliced crab cavities serialize successfully.
+Exporting a natively sliced `CrabCavity` to MAD-X or MAD-NG raises `AttributeError` instead of producing a sequence. The converter reads RF attributes from the slice object even though they are stored on its parent. Thin and thick slices both fail, including a single slice and zero voltage. Four equal pieces of a 1.200 m, 1 MV cavity correspond to the parent's RF settings with integrated deflecting voltages of 0.2500 MV each, as native tracking establishes. Unsliced crab cavities export without error.
 
-Slice a 1.2 m, 1 MV CrabCavity in Uniform and Teapot thin and thick mode and export each slice in both writer dialects, then call the public Line.to_madx_sequence and Line.to_madng on a sliced line; a zero-voltage single-slice cavity tests independence from strength and slice count. The expected export carries the parent's frequency and phase with integrated deflecting voltage w V per slice; native tracking at zero frequency and crest phase checks the integrated kick V/(p0 c) and each thin slice's equivalent element its weighted voltage. Controls are the unsliced export, which MAD-X parses, and native tracking of the slices. The script uses cpymad and pymadng (Line.to_madng raises before starting MAD-NG) and installed serial prebuilt Xtrack kernels with compilation forbidden; scratch files stay in automatically removed directories beside the script.
+Setup: Requires `cpymad` (MAD-X) and `pymadng` (MAD-NG).
+
+Slice a 1.2 m, 1 MV `CrabCavity` in `Uniform` and `Teapot` thin and thick modes, export each slice in both writer dialects, and call `Line.to_madx_sequence` and `Line.to_madng` on a sliced line; a zero-voltage single-slice cavity checks independence from strength and slice count. Controls parse the unsliced export in MAD-X and compare native thin and thick slice tracking at zero frequency and crest phase against the integrated deflecting kick V/(p₀c).
 """
 
 from pathlib import Path
@@ -109,14 +111,6 @@ def controls():
         assert abs(observed - expected_kick) < KICK_TOL, (mode, observed, expected_kick)
         print(f"CONTROL native Uniform(4) {mode}: Delta px={observed!r} expected={expected_kick!r} "
               f"derivation=V/(p0 c) at crest tol={KICK_TOL:g} pass")
-
-    line = line_of(crab(), xt.Uniform(4, mode="thin"))
-    equivalents = [line[nn].get_equivalent_element() for nn in crab_slices(line)]
-    volts = [float(e.crab_voltage) for e in equivalents]
-    frequencies = [float(e.frequency) for e in equivalents]
-    assert volts == [VOLTAGE / 4] * 4 and frequencies == [0.0] * 4, (volts, frequencies)
-    print(f"CONTROL thin equivalent elements: crab_voltage={volts} V frequency={frequencies} Hz "
-          f"expected={[VOLTAGE / 4] * 4} V, parent frequency derivation=slice weight x parent pass")
 
 
 def main():

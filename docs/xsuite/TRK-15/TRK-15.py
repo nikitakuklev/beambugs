@@ -1,13 +1,13 @@
 """TRK-15: Zero horizontal focusing loses accelerated-path terms
 
-A straight `Bend` with zero quadrupole strength, a nonzero distributed dipole strength `k0` and
-`model='mat-kick-mat'` omits path-length terms from its longitudinal coordinate ζ when the
-horizontal focusing is zero. Integrating the squared transverse slope in the stated Hamiltonian
-gives a finite flight-time contribution and an invertible map. For a 2.3 GeV/c proton with zero
-initial slopes and momentum deviation, a 1.7 m bend with `k0` = 0.03 m⁻¹ and one uniform kick gives
-ζ = −0.2764 mm instead of −0.7370 mm. Adding more kicks, which carry no field here, changes the
-error, and forward-then-backward tracking does not return to the start. The transverse map and the
-zero-field case are correct.
+Scalar tracking through a straight `Bend` (`model='mat-kick-mat'`) or straight-body `RBend`
+(`core='expanded'`) with zero quadrupole strength and nonzero distributed dipole strength `k0` omits
+accelerated-path terms from the longitudinal coordinate ζ. Integrating the squared transverse slope
+in the stated Hamiltonian gives a finite flight-time contribution and an invertible map, which
+Xtrack's `ParticlesTpsa` branch retains. For a 2.3 GeV/c proton with zero initial slopes and
+momentum deviation, a 1.7 m `Bend` with `k0` = 0.03 m⁻¹ and one uniform kick gives ζ = −0.2764 mm
+instead of −0.7370 mm. Changing the number of empty kicks alters the error, and forward-then-backward
+tracking fails to invert. The transverse map and the zero-field case are unaffected.
 
 The script tracks three protons with different slopes and relative momentum deviations δ = 0, −0.13
 and 0.27 through thirty straight bends (L = 0.4 and 1.7 m, `k0` from −0.08 to 0.08 m⁻¹, 1, 3 or 7
@@ -15,7 +15,7 @@ uniform kicks, edges off), compares them with the analytic straight-body map and
 its start. The ζ error must equal the missing slope-integral terms summed over the integrator's
 half-body steps, and the zero-field bends must pass. As continuity controls, bends with small
 nonzero quadrupole strength must agree with an independent DOP853 integration of Hamilton's
-equations. It runs serially on the installed prebuilt CPU kernels with kernel compilation forbidden.
+equations.
 """
 
 from _prebuilt import CTX, identity, kernels, np, xt
@@ -94,7 +94,7 @@ for length in (0.4, 1.7):
             # A = -Kx x - chi k0/(1+delta) + h and B = px/(1+delta).
             # Each empty-kick interval uses its entering slope for path length.
             # Uniform retains two separate half-body calls per kick, including
-            # adjacent calls around different kicks; the faulty map cannot merge them.
+            # adjacent calls around different kicks; the omitted path terms depend on step length.
             steps = [length / (2 * kicks)] * (2 * kicks)
             predicted_error = np.zeros(3)
             px_enter = start[1].copy()

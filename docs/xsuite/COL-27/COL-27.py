@@ -1,8 +1,17 @@
 """COL-27: Equal positive x–z collision eigenvalues make Nagaitsev IBS rates NaN
 
-Requesting Nagaitsev intrabeam-scattering rates with equal positive horizontal and longitudinal collision eigenvalues returns NaN horizontal and longitudinal rates. A dispersion-free proton ring at reference Lorentz factor γ₀=2.000 should give amplitude growth rates (−7.758×10⁻⁵, 6.207×10⁻⁴, −7.758×10⁻⁵) s⁻¹, but only the vertical rate remains finite. Direct integration of the positive collision matrix establishes the finite result. A regular quadrupole-and-drift lattice also fails when equality occurs at one sampled location. Adjacent representable nonzero eigenvalue gaps remain accurate.
+Requesting Nagaitsev intrabeam-scattering rates with equal positive horizontal and longitudinal
+collision eigenvalues returns NaN in both planes, with only the vertical rate remaining finite. For
+a dispersion-free proton ring at reference Lorentz factor γ₀ = 2.000, direct integration of the
+positive collision matrix gives finite amplitude growth rates (−7.758 × 10⁻⁵, 6.207 × 10⁻⁴,
+−7.758 × 10⁻⁵) s⁻¹. A periodic quadrupole-and-drift lattice likewise returns NaN when equality
+occurs at a single sampled location. Adjacent representable nonzero eigenvalue gaps and
+vertical-only equality remain accurate.
 
-The script builds dispersion-free periodic optics with a segment map and a quadrupole-and-drift lattice, then compares native integrals and public growth rates with direct 70-digit positive collision-matrix quadrature. Exact equality, full isotropy, adjacent representable emittances and vertical-only equality distinguish the missing finite limit from ordinary rounding. It uses serial prebuilt kernels with compilation forbidden and needs no random seed.
+The script builds dispersion-free periodic optics with a segment map and a quadrupole-and-drift
+lattice, then compares native integrals and public growth rates with direct 70-digit positive
+collision-matrix quadrature. Exact equality, full isotropy, adjacent representable emittances and
+vertical-only equality serve as cases and controls.
 """
 
 import json
@@ -104,8 +113,8 @@ def measure(label, tw, epsx, epsy, sigma_delta, *, rates=False, control=False):
             got_rates = np.array(tw.get_ibs_growth_rates(
                 formalism="Nagaitsev", **settings,
             ).as_tuple())
-        # At zero dispersion the pending dispersed-cutoff normalization does
-        # not enter. Retain the native Coulomb log to isolate the tensor.
+        # At zero dispersion the dispersive Coulomb-log width term vanishes.
+        # Retain the native Coulomb log to isolate the collision tensor.
         # The manual gives amplitude rates, half the emittance growth rates.
         coulomb_log = obj.coulomb_log(
             gemitt_x=epsx, gemitt_y=epsy, sigma_delta=sigma_delta,

@@ -1,8 +1,16 @@
 """COL-24: 3D FFT Green-function corner subtraction corrupts sparse far-cell fields
 
-On sparse, strongly anisotropic 3D Poisson meshes, subtraction of integrated Green-function corner values can corrupt weak far-cell electric fields. Eight positive cells carrying 1.000 nC on a 33³ mesh with spacings 100.0 µm, 0.1000 µm and 100.0 µm give a vertical field of 145.5 V/m instead of 184.1 V/m, a 20.97% deficit. Direct volume quadrature of the implemented centered stencil establishes the expected result, while direct native-kernel summation locates the error before the FFT. Smooth Gaussian long-bunch controls remain accurate.
+On sparse, strongly anisotropic 3D Poisson meshes, catastrophic cancellation in the eight-corner
+integrated Green-function difference reduces weak far-cell electric fields. Eight positive cells
+carrying 1.000 nC on a 33³ mesh with spacings 100.0 µm, 0.1000 µm and 100.0 µm give a vertical
+field of 145.5 V/m instead of 184.1 V/m, a 20.97% deficit. Direct volume quadrature of the
+implemented centred stencil establishes the expected field, and direct summation of the native
+kernel locates the discrepancy before the FFT. Smooth Gaussian long-bunch controls remain accurate.
 
-Compare a positive eight-cell mesh with independent tensor Gauss quadrature of the implemented centered field stencil. Direct native-kernel summation and integration of its exact rounded cell endpoints isolate the cancellation before the FFT. A populated Gaussian long bunch supplies a passing control using an independent Laplace-space integral.
+The script compares a positive eight-cell mesh with independent tensor Gauss quadrature of the
+implemented centred field stencil. Direct native-kernel summation and integration of its exact
+rounded cell endpoints isolate the cancellation before the FFT, and a populated Gaussian long bunch
+supplies a passing control using an independent Laplace-space integral.
 """
 
 import itertools

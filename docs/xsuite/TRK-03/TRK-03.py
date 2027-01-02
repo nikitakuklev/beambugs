@@ -12,7 +12,7 @@ tracked correctly.
 The script tracks an electron and a positron (reference charge −1 and +1, electron mass) through the
 segment and compares (`zeta`, `pzeta`) with the linear synchrotron rotation whose tune follows from
 the charge magnitude, the slip factor and the RF parameters. The positron must match and checks the
-convention; the electron shows the bug.
+convention; the electron shows the discrepancy.
 """
 
 import numpy as np

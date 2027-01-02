@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [MAD-X LINE branch, mad_writer.py:702–709](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/mad_writer.py#L702-L709)<br>[quadrupole signature](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/mad_writer.py#L547-L565)<br>[Bend signature](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/mad_writer.py#L435-L449)<br>[_get_expr](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/_common.py#L837-L857)<br>[Marker retains the old signature](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/mad_writer.py#L221-L242)<br>[registration and aperture tables](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/mad_writer.py#L613-L640)<br>[generic dispatcher](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/mad_writer.py#L653-L691)<br>[Line.to_madx_sequence, line.py:877–894](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/line.py#L877-L894)<br>[API generation](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/conf.py#L73-L79)<br>[API inclusion](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/apireference.rst#L833-L833) |
 
-Exporting a line with `Line.to_madx_sequence(..., mode="line")` raises exceptions for ordinary elements instead of returning the documented MAD-X LINE. The branch passes element names and the Line object to converters that now expect an element reference, causing duplicate-argument TypeErrors for quadrupoles, drifts and other types; bends raise a ValueError. Thirteen of fourteen registered element types that serialize in sequence mode fail in line mode. Marker-only lines succeed. A separately handwritten MAD-X LINE preserves a 2.625 m test lattice and its quadrupole parameters exactly, as does default sequence export.
+Exporting a line with `Line.to_madx_sequence(..., mode="line")` raises `TypeError` or `ValueError` for most registered element classes instead of returning a MAD-X `LINE`. The `mode="line"` branch bypasses the generic element dispatcher and passes `(name, line, mad_type=...)` to element converters whose signatures expect an element reference, producing duplicate-argument `TypeError` for quadrupoles, drifts, and other classes and `ValueError` for bends. Thirteen of fourteen registered element classes that serialize in sequence mode fail in line mode, while marker-only lines succeed because the `Marker` converter retains the older signature. Default sequence export and a handwritten MAD-X `LINE` preserve a 2.625 m test lattice and its quadrupole parameters exactly.
 
 Run `python IO-18.py` with [_madx_io.py](../helpers/_madx_io.py), [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,9 +26,19 @@ Run `python IO-18.py` with [_madx_io.py](../helpers/_madx_io.py), [_prebuilt.py]
     ```python
     """IO-18: MAD-X LINE export calls converters with obsolete arguments
 
-    Exporting a line with `Line.to_madx_sequence(..., mode="line")` raises exceptions for ordinary elements instead of returning the documented MAD-X LINE. The branch passes element names and the Line object to converters that now expect an element reference, causing duplicate-argument TypeErrors for quadrupoles, drifts and other types; bends raise a ValueError. Thirteen of fourteen registered element types that serialize in sequence mode fail in line mode. Marker-only lines succeed. A separately handwritten MAD-X LINE preserves a 2.625 m test lattice and its quadrupole parameters exactly, as does default sequence export.
+    Exporting a line with `Line.to_madx_sequence(..., mode="line")` raises `TypeError` or `ValueError`
+    for most registered element classes instead of returning a MAD-X `LINE`. The `mode="line"` branch
+    bypasses the generic element dispatcher and passes `(name, line, mad_type=...)` to element
+    converters whose signatures expect an element reference, producing duplicate-argument `TypeError`
+    for quadrupoles, drifts, and other classes and `ValueError` for bends. Thirteen of fourteen
+    registered element classes that serialize in sequence mode fail in line mode, while marker-only
+    lines succeed because the `Marker` converter retains the older signature. Default sequence export
+    and a handwritten MAD-X `LINE` preserve a 2.625 m test lattice and its quadrupole parameters
+    exactly.
 
-    Export every registered element type in both modes and independently inspect converter argument binding. Validate a handwritten 2.625 m MAD-X LINE against sequence export, and check marker-only, replica, aperture and sliced controls.
+    Export every registered element type in both modes and independently inspect converter argument
+    binding. Validate a handwritten 2.625 m MAD-X `LINE` against sequence export, and check marker-only,
+    replica, aperture, and sliced controls.
     """
 
     import inspect

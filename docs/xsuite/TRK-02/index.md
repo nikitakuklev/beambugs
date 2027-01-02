@@ -12,11 +12,12 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
-| Pull request | [[gh:https://github.com/xsuite/xtrack/pull/911]], fix |
+| Last reproduced | 2026-10-26 on xtrack release [v0.118.2](https://github.com/xsuite/xtrack/tree/v0.118.2) (`ad5e808`) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) (head build) |
+| Pull request | [[gh:https://github.com/xsuite/xtrack/pull/981]], fix |
 | Source | [`ThinSliceBendEntry.get_equivalent_element`, slice_elements_edge.py:52–73](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/slice_elements_edge.py#L52-L73) |
 
-`Line.optimize_for_tracking()` replaces the full edge of a sliced `Bend` with a dipole-only edge, silently dropping the fringe field of the bend's quadrupole component. Optimization should leave the sliced map unchanged, and the unoptimized line agrees with the manual's multipole-fringe generating function. For a straight 0.4 m `Bend` with no dipole field, quadrupole strength `k1` = 0.7 m⁻², a full entrance edge and `Teapot(1)` slicing, a particle entering at (x, y) = (20, 10) mm with normalized momenta (`px`, `py`) = (0.001, −0.002) exits at y = 9.738 mm instead of 9.737 mm, 0.9015 µm too high. Entrance and exit edges with a normal quadrupole component are both affected; without one, optimization preserves the map.
+`Line.optimize_for_tracking()` replaces the full edge of a sliced `Bend` with a dipole-only edge, omitting the fringe field of the bend's quadrupole component. Optimization is expected to preserve the sliced map, and the unoptimized line matches the physics manual's multipole-fringe generating function. For a straight 0.4 m `Bend` with no dipole field, quadrupole strength `k1` = 0.7 m⁻², a full entrance edge and `Teapot(1)` slicing, a particle entering at (x, y) = (20, 10) mm with normalized momenta (`px`, `py`) = (0.001, −0.002) exits at y = 9.738 mm instead of 9.737 mm, a 0.9015 µm offset. Entrance and exit edges with a normal quadrupole component are both affected; without one, optimization preserves the map.
 
 Run `python TRK-02.py` with [_common.py](../helpers/_common.py) in the same directory.
 
@@ -28,19 +29,20 @@ Run `python TRK-02.py` with [_common.py](../helpers/_common.py) in the same dire
     """TRK-02: Tracking optimization drops a full bend's multipole fringe
 
     `Line.optimize_for_tracking()` replaces the full edge of a sliced `Bend` with a dipole-only edge,
-    silently dropping the fringe field of the bend's quadrupole component. Optimization should leave the
-    sliced map unchanged, and the unoptimized line agrees with the manual's multipole-fringe generating
+    omitting the fringe field of the bend's quadrupole component. Optimization is expected to preserve
+    the sliced map, and the unoptimized line matches the physics manual's multipole-fringe generating
     function. For a straight 0.4 m `Bend` with no dipole field, quadrupole strength `k1` = 0.7 m⁻², a
     full entrance edge and `Teapot(1)` slicing, a particle entering at (x, y) = (20, 10) mm with
-    normalized momenta (`px`, `py`) = (0.001, −0.002) exits at y = 9.738 mm instead of 9.737 mm, 0.9015
-    µm too high. Entrance and exit edges with a normal quadrupole component are both affected; without
-    one, optimization preserves the map.
+    normalized momenta (`px`, `py`) = (0.001, −0.002) exits at y = 9.738 mm instead of 9.737 mm, a
+    0.9015 µm offset. Entrance and exit edges with a normal quadrupole component are both affected;
+    without one, optimization preserves the map.
 
     The script builds this bend, and a control with `k1` = 0, slices it with `Teapot(1)` and tracks the
     particle before and after optimization. The expected exit coordinates come from the
     quadrupole-fringe generating function followed by the same `Teapot(1)` body of half drift, thin
     quadrupole kick and half drift; the entrance edge alone and the unoptimized line must match them.
-    After optimization the `k1` = 0 control still matches, and the `k1` = 0.7 m⁻² bend shows the bug.
+    After optimization the `k1` = 0 control still matches, and the `k1` = 0.7 m⁻² bend shows the
+    discrepancy.
     """
 
     import numpy as np

@@ -1,13 +1,13 @@
 """OPT-15: Closest tune approach is inflated across an integer boundary
 
-Twiss inflates `c_minus`, the closest-tune-approach coefficient, when two nearby eigentunes straddle
-an integer. An analytic coupled-oscillator calculation and an independent eigenfrequency scan show
-that shifting both tunes together must preserve their minimum separation. For eigentunes 0.9920 and
-1.006, mixing angle 0.07 rad and modal beta function 2.7 m, `c_minus` is 0.1376 instead of 0.001954,
-too large by a factor 70.43; shifting both tunes by ±0.09 restores the correct value. The error
-appears in the 4D and 6D periodic calculations with positive line length and pure difference
-coupling, including the complex coupling magnitudes; tracking maps, eigentunes and projected beta
-functions remain correct.
+Periodic Twiss reports an inflated closest-tune-approach coefficient `c_minus` when two nearby
+eigentunes straddle an integer. An analytic coupled-oscillator calculation and an independent
+eigenfrequency scan show that shifting both tunes by a common amount preserves their minimum
+separation. For a pure difference-coupled ring with eigentunes 0.9920 and 1.006, mixing angle
+0.07 rad, and modal beta function 2.7 m, `c_minus` is 0.1376 instead of 0.001954 (a factor of
+70.43); shifting both tunes by ±0.09 yields the expected value. Both 4D and 6D periodic
+calculations and their complex coupling magnitudes share the discrepancy, whereas tracking maps,
+eigentunes, and projected beta functions agree with the analytic model.
 
 The script builds rings of 24 or 48 rotated `LineSegmentMap` elements (modal beta 2.7 m, 0.8 GeV/c
 protons) with pure difference coupling at mixing angles θ = 0.07, 0.31 and 0.53 rad, shifts both

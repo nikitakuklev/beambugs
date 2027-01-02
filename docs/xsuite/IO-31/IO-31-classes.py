@@ -1,6 +1,6 @@
 """IO-31: Independent covariance, public reloads and four collimator classes
 
-Setup: Pass --api modern for Xcoll 0.13.1 or --api legacy for Xcoll 0.12.5.
+Setup: Pass `--api modern` for Xcoll >= 0.13.1 or `--api legacy` for Xcoll 0.12.5.
 
 The script propagates covariance matrices and orbit vectors analytically before assigning optics through the public line API. It checks element, line and environment reconstruction, four element classes on the modern API, and geometry-preserving controls.
 """
@@ -178,7 +178,7 @@ def main():
     print("CONTROL_remove_gap: observed=element_and_line_geometry_equal expected=same")
 
     # A gap-only wire record is accepted; reassigning its optics recovers the jaws
-    # to the getter's six-decimal gap precision, rather than exact physical jaws.
+    # to the getter's six-decimal gap precision.
     gap_only = copy.deepcopy(saved)
     del gap_only["jaw"]
     restored = type(raw).from_dict(gap_only)

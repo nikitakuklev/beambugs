@@ -12,10 +12,10 @@ hide:
 | Priority | P1 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [`Alignment`, mad_loader.py:403–420](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/mad_loader.py#L403-L420)<br>[`make_composite_element`, lines 723–729](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/mad_loader.py#L723-L729) |
 
-Xtrack's MAD-X importer (via cpymad, the Python interface to MAD-X) adds a bend's `EALIGN` roll `DPSI` to its design tilt in `rot_s_rad`, rotating the reference bending plane instead of applying an alignment roll in the unchanged design frame. A pure sector-bend roll must produce vertical steering, as MAD-X and an Xtrack control using `rot_s_rad_no_frame` establish. For a 1 m `SBEND` of angle 0.001 rad with `DPSI` = 0.01 rad, zero design tilt and beam-direction flag `bv = 1`, the exit vertical momentum `py` is below 8×10⁻²¹ instead of −1.000×10⁻⁵, and the exit `y` is 3.253×10⁻²¹ m instead of −5.000×10⁻⁶ m. MAD-X sector-bend roll-error studies lose essentially all this vertical steering.
+Xtrack's cpymad MAD-X importer adds a bend's `EALIGN` roll `DPSI` to its design tilt in `rot_s_rad`, rotating the reference bending plane alongside the magnet body. A pure sector-bend alignment roll in the unchanged design frame produces vertical steering, as MAD-X and an Xtrack control with the alignment roll placed in `rot_s_rad_no_frame` establish. For a 1 m `SBEND` of angle 0.001 rad with `DPSI` = 0.01 rad, zero design tilt, and beam-direction flag `bv = 1`, the exit vertical momentum `py` is below 8×10⁻²¹ instead of −1.000×10⁻⁵, and the exit vertical position `y` is 3.253×10⁻²¹ m instead of −5.000×10⁻⁶ m.
 
 Run `python IO-05.py` with [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,20 +26,19 @@ Run `python IO-05.py` with [_common.py](../helpers/_common.py) in the same direc
     ```python
     """IO-05: MAD-X bend roll errors are imported as design tilts
 
-    Xtrack's MAD-X importer (via cpymad, the Python interface to MAD-X) adds a bend's `EALIGN` roll
-    `DPSI` to its design tilt in `rot_s_rad`, rotating the reference bending plane instead of applying
-    an alignment roll in the unchanged design frame. A pure sector-bend roll must produce vertical
-    steering, as MAD-X and an Xtrack control using `rot_s_rad_no_frame` establish. For a 1 m `SBEND` of
-    angle 0.001 rad with `DPSI` = 0.01 rad, zero design tilt and beam-direction flag `bv = 1`, the exit
-    vertical momentum `py` is below 8×10⁻²¹ instead of −1.000×10⁻⁵, and the exit `y` is 3.253×10⁻²¹ m
-    instead of −5.000×10⁻⁶ m. MAD-X sector-bend roll-error studies lose essentially all this vertical
-    steering.
+    Xtrack's cpymad MAD-X importer adds a bend's `EALIGN` roll `DPSI` to its design tilt in `rot_s_rad`,
+    rotating the reference bending plane alongside the magnet body. A pure sector-bend alignment roll in
+    the unchanged design frame produces vertical steering, as MAD-X and an Xtrack control with the
+    alignment roll placed in `rot_s_rad_no_frame` establish. For a 1 m `SBEND` of angle 0.001 rad with
+    `DPSI` = 0.01 rad, zero design tilt, and beam-direction flag `bv = 1`, the exit vertical momentum
+    `py` is below 8×10⁻²¹ instead of −1.000×10⁻⁵, and the exit vertical position `y` is 3.253×10⁻²¹ m
+    instead of −5.000×10⁻⁶ m.
 
     The script imports a 1 m MAD-X `SBEND` of angle 0.001 or 0.0005 rad with `EALIGN` `DPSI` of 0 or
-    ±0.01 rad and tracks a 1 GeV/c proton from zero coordinates. It compares the exit `x`, `px`, `y` and
-    `py` with an open MAD-X Twiss started from zero coordinates. The zero-roll import and the same
-    imported bend with the roll moved to `rot_s_rad_no_frame` must agree with MAD-X; the leading-order
-    vertical kick −angle·sin(`DPSI`) is a looser control.
+    ±0.01 rad and tracks a 1 GeV/c proton from zero coordinates. It compares the exit `x`, `px`, `y`,
+    and `py` with an open MAD-X Twiss started from zero coordinates. The zero-roll import and an Xtrack
+    control placing the roll in `rot_s_rad_no_frame` agree with MAD-X; the leading-order vertical kick
+    −angle·sin(`DPSI`) is a looser control.
     """
 
     import importlib.metadata
@@ -74,8 +73,8 @@ Run `python IO-05.py` with [_common.py](../helpers/_common.py) in the same direc
                     line.track(observed)
                     assert observed.state[0] == 1
                     output = np.array([observed.x[0], observed.px[0], observed.y[0], observed.py[0]])
-                    # A correctly specified physical roll, rather than a design-frame
-                    # tilt, agrees with MAD-X to this tighter absolute tolerance.
+                    # Control: placing the alignment roll in rot_s_rad_no_frame
+                    # agrees with MAD-X to this tolerance.
                     line["b"].rot_s_rad = 0
                     line["b"].rot_s_rad_no_frame = roll
                     physical_roll = seed.copy()
@@ -92,8 +91,8 @@ Run `python IO-05.py` with [_common.py](../helpers/_common.py) in the same direc
                     if roll == 0:
                         np.testing.assert_allclose(output, expected, rtol=RTOL, atol=ATOL)
                     else:
-                        # Independent leading-order bending check, used only as a
-                        # control; the pinned reference is the full MAD-X result.
+                        # Independent leading-order bending control; MAD-X supplies
+                        # the tighter reference.
                         np.testing.assert_allclose(
                             expected[3], -angle * np.sin(roll), rtol=2e-7, atol=0
                         )
@@ -112,7 +111,7 @@ Run `python IO-05.py` with [_common.py](../helpers/_common.py) in the same direc
             "Expected: the imported EALIGN roll preserves the MAD-X steering orbit in the unchanged design frame."
         )
         print(
-            "Zero-roll, opposite-roll, two bend angles and explicitly specified physical-roll controls are checked."
+            "Zero-roll, opposite-roll, two bend angles, and rot_s_rad_no_frame controls are checked."
         )
         report(evaluate(), rtol=RTOL, atol=ATOL)
 

@@ -1,8 +1,8 @@
 """IO-19: Spin configuration rejects documented Boolean arguments
 
-Calling configure_spin with the documented Boolean arguments True or False raises AssertionError before updating the line's spin configuration. True should select automatic spin tracking, and False should disable it. The public signature, docstring and normalization branches establish the intended behavior, and independent state-transition checks reproduce both failures before and after tracker construction. The equivalent 'auto' and None inputs succeed.
+Calling `configure_spin` with the documented Boolean arguments `True` or `False` raises `AssertionError` before updating the line's spin configuration. According to the public signature, docstring, and normalization branches, `True` selects automatic spin tracking and `False` disables it. All eight Boolean calls across disabled and automatic initial states fail before and after tracker construction, while the equivalent `'auto'` and `None` inputs succeed.
 
-The script starts fresh drift-only lines with spin disabled or automatic and calls each documented input before and after tracker construction. It compares acceptance, final spin state and the radiation compilation switch against the public Boolean contract. The 'auto' and None spellings supply controls, and all comparisons are exact.
+The script starts fresh drift-only lines with spin disabled or automatic and calls each documented input before and after tracker construction. It compares acceptance, final spin state, and the radiation compilation switch against the public Boolean contract. The `'auto'` and `None` spellings supply controls, and all comparisons are exact.
 """
 
 from _prebuilt import CTX, identity, kernels, report, xt

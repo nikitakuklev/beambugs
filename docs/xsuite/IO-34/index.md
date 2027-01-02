@@ -1,10 +1,10 @@
 ---
-title: "IO-34: LineSegmentMap fixed-RF reload silently switches to nonlinear longitudinal tracking"
+title: "IO-34: LineSegmentMap fixed-RF reload switches to nonlinear longitudinal tracking"
 hide:
   - toc
 ---
 
-# IO-34 — LineSegmentMap fixed-RF reload silently switches to nonlinear longitudinal tracking
+# IO-34 — LineSegmentMap fixed-RF reload switches to nonlinear longitudinal tracking
 
 | | |
 |---|---|
@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [`BeamElement.to_dict`, base_element.py:856–870](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/base_element.py#L856-L870)<br>[`HybridClass` serializer, hybrid_class.py:293–343](https://github.com/xsuite/xobjects/blob/fa6d954aa2ad9ae7034cb1b53c667d3929c0ffe3/xobjects/hybrid_class.py#L293-L343)<br>[constructor, line_segment_map.py:303–375](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/line_segment_map.py#L303-L375)<br>[`_serialize_element` and `_deserialize_element`, line.py:7965–7981](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/line.py#L7965-L7981)<br>[`longitudinal_motion`, linesegmentmap.h:197–307](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/elements_src/linesegmentmap.h#L197-L307)<br>[constructor contract, line_segment_map.py:151–183](https://github.com/xsuite/xtrack/blob/81c4ad1e396ddeeae3ee5c0cecd5343b9b12398f/xtrack/beam_elements/line_segment_map.py#L151-L183)<br>[save/load documentation, environment.rst:1055–1084](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/environment.rst#L1055-L1084)<br>[smooth longitudinal equations, xtrack.tex:5420–5520](https://github.com/xsuite/xsuite/blob/b04bac5604e67eaa10d7055514f0c44b26b4ac97/docs/physics_manual/xtrack.tex#L5420-L5520) |
 
-Saving a LineSegmentMap in `linear_fixed_rf` mode and reloading its dictionary or JSON, alone or within a Line or Environment, returns an element in `nonlinear` mode, so the selected linear synchrotron rotation becomes sinusoidal RF kicks between half slippages. Reloading must preserve the chosen model; the harmonic map of the documented smooth longitudinal equations reproduces the original element's tracking. In a 26.66 km ring at 450.0 GeV/c with momentum-compaction factor αₚ = 3.225×10⁻⁴ and 6.000 MV of 400.8 MHz RF at phase π, an on-energy proton at longitudinal offset ζ = 15.00 cm receives a 24.43% smaller energy kick, and after 1,000 turns its ζ differs from the original model's by 0.2577 m. In-memory copies and nonlinear-mode reloads preserve tracking.
+Saving a `LineSegmentMap` in `linear_fixed_rf` mode and reloading its dictionary or JSON—alone or in a `Line` or `Environment`—returns a `nonlinear` element without warning, replacing the linear harmonic rotation with sinusoidal RF kicks between half slippages. The harmonic map of the smooth longitudinal equations reproduces the original element's tracking. In a 26.66 km, 450.0 GeV/c proton ring with momentum-compaction factor αₚ = 3.225×10⁻⁴ and 6.000 MV of 400.8 MHz RF at phase π, the energy-kick difference grows with longitudinal offset ζ (0.1% at 1 cm, 24.43% at 15.00 cm / 2σ), shifting ζ by 0.2577 m after 1,000 turns. In-memory copies and nonlinear-mode reloads preserve tracking.
 
 Run `python IO-34.py`.
 
@@ -24,13 +24,13 @@ Run `python IO-34.py`.
     [Download IO-34.py](IO-34.py)
 
     ```python
-    """IO-34: LineSegmentMap fixed-RF reload silently switches to nonlinear longitudinal tracking
+    """IO-34: LineSegmentMap fixed-RF reload switches to nonlinear longitudinal tracking
 
-    Saving a LineSegmentMap in `linear_fixed_rf` mode and reloading its dictionary or JSON, alone or within a Line or Environment, returns an element in `nonlinear` mode, so the selected linear synchrotron rotation becomes sinusoidal RF kicks between half slippages. Reloading must preserve the chosen model; the harmonic map of the documented smooth longitudinal equations reproduces the original element's tracking. In a 26.66 km ring at 450.0 GeV/c with momentum-compaction factor αₚ = 3.225×10⁻⁴ and 6.000 MV of 400.8 MHz RF at phase π, an on-energy proton at longitudinal offset ζ = 15.00 cm receives a 24.43% smaller energy kick, and after 1,000 turns its ζ differs from the original model's by 0.2577 m. In-memory copies and nonlinear-mode reloads preserve tracking.
+    Saving a `LineSegmentMap` in `linear_fixed_rf` mode and reloading its dictionary or JSON—alone or in a `Line` or `Environment`—returns a `nonlinear` element without warning, replacing the linear harmonic rotation with sinusoidal RF kicks between half slippages. The harmonic map of the smooth longitudinal equations reproduces the original element's tracking. In a 26.66 km, 450.0 GeV/c proton ring with momentum-compaction factor αₚ = 3.225×10⁻⁴ and 6.000 MV of 400.8 MHz RF at phase π, the energy-kick difference grows with longitudinal offset ζ (0.1% at 1 cm, 24.43% at 15.00 cm / 2σ), shifting ζ by 0.2577 m after 1,000 turns. In-memory copies and nonlinear-mode reloads preserve tracking.
 
-    Setup: Run on Linux so the script can list the loaded prebuilt libraries through /proc/self/maps.
+    Setup: Requires SciPy, and runs on Linux so the script can list loaded prebuilt libraries through `/proc/self/maps`.
 
-    The script builds fixed-RF segments for two proton rings above transition with stable phase π, and derives the expected one-turn map as the exponential of the smooth longitudinal generator. It reloads each segment through element, Line and Environment dictionaries and JSON, and identifies the reloaded motion with an independent mass-shell drift–kick–drift calculation. A 1,000-turn run compares the harmonic invariant before and after reload; copying, a payload that names the mode, and nonlinear-mode round trips are controls.
+    The script builds fixed-RF segments for two proton rings above transition with stable phase π and computes the expected one-turn map as the exponential of the smooth longitudinal generator. It reloads each segment through element, `Line`, and `Environment` dictionaries and JSON, comparing the reloaded motion with an independent mass-shell drift–kick–drift calculation. A 1,000-turn run compares the harmonic invariant before and after reload; copying, an explicit-mode payload, and nonlinear-mode round trips serve as controls.
     """
 
     import importlib

@@ -1,19 +1,22 @@
 """CTX-02: Copied nested fields disconnect from parent storage
 
 Copying a `SpaceChargeBiGaussian` and changing its public longitudinal-profile population leaves the
-tracking kernel using the old intensity, because the copied child fields are disconnected from the
-parent's storage. At fixed geometry the kick must scale linearly with population, as a freshly
-constructed control confirms. For a 0.7 m element with longitudinal RMS size 0.13 m and transverse
-RMS size 1.2 mm, increasing the population from 7.000×10⁹ to 1.750×10¹⁰ leaves a 1.3 GeV/c proton at
-the bunch center and x = 0.7 mm with normalized horizontal momentum `px` = 3.145×10⁻⁶ instead of
-7.862×10⁻⁶. Both default-buffer and same-buffer copies fail. The original object remains unchanged.
+tracking kernel using the old intensity, because copied child wrappers disconnect from parent
+storage. At fixed geometry, the kick scales linearly with population, as a fresh element confirms.
+For a 0.7 m element with 0.13 m longitudinal and 1.2 mm transverse RMS sizes, raising the population
+from 7.000×10⁹ to 1.750×10¹⁰ leaves a 1.3 GeV/c proton at the bunch center and x = 0.7 mm with
+normalized horizontal momentum `px` = 3.145×10⁻⁶ instead of 7.862×10⁻⁶. Standalone copies,
+same-buffer copies, edits between `Line.copy()` and `build_tracker()`, copied quasi-frozen lenses,
+and `ParticlesMonitor.copy()` share this disconnect. Calling `build_tracker()` after `Line.copy()`
+before editing the population keeps kernel storage bound.
 
 The script first shows on a minimal nested struct that setting a copied child field (gain 11) leaves
 the copy's raw storage at the old value (3). It then copies a frozen round `SpaceChargeBiGaussian`
 (population 7×10⁹, longitudinal RMS 0.13 m, transverse RMS 1.2 mm, length 0.7 m) into a new and into
 the same buffer, sets the copy's population to 1.75×10¹⁰ and tracks two 1.3 GeV/c protons at x = 0.7
-and 1.9 mm, `zeta` = 0 and 0.08 m. The kicks must be 2.5 times the original, as a freshly built
-element with the higher population gives; the copies give exactly the original kick.
+and 1.9 mm, `zeta` = 0 and 0.08 m. At fixed geometry, linear population scaling gives 2.5 times the
+original kick, matching a freshly built element with the higher population, while the copies give the
+original kick.
 """
 
 from typing import ClassVar

@@ -1,6 +1,6 @@
 """TRK-24: Thin-element simplification discards quadrupole and dipole spin transport
 
-Optimizing normal thin-sliced quadrupoles or bends with radiation off replaces their field-bearing kicks by simple elements that do not transport spin. The orbit is preserved while spin precession disappears, including when spin tracking is enabled after optimization. For a 0.7500 m quadrupole of strength 0.8000 m⁻² with four uniform thin slices, a horizontal unit initial spin on an off-axis 2.100 GeV/c proton exits with longitudinal component zero instead of 0.007231. An independent planar Thomas–BMT rotation sum gives the preserved value. Calling use_simple_quadrupoles or use_simple_bends directly also loses spin; rolls or shifts that prevent replacement preserve it.
+Calling `optimize_for_tracking()` on normal thin-sliced quadrupoles or bends with radiation off replaces their field-bearing kicks with `SimpleThinQuadrupole` and `SimpleThinBend`, which do not transport spin. The orbit is preserved while spin precession disappears—a large effect for proton and ion spin tracking without radiation, including when spin tracking is enabled after optimization. For a 0.7500 m quadrupole of strength 0.8000 m⁻² with four uniform thin slices, a horizontal unit initial spin on an off-axis 2.100 GeV/c proton exits with longitudinal component zero instead of 0.007231, established by a planar Thomas–BMT sum. Direct `use_simple_quadrupoles` and `use_simple_bends` calls behave the same way; rolls or shifts that prevent replacement preserve spin.
 
 Compare spin before and after optimization with an independent planar Thomas–BMT kick sum and a separately calculated drift/kick orbit. Exercise late spin configuration and both public simplification methods, with rolled, shifted, radiating, thick and zero-field-length controls.
 """
@@ -142,7 +142,7 @@ for label, mode, roll, shift, radiation in [
     if label != "normal-thin":
         assert not defect
 
-# The same wrong lowering also happens when spin is enabled after optimization.
+# The same replacement also removes spin when spin is enabled after optimization.
 line = make_quad()
 before = values(line)
 line.configure_spin(None)

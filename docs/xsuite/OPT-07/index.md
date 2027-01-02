@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [`_add_periodic_solution_data_to_twiss_result`, twiss_postprocess_and_complem_results.py:30–71](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/twiss_postprocess_and_complem_results.py#L30-L71) |
 
-Periodic Twiss on a subrange of a line divides the longitudinal response by the length of the whole parent line, corrupting the reported slip factor η and momentum compaction. Both are defined with the length of the selected periodic map, and the computed transfer matrix agrees with that local map. For a 2 m `LineSegmentMap` with momentum compaction 0.02, zero RF voltage and a 1 GeV/c proton reference, adding an untracked 10 m prefix changes η from −0.4482 to −0.07470 and the momentum compaction from 0.02000 to 0.3935, although these dimensionless quantities should not change. This occurs for constant-energy 4D periodic subranges with unused prefixes or suffixes; the selected matrix itself stays correct.
+Periodic Twiss on a subrange of a line divides the longitudinal response and coupling average by the full parent line length instead of the subrange length, rescaling the slip factor η, momentum compaction, and closest-tune-approach coefficient `c_minus`. These quantities are defined over the selected periodic map, which the computed transfer matrix reproduces. For a 2 m `LineSegmentMap` with momentum compaction 0.02, zero RF voltage, and a 1 GeV/c proton reference, adding an untracked 10 m prefix changes η from −0.4482 to −0.07470 and momentum compaction from 0.02000 to 0.3935. Both 4D and 6D periodic subranges with unused prefixes or suffixes are affected; full-line calculations and the transfer matrix itself agree with the local map.
 
 Run `python OPT-07.py` with [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,14 +26,14 @@ Run `python OPT-07.py` with [_common.py](../helpers/_common.py) in the same dire
     ```python
     """OPT-07: Periodic subrange slip factor uses the full parent line length
 
-    Periodic Twiss on a subrange of a line divides the longitudinal response by the length of the whole
-    parent line, corrupting the reported slip factor η and momentum compaction. Both are defined with
-    the length of the selected periodic map, and the computed transfer matrix agrees with that local
-    map. For a 2 m `LineSegmentMap` with momentum compaction 0.02, zero RF voltage and a 1 GeV/c proton
-    reference, adding an untracked 10 m prefix changes η from −0.4482 to −0.07470 and the momentum
-    compaction from 0.02000 to 0.3935, although these dimensionless quantities should not change. This
-    occurs for constant-energy 4D periodic subranges with unused prefixes or suffixes; the selected
-    matrix itself stays correct.
+    Periodic Twiss on a subrange of a line divides the longitudinal response and coupling average by
+    the full parent line length instead of the subrange length, rescaling the slip factor η, momentum
+    compaction, and closest-tune-approach coefficient `c_minus`. These quantities are defined over the
+    selected periodic map, which the computed transfer matrix reproduces. For a 2 m `LineSegmentMap`
+    with momentum compaction 0.02, zero RF voltage, and a 1 GeV/c proton reference, adding an untracked
+    10 m prefix changes η from −0.4482 to −0.07470 and momentum compaction from 0.02000 to 0.3935. Both
+    4D and 6D periodic subranges with unused prefixes or suffixes are affected; full-line calculations
+    and the transfer matrix itself agree with the local map.
 
     The script places that `LineSegmentMap` after a drift of length 0 or 10 m, ending at a marker, and
     runs a periodic `twiss4d` over the segment alone. It first checks that the matrix element R₅₆

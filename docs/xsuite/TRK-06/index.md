@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [`LineSegmentMap.__init__`, line_segment_map.py:270–291](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/beam_elements/line_segment_map.py#L270-L291) |
 
-`LineSegmentMap` treats a scalar second tune derivative `ddqx` or `ddqy` as a first derivative when the matching linear chromaticity `dqx` or `dqy` is exactly zero. A specified second derivative must make the tune depend quadratically, and therefore evenly, on the relative momentum deviation δ. With `qx` = 0.2, `dqx` = 0, `ddqx` = 2.4 and initial x = 1 mm, the exit position is 0.5776 mm at δ = −2% and 0.01257 mm at δ = +2%, instead of 0.3061 mm at both. The analytic rotation and the equivalent derivative array `dnqx=[0.2, 0, 2.4]` agree on the correct value, so specifying arrays avoids the bug; the vertical keywords have the same defect.
+`LineSegmentMap` applies a scalar second tune derivative `ddqx` or `ddqy` as a first derivative whenever `dqx` or `dqy` is zero, including at its default of zero when omitted. A second derivative produces an even, quadratic dependence of tune on the relative momentum deviation δ. With `qx` = 0.2, `dqx` = 0, `ddqx` = 2.4 and initial x = 1 mm, the exit position is 0.5776 mm at δ = −2% and 0.01257 mm at δ = +2%, instead of 0.3061 mm at both, and 4D Twiss inherits the shifted `dqx`. The analytic rotation and the array form `dnqx=[0.2, 0, 2.4]` match; the vertical keywords behave identically.
 
 Run `python TRK-06.py` with [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,19 +26,19 @@ Run `python TRK-06.py` with [_common.py](../helpers/_common.py) in the same dire
     ```python
     """TRK-06: Zero linear chromaticity shifts the quadratic coefficient into the linear slot
 
-    `LineSegmentMap` treats a scalar second tune derivative `ddqx` or `ddqy` as a first derivative when
-    the matching linear chromaticity `dqx` or `dqy` is exactly zero. A specified second derivative must
-    make the tune depend quadratically, and therefore evenly, on the relative momentum deviation δ. With
-    `qx` = 0.2, `dqx` = 0, `ddqx` = 2.4 and initial x = 1 mm, the exit position is 0.5776 mm at δ = −2%
-    and 0.01257 mm at δ = +2%, instead of 0.3061 mm at both. The analytic rotation and the equivalent
-    derivative array `dnqx=[0.2, 0, 2.4]` agree on the correct value, so specifying arrays avoids the
-    bug; the vertical keywords have the same defect.
+    `LineSegmentMap` applies a scalar second tune derivative `ddqx` or `ddqy` as a first derivative
+    whenever `dqx` or `dqy` is zero, including at its default of zero when omitted. A second derivative
+    produces an even, quadratic dependence of tune on the relative momentum deviation δ. With `qx` =
+    0.2, `dqx` = 0, `ddqx` = 2.4 and initial x = 1 mm, the exit position is 0.5776 mm at δ = −2% and
+    0.01257 mm at δ = +2%, instead of 0.3061 mm at both, and 4D Twiss inherits the shifted `dqx`. The
+    analytic rotation and the array form `dnqx=[0.2, 0, 2.4]` match; the vertical keywords behave
+    identically.
 
     The script tracks particles at δ = −2%, 0 and +2% from x = 1 mm, y = 2 mm through a `LineSegmentMap`
     with frozen longitudinal motion, specified once by the scalar keywords (`ddqx` = 2.4, `ddqy` = −1.6,
     zero first derivatives) and once by the equivalent derivative arrays. Both are compared with a
     unit-beta rotation by the phase 2πQ(δ), where Q(δ) = Q₀ + Q″δ²/2. The array form must agree; the
-    scalar form shows the bug.
+    scalar form shows the discrepancy.
     """
 
     import numpy as np

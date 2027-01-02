@@ -12,11 +12,11 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
+| Last reproduced | 2027-01-01 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Source | [`compute_Gx_Gy`, compute_gx_gy.h:25–35](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/fieldmaps/bigaussian_src/compute_gx_gy.h#L25-L35)<br>[synchro-beam energy kick](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/beam_elements/beambeam_src/beambeam3d.h#L263-L281)<br>[Gaussian potential derivatives and round expressions](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xfields.tex#L938-L994)<br>[longitudinal map](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xfields.tex#L1005-L1038) |
 
-For round beam slices whose width changes along the collision, `compute_Gx_Gy` uses on-axis variance derivatives inside a fixed radius of 100 nm, corrupting the width contribution of 3D beam-beam to `pzeta`. Gauss's law and the Gaussian heat equation require the radial dependence exp(−r²/(2σ²)), with σ the RMS beam size; integrating the longitudinal derivative of the executed transverse kick along the radius confirms it. For 9 GeV/c positrons and an expanding 35 nm slice, the width kick at r = 2σ is 7.840 × 10⁻¹¹ instead of 1.061 × 10⁻¹¹, a factor e² too large; at σ = 35 µm and r = 99.9 nm the relative error is 4.073 × 10⁻⁶. Transverse kicks are correct.
+For round beam slices whose width changes along the collision, `compute_Gx_Gy` returns the on-axis variance derivative inside a fixed radial offset r = 100 nm, flattening the width contribution of 3D beam-beam to `pzeta`. Gauss's law and the Gaussian heat equation give the radial factor exp(−r²/(2σ²)), with σ the RMS beam size, which integrating the longitudinal derivative of the executed transverse kick along r confirms. For 9 GeV/c positrons and an expanding 35 nm slice, the width kick at r = 2σ is 7.840 × 10⁻¹¹ instead of 1.061 × 10⁻¹¹, a factor e² larger; at σ = 35 µm and r = 99.9 nm the relative error is 4.073 × 10⁻⁶. Transverse kicks are unaffected.
 
 Run `python COL-18.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -27,13 +27,13 @@ Run `python COL-18.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     ```python
     """COL-18: Round-beam variance derivatives use an absolute near-axis cutoff
 
-    For round beam slices whose width changes along the collision, `compute_Gx_Gy` uses on-axis variance
-    derivatives inside a fixed radius of 100 nm, corrupting the width contribution of 3D beam-beam to
-    `pzeta`. Gauss's law and the Gaussian heat equation require the radial dependence exp(−r²/(2σ²)),
-    with σ the RMS beam size; integrating the longitudinal derivative of the executed transverse kick
-    along the radius confirms it. For 9 GeV/c positrons and an expanding 35 nm slice, the width kick at
-    r = 2σ is 7.840 × 10⁻¹¹ instead of 1.061 × 10⁻¹¹, a factor e² too large; at σ = 35 µm and r = 99.9
-    nm the relative error is 4.073 × 10⁻⁶. Transverse kicks are correct.
+    For round beam slices whose width changes along the collision, `compute_Gx_Gy` returns the on-axis
+    variance derivative inside a fixed radial offset r = 100 nm, flattening the width contribution of 3D
+    beam-beam to `pzeta`. Gauss's law and the Gaussian heat equation give the radial factor
+    exp(−r²/(2σ²)), with σ the RMS beam size, which integrating the longitudinal derivative of the
+    executed transverse kick along r confirms. For 9 GeV/c positrons and an expanding 35 nm slice, the
+    width kick at r = 2σ is 7.840 × 10⁻¹¹ instead of 1.061 × 10⁻¹¹, a factor e² larger; at σ = 35 µm
+    and r = 99.9 nm the relative error is 4.073 × 10⁻⁶. Transverse kicks are unaffected.
 
     The script tracks positrons through a weak-strong `BeamBeamBiGaussian3D` slice with covariance
     blocks v·[[1, a], [a, a² + 40000]], v = σ², a = 700 m⁻¹, at radii including zero, 2σ and both sides

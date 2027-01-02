@@ -1,8 +1,8 @@
 """OPT-17: Radiation integrals omit sextupole feed-down from the orbit gradient
 
-With `radiation_integrals=True`, a sextupole traversed away from its magnetic axis contributes zero to the fourth radiation integral I₄ because the calculation uses its nominal quadrupole coefficient instead of the field gradient at the orbit. The gradient must include k₂(x − a), where k₂ is the sextupole strength, x the horizontal orbit and a the magnetic-axis displacement. A 0.2000 m sextupole with k₂ = 100.0 m⁻³, a = 5.000 mm and entrance dispersion 0.2000 m returns zero instead of −5.042 × 10⁻⁵ m⁻¹, as independent orbit and dispersion integration establishes. In a separate 132.0 m periodic ring, the missing sextupole term makes the horizontal damping partition 0.005686% too large.
+With `radiation_integrals=True`, a sextupole traversed away from its magnetic axis contributes zero to the fourth radiation integral I₄ because the calculation uses its nominal quadrupole coefficient instead of the local field gradient. At horizontal orbit x and magnetic-axis displacement a, a sextupole of strength k₂ produces a local gradient k₂(x − a). For a 0.2000 m sextupole with k₂ = 100.0 m⁻³, a = 5.000 mm, and entrance dispersion 0.2000 m, I₄ is zero instead of −5.042 × 10⁻⁵ m⁻¹ as established by independent orbit and dispersion integration. In a 132.0 m periodic ring with one shifted sextupole, omitting this term increases the horizontal damping partition by 0.005686%.
 
-The script compares two algebraically identical field polynomials and integrates an independent orbit, dispersion and I₄ system with SciPy. A constant-gradient magnet checks the numerical quadrature and gradient normalization. It uses deterministic serial CPU tracking with prebuilt kernels and compilation forbidden.
+The script compares a shifted sextupole against an algebraically equivalent expanded polynomial magnet and integrates an independent orbit, dispersion, and I₄ ODE system with SciPy. A constant-gradient magnet serves as the control for quadrature and gradient normalization.
 """
 
 # ruff: noqa: I001 -- runtime must cap threads before NumPy is imported.

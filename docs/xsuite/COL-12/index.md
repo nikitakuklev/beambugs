@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
+| Last reproduced | 2027-01-01 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
 | Source | [`ElectronCloud_track_local_particle`, electroncloud.h:45–57](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/beam_elements/electroncloud_src/electroncloud.h#L45-L57) |
 
-`ElectronCloud` multiplies its longitudinal kick by the reference charge `q0` but not its transverse kicks, so for `q0` ≠ 1 the kicks no longer derive from one scalar potential and the map is not symplectic. Kicks from a single potential have equal mixed derivatives, ∂(Δpx)/∂ζ = ∂(Δpζ)/∂x, and the canonical energy coordinate `pzeta` (pζ) carries no charge factor. For a 3 GeV/c reference in a 0.7 m element with potential 0.031·xζ − 0.017·yζ, ∂(Δpx)/∂ζ is −0.02170, while ∂(Δpζ)/∂x is −0.04340 for `q0` = 2 and +0.04340 for `q0` = −2 instead of −0.02170. A negative reference charge reverses only the longitudinal kick; references with `q0` = 1 are unaffected.
+`ElectronCloud` multiplies its longitudinal kick by the reference charge `q0` without applying `q0` to its transverse kicks, so for `q0` ≠ 1 the kicks do not derive from a single scalar potential and the map is not symplectic. Kicks from one potential satisfy ∂(Δpx)/∂ζ = ∂(Δpζ)/∂x, with ζ the longitudinal coordinate and `pzeta` (pζ) the canonical energy coordinate, which carries no charge factor. For a 3 GeV/c reference in a 0.7 m element with potential 0.031·xζ − 0.017·yζ, ∂(Δpx)/∂ζ is −0.02170, while ∂(Δpζ)/∂x is −0.04340 for `q0` = 2 and +0.04340 for `q0` = −2 instead of −0.02170. A negative `q0` reverses only the longitudinal kick; `q0` = 1 is unaffected.
 
 Run `python COL-12.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,13 +26,13 @@ Run `python COL-12.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     ```python
     """COL-12: ElectronCloud applies inconsistent reference-charge factors
 
-    `ElectronCloud` multiplies its longitudinal kick by the reference charge `q0` but not its transverse
-    kicks, so for `q0` ≠ 1 the kicks no longer derive from one scalar potential and the map is not
-    symplectic. Kicks from a single potential have equal mixed derivatives, ∂(Δpx)/∂ζ = ∂(Δpζ)/∂x, and
-    the canonical energy coordinate `pzeta` (pζ) carries no charge factor. For a 3 GeV/c reference in a
-    0.7 m element with potential 0.031·xζ − 0.017·yζ, ∂(Δpx)/∂ζ is −0.02170, while ∂(Δpζ)/∂x is −0.04340
-    for `q0` = 2 and +0.04340 for `q0` = −2 instead of −0.02170. A negative reference charge reverses
-    only the longitudinal kick; references with `q0` = 1 are unaffected.
+    `ElectronCloud` multiplies its longitudinal kick by the reference charge `q0` without applying `q0`
+    to its transverse kicks, so for `q0` ≠ 1 the kicks do not derive from a single scalar potential and
+    the map is not symplectic. Kicks from one potential satisfy ∂(Δpx)/∂ζ = ∂(Δpζ)/∂x, with ζ the
+    longitudinal coordinate and `pzeta` (pζ) the canonical energy coordinate, which carries no charge
+    factor. For a 3 GeV/c reference in a 0.7 m element with potential 0.031·xζ − 0.017·yζ, ∂(Δpx)/∂ζ is
+    −0.02170, while ∂(Δpζ)/∂x is −0.04340 for `q0` = 2 and +0.04340 for `q0` = −2 instead of −0.02170.
+    A negative `q0` reverses only the longitudinal kick; `q0` = 1 is unaffected.
 
     The script loads exact tricubic Taylor data for that potential and tracks a 3 GeV/c reference
     particle with `charge_ratio` = 1 from (x, y, ζ) = (0.12, −0.08, 0.18) m for `q0` = 1, 2 and −2. It

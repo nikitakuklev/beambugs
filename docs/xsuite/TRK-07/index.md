@@ -12,10 +12,12 @@ hide:
 | Priority | P1 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2026-10-26 on xtrack release [v0.118.2](https://github.com/xsuite/xtrack/tree/v0.118.2) (`ad5e808`) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) (head build) |
+| Pull request | [[gh:https://github.com/xsuite/xtrack/pull/981]], fix |
 | Source | [`ThinSliceRBend.get_equivalent_element`, slice_elements_thin.py:220–242](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/slice_elements_thin.py#L220-L242) |
 
-`Line.optimize_for_tracking()` silently turns off the configured mean synchrotron radiation in thin slices of a curved-body `RBend`. The classical radiated power predicts a finite energy loss, the unoptimized slices reproduce it, and an equivalent sector `Bend` keeps it after optimization. For a 3 GeV/c electron in a rectangular bend with 1 m arc length, bend angle 0.01 rad and `Teapot(1)` slicing, optimization changes the energy loss from 114.0 eV to zero. The `straight-body` model bypasses this conversion.
+`Line.optimize_for_tracking()` disables configured mean synchrotron radiation in thin slices of a curved-body `RBend`. The classical radiated power predicts a finite energy loss, the unoptimized slices reproduce it, and an equivalent sector `Bend` retains it after optimization. For a 3 GeV/c electron in a rectangular bend with 1 m arc length, bend angle 0.01 rad and `Teapot(1)` slicing, optimization changes the energy loss from 114.0 eV to zero. The `straight-body` model bypasses this conversion.
 
 Run `python TRK-07.py` with [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,18 +28,18 @@ Run `python TRK-07.py` with [_common.py](../helpers/_common.py) in the same dire
     ```python
     """TRK-07: Optimization disables radiation in curved-body RBend slices
 
-    `Line.optimize_for_tracking()` silently turns off the configured mean synchrotron radiation in thin
-    slices of a curved-body `RBend`. The classical radiated power predicts a finite energy loss, the
-    unoptimized slices reproduce it, and an equivalent sector `Bend` keeps it after optimization. For a
-    3 GeV/c electron in a rectangular bend with 1 m arc length, bend angle 0.01 rad and `Teapot(1)`
-    slicing, optimization changes the energy loss from 114.0 eV to zero. The `straight-body` model
-    bypasses this conversion.
+    `Line.optimize_for_tracking()` disables configured mean synchrotron radiation in thin slices of a
+    curved-body `RBend`. The classical radiated power predicts a finite energy loss, the unoptimized
+    slices reproduce it, and an equivalent sector `Bend` retains it after optimization. For a 3 GeV/c
+    electron in a rectangular bend with 1 m arc length, bend angle 0.01 rad and `Teapot(1)` slicing,
+    optimization changes the energy loss from 114.0 eV to zero. The `straight-body` model bypasses this
+    conversion.
 
     The script builds a sector `Bend` and an `RBend` of equal arc length and angle, slices each with
     `Teapot(1)`, enables mean radiation and tracks the reference electron before and after optimization.
     The loss before optimization must match the classical radiated energy U, applied as in the mean-kick
     model by scaling the momentum by 1 − U/E₀ with E₀ the reference energy, and optimization must leave
-    the particle's energy unchanged. The sector bend is the control; the `RBend` shows the bug.
+    the particle's energy unchanged. The sector bend is the control; the `RBend` shows the discrepancy.
     """
 
     import numpy as np
@@ -62,7 +64,7 @@ Run `python TRK-07.py` with [_common.py](../helpers/_common.py) in the same dire
             loss_before = -float(before.ptau[0]) * p0c
             # Independent Larmor power, using the physical constants of the C model.
             # U = (2/3) r_e gamma^2 p0c^2 angle^2 / (m L). The mean-kick model scales
-            # momentum by 1-U/E0 rather than subtracting U.
+            # momentum by 1-U/E0.
             mass = xt.ELECTRON_MASS_EV
             energy0 = np.hypot(p0c, mass)
             gamma0 = energy0 / mass

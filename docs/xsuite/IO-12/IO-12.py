@@ -1,8 +1,18 @@
 """IO-12: XYShift stores NaN for omitted zero offsets
 
-Constructing the deprecated XYShift element with either transverse offset omitted stores NaN instead of its documented zero default. A 2.500 mm horizontal shift turns a finite vertical coordinate into NaN; subsequent line tracking marks the particle lost. Saving and reloading an explicitly valid element also introduces NaN whenever serialization omits a zero offset. Direct coordinate subtraction and round-trip preservation establish the expected values. Supplying both offsets works before serialization, and Translation preserves omitted coordinates.
+Constructing the deprecated `XYShift` element with either transverse offset omitted stores NaN
+instead of its documented zero default. With a 2.500 mm horizontal offset and omitted vertical
+offset, tracking turns a finite vertical coordinate into NaN, and a subsequent drift marks the
+particle lost. Saving and reloading an explicitly initialized `XYShift` also introduces NaN whenever
+zero-eliding serialization omits a zero offset and reconstruction re-enters the constructor. Direct
+coordinate subtraction and round-trip preservation establish the expected finite offsets; supplying
+both offsets works prior to serialization, direct copies preserve explicit zeros, and `Translation`
+initializes omitted offsets to zero.
 
-The script applies the documented coordinate subtraction to fixed finite particles and checks omitted arguments, explicit offsets, survey and backtracking. It reloads valid zero-offset elements through element dictionaries, line dictionaries and an in-memory JSON file, with copy and Translation controls. It uses serial prebuilt kernels with compilation forbidden.
+The script applies the documented coordinate subtraction to fixed finite particles and checks
+omitted arguments, explicit offsets, survey, and backtracking. It reloads explicitly initialized
+zero-offset elements through element dictionaries, line dictionaries, and an in-memory JSON file,
+with copy and `Translation` controls. It uses serial prebuilt kernels with compilation disabled.
 """
 
 import io
@@ -92,8 +102,8 @@ def main():
             control=explicit,
         )
         if explicit:
-            # Serialization legitimately elides scalar zeros. Reconstruction must
-            # restore the documented defaults, preserving this finite map.
+            # Serialization elides zero-valued fields; reloading re-enters the
+            # constructor with omitted arguments.
             saved = element.to_dict()
             print(f"{name}/serialized: {saved}")
             saved_line = xt.Line(elements=[element], element_names=["shift"])

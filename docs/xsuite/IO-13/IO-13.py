@@ -1,8 +1,17 @@
 """IO-13: Empty particle selections raise a zero-capacity exception
 
-`Particles.filter` raises `ValueError` whenever a valid Boolean mask selects no records, including a live selection after total beam loss. It allocates the result with an explicit capacity of zero, which its constructor rejects, although direct empty construction succeeds with capacity, live count, lost count and total charge all zero. Nonempty selections, including selecting all three lost particles, succeed; the failure occurs in the selection helper and leaves the original particle counts and charge intact.
+`Particles.filter` raises `ValueError` whenever a Boolean mask selects no records, including a
+live-particle selection after total beam loss. The method passes the selected count of zero as an
+explicit `_capacity` argument, which the `Particles` constructor rejects, whereas direct empty
+construction succeeds with capacity, active count, lost count, weight sum, and charge all zero.
+Nonempty selections, including selecting all three lost particles, and direct empty construction or
+copy succeed. The exception occurs inside the selection helper and leaves the source particle counts
+and charge unchanged.
 
-A Python record-subset calculation supplies exact selected identities, weights and live charge. A native aperture loses all three particles before filtering the live records, with direct-empty, copy and nonempty controls in serial and one-thread OpenMP contexts. It uses installed prebuilt kernels with compilation forbidden.
+A Python record-subset calculation supplies exact selected identities, weights, and live charge. A
+native aperture loses all three particles before filtering the live records, with direct-empty,
+copy, and nonempty controls in serial and one-thread OpenMP contexts. It uses installed prebuilt
+kernels with compilation disabled.
 """
 
 from _prebuilt import CTX, identity, kernels, np, xt

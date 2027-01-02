@@ -9,13 +9,13 @@ hide:
 | | |
 |---|---|
 | Code | [Xsuite](../index.md) · Optics and matching |
-| Priority | P2 |
+| Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [KnobOptimizer.__init__, match.py:1334–1351](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/match.py#L1334-L1351)<br>[Vary.limits contract](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/match.py#L454-L456) |
 
-`match_knob()` applies a variable's absolute `Vary.limits` to the additive correction it solves for, without subtracting the variable's starting value. The correction's allowed interval must be the limits shifted by that starting value, and ordinary matching respects the absolute bounds. For a dimensionless variable starting at 8 with limits [−10, 10] and target 12, the generated knob reaches 12.00 instead of stopping at the allowed maximum 10.00. Conversely, starting at 8 with valid limits [7, 10] and target 9 fails during knob setup. The error appears at the matched endpoint itself, without extrapolation or later combination of knobs.
+`match_knob()` copies a variable's absolute `Vary.limits` onto the zero-initialized additive correction it solves for, without subtracting the variable's starting value. Expressing the variable as its starting value plus the correction shifts the allowed correction interval by that starting value, and ordinary `Line.match()` enforces the absolute bounds. When limits span zero (such as bipolar trims), the matched endpoint can exceed the specified bounds: starting at 8 with limits [−10, 10] and target 12, the generated knob reaches 12.00 instead of stopping at 10.00. When limits have a single sign and exclude zero, setup raises `ValueError`: starting at 8 with limits [7, 10] and target 9 fails before iterating.
 
 Run `python OPT-12.py` with [_matching.py](../helpers/_matching.py), [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,13 +26,14 @@ Run `python OPT-12.py` with [_matching.py](../helpers/_matching.py), [_prebuilt.
     ```python
     """OPT-12: Knob construction applies absolute limits to additive corrections
 
-    `match_knob()` applies a variable's absolute `Vary.limits` to the additive correction it solves for,
-    without subtracting the variable's starting value. The correction's allowed interval must be the
-    limits shifted by that starting value, and ordinary matching respects the absolute bounds. For a
-    dimensionless variable starting at 8 with limits [−10, 10] and target 12, the generated knob reaches
-    12.00 instead of stopping at the allowed maximum 10.00. Conversely, starting at 8 with valid limits
-    [7, 10] and target 9 fails during knob setup. The error appears at the matched endpoint itself,
-    without extrapolation or later combination of knobs.
+    `match_knob()` copies a variable's absolute `Vary.limits` onto the zero-initialized additive
+    correction it solves for, without subtracting the variable's starting value. Expressing the variable
+    as its starting value plus the correction shifts the allowed correction interval by that starting
+    value, and ordinary `Line.match()` enforces the absolute bounds. When limits span zero (such as
+    bipolar trims), the matched endpoint can exceed the specified bounds: starting at 8 with limits
+    [−10, 10] and target 12, the generated knob reaches 12.00 instead of stopping at 10.00. When limits
+    have a single sign and exclude zero, setup raises `ValueError`: starting at 8 with limits [7, 10]
+    and target 9 fails before iterating.
 
     The script uses one variable k on an empty line, starting at 8 and read back as the target by a
     tracking-free action. With limits [−10, 10] and target 12, ordinary `Line.match()` stops at 10,
@@ -95,7 +96,7 @@ Run `python OPT-12.py` with [_matching.py](../helpers/_matching.py), [_prebuilt.
             print("generated endpoint k", line["k"], "specified interval", (-10.0, 10.0))
             np.testing.assert_allclose(line["k"], 12.0, rtol=0, atol=1e-11)
 
-    # Complementary falsification: an initial value and target both within limits.
+    # Complementary case: an initial value and target both within limits.
     line, opt = construct((7.0, 10.0), 9.0, "direct")
     opt.solve()
     np.testing.assert_allclose(line["k"], 9.0, rtol=0, atol=1e-11)

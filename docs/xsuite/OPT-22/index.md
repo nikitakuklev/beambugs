@@ -12,13 +12,13 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2026-11-06 on xtrack release [v0.118.2](https://github.com/xsuite/xtrack/tree/v0.118.2) (`ad5e808`) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) (head build) |
 | Tags | <span class="bb-tag">experimental</span> [?](../../methodology.md#tags) |
-| Pull request | [[gh:https://github.com/xsuite/xtrack/pull/879#issuecomment-6659447765]] |
-| Discussed in | [[gh:https://github.com/xsuite/xtrack/pull/879#issuecomment-6894042128]]<br>[[gh:https://github.com/xsuite/xtrack/pull/879#issuecomment-6659483842]] |
+| Pull request | [[gh:https://github.com/xsuite/xtrack/pull/879]], fix |
 | Source | [ParticlesTpsa.to_particles and current reference getters, particles.py:189–205](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/tpsa/particles.py#L189-L205)<br>[element_types.py:127–148](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/prebuilt_kernel_definitions/element_types.py#L127-L148)<br>[public API:1090–1101](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/apireference.rst#L1090-L1101) |
 
-Converting a tracked native Taylor map to an ordinary particle after a reference-momentum change combines exit coordinates with the launch reference. The conversion must retain the current reference to preserve physical energy and momentum. A proton with physical momentum 1.080 GeV/c, rebased from 900.0 MeV/c to 1.440 GeV/c, is extracted with 675.0 MeV/c instead. An independent relativistic energy calculation and ordinary particle tracking agree with the native map before extraction. A real cavity energy gain does not remove the error; unchanged-reference extraction passes.
+Converting a tracked experimental `ParticlesTpsa` native Taylor map to an ordinary particle with `to_particles()` after a reference-momentum change combines exit coordinates with the launch reference instead of the current reference. An independent relativistic energy calculation and ordinary particle tracking agree with the native map before extraction. A proton with physical momentum 1.080 GeV/c, rebased from 900.0 MeV/c to 1.440 GeV/c, is extracted with physical momentum 675.0 MeV/c instead of 1.080 GeV/c. Adding a cavity energy gain leaves the scaling discrepancy unchanged; unchanged-reference extraction agrees with ordinary tracking.
 
 Run `python OPT-22.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -29,7 +29,7 @@ Run `python OPT-22.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     ```python
     """OPT-22: Native TPSA particle extraction restores the launch reference
 
-    Converting a tracked native Taylor map to an ordinary particle after a reference-momentum change combines exit coordinates with the launch reference. The conversion must retain the current reference to preserve physical energy and momentum. A proton with physical momentum 1.080 GeV/c, rebased from 900.0 MeV/c to 1.440 GeV/c, is extracted with 675.0 MeV/c instead. An independent relativistic energy calculation and ordinary particle tracking agree with the native map before extraction. A real cavity energy gain does not remove the error; unchanged-reference extraction passes.
+    Converting a tracked experimental `ParticlesTpsa` native Taylor map to an ordinary particle with `to_particles()` after a reference-momentum change combines exit coordinates with the launch reference instead of the current reference. An independent relativistic energy calculation and ordinary particle tracking agree with the native map before extraction. A proton with physical momentum 1.080 GeV/c, rebased from 900.0 MeV/c to 1.440 GeV/c, is extracted with physical momentum 675.0 MeV/c instead of 1.080 GeV/c. Adding a cavity energy gain leaves the scaling discrepancy unchanged; unchanged-reference extraction agrees with ordinary tracking.
 
     The script tracks second-order native Taylor maps and ordinary particles through both reference-change elements and a zero-frequency cavity with zero or 230 keV gain. It compares physical momenta with an independent relativistic energy calculation, and checks both full-line and direct element tracking before extraction. An exact downstream drift exposes the flight-time error; unchanged-reference extraction is the control.
     """
@@ -68,7 +68,7 @@ Run `python OPT-22.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
                     p0c=P0, mass0=MASS, delta=P / P0 - 1, x=0.002, px=0.0013, py=-0.0009, zeta=0.01
                 )
                 scalar = xt.Particles(_context=CTX, **args)
-                taylor = xt.ParticlesTpsa(order=2, **args)
+                taylor = xt.ParticlesTpsa(truncation_order=2, **args)
                 line = make_line(
                     {
                         "rebase": element,
@@ -78,7 +78,7 @@ Run `python OPT-22.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
                 )
                 line.track(scalar)
                 line.track(taylor)
-                direct = xt.ParticlesTpsa(order=2, **args)
+                direct = xt.ParticlesTpsa(truncation_order=2, **args)
                 for entry in line.elements:
                     entry.track(direct)
                 close(direct.const_part, taylor.const_part, atol=3e-14, rtol=3e-13)
@@ -86,11 +86,17 @@ Run `python OPT-22.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
                 extracted = taylor.to_particles()
                 expected_energy = np.hypot(P, MASS) + gain
                 expected_p = np.sqrt((expected_energy - MASS) * (expected_energy + MASS))
+                # ParticlesTpsa tracks canonical (x, px, y, py, zeta, pzeta).
+                p0c_out = float(np.asarray(taylor.p0c))
+                beta0_out = p0c_out / np.hypot(p0c_out, MASS)
+                ptau_out = beta0_out * taylor.const_part[5]
+                u_out = ptau_out * (ptau_out + 2 / beta0_out)
+                delta_out = u_out / (np.sqrt(1 + u_out) + 1)
                 native = np.array(
                     [
-                        taylor.p0c * (1 + taylor.const_part[5]),
-                        taylor.p0c * taylor.const_part[1],
-                        taylor.p0c * taylor.const_part[3],
+                        p0c_out * (1 + delta_out),
+                        p0c_out * taylor.const_part[1],
+                        p0c_out * taylor.const_part[3],
                     ]
                 )
                 expected = np.array([expected_p, P0 * args["px"], P0 * args["py"]])
@@ -99,7 +105,7 @@ Run `python OPT-22.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
                 close(taylor.p0c, P0 * ratio, atol=1e-7, rtol=3e-15)
                 close(
                     taylor.const_part,
-                    [getattr(scalar, k)[0] for k in ("x", "px", "y", "py", "zeta", "delta")],
+                    [getattr(scalar, k)[0] for k in ("x", "px", "y", "py", "zeta", "pzeta")],
                     atol=3e-14,
                     rtol=3e-13,
                 )

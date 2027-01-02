@@ -12,11 +12,11 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
+| Last reproduced | 2027-01-01 on xfields release [v0.28.2](https://github.com/xsuite/xfields/tree/v0.28.2) (`005368b`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Source | [`TouschekScatter` prefactor, touschek.h:374–376](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/beam_elements/touschek_src/touschek.h#L374-L376)<br>[angular sampling, lines 443–446](https://github.com/xsuite/xfields/blob/005368b944f52cd75e540a0684513cd2f7c81a45/xfields/beam_elements/touschek_src/touschek.h#L443-L446) |
 
-`TouschekScatter` samples the polar scattering angle θ uniformly between `theta_min` and `theta_max` and the azimuth over π, but always uses the Monte Carlo volume π² instead of π·(θₘₐₓ − θₘᵢₙ). With matched random samples for 1.4 GeV/c electrons, narrowing the interval around π/2 from 2⁻²⁰ to 2⁻²⁴ rad leaves the diagnostic `total_mc_rate` at 7464 s⁻¹, whereas the manual's uniform Monte Carlo estimator, which includes the sampled volume, gives 0.002266 and 0.0001416 s⁻¹, a 16-fold reduction. Returned particle weights are normalized to the Piwinski rate, so the factor cancels there; by source reading, `ignored_rate` inherits the diagnostic error. For the default interval the excess is 0.01000% by algebra.
+`TouschekScatter` samples the polar scattering angle θ uniformly between `theta_min` and `theta_max` and the azimuth over π, while using the Monte Carlo volume π² instead of π·(θₘₐₓ − θₘᵢₙ). With matched random samples for 1.4 GeV/c electrons, narrowing the interval around π/2 from 2⁻²⁰ to 2⁻²⁴ rad leaves the diagnostic `total_mc_rate` at 7464 s⁻¹, whereas the manual's uniform Monte Carlo estimator gives 0.002266 and 0.0001416 s⁻¹, a 16-fold reduction. Returned particle weights are normalized to the Piwinski rate, where the factor cancels; by source reading, `ignored_rate` inherits the same factor. For the default interval the excess is 0.01000% by algebra.
 
 Run `python COL-16.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -28,20 +28,19 @@ Run `python COL-16.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     """COL-16: Touschek Monte Carlo diagnostic omits sampled angular width
 
     `TouschekScatter` samples the polar scattering angle θ uniformly between `theta_min` and `theta_max`
-    and the azimuth over π, but always uses the Monte Carlo volume π² instead of π·(θₘₐₓ − θₘᵢₙ). With
+    and the azimuth over π, while using the Monte Carlo volume π² instead of π·(θₘₐₓ − θₘᵢₙ). With
     matched random samples for 1.4 GeV/c electrons, narrowing the interval around π/2 from 2⁻²⁰ to 2⁻²⁴
     rad leaves the diagnostic `total_mc_rate` at 7464 s⁻¹, whereas the manual's uniform Monte Carlo
-    estimator, which includes the sampled volume, gives 0.002266 and 0.0001416 s⁻¹, a 16-fold reduction.
-    Returned particle weights are normalized to the Piwinski rate, so the factor cancels there; by
-    source reading, `ignored_rate` inherits the diagnostic error. For the default interval the excess is
-    0.01000% by algebra.
+    estimator gives 0.002266 and 0.0001416 s⁻¹, a 16-fold reduction. Returned particle weights are
+    normalized to the Piwinski rate, where the factor cancels; by source reading, `ignored_rate`
+    inherits the same factor. For the default interval the excess is 0.01000% by algebra.
 
     The script runs a `TouschekMarker` twice (2000 selected scattering events, Xtrack random generator
     seed 9823, integrated Piwinski rate 3.25 s⁻¹) with θ intervals of width 2⁻²⁰ and 2⁻²⁴ centred at
     π/2. Identical final generator states and sampled positions show that both runs use the same
-    samples, over which the integrand changes by less than a computed bound, so a correct rate must
-    shrink with the sampled volume by a factor 16. It also checks that the returned weights sum to the
-    Piwinski rate.
+    samples, over which the integrand changes by less than a computed bound, so the uniform estimator
+    scales with the sampled volume by a factor of 16. It also checks that the returned weights sum to
+    the Piwinski rate.
     """
 
     import xfields as xf

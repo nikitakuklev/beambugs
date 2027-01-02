@@ -12,7 +12,7 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xcoll commit [`e1b41d3`](https://github.com/xsuite/xcoll/commit/e1b41d333142), committed 2026-11-18 |
+| Last reproduced | 2027-01-01 on xcoll release [v0.13.4](https://github.com/xsuite/xcoll/tree/v0.13.4) (`06d0ce0`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Source | [`EverestCollimator_track_local_particle`, everest_collimator.h:226–234](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/beam_elements/elements_src/everest_collimator.h#L226-L234)<br>[Geant4 accumulator](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/scattering_routines/geant4/track.py#L128-L129) |
 
@@ -80,7 +80,7 @@ Run `python COL-13.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
         recorded = primary + secondary
         physical = np.dot(energy_loss, np.array(particles.weight))
         # At these energies one energy subtraction has O(1e-4 eV) roundoff.
-        # Use a conservative bound from the floating-point spacing, not a percent tolerance.
+        # Conservative bound from the floating-point spacing.
         atol = n * 4 * np.spacing(p0c)
         np.testing.assert_allclose(recorded, energy_loss.sum(), rtol=0, atol=atol)
         lossmap = xc.LossMap(

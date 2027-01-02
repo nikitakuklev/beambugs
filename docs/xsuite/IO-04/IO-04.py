@@ -1,14 +1,14 @@
 """IO-04: Renaming a MAD-X deferred variable freezes its contribution to imported dependants
 
-When a MAD-X lattice is imported with deferred expressions and a variable-renaming map
-(`replace_in_expr`), `MadLoader` renames variables inside expressions but registers each deferred
-expression under its original name, so the renamed variable keeps only its initial value. A later
-knob change must propagate, as an independent MAD-X session and the analytic relation confirm.
-Importing `base_a = 2e-4; derived_a := 2*base_a` and a horizontal kicker with `kick := derived_a`,
-renaming both variables to `base_b` and `derived_b` and then setting `base_b = 3e-4` leaves
-`derived_b` and the tracked horizontal momentum `px` at 4.000×10⁻⁴ instead of 6.000×10⁻⁴. Initial
-values are correct and renaming only numeric variables works; renamed deferred variables stay frozen
-while other terms of downstream expressions keep updating.
+When importing a MAD-X sequence with deferred expressions and a variable-renaming map
+(`replace_in_expr`), `MadLoader` renames variables inside expression bodies while registering each
+deferred expression under its original left-hand-side name, so the renamed variable keeps only its
+initial value. Post-import knob changes are expected to propagate, as an independent MAD-X session
+and the algebraic relation confirm. Importing `base_a = 2e-4; derived_a := 2*base_a` and a
+horizontal kicker with `kick := derived_a`, renaming both variables to `base_b` and `derived_b`,
+and then setting `base_b = 3e-4` leaves `derived_b` and the tracked horizontal momentum `px` at
+4.000×10⁻⁴ instead of 6.000×10⁻⁴. Initial values match, renaming only numeric variables propagates
+updates, and other terms in downstream expressions continue to update.
 
 The script defines `base_a = 2e-4`, `derived_a := 2*base_a` and a horizontal kicker with `kick :=
 derived_a` in MAD-X, imports the sequence with deferred expressions while renaming both variables to
@@ -44,7 +44,7 @@ def evaluate():
                 deferred_expressions=True,
                 replace_in_expr=replacement,
             )
-            # Initial values agree, which makes the lost dependency easy to miss.
+            # Initial values agree before any post-import knob update.
             initial = xt.Particles(p0c=1e9)
             line.track(initial)
             np.testing.assert_allclose(initial.px[0], 4e-4, rtol=RTOL, atol=ATOL)

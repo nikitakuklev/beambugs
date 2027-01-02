@@ -328,6 +328,12 @@
   }
  },
  "xsuite/xcoll": {
+  "06d0ce045209": {
+   "committed": "2026-12-28",
+   "sha": "06d0ce04520928283a28028dc33f1f865cc9ccef",
+   "superseded": false,
+   "tip_seen": null
+  },
   "64e13f596c87": {
    "committed": "2026-10-01",
    "sha": "64e13f596c879cb28edded913e3c97261a3401f2",
@@ -400,6 +406,12 @@
   }
  },
  "xsuite/xobjects": {
+  "9db0fd93a4e9": {
+   "committed": "2026-11-30",
+   "sha": "9db0fd93a4e95202b286a0d2af55342851595425",
+   "superseded": false,
+   "tip_seen": null
+  },
   "dfe34ae824bd": {
    "committed": "2026-10-16",
    "sha": "dfe34ae824bd8b202015f4350e655238b5bb9511",
@@ -431,6 +443,12 @@
    "sha": "d4a8766bf80afadae373a2d9cffb457dfdebd893",
    "superseded": false,
    "tip_seen": null
+  },
+  "f6c2f189658a": {
+   "committed": "2026-12-15",
+   "sha": "f6c2f189658a7c1f19160d44d6564babec25ddcb",
+   "superseded": false,
+   "tip_seen": null
   }
  },
  "xsuite/xsuite": {
@@ -443,6 +461,12 @@
   "54569d740823": {
    "committed": "2026-11-27",
    "sha": "54569d7408238c560265728a45b2ce87ee900223",
+   "superseded": false,
+   "tip_seen": null
+  },
+  "a1ba222c3ad0": {
+   "committed": "2027-01-01",
+   "sha": "a1ba222c3ad0b7600f2e8e99a4d7148d999905a0",
    "superseded": false,
    "tip_seen": null
   },
@@ -466,6 +490,12 @@
   }
  },
  "xsuite/xtrack": {
+  "0f32421ef003": {
+   "committed": "2026-12-18",
+   "sha": "0f32421ef00350fec78b52994b8fd60fd62250fa",
+   "superseded": false,
+   "tip_seen": null
+  },
   "19dcb5902ce9": {
    "committed": "2026-11-09",
    "sha": "19dcb5902ce994d716f7cb07ed4419279ee6dee0",

@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xpart release [v0.23.25](https://github.com/xsuite/xpart/tree/v0.23.25) (`d4a8766`) |
+| Last reproduced | 2027-01-01 on xpart release [v0.23.26](https://github.com/xsuite/xpart/tree/v0.23.26) (`f6c2f18`) |
 | Source | [split_filling_pattern](https://github.com/xsuite/xpart/blob/4938a85c97a1d70784723393d5add99332ce0973/xpart/matched_gaussian.py#L239-L273)<br>[shared filling and selection contract](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/_filling_pattern.py#L51-L112)<br>[multibunch generator](https://github.com/xsuite/xpart/blob/4938a85c97a1d70784723393d5add99332ce0973/xpart/matched_gaussian.py#L492-L505) |
 
-Splitting a nonempty binary filling pattern that starts with an empty slot among multiple processes returns −1 and omits the final nonnegative bunch ordinal. A valid partition contains every ordinal from zero through the number of bunches minus one exactly once, as established by direct enumeration and integer conservation. A 72-bunch train split four ways returns 71 valid ordinals and one negative index, an invalid fraction of 1.389%; the multibunch generator rejects that selection. Patterns with slot zero occupied and single-chunk splits return valid selections.
+Splitting a nonempty binary filling pattern that starts with an empty slot among multiple chunks returns −1 and omits the final nonnegative bunch ordinal. A valid partition contains every ordinal from 0 through N − 1 exactly once for N occupied slots, as established by direct enumeration and integer conservation. A 72-bunch train starting at slot 1 and split four ways returns 71 valid ordinals and one negative index (1.389%), which the multibunch generator rejects with `ValueError`. Patterns with slot 0 occupied and single-chunk splits return valid selections.
 
 Run `python IO-30.py`.
 
@@ -26,11 +26,11 @@ Run `python IO-30.py`.
     ```python
     """IO-30: Leading-empty filling splits return an invalid bunch selection
 
-    Splitting a nonempty binary filling pattern that starts with an empty slot among multiple processes returns −1 and omits the final nonnegative bunch ordinal. A valid partition contains every ordinal from zero through the number of bunches minus one exactly once, as established by direct enumeration and integer conservation. A 72-bunch train split four ways returns 71 valid ordinals and one negative index, an invalid fraction of 1.389%; the multibunch generator rejects that selection. Patterns with slot zero occupied and single-chunk splits return valid selections.
+    Splitting a nonempty binary filling pattern that starts with an empty slot among multiple chunks returns −1 and omits the final nonnegative bunch ordinal. A valid partition contains every ordinal from 0 through N − 1 exactly once for N occupied slots, as established by direct enumeration and integer conservation. A 72-bunch train starting at slot 1 and split four ways returns 71 valid ordinals and one negative index (1.389%), which the multibunch generator rejects with `ValueError`. Patterns with slot 0 occupied and single-chunk splits return valid selections.
 
-    Setup: Use --legacy with Xpart 0.23.23 to select its split_scheme API.
+    Setup: Use `--legacy` with Xpart 0.23.23 to select its `split_scheme` API.
 
-    The script compares the helper with direct enumeration of occupied slots and balanced contiguous partitioning. It includes a 72-bunch train, sparse slots, and all binary patterns of lengths one through eight with one through five chunks. A separate indexing control demonstrates that Python negative indexing still covers all physical bunches.
+    The script compares the helper against direct enumeration of occupied slots and balanced contiguous partitioning across a 72-bunch train, sparse slots, and all binary patterns of lengths 1 through 8 with 1 through 5 chunks. A separate indexing control checks Python negative indexing on the occupied-slot array.
     """
 
     import argparse

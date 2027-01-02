@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [`TwissTable.get_twiss_init`, twiss_table.py:359–369](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/twiss_table.py#L359-L369) |
 
-`TwissTable.get_twiss_init()` loses a reference-momentum change that lies between the table start and the selected row, so an open Twiss restarted from the extracted initial conditions follows a particle with a different physical momentum and orbit. `ReferenceEnergyChange` only changes the normalization, so exact momentum identities and drift transport require the restarted and uninterrupted trajectories to agree. Starting at 1 GeV/c with x = 3 mm and normalized horizontal momentum pₓ = 0.001, rebasing to 2 GeV/c and restarting before a 1 m exact drift gives a final x of 6.069 mm instead of 4.000 mm; the extracted reference momentum is 1.000 GeV/c instead of 2.000 GeV/c. Without a reference change the restart is correct.
+`TwissTable.get_twiss_init()` retains the table's initial reference momentum `p0c` instead of the local value after a `ReferenceEnergyChange`, whereas momentum conservation requires a restarted open Twiss to match the uninterrupted trajectory. Starting a proton at 1 GeV/c with horizontal position x = 3 mm and normalized momentum pₓ = 0.001, rebasing to 2 GeV/c, and restarting before a 1 m exact drift gives extracted `p0c` = 1.000 GeV/c instead of 2.000 GeV/c and final x = 6.069 mm instead of 4.000 mm. Although `p0c` is always stale, the resulting orbit error depends on beam energy and downstream elements: small in ultrarelativistic pure-magnet lines, large at low energy or with downstream RF cavities. Without a reference change, restarted and uninterrupted trajectories agree.
 
 Run `python OPT-08.py` with [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,14 +26,14 @@ Run `python OPT-08.py` with [_common.py](../helpers/_common.py) in the same dire
     ```python
     """OPT-08: Extracted Twiss init loses a downstream reference-momentum change
 
-    `TwissTable.get_twiss_init()` loses a reference-momentum change that lies between the table start
-    and the selected row, so an open Twiss restarted from the extracted initial conditions follows a
-    particle with a different physical momentum and orbit. `ReferenceEnergyChange` only changes the
-    normalization, so exact momentum identities and drift transport require the restarted and
-    uninterrupted trajectories to agree. Starting at 1 GeV/c with x = 3 mm and normalized horizontal
-    momentum pₓ = 0.001, rebasing to 2 GeV/c and restarting before a 1 m exact drift gives a final x of
-    6.069 mm instead of 4.000 mm; the extracted reference momentum is 1.000 GeV/c instead of 2.000
-    GeV/c. Without a reference change the restart is correct.
+    `TwissTable.get_twiss_init()` retains the table's initial reference momentum `p0c` instead of the
+    local value after a `ReferenceEnergyChange`, whereas momentum conservation requires a restarted open
+    Twiss to match the uninterrupted trajectory. Starting a proton at 1 GeV/c with horizontal position
+    x = 3 mm and normalized momentum pₓ = 0.001, rebasing to 2 GeV/c, and restarting before a 1 m exact
+    drift gives extracted `p0c` = 1.000 GeV/c instead of 2.000 GeV/c and final x = 6.069 mm instead of
+    4.000 mm. Although `p0c` is always stale, the resulting orbit error depends on beam energy and
+    downstream elements: small in ultrarelativistic pure-magnet lines, large at low energy or with
+    downstream RF cavities. Without a reference change, restarted and uninterrupted trajectories agree.
 
     The script tracks that proton through a `ReferenceEnergyChange`, a marker and an exact 1 m
     `DriftExact`, and compares a full open Twiss with one restarted from `get_twiss_init` at the marker.
@@ -90,7 +90,7 @@ Run `python OPT-08.py` with [_common.py](../helpers/_common.py) in the same dire
 
         prepare()
         print(
-            "Expected: reference rebasing preserves physical momentum; extracted local p0c and a restarted Twiss trajectory must agree."
+            "Expected: reference rebasing preserves physical momentum; extracted local p0c and a restarted Twiss trajectory agree."
         )
         report(evaluate(), rtol=RTOL, atol=ATOL)
 

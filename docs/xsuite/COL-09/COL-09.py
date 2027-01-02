@@ -2,9 +2,9 @@
 
 In a non-interpolated loss map (`interpolation=False`), `LossMap.tot_energy_aperture` sums the
 binned aperture store, although this mode records aperture energies in unbinned storage, so it
-returns zero and `tot_energy` omits all aperture losses. With no collimator losses both totals must
-equal the sum of the per-aperture energies that `aperture_losses` reports, which match the
-mass-shell energy 3·√((p₀c)² + m²), with p₀ the momentum and m the proton rest energy. For three 2
+returns 0 and `tot_energy` omits all aperture losses. With no collimator losses, both totals equal
+the sum of the per-aperture energies reported by `aperture_losses`, which match the mass-shell
+energy 3·√((p₀c)² + m²), with p₀ the reference momentum and m the proton rest energy. For three 2
 GeV/c protons lost at the apertures of a 12 m ring, the per-aperture energies sum to 6.627 × 10⁹ eV,
 while `tot_energy_aperture` and `tot_energy` are both 0.
 
@@ -59,8 +59,8 @@ def lossmap(part, reversed=False):
 
 forward = lossmap(p.copy())
 data = forward.aperture_losses
-# Part.energy and the per-aperture arrays agree with the mass shell, but the
-# total should also report their sum. No material/scattering engine is involved.
+# Part.energy and the per-aperture arrays agree with the mass shell; the total
+# expected value is their sum, with no material or scattering engine involved.
 expected_energy = 3 * np.hypot(2e9, p.mass0)
 print(
     f"PER_APERTURE sum={data['e'].sum():.17g} "

@@ -12,11 +12,11 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xcoll commit [`e1b41d3`](https://github.com/xsuite/xcoll/commit/e1b41d333142), committed 2026-11-18 |
+| Last reproduced | 2027-01-01 on xcoll release [v0.13.4](https://github.com/xsuite/xcoll/tree/v0.13.4) (`06d0ce0`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Source | [scamcs, multiple_coulomb_scattering.h:85–109](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/scattering_routines/everest/multiple_coulomb_scattering.h#L85-L109)<br>[lines 201–208](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/scattering_routines/everest/multiple_coulomb_scattering.h#L201-L208)<br>[EverestBlock, everest_block.h:124–147](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/beam_elements/elements_src/everest_block.h#L124-L147)<br>[drift_zeta_single](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/scattering_routines/everest/everest.h#L71-L74)<br>[jaw energy update](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/scattering_routines/everest/jaw.h#L48-L60)<br>[surviving nuclear channels](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/scattering_routines/everest/nuclear_interaction.h#L53-L95)<br>[EverestCollimator](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/beam_elements/elements_src/everest_collimator.h#L223-L225)<br>[EverestCrystal](https://github.com/xsuite/xcoll/blob/e1b41d333142b4dcd34910d69cda6804fccda592/xcoll/beam_elements/elements_src/everest_crystal.h#L263-L265)<br>[ζ = s − β₀ct](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/physics_manual/xtrack.tex#L334-L339)<br>[semi-continuous proton scattering](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/collimation.rst#L440-L447) |
 
-Everest's surviving-particle clock can imply arrival before the shortest path between its sampled endpoints. The clock uses entrance and exit slopes but omits the independently sampled transverse excursion and internal collision locations. In a 0.6000 m carbon-fibre block, a 450 GeV/c proton entering at slopes (10.00, 30.00) µrad arrives at least 0.2903 fs too early; 85 of 648 survivors violate the geometric bound. High-precision endpoint geometry and a conditional diffusion calculation establish the inconsistency, although the unconditional frozen-energy mean clock is correct.
+Everest's surviving-particle clock can imply arrival earlier than the straight-line path between its sampled endpoints. The clock combines two half-length drifts at the entrance and exit slopes without the independently sampled transverse excursion or internal collision locations. In a 0.6000 m carbon-fibre block, a 450.0 GeV/c proton entering at slopes (10.00, 30.00) µrad arrives at least 0.2903 fs before the endpoint chord allows, with 85 of 648 survivors below that geometric bound. High-precision endpoint geometry and a conditional diffusion calculation establish the discrepancy, while the unconditional frozen-energy mean clock and inactive transport match.
 
 Run `python COL-26.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -27,9 +27,17 @@ Run `python COL-26.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     ```python
     """COL-26: Everest clock can precede the shortest flight between sampled endpoints
 
-    Everest's surviving-particle clock can imply arrival before the shortest path between its sampled endpoints. The clock uses entrance and exit slopes but omits the independently sampled transverse excursion and internal collision locations. In a 0.6000 m carbon-fibre block, a 450 GeV/c proton entering at slopes (10.00, 30.00) µrad arrives at least 0.2903 fs too early; 85 of 648 survivors violate the geometric bound. High-precision endpoint geometry and a conditional diffusion calculation establish the inconsistency, although the unconditional frozen-energy mean clock is correct.
+    Everest's surviving-particle clock can imply arrival earlier than the straight-line path between its
+    sampled endpoints. The clock combines two half-length drifts at the entrance and exit slopes without
+    the independently sampled transverse excursion or internal collision locations. In a 0.6000 m
+    carbon-fibre block, a 450.0 GeV/c proton entering at slopes (10.00, 30.00) µrad arrives at least
+    0.2903 fs before the endpoint chord allows, with 85 of 648 survivors below that geometric bound.
+    High-precision endpoint geometry and a conditional diffusion calculation establish the discrepancy,
+    while the unconditional frozen-energy mean clock and inactive transport match.
 
-    Track seeded protons through carbon-fibre and elemental-carbon blocks and compare each surviving clock with a 70-digit endpoint-distance bound. Independently condition angular diffusion on displacement and exit angle, and check inactive transport and the unconditional mean.
+    The script tracks seeded protons through carbon-fibre and elemental-carbon blocks and compares each
+    surviving clock with a 70-digit endpoint-distance bound. It also conditions angular diffusion on
+    displacement and exit angle, and checks inactive transport and the unconditional mean.
     """
 
     import json
@@ -135,9 +143,8 @@ Run `python COL-26.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
             print(json.dumps(r))
             assert conditional >= minimum
             assert proxy < minimum
-        # Attempted falsification: the endpoint clock has the correct unconditioned
-        # mean in the frozen-energy diffusion model. What fails is the joint path,
-        # displacement and clock law, rather than that mean or energy conservation.
+        # The endpoint clock matches the unconditional frozen-energy mean; the
+        # discrepancy is in the joint displacement-time law.
         print(
             "UNCONDITIONED_MEAN_CONTROL",
             "endpoint and diffusion means both L*a^2/2 + L*sigma^2/4 per plane",

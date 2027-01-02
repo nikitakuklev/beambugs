@@ -1,18 +1,17 @@
 """TRK-12: Wire kicks omit particle charge-to-mass scaling
 
-`Wire` gives every particle the reference-species kick regardless of its charge or mass, so even
-opposite charges bend the same way. Integrating the Biot–Savart field of the finite wire shows that
-the normalized kick must scale with the particle's charge-to-mass ratio relative to the reference
+`Wire` gives every particle the reference-species kick regardless of its charge or mass, so opposite
+charges deflect in the same direction. Integrating the Biot–Savart field of the finite wire shows
+that the normalized kick scales with the particle's charge-to-mass ratio relative to the reference
 species, χ. For a 7 A wire of physical length 0.7 m and interaction length 1.1 m at (x, y) = (−1,
 0.2) mm, a 1 GeV/c particle at (2, 0.5) mm with twice the reference charge and the same mass gets
 normalized horizontal momentum −9.696 × 10⁻⁵ instead of −1.939 × 10⁻⁴. Reference-species and
-off-momentum particles are tracked correctly.
+off-momentum particles are unaffected.
 
 The script tracks particles with χ = 1, 2, −1 and 0.5 past the wire and compares their horizontal
 kicks with the Biot–Savart result scaled by χ. Three controls must agree: the reference particle in
 both planes, a particle whose doubled charge is set through `q0` instead of `charge_ratio`, and a
-reference particle at relative momentum deviation 0.35, whose kick must not change. It runs serially
-on the installed prebuilt CPU kernels with kernel compilation forbidden.
+reference particle at relative momentum deviation 0.35, whose kick must not change.
 """
 
 from _prebuilt import CTX, identity, kernels, np, particles, report, xt

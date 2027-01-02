@@ -12,11 +12,11 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Source | [Particles.filter subset contract, particles.py:819–833](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/particles/particles.py#L819-L833)<br>[CPU staging and allocation, lines 835–853](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/particles/particles.py#L835-L853)<br>[constructor capacity policy, lines 321–338](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/particles/particles.py#L321-L338)<br>[particlesmanip.rst:243–248](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/particlesmanip.rst#L243-L248) |
 
-`Particles.filter` raises `ValueError` whenever a valid Boolean mask selects no records, including a live selection after total beam loss. It allocates the result with an explicit capacity of zero, which its constructor rejects, although direct empty construction succeeds with capacity, live count, lost count and total charge all zero. Nonempty selections, including selecting all three lost particles, succeed; the failure occurs in the selection helper and leaves the original particle counts and charge intact.
+`Particles.filter` raises `ValueError` whenever a Boolean mask selects no records, including a live-particle selection after total beam loss. The method passes the selected count of zero as an explicit `_capacity` argument, which the `Particles` constructor rejects, whereas direct empty construction succeeds with capacity, active count, lost count, weight sum, and charge all zero. Nonempty selections, including selecting all three lost particles, and direct empty construction or copy succeed. The exception occurs inside the selection helper and leaves the source particle counts and charge unchanged.
 
 Run `python IO-13.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -27,9 +27,18 @@ Run `python IO-13.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.
     ```python
     """IO-13: Empty particle selections raise a zero-capacity exception
 
-    `Particles.filter` raises `ValueError` whenever a valid Boolean mask selects no records, including a live selection after total beam loss. It allocates the result with an explicit capacity of zero, which its constructor rejects, although direct empty construction succeeds with capacity, live count, lost count and total charge all zero. Nonempty selections, including selecting all three lost particles, succeed; the failure occurs in the selection helper and leaves the original particle counts and charge intact.
+    `Particles.filter` raises `ValueError` whenever a Boolean mask selects no records, including a
+    live-particle selection after total beam loss. The method passes the selected count of zero as an
+    explicit `_capacity` argument, which the `Particles` constructor rejects, whereas direct empty
+    construction succeeds with capacity, active count, lost count, weight sum, and charge all zero.
+    Nonempty selections, including selecting all three lost particles, and direct empty construction or
+    copy succeed. The exception occurs inside the selection helper and leaves the source particle counts
+    and charge unchanged.
 
-    A Python record-subset calculation supplies exact selected identities, weights and live charge. A native aperture loses all three particles before filtering the live records, with direct-empty, copy and nonempty controls in serial and one-thread OpenMP contexts. It uses installed prebuilt kernels with compilation forbidden.
+    A Python record-subset calculation supplies exact selected identities, weights, and live charge. A
+    native aperture loses all three particles before filtering the live records, with direct-empty,
+    copy, and nonempty controls in serial and one-thread OpenMP contexts. It uses installed prebuilt
+    kernels with compilation disabled.
     """
 
     from _prebuilt import CTX, identity, kernels, np, xt

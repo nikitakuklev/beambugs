@@ -12,11 +12,12 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
+| Issue | [[gh:https://github.com/xsuite/xsuite/issues/1060]] |
 | Source | [_get_equilibrium_emittance_full, radiation.py:244–357](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/radiation.py#L244-L357)<br>[full radiation-analysis caller, twiss_postprocess_and_complem_results.py:168–230](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/twiss/twiss_postprocess_and_complem_results.py#L168-L230)<br>[manual balance, xtrack.tex:6064–6094](https://github.com/xsuite/xsuite/blob/e0913e0a18028b2fce06991aebed6150876124b3/docs/physics_manual/xtrack.tex#L6064-L6094) |
 
-Full radiation analysis discards imaginary diffusion correlations before reconstructing equilibrium covariance, although those correlations need not vanish for distinct damped modes. In a 160.0 m, 3.000 GeV electron ring near the difference resonance, a skew quadrupole of integrated strength 1.000×10⁻⁵ m⁻¹ gives a vertical rms size of 4.005 mm instead of 2.569 mm, a 55.90% excess. An independent real-coordinate Lyapunov solve with separately checked photon diffusion establishes the result. Keeping the complex correlations restores agreement. Scalar mode emittances are unchanged by this projection; separated working points have much smaller covariance errors.
+Full radiation analysis (`radiation_method='full'`, `radiation_analysis=True`) discards the imaginary part of transformed diffusion correlations before reconstructing equilibrium covariance, even though those entries need not vanish for distinct damped modes. An independent real-coordinate Lyapunov solve with separately verified photon diffusion establishes the expected covariance. In a 160.0 m, 3.000 GeV electron ring near the difference resonance with a skew quadrupole of integrated strength 1.000 × 10⁻⁵ m⁻¹, the reported vertical rms beam size is 4.005 mm instead of 2.569 mm, a 55.90% excess. Scalar mode emittances are unaffected because conjugate-mode entries are real, and well-separated working points show much smaller covariance discrepancies.
 
 Run `python OPT-26.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -27,9 +28,9 @@ Run `python OPT-26.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     ```python
     """OPT-26: Full radiation covariance discards complex diffusion correlations
 
-    Full radiation analysis discards imaginary diffusion correlations before reconstructing equilibrium covariance, although those correlations need not vanish for distinct damped modes. In a 160.0 m, 3.000 GeV electron ring near the difference resonance, a skew quadrupole of integrated strength 1.000×10⁻⁵ m⁻¹ gives a vertical rms size of 4.005 mm instead of 2.569 mm, a 55.90% excess. An independent real-coordinate Lyapunov solve with separately checked photon diffusion establishes the result. Keeping the complex correlations restores agreement. Scalar mode emittances are unchanged by this projection; separated working points have much smaller covariance errors.
+    Full radiation analysis (`radiation_method='full'`, `radiation_analysis=True`) discards the imaginary part of transformed diffusion correlations before reconstructing equilibrium covariance, even though those entries need not vanish for distinct damped modes. An independent real-coordinate Lyapunov solve with separately verified photon diffusion establishes the expected covariance. In a 160.0 m, 3.000 GeV electron ring near the difference resonance with a skew quadrupole of integrated strength 1.000 × 10⁻⁵ m⁻¹, the reported vertical rms beam size is 4.005 mm instead of 2.569 mm, a 55.90% excess. Scalar mode emittances are unaffected because conjugate-mode entries are real, and well-separated working points show much smaller covariance discrepancies.
 
-    Construct a 160 m electron ring, match its bare tunes and add a weak skew quadrupole before public mean-radiation compensation and full Twiss analysis. Check photon diffusion independently in SI units and solve the stationary covariance in real coordinates with binary64 and 65-digit arithmetic. Compare retained-complex reconstruction, scalar mode emittances, separated tunes and refined tracking differences.
+    The script constructs a 160 m electron ring, matches its bare tunes, and adds a weak skew quadrupole before mean-radiation compensation and full Twiss analysis. It checks photon diffusion independently in SI units and solves the stationary covariance in real coordinates with binary64 and 65-digit arithmetic, comparing retained-complex reconstruction, scalar mode emittances, separated tunes, and refined tracking differences.
     """
 
     import importlib

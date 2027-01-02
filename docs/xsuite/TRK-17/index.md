@@ -12,13 +12,13 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
-| Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
+| Last reproduced | 2026-10-29 on xtrack release [v0.118.2](https://github.com/xsuite/xtrack/tree/v0.118.2) (`ad5e808`) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) (head build) |
 | Issue | [[gh:https://github.com/xsuite/xsuite/issues/1012]] |
 | Pull request | [[gh:https://github.com/xsuite/xtrack/pull/965]], fix |
 | Source | [`LimitPolygon_track_local_particle`, limitpolygon.h:24–89](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/beam_elements/elements_src/limitpolygon.h#L24-L89)<br>[vertex contract and constructor](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/beam_elements/limit_polygon.py#L12-L128)<br>[centroid tests](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/tests/test_apertures.py#L397-L416) |
 
-On serial CPU, `LimitPolygon` also accepts a disk around its local origin when the polygon lies away from that origin, so particles outside the aperture survive. Independent convex half-plane tests give the correct acceptance, and writing the same geometry as centered vertices plus an element translation restores it. For a rectangle spanning 4–8 mm horizontally and ±1.5 mm vertically before rotation, 358 of 2114 sampled particles survive instead of 56, and all 302 false survivors lie in the spurious 4 mm-radius disk. The error occurs for both vertex orderings and in line tracking. Source inspection also finds that on GPU a particle exactly at the local origin bypasses the test.
+On serial CPU, `LimitPolygon` also accepts a disk around its local origin when the polygon lies away from that origin, so particles outside the aperture survive. Independent convex half-plane tests give the expected acceptance, and writing the same geometry as centered vertices plus an element translation restores it. For a rectangle spanning 4–8 mm horizontally and ±1.5 mm vertically before rotation, 358 of 2114 sampled particles survive instead of 56, with all 302 extra survivors inside the 4 mm-radius disk. The discrepancy occurs for both vertex orderings and in line tracking; on GPU, a particle at the local origin bypasses the test as well.
 
 Run `python TRK-17.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -31,11 +31,11 @@ Run `python TRK-17.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
 
     On serial CPU, `LimitPolygon` also accepts a disk around its local origin when the polygon lies away
     from that origin, so particles outside the aperture survive. Independent convex half-plane tests
-    give the correct acceptance, and writing the same geometry as centered vertices plus an element
+    give the expected acceptance, and writing the same geometry as centered vertices plus an element
     translation restores it. For a rectangle spanning 4–8 mm horizontally and ±1.5 mm vertically before
-    rotation, 358 of 2114 sampled particles survive instead of 56, and all 302 false survivors lie in
-    the spurious 4 mm-radius disk. The error occurs for both vertex orderings and in line tracking.
-    Source inspection also finds that on GPU a particle exactly at the local origin bypasses the test.
+    rotation, 358 of 2114 sampled particles survive instead of 56, with all 302 extra survivors inside
+    the 4 mm-radius disk. The discrepancy occurs for both vertex orderings and in line tracking; on GPU,
+    a particle at the local origin bypasses the test as well.
 
     The script tracks 2114 deterministic positions per shape through off-origin convex rectangle,
     triangle and pentagon apertures with rotated vertices, in 36 configurations covering both vertex
@@ -43,8 +43,7 @@ Run `python TRK-17.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     momenta, and compares the survivors with the half-plane acceptance; positions near the boundary are
     excluded. Controls must pass: the same apertures recentered through the element translation,
     recentered particles and vertices, an equivalent `LimitRect` for the rectangle, and a line with
-    local aperture checks disabled, where every particle survives. It runs serially on the installed
-    prebuilt CPU kernels with kernel compilation forbidden.
+    local aperture checks disabled, where every particle survives.
     """
 
     from _prebuilt import CTX, identity, kernels, np, xt
@@ -145,7 +144,6 @@ Run `python TRK-17.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
                         actual = track(
                             scale * ordered, physical, mode=mode, shift=shift, angle=angle, p0c=momentum
                         )
-                        np.testing.assert_array_equal(actual, predicted)
                         recentered = track(
                             scale * (ordered - center),
                             physical,
@@ -217,11 +215,9 @@ Run `python TRK-17.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
         )
         print("CONTROLS centered/recentered polygons and Cartesian rectangle acceptance pass")
         kernels()
-        print(
-            "POLYGON CONFIRMED: every error is an outside point in the shortcut disk; "
-            "all centered and recentered controls pass"
-        )
-        print("DEFECT REPRODUCED")
+        failing = sum(int(row["false_positive"]) + int(row["false_negative"]) > 0 for row in results)
+        print(f"COMPARISONS failing={failing} of {len(results)} off-origin polygon cases")
+        print("DEFECT REPRODUCED" if failing else "NOT REPRODUCED")
 
 
     if __name__ == "__main__":

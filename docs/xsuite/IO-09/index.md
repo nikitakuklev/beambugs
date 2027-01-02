@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xpart release [v0.23.25](https://github.com/xsuite/xpart/tree/v0.23.25) (`d4a8766`) |
+| Last reproduced | 2027-01-01 on xpart release [v0.23.26](https://github.com/xsuite/xpart/tree/v0.23.26) (`f6c2f18`) |
 | Source | [RFBucket.phi_offset_list setter and cached fixed points, rf_bucket.py:164–190](https://github.com/xsuite/xpart/blob/d4a8766bf80afadae373a2d9cffb457dfdebd893/xpart/longitudinal/rf_bucket.py#L164-L190) |
 
-After an `RFBucket`'s geometry has been read, setting the RF phase `phi_offset_list` leaves the cached stable points and bucket boundaries unchanged, and the synchrotron tune Qₛ is recalculated from the new phase and the stale stable point, giving an inconsistent value. For a 100 m accelerating proton bucket with Lorentz factor γ = 10, harmonic 10, voltage 1 MV and acceleration fraction 0.5, changing the phase from 0 to 0.4 rad leaves the stable point at −0.8333 m instead of −0.1967 m. Fresh construction and the analytic translation give the new geometry and an unchanged Qₛ = 1.156×10⁻³, while the stale-root calculation gives 9.643×10⁻⁴. Setting the phase before reading geometry, or calling `add_fields([], [])`, gives correct results.
+After an `RFBucket`'s geometry properties have been read, assigning the RF phase `phi_offset_list` leaves the cached stable points and bucket boundaries unchanged, while the synchrotron tune Qₛ is recomputed from the new phase and the stale stable point. For a 100 m accelerating proton bucket with Lorentz factor γ = 10, harmonic 10, voltage 1 MV, and acceleration fraction 0.5, changing the phase from 0 to 0.4 rad leaves the stable point at −0.8333 m instead of −0.1967 m. Fresh construction and the analytic phase translation give the shifted geometry and an unchanged Qₛ = 1.156×10⁻³, whereas the stale-root evaluation gives 9.643×10⁻⁴. Setting the phase before reading geometry, or calling `add_fields([], [])`, yields the shifted geometry and tune.
 
 Run `python IO-09.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -26,21 +26,21 @@ Run `python IO-09.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.
     ```python
     """IO-09: RF phase setter leaves cached bucket geometry stale
 
-    After an `RFBucket`'s geometry has been read, setting the RF phase `phi_offset_list` leaves the
-    cached stable points and bucket boundaries unchanged, and the synchrotron tune Qₛ is recalculated
-    from the new phase and the stale stable point, giving an inconsistent value. For a 100 m
-    accelerating proton bucket with Lorentz factor γ = 10, harmonic 10, voltage 1 MV and acceleration
-    fraction 0.5, changing the phase from 0 to 0.4 rad leaves the stable point at −0.8333 m instead of
-    −0.1967 m. Fresh construction and the analytic translation give the new geometry and an unchanged Qₛ
-    = 1.156×10⁻³, while the stale-root calculation gives 9.643×10⁻⁴. Setting the phase before reading
-    geometry, or calling `add_fields([], [])`, gives correct results.
+    After an `RFBucket`'s geometry properties have been read, assigning the RF phase `phi_offset_list`
+    leaves the cached stable points and bucket boundaries unchanged, while the synchrotron tune Qₛ is
+    recomputed from the new phase and the stale stable point. For a 100 m accelerating proton bucket
+    with Lorentz factor γ = 10, harmonic 10, voltage 1 MV, and acceleration fraction 0.5, changing the
+    phase from 0 to 0.4 rad leaves the stable point at −0.8333 m instead of −0.1967 m. Fresh
+    construction and the analytic phase translation give the shifted geometry and an unchanged
+    Qₛ = 1.156×10⁻³, whereas the stale-root evaluation gives 9.643×10⁻⁴. Setting the phase before
+    reading geometry, or calling `add_fields([], [])`, yields the shifted geometry and tune.
 
     The script builds a 100 m proton bucket with γ = 10, harmonic 10, voltage 1 MV, momentum compaction
     0.001 and acceleration fraction 0.5, reads its stable point, boundaries and Qₛ, then changes the
     phase from 0 to 0.4 rad. It compares the cached values with a freshly built bucket and with the
     analytic translation of the stable point, boundaries and tune, and shows that the stale stable point
-    has nonzero total force. Setting the phase before any geometry is read, and calling `add_fields([],
-    [])` after the change, are controls that must give the fresh result.
+    has nonzero total force. Setting the phase before reading geometry and calling `add_fields([], [])`
+    after the change serve as controls matching the fresh result.
     """
 
     from _prebuilt import identity, np, xt
@@ -102,11 +102,11 @@ Run `python IO-09.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.
     np.testing.assert_array_equal(cached.z_sfp, old_s)
     np.testing.assert_array_equal([cached.z_left, cached.z_right], old_bounds)
     assert abs(float(cached.total_force(cached.z_sfp)[0]) / (e * V / C)) > 0.2
-    # Falsification control: same setter before the cache is populated is correct.
+    # Control: calling the setter before reading geometry populates consistent values.
     uncached = bucket(0.0)
     uncached.phi_offset_list = np.array([phase_change])
     np.testing.assert_allclose(uncached.z_sfp, fresh.z_sfp, rtol=0, atol=3e-13)
-    # add_fields explicitly invalidates the geometry caches (an available workaround).
+    # Control: add_fields invalidates the geometry caches.
     cached.add_fields([], [])
     np.testing.assert_allclose(cached.z_sfp, fresh.z_sfp, rtol=0, atol=3e-13)
     np.testing.assert_allclose(

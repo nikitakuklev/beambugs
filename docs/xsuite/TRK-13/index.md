@@ -13,11 +13,11 @@ hide:
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-10-28 on xtrack release [v0.118.2](https://github.com/xsuite/xtrack/tree/v0.118.2) (`ad5e808`) |
-| Status | **Fixed upstream**: not reproduced on 2026-11-28 with xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-01 with xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) (head build) |
 | Pull request | [[gh:https://github.com/xsuite/xtrack/pull/933]], fix |
 | Source | [`Exciter_track_local_particle`, exciter.h:43–47](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/beam_elements/elements_src/exciter.h#L43-L47)<br>[`start_turn` contract](https://github.com/xsuite/xtrack/blob/ad5e808cdc5b9a881eac2f41e32a0b7d11cc7028/xtrack/beam_elements/exciter.py#L33-L36) |
 
-`Exciter` applies its first waveform sample to particles arriving less than one sample period before `start_turn`. The documented start time, and an independent calculation of which sample covers each arrival time, require no excitation before then. With `start_turn` = 5, revolution frequency 1 MHz, sampling frequency 0.25 MHz, `knl=[2.5e-6]` and first sample 0.75, the reference particle receives normalized horizontal momentum −1.875 × 10⁻⁶ at turn 4 instead of zero. When sampling is slower than revolution, the kick can start a whole turn early; samples within the waveform, arrivals more than one sample period early and times after the waveform ends are handled correctly.
+`Exciter` applies its first waveform sample to particles arriving less than one sample period before `start_turn`. The documented start time, and an independent calculation of which sample covers each arrival time, require no excitation before then. With `start_turn` = 5, revolution frequency 1 MHz, sampling frequency 0.25 MHz, `knl=[2.5e-6]` and first sample 0.75, the reference particle receives normalized horizontal momentum −1.875 × 10⁻⁶ at turn 4 instead of zero. When sampling is slower than revolution, the kick can start a whole turn early; samples within the waveform, arrivals more than one sample period early and times after the waveform ends behave as expected.
 
 Run `python TRK-13.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common.py](../helpers/_common.py) in the same directory.
 
@@ -34,15 +34,15 @@ Run `python TRK-13.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     sampling frequency 0.25 MHz, `knl=[2.5e-6]` and first sample 0.75, the reference particle receives
     normalized horizontal momentum −1.875 × 10⁻⁶ at turn 4 instead of zero. When sampling is slower than
     revolution, the kick can start a whole turn early; samples within the waveform, arrivals more than
-    one sample period early and times after the waveform ends are handled correctly.
+    one sample period early and times after the waveform ends behave as expected.
 
     The script scans arrival times from 1.25 sample periods before the start to 3.25 after it, through
     an exciter with three single-precision samples at 400 MHz, and compares each horizontal kick with
     zero-order hold applied only where the real-valued sample index lies inside the waveform. A second
     exciter, sampled at a quarter of the revolution frequency, kicks the reference particle one turn
     before `start_turn`. Arrivals inside the waveform, after it and more than one period early must
-    match; the three arrivals just before the start and the early reference particle show the bug. It
-    runs serially on the installed prebuilt CPU kernels with kernel compilation forbidden.
+    match; the three arrivals just before the start and the early reference particle show the
+    discrepancy.
     """
 
     from _prebuilt import CTX, identity, kernels, np, particles, report, xt
@@ -82,7 +82,7 @@ Run `python TRK-13.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
     np.testing.assert_array_equal(expected[1:4], [0.0, 0.0, 0.0])
 
     # The same early kick occurs with zeta=0 one full revolution before start
-    # when sampling is slower than the revolution frequency. No oversized zeta.
+    # when sampling is slower than the revolution frequency.
     slow = xt.Exciter(
         _context=CTX,
         knl=[k],

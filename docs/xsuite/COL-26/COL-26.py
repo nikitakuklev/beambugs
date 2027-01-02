@@ -1,8 +1,16 @@
 """COL-26: Everest clock can precede the shortest flight between sampled endpoints
 
-Everest's surviving-particle clock can imply arrival before the shortest path between its sampled endpoints. The clock uses entrance and exit slopes but omits the independently sampled transverse excursion and internal collision locations. In a 0.6000 m carbon-fibre block, a 450 GeV/c proton entering at slopes (10.00, 30.00) µrad arrives at least 0.2903 fs too early; 85 of 648 survivors violate the geometric bound. High-precision endpoint geometry and a conditional diffusion calculation establish the inconsistency, although the unconditional frozen-energy mean clock is correct.
+Everest's surviving-particle clock can imply arrival earlier than the straight-line path between its
+sampled endpoints. The clock combines two half-length drifts at the entrance and exit slopes without
+the independently sampled transverse excursion or internal collision locations. In a 0.6000 m
+carbon-fibre block, a 450.0 GeV/c proton entering at slopes (10.00, 30.00) µrad arrives at least
+0.2903 fs before the endpoint chord allows, with 85 of 648 survivors below that geometric bound.
+High-precision endpoint geometry and a conditional diffusion calculation establish the discrepancy,
+while the unconditional frozen-energy mean clock and inactive transport match.
 
-Track seeded protons through carbon-fibre and elemental-carbon blocks and compare each surviving clock with a 70-digit endpoint-distance bound. Independently condition angular diffusion on displacement and exit angle, and check inactive transport and the unconditional mean.
+The script tracks seeded protons through carbon-fibre and elemental-carbon blocks and compares each
+surviving clock with a 70-digit endpoint-distance bound. It also conditions angular diffusion on
+displacement and exit angle, and checks inactive transport and the unconditional mean.
 """
 
 import json
@@ -108,9 +116,8 @@ def main():
         print(json.dumps(r))
         assert conditional >= minimum
         assert proxy < minimum
-    # Attempted falsification: the endpoint clock has the correct unconditioned
-    # mean in the frozen-energy diffusion model. What fails is the joint path,
-    # displacement and clock law, rather than that mean or energy conservation.
+    # The endpoint clock matches the unconditional frozen-energy mean; the
+    # discrepancy is in the joint displacement-time law.
     print(
         "UNCONDITIONED_MEAN_CONTROL",
         "endpoint and diffusion means both L*a^2/2 + L*sigma^2/4 per plane",

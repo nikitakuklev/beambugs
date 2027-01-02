@@ -1,8 +1,20 @@
-"""IO-14: MAD-X export loses embedded quadrupole dipole steering
+"""IO-14: MAD-X export writes embedded quadrupole dipole kicks that TWISS and TRACK ignore
 
-Exporting a line to a MAD-X sequence writes the embedded normal or skew dipole kick of a thick quadrupole as KNL or KSL on the thick QUADRUPOLE, which MAD-X's own Twiss and TRACK ignore, also after MAKETHIN; only PTC applies it. A centered 3 GeV/c proton crossing a 1.2 m quadrupole with normalized gradient k₁ = 0.3000 m⁻² and integrated normal dipole strength 50.00 μrad then exits at zero horizontal position and momentum instead of x = −29.46 μm and pₓ = −4.732×10⁻⁵. Independent integration and an equivalent sequence with an explicit midpoint corrector establish the missing steering. The quadrupole's length and focusing remain intact.
+Exporting a line to a MAD-X sequence writes a thick quadrupole's embedded normal or skew dipole kick
+into `knl` or `ksl` on the thick `QUADRUPOLE`, without warning. While MAD-NG, MAD-X PTC, and
+Xtrack's own reload preserve those thick-element arrays, MAD-X's own `TWISS` and `TRACK` engines
+ignore them, including after `MAKETHIN`. For a centered 3 GeV/c proton crossing a 1.2 m quadrupole
+with normalized gradient k₁ = 0.3000 m⁻² and integrated normal dipole strength 50.00 μrad, `TWISS`
+and `TRACK` return zero exit coordinates instead of horizontal position x = −29.46 μm and momentum
+pₓ = −4.732×10⁻⁵. Independent integration and an explicit midpoint corrector establish the expected
+steering; the quadrupole's length and focusing remain intact.
 
-Integrate the linear transverse equations independently around a midpoint dipole impulse and compare native tracking with ordinary MAD-X Twiss and TRACK. Exercise normal, skew and combined steering, a zero-gradient case, an explicit-corrector representation, MAKETHIN and an off-axis zero-steering control; a PTC control tracks the combined export against a uniform body dipole field. The script uses cpymad and installed serial prebuilt Xtrack kernels with compilation forbidden; MAD-X trajectory tables are read from memory. MAD-X scratch files are confined to an automatically removed directory beside the script.
+Integrate the linear transverse equations independently around a midpoint dipole impulse and compare
+native tracking with MAD-X `TWISS` and `TRACK`. Exercise normal, skew, and combined steering, a
+zero-gradient case, an explicit-corrector representation, `MAKETHIN`, and an off-axis zero-steering
+control; a PTC control tracks the combined export against a uniform body dipole field. The script
+uses cpymad and installed serial prebuilt Xtrack kernels with compilation disabled; MAD-X trajectory
+tables are read from memory, and scratch files are removed automatically.
 """
 
 from pathlib import Path
@@ -10,7 +22,7 @@ from tempfile import TemporaryDirectory
 
 from _prebuilt import CTX, identity, kernels, np, xt
 
-# Import after the helper caps numerical threads and forbids compilation.
+# Import after the helper caps numerical threads and disables compilation.
 # isort: split
 import cpymad
 from cpymad.madx import Madx

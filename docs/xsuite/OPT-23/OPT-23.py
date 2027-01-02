@@ -1,6 +1,6 @@
 """OPT-23: Periodic spin Twiss omits the longitudinal fixed-point constraint
 
-Periodic spin Twiss can return a spin direction that changes after one turn when the invariant axis is slightly tilted from vertical. Its optimizer constrains only horizontal and vertical changes, which become dependent when the axis has zero longitudinal component. For a flat electron ring viewed through a 1.000 mrad coordinate rotation, the returned longitudinal spin component is 1.819e-4 instead of zero and changes by −3.638e-4 in one turn. Analytic coordinate conjugation, an independent matrix nullspace and direct tracking establish the discrepancy. The exactly vertical control passes.
+Periodic spin Twiss (`spin=True`) can return a spin direction that is not invariant over one turn when the invariant axis is slightly tilted from vertical. Its optimizer constrains only the horizontal and vertical one-turn changes, which become linearly dependent when the axis has zero longitudinal component. For a flat electron ring viewed through a 1.000 mrad coordinate rotation, the returned longitudinal spin component is 1.819 × 10⁻⁴ instead of zero and changes by −3.638 × 10⁻⁴ in one turn. Analytic coordinate conjugation, an independent matrix nullspace, and direct tracking establish the discrepancy; an exactly vertical axis is unaffected.
 
 The script constructs a flat 32 m electron ring and conjugates it by a 1 mrad coordinate
 rotation. It compares the returned axis with the analytic conjugated vertical direction,

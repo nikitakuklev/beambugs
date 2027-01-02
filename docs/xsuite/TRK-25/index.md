@@ -12,7 +12,7 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on xtrack release [v0.119.3](https://github.com/xsuite/xtrack/tree/v0.119.3) (`c311462`) |
+| Last reproduced | 2027-01-01 on xtrack release [v0.122.0](https://github.com/xsuite/xtrack/tree/v0.122.0) (`0f32421`) |
 | Source | [characterize_aperture, loss_location_refinement.py:594–659](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/loss_location_refinement/loss_location_refinement.py#L594-L659)<br>[The path selection, lines 159–185](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/loss_location_refinement/loss_location_refinement.py#L159-L185)<br>[Refinement and writeback, lines 354–383](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/loss_location_refinement/loss_location_refinement.py#L354-L383)<br>[LossLocationRefinement parameters, lines 31–58](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/xtrack/loss_location_refinement/loss_location_refinement.py#L31-L58)<br>[the interpolated-impact guide, collimation.rst:248–255](https://github.com/xsuite/xsuite/blob/54569d7408238c560265728a45b2ce87ee900223/docs/collimation.rst#L248-L255)<br>[example, 001_loss_location_refinement.py:20–45](https://github.com/xsuite/xtrack/blob/c311462c6cf2332232b94a57a5a1edd47fe7ae49/examples/collimation/001_loss_location_refinement.py#L20-L45) |
 
 Loss-location refinement can return impacts well downstream of the wall when interpolating shifted apertures whose opening excludes the laboratory origin. The boundary search starts every ray at that origin and turns immediate loss into a false wall at the last coarse scan radius. Between apertures at 0.1000 and 1.100 m, a rectangular opening with 10.00 mm horizontal half-width shifted by 100.0 mm returns 1.100 m instead of 0.6100 m on a 10.00 mm sampling grid, a 0.4900 m error. An independent ray–wall intersection and boundary-vertex checks establish the discrepancy. Identical embedded apertures use replication and refine correctly.
@@ -215,8 +215,7 @@ Run `python TRK-25.py` with [_prebuilt.py](../helpers/_prebuilt.py) and [_common
         run_case("rect", representation, 0.05, roll=0.31)
         run_case("rect", representation, 0.05, dr=5e-6, ds=0.01, ntheta=256)
         run_case("rect", representation, 0.05, rmax=0.065)
-    # Separate reproduction of the discovery's magnitude, with the same independent
-    # straight-wall predicate and newly built line rather than its discovery script.
+    # Additional case at shift 0.1 m matching the Summary geometry.
     run_case("rect", "external", 0.1, rmax=0.2, ds=0.01, s0=0.1, span=1.0, width=0.01, slope=0.01979)
     finish(records)
 
