@@ -1,6 +1,6 @@
 """TRK-22: Absolute reference clocks corrupt thick RF phase after many turns
 
-After many turns, rounding of the absolute reference clock changes the phase of thick RF cavities. For protons at Lorentz factor γ₀=2, sampling a 4.000 cm, 1.300 GHz gap at 28.15 MV/m after 10⁶ turns of a 998.6 m magnetic ring gives −787.7 keV instead of +587.4 keV with the default ten integration steps. Exact flight time and a high-precision split map establish the expected gain; independent analytic-invariant quadrature gives +588.1 keV before finite-step error. The stored clock is ahead by 176.2 ps. Refining the cavity integration can introduce further clock error. ShortRF uses synchronous phase and is independent of this absolute clock.
+After many turns, rounding of the absolute reference clock changes the phase of thick RF cavities. For protons at Lorentz factor γ₀ = 2, sampling a 4.000 cm, 1.300 GHz gap at 28.15 MV/m after 10⁶ turns of a 998.6 m magnetic ring gives −787.7 keV instead of +587.4 keV with the default ten integration steps. Exact flight time and a high-precision split map establish the expected gain; independent analytic-invariant quadrature gives +588.1 keV before finite-step error. The stored clock is ahead by 176.2 ps, and refining the cavity integration can introduce further clock error. `ShortRF` uses synchronous phase and is independent of this absolute clock.
 
 Setup: run pinned to one CPU (`taskset -c <n>`); the shared `_precision` helper refuses to run on more, and child processes inherit that CPU.
 
@@ -201,8 +201,8 @@ def main():
     assert config["precision"] == config["precision_particles"] == "DOUBLE"
     assert not any(config[key] for key in ("have_mpi", "have_omp", "have_gpu"))
     print(
-        f"Python {sys.version.split()[0]} "
-        + " ".join(f"{name}={version(name)}" for name in ("impactx-noacc", "numpy", "mpmath"))
+        f"Python {sys.version.split()[0]} impactx={impactx.__version__} "
+        + " ".join(f"{name}={version(name)}" for name in ("numpy", "mpmath"))
         + f" CPU={CPU} numerical_threads=1; fixed protons, no random seed"
     )
     print("binary_sha256=" + hashlib.sha256(Path(native.__file__).read_bytes()).hexdigest())

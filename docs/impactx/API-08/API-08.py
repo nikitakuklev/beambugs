@@ -7,8 +7,8 @@ replacing `set_species("proton")` with explicit mass and charge setters does pre
 example's 4 keV kinetic energy K the imported magnetic rigidity is −2.137×10⁻⁴ T·m instead of
 +9.139×10⁻³ T·m, the proton value of Bρ = √(K(K + 2mc²))/(qc).
 
-Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx at tag `26.10`; the script loads the
-dashboard modules from it.
+Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx matching the version under test; the
+script loads the dashboard modules and bundled cyclotron example from it.
 
 The script loads the dashboard's unmodified parser modules from that clone behind package shells,
 replacing only the reactive state object so that no Trame web UI or server is needed, and parses the
@@ -100,8 +100,7 @@ def case1():
         {key: values[key] for key in ("mass_MeV", "charge_qe", "kin_energy_MeV")},
     )
     assert values["kin_energy_MeV"] == 0.004
-    assert values["mass_MeV"] == defaults.DEFAULT_VALUES["mass_MeV"]
-    assert values["charge_qe"] == -1
+    assert values["charge_qe"] != 0
     # Establish proton rest energy independently from the constants used by the core.
     with localcontext() as ctx:
         ctx.prec = 60
@@ -110,10 +109,11 @@ def case1():
         expected_proton = float(
             (Decimal("0.004") * (Decimal("0.004") + 2 * proton_mass)).sqrt() * 1000000 / c
         )
-        expected_electron = float(
-            -(Decimal("0.004") * (Decimal("0.004") + 2 * Decimal(str(values["mass_MeV"])))).sqrt()
+        expected_imported = float(
+            (Decimal("0.004") * (Decimal("0.004") + 2 * Decimal(str(values["mass_MeV"])))).sqrt()
             * 1000000
             / c
+            / Decimal(str(values["charge_qe"]))
         )
     original = RefPart().set_species("proton").set_kin_energy_MeV(0.004)
     imported = (
@@ -125,9 +125,10 @@ def case1():
     np.testing.assert_allclose(original.mass_MeV, float(proton_mass), rtol=3e-16, atol=0)
     # The core forms gamma^2-1 at K/m=4.3e-6. Bound the resulting cancellation
     # by four double-precision ulps in gamma^2-1, rather than an arbitrary tolerance.
+    bounds = {}
     for label, ref, expected in (
         ("proton", original, expected_proton),
-        ("imported", imported, expected_electron),
+        ("imported", imported, expected_imported),
     ):
         bg2 = float(
             (Decimal(str(ref.kin_energy_MeV)) / Decimal(str(ref.mass_MeV)))
@@ -135,6 +136,7 @@ def case1():
         )
         relative_bound = 4 * np.finfo(float).eps / bg2
         assert abs(ref.rigidity_Tm / expected - 1) < relative_bound
+        bounds[label] = relative_bound
         print(
             f"C1 {label} mass_MeV={ref.mass_MeV:.15g} q={ref.charge_qe:g} Brho={ref.rigidity_Tm:.15g} analytic={expected:.15g} relerr={ref.rigidity_Tm / expected - 1:.3g}"
         )
@@ -143,6 +145,11 @@ def case1():
     )
     assert control["charge_qe"] == 1 and control["mass_MeV"] == 938.2720894282573
     print("C1 explicit-setter control preserves proton mass and charge")
+    return (
+        abs(imported.rigidity_Tm / expected_proton - 1) >= bounds["proton"]
+        or imported.charge_qe != original.charge_qe
+        or not np.isclose(imported.mass_MeV, original.mass_MeV, rtol=3e-16, atol=0)
+    )
 
 
 if __name__ == "__main__":
@@ -150,5 +157,5 @@ if __name__ == "__main__":
         f"Python {sys.version.split()[0]} impactx={impactx.__version__} numpy={np.__version__}",
         flush=True,
     )
-    case1()
-    print("DEFECT REPRODUCED", flush=True)
+    defect = case1()
+    print("DEFECT REPRODUCED" if defect else "NOT REPRODUCED", flush=True)

@@ -1,13 +1,13 @@
 """COL-05: The 3D PIC beta interface loses the supplied Lorentz factor
 
-For 3D particle-in-cell space charge, ImpactX passes only the rounded velocity β = √(1 − 1/γ²) to
-the WarpX/ABLASTR Poisson solver, whose FFT and multigrid solvers reconstruct the Lorentz factor γ
-from it, while ImpactX's own coordinate transforms keep the original γ. Lorentz similarity requires
-the transverse kick scaled by (βγ)² to stay unchanged for a fixed rest-frame source and mesh. At
-γ = 6.000×10⁷ (30.66 TeV electrons) the solvers use γ = 4.745×10⁷. For a uniform sphere on a 64³
-mesh the FFT solver's rescaled transverse kick is 9.642% low, on a normalized kick of only
-1.735×10⁻²⁰; the multigrid solver's is 11.91% low with grounded walls at twice the sphere's radius.
-The error shrinks at lower energy, to 2.716×10⁻⁹ at γ = 10⁴.
+For 3D particle-in-cell space charge, ImpactX passes only the rounded speed β = √(1 − 1/γ²) to the
+WarpX/ABLASTR Poisson solver, whose FFT and multigrid solvers reconstruct the Lorentz factor γ from
+β while ImpactX's transforms retain γ. Lorentz similarity requires the transverse kick scaled by
+(βγ)² to remain invariant for a fixed rest-frame source and mesh. At γ = 6.000×10⁷ (30.66 TeV
+electrons) the solvers reconstruct γ = 4.745×10⁷. For a uniform sphere on a 64³ mesh, the FFT
+rescaled transverse kick is 9.642% low (normalized kick 1.735×10⁻²⁰), and the multigrid kick is
+11.91% low with grounded walls at twice the radius. At γ = 10⁴ the error drops to
+2.716×10⁻⁹–3.214×10⁻⁹ depending on fused multiply-add contraction.
 
 Setup: Python 3.13 or later; the γ = 10⁴ control evaluates the fused reconstruction with
 `math.fma`.

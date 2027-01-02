@@ -45,13 +45,12 @@ def track(lattice, coords, kin_MeV=938.27208816):
     return np.zeros((0, 6)) if df is None else df[COLS].to_numpy(copy=True)
 
 
-edge = dict(psi=0.25, rc=1.0, g=0.1, model="nonlinear")
 bad = False
 try:
     for gamma in (2.0, 10.0):
         kin = (gamma - 1) * 938.27208816
-        dpx = track([elements.DipEdge(**edge)], np.zeros(6), kin)[0, 1]
-        track([elements.DipEdge(**edge, modify_ref_part=True)], np.zeros(6), kin)
+        dpx = track([elements.DipEdge(psi=0.25, rc=1.0, g=0.1, model="nonlinear")], np.zeros(6), kin)[0, 1]
+        track([elements.DipEdge(psi=0.25, rc=1.0, g=0.1, model="nonlinear", modify_ref_part=True)], np.zeros(6), kin)
         ref = sim.beam.ref
         # beam px = dPx/P0 and ref px = Px/(m c), so moving the same fringe deflection onto the
         # reference changes ref px by beta*gamma times the beam-side kick.

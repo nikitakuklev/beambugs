@@ -12,12 +12,12 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
 | Issue | [[gh:https://github.com/BLAST-ImpactX/impactx/issues/1481]] |
 | Discussed in | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1757]] |
-| Source | [`EmittanceInvariants.cpp#L119-L134`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/diagnostics/EmittanceInvariants.cpp#L119-L134)<br>[`CovarianceMatrixMath.H#L59-L90`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/diagnostics/CovarianceMatrixMath.H#L59-L90) |
+| Source | [`EmittanceInvariants.cpp#L119-L134`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/diagnostics/EmittanceInvariants.cpp#L119-L134)<br>[`CovarianceMatrixMath.H#L59-L90`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/diagnostics/CovarianceMatrixMath.H#L59-L90) |
 
-With eigenemittance diagnostics enabled, `beam_moments()` returns wrong eigenemittances, or three NaNs, when the beam's emittances differ widely or two are equal, for both particle beams and `Envelope`. In the source, the characteristic cubic is formed from differences of trace invariants, which loses the small modes, and `acos` is then evaluated without guarding its domain. For an uncoupled beam the documented eigenemittances equal the projected normalized rms emittances, which an independent Hermitian eigensolver reproduces to within 5×10⁻¹⁵ relative. At γ = 2, an uncoupled beam with normalized emittances 0.01, 0.02 and 1000 µm gives eigenemittances 0.05116, 0.05584 and 1000 µm, and 1, 1 and 1000 µm give three NaNs. A moderate spread (1, 2 and 3 µm) is correct, as are the projected emittances.
+With eigenemittance diagnostics enabled, `beam_moments()` returns wrong eigenemittances or three NaNs when emittances differ widely or two are equal, for both particle beams and `Envelope`. Subtracting trace invariants to form the characteristic cubic cancels small modes, and `acos` is evaluated without guarding its domain. For an uncoupled beam the documented eigenemittances equal the projected normalized rms emittances, matching an independent Hermitian eigensolver to 5×10⁻¹⁵ relative. At reference Lorentz factor γ = 2, normalized emittances 0.01, 0.02 and 1000 µm give 0.05116, 0.05584 and 1000 µm for `Envelope` (0.08566, 0.08853 and 1000 µm for particles), and 1, 1 and 1000 µm give three NaNs. Projected emittances and a moderate spread (1, 2 and 3 µm) are accurate.
 
 Run `python ENV-01.py`.
 
@@ -28,23 +28,23 @@ Run `python ENV-01.py`.
     ```python
     """ENV-01: Eigenemittance diagnostics corrupt small or repeated modes
 
-    With eigenemittance diagnostics enabled, `beam_moments()` returns wrong eigenemittances, or three
-    NaNs, when the beam's emittances differ widely or two are equal, for both particle beams and
-    `Envelope`. In the source, the characteristic cubic is formed from differences of trace invariants,
-    which loses the small modes, and `acos` is then evaluated without guarding its domain. For an
-    uncoupled beam the documented eigenemittances equal the projected normalized rms emittances, which
-    an independent Hermitian eigensolver reproduces to within 5×10⁻¹⁵ relative. At γ = 2, an uncoupled
-    beam with normalized emittances 0.01, 0.02 and 1000 µm gives eigenemittances 0.05116, 0.05584 and
-    1000 µm, and 1, 1 and 1000 µm give three NaNs. A moderate spread (1, 2 and 3 µm) is correct, as are
-    the projected emittances.
+    With eigenemittance diagnostics enabled, `beam_moments()` returns wrong eigenemittances or three
+    NaNs when emittances differ widely or two are equal, for both particle beams and `Envelope`.
+    Subtracting trace invariants to form the characteristic cubic cancels small modes, and `acos` is
+    evaluated without guarding its domain. For an uncoupled beam the documented eigenemittances equal
+    the projected normalized rms emittances, matching an independent Hermitian eigensolver to 5×10⁻¹⁵
+    relative. At reference Lorentz factor γ = 2, normalized emittances 0.01, 0.02 and 1000 µm give
+    0.05116, 0.05584 and 1000 µm for `Envelope` (0.08566, 0.08853 and 1000 µm for particles), and 1, 1
+    and 1000 µm give three NaNs. Projected emittances and a moderate spread (1, 2 and 3 µm) are
+    accurate.
 
     The script builds diagonal covariance matrices at γ = 2 for three sets of normalized emittances (1,
     2 and 3 µm as the control; 0.01, 0.02 and 1000 µm; 1, 1 and 1000 µm) and passes each to
-    `Envelope.beam_moments()` and, as twelve equal-weight particles with exactly that covariance, to the
-    particle `beam_moments()`. It compares the eigenemittances with the analytic values, which the
-    eigenvalues of the Hermitian matrix i·√Σ·J·√Σ confirm (Σ the normalized covariance, J the symplectic
-    form), and checks that the projected normalized emittances are exact. The control must pass in both
-    interfaces and the other two sets must fail.
+    `Envelope.beam_moments()` and, as twelve equal-weight particles with that exact covariance, to
+    particle `beam_moments()`. It compares the reported eigenemittances against the analytic values,
+    confirmed by the eigenvalues of the Hermitian matrix i·√Σ·J·√Σ (Σ the normalized covariance, J the
+    symplectic form), and verifies that the projected normalized emittances agree. The control passes
+    in both interfaces while the other two cases fail.
     """
 
     import os
@@ -59,13 +59,19 @@ Run `python ENV-01.py`.
     ):
         os.environ[variable] = "1"
 
+    import impactx
     import numpy as np
     from impactx import Envelope, ImpactX, Map6x6
 
+    print(f"impactx {impactx.__version__}, numpy {np.__version__}")
     sim = ImpactX()
     sim.particle_shape = 1
     sim.space_charge = False
     sim.diagnostics = False
+    sim.slice_step_diagnostics = False
+    sim.tiny_profiler = False
+    sim.memory_profiler = False
+    sim.verbose = 0
     sim.eigenemittances = True
     sim.init_grids()
     ref = sim.beam.ref

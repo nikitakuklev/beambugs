@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
-| Source | [`MADXParser.py#L1964-L2002`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1964-L2002)<br>[`myrepl()`](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/mad_str.c#L76-L79)<br>[Passing arguments](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/doc/latexuguide/programflow.tex#L134-L137)<br>[load_file contract](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L1209-L1211) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
+| Source | [`MADXParser.py#L1964-L2002`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/MADXParser.py#L1964-L2002)<br>[`myrepl()`](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/mad_str.c#L76-L79)<br>[Passing arguments](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/doc/latexuguide/programflow.tex#L134-L137)<br>[`load_file` contract](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/python.rst#L1261-L1263) |
 
-In a MAD-X macro call such as `EXEC, setk($n);`, `$n` stands for the value of `n` at the call, truncated to an integer, as the MAD-X User Guide states and MAD-X implements. The reader substitutes the name `n` instead, so the body sees the untruncated value and a deferred `:=` expression follows later changes of `n`. With `n = 2.7`, a body `kq = 0.1*nn` gives the quadrupole strength k = 0.27 instead of 0.2 m⁻²; a deferred `kq := 0.1*nn` in a `WHILE` loop over `$i` = 1, 2, 3 gives 0.4 instead of 0.3 m⁻²; and the rounding macro of MAD-X's test decks leaves a 0.523456 m length unrounded instead of 0.523 m. An immediate expression of an integer-valued variable is correct.
+In a MAD-X macro call such as `EXEC, setk($n);`, `$n` substitutes the value of `n` at the call truncated to an integer, as MAD-X and its User Guide specify. The reader substitutes the name `n` instead, so the body receives the untruncated value and a deferred `:=` expression tracks later changes of `n`. With `n = 2.7`, `kq = 0.1*nn` gives quadrupole strength k = 0.27 instead of 0.2 m⁻²; a deferred `kq := 0.1*nn` in a `WHILE` loop over `$i` = 1, 2, 3 gives 0.4 instead of 0.3 m⁻²; and MAD-X's test-deck rounding macro leaves 0.523456 m unrounded instead of 0.523 m. Immediate expressions of integer variables are unaffected.
 
 Run `python API-28.py`.
 
@@ -26,14 +26,13 @@ Run `python API-28.py`.
     ```python
     """API-28: MAD-X macro `$` arguments substitute the variable's name instead of its truncated integer value
 
-    In a MAD-X macro call such as `EXEC, setk($n);`, `$n` stands for the value of `n` at the call,
-    truncated to an integer, as the MAD-X User Guide states and MAD-X implements. The reader
-    substitutes the name `n` instead, so the body sees the untruncated value and a deferred `:=`
-    expression follows later changes of `n`. With `n = 2.7`, a body `kq = 0.1*nn` gives the quadrupole
-    strength k = 0.27 instead of 0.2 m⁻²; a deferred `kq := 0.1*nn` in a `WHILE` loop over `$i` = 1, 2,
-    3 gives 0.4 instead of 0.3 m⁻²; and the rounding macro of MAD-X's test decks leaves a 0.523456 m
-    length unrounded instead of 0.523 m. An immediate expression of an integer-valued variable is
-    correct.
+    In a MAD-X macro call such as `EXEC, setk($n);`, `$n` substitutes the value of `n` at the call
+    truncated to an integer, as MAD-X and its User Guide specify. The reader substitutes the name `n`
+    instead, so the body receives the untruncated value and a deferred `:=` expression tracks later
+    changes of `n`. With `n = 2.7`, `kq = 0.1*nn` gives quadrupole strength k = 0.27 instead of
+    0.2 m⁻²; a deferred `kq := 0.1*nn` in a `WHILE` loop over `$i` = 1, 2, 3 gives 0.4 instead of
+    0.3 m⁻²; and MAD-X's test-deck rounding macro leaves 0.523456 m unrounded instead of 0.523 m.
+    Immediate expressions of integer variables are unaffected.
 
     The script writes small MAD-X files into a temporary directory and imports each with
     `lattice.load_file()`. Each macro call passes a `$` argument; each case has an equivalent file in
@@ -56,8 +55,8 @@ Run `python API-28.py`.
 
     import tempfile
     import warnings
-    from importlib.metadata import version
 
+    import impactx
     from impactx import ImpactX
     from impactx.MADXParser import MADXInputError
 
@@ -134,7 +133,10 @@ Run `python API-28.py`.
             try:
                 sim.lattice.load_file(path)
             except MADXInputError as err:
-                return None, f"MADXInputError {os.path.basename(str(err.file))}:{err.line_number}: {err.message}"
+                err_file = os.path.basename(str(getattr(err, "file", None)))
+                err_line = getattr(err, "line_number", None)
+                err_msg = getattr(err, "message", str(err))
+                return None, f"MADXInputError {err_file}:{err_line}: {err_msg}"
         return [(el.to_dict()["type"], el.ds, el.to_dict().get("k")) for el in sim.lattice], None
 
 
@@ -147,7 +149,7 @@ Run `python API-28.py`.
         return "[" + ", ".join(f"{t} ds={ds:.6g}" + ("" if k is None else f" k={k:.6g}") for t, ds, k in elements) + "]"
 
 
-    print(f"impactx-noacc {version('impactx-noacc')}")
+    print(f"impactx {impactx.__version__}")
     sim = ImpactX()
     reproduced = False
     try:

@@ -13,7 +13,7 @@ hide:
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-10-29 on ImpactX release [26.10](https://github.com/BLAST-ImpactX/impactx/tree/26.10) (`615921c`) |
-| Status | **Fixed upstream**: not reproduced on 2026-11-28 with ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad) (head build) |
 | Tags | <span class="bb-tag">experimental</span> [?](../../methodology.md#tags) |
 | Issue | [[gh:https://github.com/BLAST-ImpactX/impactx/issues/1772]], opened by others from this evidence |
 | Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1773]], fix, opened by others from this evidence |

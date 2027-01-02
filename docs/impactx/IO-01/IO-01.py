@@ -2,17 +2,18 @@
 
 `beam_moments()` can report zero beam size and emittance for a finite-emittance beam when a distant
 particle with zero or tiny weight, such as a tracer, is stored first. The moments are accumulated
-about the first stored particle, so the shifted second moment and squared mean nearly cancel and the
-core variance is lost. Weighted standard deviations and emittances must not depend on particle order
-or zero-weight particles; a two-pass weighted covariance gives the correct values. For a core with
-σx = 10⁻⁹ m and emittance εx = 10⁻¹² m and a tracer at x = 1 m stored first, with weight 0 or 10⁻²⁴,
-both are reported as 0; stored last, they are correct.
+about the first stored particle, so the shifted second moment and squared shifted mean nearly cancel
+and the core variance is lost. Weighted standard deviations and emittances are independent of
+particle order and zero-weight particles, as computed by a two-pass weighted covariance. For a core
+with horizontal beam size σx = 10⁻⁹ m and emittance εx = 10⁻¹² m and a tracer at horizontal
+position x = 1 m stored first with weight 0 or 10⁻²⁴, both are reported as 0; stored last, both are
+correct.
 
 The script builds a four-particle core at all sign combinations of x = ±σ and px = ±10⁻³ plus a
 tracer at x = 1 m, for σ = 10⁻⁵, 10⁻⁷ and 10⁻⁹ m and tracer weights 0 and 10⁻²⁴, and calls
 `beam_moments()` with the tracer stored first and last. It compares σx and εx with a two-pass
-weighted covariance: the tracer-last order must agree, and at σ = 10⁻⁹ m the tracer-first order
-reports zero for both.
+weighted covariance: the tracer-last order serves as a control, and at σ = 10⁻⁹ m the tracer-first
+order reports zero for both.
 """
 
 import os

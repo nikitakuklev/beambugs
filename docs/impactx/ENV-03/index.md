@@ -13,7 +13,7 @@ hide:
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-10-28 on ImpactX release [26.10](https://github.com/BLAST-ImpactX/impactx/tree/26.10) (`615921c`) |
-| Status | **Fixed upstream**: not reproduced on 2026-11-28 with ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad) (head build) |
 | Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1762]], fix, opened by others from this evidence |
 | Source | [`ImpactXParticleContainer.py#L257-L285`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/extensions/ImpactXParticleContainer.py#L257-L285) |
 
@@ -35,7 +35,11 @@ Run `python ENV-03.py`.
     x legend shows 168.7 nm while the normalized emittance is 1168 nm, a factor β₀γ₀ = 6.928. The
     numerical diagnostics are correct; only the plot annotation is wrong, by the factor β₀γ₀.
 
-    The script builds a deterministic weighted product beam at γ₀ = 7 and checks its geometric and normalized emittances against analytic values. It compares the installed plot legends with the normalized-emittance diagnostics, then repeats with each particle split into two half-weight copies. The verdict comes from the displayed values; particle splitting must preserve the diagnostics.
+    The script builds a deterministic weighted product beam at γ₀ = 7 and checks its geometric and
+    normalized emittances against analytic values. It compares the phase-space plot legends with the
+    formatted normalized-emittance diagnostics, then repeats with each particle split into two
+    half-weight copies. The verdict checks whether all three legends match the normalized diagnostics;
+    particle splitting preserves every moment.
     """
 
     import os
@@ -49,17 +53,16 @@ Run `python ENV-03.py`.
         "PJRT_NPROC",
     ):
         os.environ[key] = "1"
-    from pathlib import Path
     from tempfile import TemporaryDirectory
 
-    plot_config = TemporaryDirectory(prefix=".ENV-03-mpl-", dir=Path(__file__).resolve().parent)
+    plot_config = TemporaryDirectory(prefix="ENV-03-mpl-")
     os.environ["MPLCONFIGDIR"] = plot_config.name
     os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
 
     from importlib import import_module
-    from importlib.metadata import version
     from itertools import product
 
+    import impactx
     import matplotlib
 
     matplotlib.use("Agg")
@@ -89,19 +92,17 @@ Run `python ENV-03.py`.
     sim.space_charge = False
     sim.diagnostics = False
     sim.slice_step_diagnostics = False
+    sim.tiny_profiler = False
+    sim.memory_profiler = False
     sim.verbose = 0
     sim.init_grids()
 
     try:
         print(
-            "impactx-noacc",
-            version("impactx-noacc"),
-            "numpy",
-            version("numpy"),
-            "matplotlib",
-            version("matplotlib"),
+            f"impactx {impactx.__version__}, numpy {np.__version__}, "
+            f"matplotlib {matplotlib.__version__}"
         )
-        print("Analytic product beam: 64 vertices; splitting each macroparticle preserves all physics")
+        print("Analytic product beam: 64 vertices; particle splitting preserves all moments")
         plotters = [("installed plotter", module.ix_pc_plot_mpl_phasespace)]
         for split in [1, 2]:
             sim.beam.clear_particles()

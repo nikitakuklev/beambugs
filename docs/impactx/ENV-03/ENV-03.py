@@ -7,7 +7,11 @@ emittances as the diagnostic keys with an `n` suffix, equal to β₀γ₀ times 
 x legend shows 168.7 nm while the normalized emittance is 1168 nm, a factor β₀γ₀ = 6.928. The
 numerical diagnostics are correct; only the plot annotation is wrong, by the factor β₀γ₀.
 
-The script builds a deterministic weighted product beam at γ₀ = 7 and checks its geometric and normalized emittances against analytic values. It compares the installed plot legends with the normalized-emittance diagnostics, then repeats with each particle split into two half-weight copies. The verdict comes from the displayed values; particle splitting must preserve the diagnostics.
+The script builds a deterministic weighted product beam at γ₀ = 7 and checks its geometric and
+normalized emittances against analytic values. It compares the phase-space plot legends with the
+formatted normalized-emittance diagnostics, then repeats with each particle split into two
+half-weight copies. The verdict checks whether all three legends match the normalized diagnostics;
+particle splitting preserves every moment.
 """
 
 import os
@@ -21,17 +25,16 @@ for key in (
     "PJRT_NPROC",
 ):
     os.environ[key] = "1"
-from pathlib import Path
 from tempfile import TemporaryDirectory
 
-plot_config = TemporaryDirectory(prefix=".ENV-03-mpl-", dir=Path(__file__).resolve().parent)
+plot_config = TemporaryDirectory(prefix="ENV-03-mpl-")
 os.environ["MPLCONFIGDIR"] = plot_config.name
 os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
 
 from importlib import import_module
-from importlib.metadata import version
 from itertools import product
 
+import impactx
 import matplotlib
 
 matplotlib.use("Agg")
@@ -61,19 +64,17 @@ sim.particle_shape = 1
 sim.space_charge = False
 sim.diagnostics = False
 sim.slice_step_diagnostics = False
+sim.tiny_profiler = False
+sim.memory_profiler = False
 sim.verbose = 0
 sim.init_grids()
 
 try:
     print(
-        "impactx-noacc",
-        version("impactx-noacc"),
-        "numpy",
-        version("numpy"),
-        "matplotlib",
-        version("matplotlib"),
+        f"impactx {impactx.__version__}, numpy {np.__version__}, "
+        f"matplotlib {matplotlib.__version__}"
     )
-    print("Analytic product beam: 64 vertices; splitting each macroparticle preserves all physics")
+    print("Analytic product beam: 64 vertices; particle splitting preserves all moments")
     plotters = [("installed plotter", module.ix_pc_plot_mpl_phasespace)]
     for split in [1, 2]:
         sim.beam.clear_particles()

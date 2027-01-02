@@ -2,7 +2,7 @@
 
 The MAD-X lattice-import documentation contains a malformed sentence combining “is a thin kick model” with “becomes”. It should state that a finite-length MAD-X RFCAVITY becomes ExactDrift + ShortRF + ExactDrift at `min_model="exact"`. A 1.600 m cavity correctly imports as a 0.8000 m drift, a zero-length ShortRF kick, and another 0.8000 m drift, so only the explanatory prose requires repair.
 
-Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx at tag `26.10`, and the run pinned to one CPU (`taskset -c <n>`); the script reads the Python usage manual from the clone, and the shared `_slicing` helper refuses to run on more CPUs.
+Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx matching the version under test, and the run pinned to one CPU (`taskset -c <n>`); the script reads the Python usage manual from the clone, and the shared `_slicing` helper refuses to run on more CPUs.
 
 The script reads the Python usage manual from the clone and renders the RFCAVITY example with Docutils to check that the malformed sentence survives rendering. It imports inline finite-length and zero-length MAD-X cavities at all three model floors and compares their types and lengths with the documented drift-kick-drift construction. The shared helper caps numerical threads; temporary decks live beside this script and are removed on exit.
 """
@@ -18,6 +18,7 @@ import warnings
 from contextlib import redirect_stdout
 from pathlib import Path
 
+import impactx
 from _slicing import CPU
 from docutils.core import publish_parts
 from impactx.madx_to_impactx import read_lattice
@@ -99,7 +100,8 @@ def conversions():
 
 def main():
     versions = {
-        name: importlib.metadata.version(name) for name in ("impactx-noacc", "numpy", "docutils")
+        "impactx": impactx.__version__,
+        **{name: importlib.metadata.version(name) for name in ("numpy", "docutils")},
     }
     print(
         f"environment Python={sys.version.split()[0]} packages={versions} CPU={CPU} numerical_threads=1"

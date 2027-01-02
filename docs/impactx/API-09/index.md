@@ -12,7 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2026-10-28 on ImpactX release [26.10](https://github.com/BLAST-ImpactX/impactx/tree/26.10) (`615921c`) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad) (head build) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1787]], fix, opened by others from this evidence |
 | Source | [`helper.py#L122-L162`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Toolbar/file_imports/python/helper.py#L122-L162) |
@@ -38,8 +39,8 @@ Run `python API-09.py`.
     emittances lose their exponents as well; an emittance written in fixed-decimal form imports
     correctly.
 
-    Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx at tag `26.10`; the script loads the
-    dashboard modules from it.
+    Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx matching the version under test; the
+    script loads the dashboard modules from it.
 
     The script loads the dashboard's unmodified parser, defaults, distribution-conversion and export
     modules from that clone behind package shells, replacing only the reactive state object so that no
@@ -193,8 +194,8 @@ Run `python API-09.py`.
             next(line.strip() for line in exported.splitlines() if "emitt_x=" in line),
         )
         print("C2 restored", restored)
-        assert restored["emitt_x"] == 1.0 and "alpha_x" not in restored
         sim = simulation()
+        blocks = {}
         try:
             ref = RefPart().set_species("proton").set_kin_energy_MeV(10)
             for label, params in (("intended", intended), ("restored", restored)):
@@ -213,12 +214,14 @@ Run `python API-09.py`.
                 )
                 expected = emit * np.array([[beta, -alpha], [-alpha, (1 + alpha**2) / beta]])
                 np.testing.assert_allclose(covariance[:2, :2], expected, rtol=8e-16, atol=1e-21)
+                blocks[label] = covariance[:2, :2]
                 print(f"C2 {label} Cxx={covariance[0, 0]:.16g} Cxpx={covariance[0, 1]:.16g}")
         finally:
             sim.finalize()
         decimal_export = exported.replace("emitt_x=1e-06", "emitt_x=0.000001")
         assert float(parse(decimal_export)["distribution"]["parameters"]["emitt_x"]) == 1e-6
         print("C2 fixed-decimal control preserves emittance")
+        return not np.allclose(blocks["restored"], blocks["intended"], rtol=8e-16, atol=1e-21)
 
 
     if __name__ == "__main__":
@@ -226,8 +229,8 @@ Run `python API-09.py`.
             f"Python {sys.version.split()[0]} impactx={impactx.__version__} numpy={np.__version__}",
             flush=True,
         )
-        case2()
-        print("DEFECT REPRODUCED", flush=True)
+        defect = case2()
+        print("DEFECT REPRODUCED" if defect else "NOT REPRODUCED", flush=True)
 
     ```
 

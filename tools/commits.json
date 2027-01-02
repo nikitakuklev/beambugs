@@ -9,7 +9,7 @@
   "b701a6e9d1f9": {
    "committed": "2026-10-23",
    "sha": "b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943",
-   "superseded": false,
+   "superseded": true,
    "tip_seen": null
   },
   "dfd49f22c34f": {
@@ -33,6 +33,12 @@
   "fa0a43b9bb07": {
    "committed": "2026-10-28",
    "sha": "fa0a43b9bb07decba15daa38ed56ca947160ed1d",
+   "superseded": false,
+   "tip_seen": null
+  },
+  "fe79b1e321ad": {
+   "committed": "2026-12-30",
+   "sha": "fe79b1e321ad7f16de403fc63214c38d7a09dc1e",
    "superseded": false,
    "tip_seen": null
   }

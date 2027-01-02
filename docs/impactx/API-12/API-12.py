@@ -10,8 +10,8 @@ tracking model directly. An envelope export, `sim.init_envelope(ref, distr)` fol
 particle tracking. The changed mode is visible in the interface; particle-mode exports and scripts
 with an explicit `tracking_mode` assignment keep their mode.
 
-Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx at tag `26.10`; the script loads the
-dashboard modules from it.
+Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx matching the version under test; the
+script loads the dashboard modules and bundled examples from it.
 
 The script loads the dashboard's unmodified parser and export modules from that clone behind package
 shells, replacing only the reactive state object so that no Trame web UI or server is needed. For
@@ -145,6 +145,7 @@ def configure_export(mode="Envelope Tracking", twiss_input=True):
 
 
 def case5():
+    changed = []
     for selected in ("Envelope Tracking", "Reference Tracking", "Particle Tracking"):
         configure_export(selected, twiss_input=False)
         exported = generation.dashboard_sim_inputs(is_exporting=True)
@@ -152,8 +153,13 @@ def case5():
         original_commands = generation.build_tracking_commands()
         state.update(restored)
         restored_commands = generation.build_tracking_commands()
-        assert restored["tracking_mode"] == "Particle Tracking"
-        assert "sim.track_particles()" in restored_commands
+        preserved = restored["tracking_mode"] == selected and restored_commands == original_commands
+        if selected == "Particle Tracking":
+            assert preserved
+        elif not preserved:
+            assert restored["tracking_mode"] == "Particle Tracking"
+            assert "sim.track_particles()" in restored_commands
+            changed.append(selected)
         assert "tracking_mode =" not in exported
         print(
             f"C5 selected={selected!r} imported={restored['tracking_mode']!r} original={original_commands!r} regenerated={restored_commands!r}"
@@ -168,7 +174,11 @@ def case5():
     ):
         text = (ROOT.parents[3] / "examples" / example).read_text()
         assert "sim.track_envelope()" in text
-        print(f"C5 bundled {example}: imported={parse(text)['tracking_mode']!r}")
+        imported = parse(text)["tracking_mode"]
+        if imported != "Envelope Tracking":
+            changed.append(example)
+        print(f"C5 bundled {example}: imported={imported!r}")
+    return changed
 
 
 if __name__ == "__main__":
@@ -176,5 +186,4 @@ if __name__ == "__main__":
         f"Python {sys.version.split()[0]} impactx={impactx.__version__} numpy={np.__version__}",
         flush=True,
     )
-    case5()
-    print("DEFECT REPRODUCED", flush=True)
+    print("DEFECT REPRODUCED" if case5() else "NOT REPRODUCED", flush=True)

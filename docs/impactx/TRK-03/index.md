@@ -13,7 +13,7 @@ hide:
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-10-27 on ImpactX release [26.10](https://github.com/BLAST-ImpactX/impactx/tree/26.10) (`615921c`) |
-| Status | **Fixed upstream**: not reproduced on 2026-11-28 with ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad) (head build) |
 | Issue | [[gh:https://github.com/BLAST-ImpactX/impactx/issues/1729]], filed from this evidence |
 | Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1730]], filed from this evidence |
 | Source | [`DipEdge.H#L345-L353`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/DipEdge.H#L345-L353) |
@@ -74,13 +74,12 @@ Run `python TRK-03.py`.
         return np.zeros((0, 6)) if df is None else df[COLS].to_numpy(copy=True)
 
 
-    edge = dict(psi=0.25, rc=1.0, g=0.1, model="nonlinear")
     bad = False
     try:
         for gamma in (2.0, 10.0):
             kin = (gamma - 1) * 938.27208816
-            dpx = track([elements.DipEdge(**edge)], np.zeros(6), kin)[0, 1]
-            track([elements.DipEdge(**edge, modify_ref_part=True)], np.zeros(6), kin)
+            dpx = track([elements.DipEdge(psi=0.25, rc=1.0, g=0.1, model="nonlinear")], np.zeros(6), kin)[0, 1]
+            track([elements.DipEdge(psi=0.25, rc=1.0, g=0.1, model="nonlinear", modify_ref_part=True)], np.zeros(6), kin)
             ref = sim.beam.ref
             # beam px = dPx/P0 and ref px = Px/(m c), so moving the same fringe deflection onto the
             # reference changes ref px by beta*gamma times the beam-side kick.

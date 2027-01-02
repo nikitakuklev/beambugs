@@ -9,15 +9,16 @@ electrons at 75 MeV through a 0.125 m drift, inserting `sim.particle_shape = 1` 
 `init_grids()` lets the export run to s = 0.125 m. Exports with CSR off, or with CSR and 3D space
 charge, set the shape and run.
 
-Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx at tag `26.10`; the script loads the
-dashboard modules from it.
+Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx matching the installed package; the
+script loads the dashboard modules from it.
 
 The script loads the dashboard's unmodified modules from that clone, each checked equal to the
 installed copy, substitutes only the Trame UI construction and a state object that delivers every
 registered server-side handler, and exports a 75 MeV electron Gaussian beam of 24 particles through
-one 0.125 m drift. Each export runs unchanged in a fresh child process; the CSR-only exports with
-shapes 1 and 3 fail in `init_grids()`. The controls, the same exports with only `sim.particle_shape`
-inserted before `init_grids()`, an export with CSR off and one with CSR and 3D space charge, must
+one 0.125 m drift. Each export runs unchanged in a fresh child process for every CSR model offered
+by the dashboard with shapes 1 and 3 and space charge disabled, checking whether `particle_shape` is
+emitted and whether `init_grids()` succeeds. The controls—the same exports with `sim.particle_shape`
+inserted before `init_grids()`, an export with CSR off and exports with CSR and 3D space charge—must
 keep the selected shape and 24 finite particles and reach s = 0.125 m.
 """
 
@@ -346,15 +347,19 @@ def verify_csr(b):
     s.kin_energy_MeV = 75.0
     s.bunch_charge_C = 1e-12
     s.csr_bins = 32
-    rows = []
-    for csr, shape, explicit_shape, charge_mode in (
-        (True, 1, False, "false"),
-        (True, 3, False, "false"),
-        (True, 1, True, "false"),
-        (True, 3, True, "false"),
-        (False, 2, False, "false"),
-        (True, 2, False, "3D"),
-    ):
+    failures = []
+    # The CSR control is a boolean switch in 26.11 and a model list in later revisions.
+    off, *models = getattr(s, "csr_list", [False, True])
+    cases = [(off, 2, False, "false")]
+    for model in models:
+        cases += [
+            (model, 1, False, "false"),
+            (model, 3, False, "false"),
+            (model, 1, True, "false"),
+            (model, 3, True, "false"),
+            (model, 2, False, "3D"),
+        ]
+    for csr, shape, explicit_shape, charge_mode in cases:
         s.space_charge, s.csr, s.particle_shape = charge_mode, csr, shape
         s.flush()
         script = b.generator.dashboard_sim_inputs(is_exporting=True)
@@ -363,22 +368,24 @@ def verify_csr(b):
             script = script.replace(
                 "sim.init_grids()", f"sim.particle_shape = {shape}\nsim.init_grids()"
             )
-        name = f"csr_{int(csr)}_shape{shape}_explicit{int(explicit_shape)}_sc{charge_mode}"
+        name = f"csr_{csr}_shape{shape}_explicit{int(explicit_shape)}_sc{charge_mode}"
         result = child("--export", script)
-        if csr and charge_mode == "false" and not explicit_shape:
-            assert emitted_shape is False
+        if not emitted_shape and not explicit_shape:
+            # CSR off and CSR with 3D space charge are the controls.
+            assert csr != off and charge_mode == "false"
             assert result["error_type"] == "RuntimeError"
             assert (
                 result["error"]
                 == "particle_shape is not set, cannot initialize grids with guard cells for collective effects."
             )
+            failures.append(name)
         else:
             assert result["error_type"] is None
             assert result["shape"] == shape
             assert abs(result["s"] - 0.125) < 1e-15
-        rows.append(dict(case=name, emitted_shape=emitted_shape, **result))
-        print("CSR", json.dumps(rows[-1]), flush=True)
-    return rows
+        row = dict(case=name, emitted_shape=emitted_shape, **result)
+        print("CSR", json.dumps(row), flush=True)
+    return failures
 
 
 if __name__ == "__main__":
@@ -390,5 +397,5 @@ if __name__ == "__main__":
         print(
             "Contract: CSR requires selected particle_shape before init_grids; successful drift has s=0.125 m"
         )
-        verify_csr(open_backend())
-        print("DEFECT REPRODUCED", flush=True)
+        failures = verify_csr(open_backend())
+        print("DEFECT REPRODUCED" if failures else "NOT REPRODUCED", flush=True)

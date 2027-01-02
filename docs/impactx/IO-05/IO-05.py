@@ -1,22 +1,21 @@
 """IO-05: BeamMonitor additive position records omit the laboratory projection
 
-With a BeamMonitor at a nonzero reference heading, reading the standard openPMD
-position-plus-positionOffset records combines local transverse deviations with
-laboratory reference coordinates. The sum omits the rotation required to obtain
-laboratory particle positions. In a 0.2000 rad bend example, the horizontal
-separation is 12.51 mm from the records instead of the geometrically correct
-12.26 mm, a 2.034% error. Raw local coordinates, reference attributes, tracking
-maps, and aligned straight-line output are correct.
+With a `BeamMonitor` at a nonzero reference heading, adding the standard openPMD `position` and
+`positionOffset` records combines local transverse deviations with laboratory reference coordinates
+without rotating into the laboratory basis. Under the openPMD standard, those two records add
+component-wise in a common frame; rotating the local exit coordinates gives the laboratory
+positions. After a 0.2000 rad bend, the horizontal beam separation from the summed records is
+12.51 mm instead of 12.26 mm, a 2.034% error. Raw local coordinates, custom reference attributes,
+tracking maps and aligned zero-heading output are unaffected.
 
 Setup: run pinned to one CPU (`taskset -c <n>`), with `taskset` on `PATH`; the script refuses to run
 on more and pins its child processes to the same CPU.
 
-Eight deterministic native cases run in fresh processes on one pinned CPU. A sector
-Hamiltonian oscillator and independently integrated reference tangent provide
-expected local coordinates and laboratory geometry. Straight, opposite-bend,
-tilted-reference, closed-heading, encoding and metadata-only controls isolate
-the geometry-output discrepancy. Temporary HDF5 files and child results live
-beside the script and are removed on exit.
+The script runs eight deterministic cases in fresh child processes covering straight transport,
+opposite-sign and small bends, a tilted straight reference, a closed-heading line, file encoding
+and metadata-only output. A sector-Hamiltonian oscillator and an independently integrated reference
+tangent supply expected local coordinates and laboratory projections. Straight, closed-heading and
+metadata-only cases serve as controls.
 """
 
 import json
@@ -65,8 +64,6 @@ CASES = {
 
 
 def native(case, directory):
-    import importlib.metadata
-
     import h5py
     import impactx
     import numpy as np
@@ -159,7 +156,7 @@ def native(case, directory):
             "python": sys.version,
             "numpy": np.__version__,
             "h5py": h5py.__version__,
-            "impactx_noacc": importlib.metadata.version("impactx-noacc"),
+            "impactx": impactx.__version__,
             "impactx_module": impactx.__file__,
             "config": impactx.Config.to_dict(),
         }
@@ -364,10 +361,10 @@ def main():
                 import scipy
 
                 print(
-                    f"Python {sys.version.split()[0]} impactx-noacc={result['impactx_noacc']} "
+                    f"Python {sys.version.split()[0]} impactx={result['impactx']} "
                     f"numpy={result['numpy']} scipy={scipy.__version__} h5py={result['h5py']}; "
-                    "CPU, double, serial, SIMD width 4, HDF5, openPMD 1.1.0; "
-                    "12 fixed particles per case, no random seed",
+                    f"CPU, double, serial, SIMD width {result['config']['simd_size']}, "
+                    "HDF5, openPMD 1.1.0; 12 fixed particles per case, no random seed",
                     flush=True,
                 )
             metrics.append(check(case, directory))

@@ -1,6 +1,6 @@
-"""TRK-21: Field-free zero-frequency RFCavity returns nonfinite transport
+"""TRK-21: Field-free zero-frequency `RFCavity` returns nonfinite transport
 
-Setting a field-free finite-length RFCavity to zero frequency produces NaN transverse particle coordinates instead of linear drift transport. The constructor and frequency setter accept this value without an error, and the parameter documentation gives no nonzero-frequency restriction. For a 1.200 m element at reference Lorentz factor γ₀ = 3, an initial horizontal position of 0.004000 m and normalized horizontal momentum of 0.003000 should give 0.007600 m; the result is NaN. The transfer map and covariance transport are also nonfinite, and multiple slices contaminate all six coordinates. Positive-frequency field-free cavities and zero-frequency ShortRF controls remain finite.
+Setting a field-free finite-length `RFCavity` to zero frequency produces NaN transverse particle coordinates instead of linear drift transport. The constructor and frequency setter accept this value without an error, and the parameter documentation gives no nonzero-frequency restriction. For a 1.200 m element at reference Lorentz factor γ₀ = 3, an initial horizontal position of 0.004000 m and normalized horizontal momentum of 0.003000 should give 0.007600 m; the result is NaN. The transfer map and covariance transport are also nonfinite, and multiple slices contaminate all six coordinates. Positive-frequency field-free cavities and zero-frequency `ShortRF` controls remain finite.
 
 Setup: `taskset` on `PATH` and CPU 0 among the allowed CPUs; the script runs each case in a child process pinned to CPU 0.
 
@@ -12,7 +12,6 @@ import os
 import subprocess
 import sys
 from decimal import Decimal, localcontext
-from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
@@ -127,7 +126,9 @@ def main():
         dict(base, name="drift", kind="Drift"),
         dict(base, name="short_zero", kind="ShortRF"),
     ]
-    print(f"Python {sys.version.split()[0]} impactx-noacc={version('impactx-noacc')} "
+    import impactx
+
+    print(f"Python {sys.version.split()[0]} impactx={impactx.__version__} "
           f"numpy={np.__version__}; CPU 0, double, serial; "
           "three fixed protons per case, no random seed", flush=True)
     failures = []

@@ -1,13 +1,15 @@
 """IO-03: Longitudinal plot scale and units disagree by 1000
 
-The phase-space plot from `plot_phasespace()` multiplies the longitudinal momentum pt, the energy
-deviation −ΔE/(P₀c) with P₀ the reference momentum, by 1000, the factor it uses to convert
-transverse momenta to mrad, while the axis label states units of p₀c with no scale factor. ImpactX
-documents pt as dimensionless, so a per-mille display must state its factor. A beam with
-pt = ±0.004 is plotted at ±4. Tracking and stored coordinates are unaffected; values read from the
-plot are 1000 times too large.
+The phase-space plot from `plot_phasespace()` multiplies the longitudinal momentum pt = −ΔE/(p₀c)
+(energy deviation ΔE normalized by reference momentum p₀ times speed of light c) by 1000, the factor
+used to convert transverse momenta to mrad, while the axis label states units of p₀·c with no scale
+factor. ImpactX documents pt as dimensionless, so the plotted values and axis label disagree by
+1000. A beam with pt = ±0.004 is plotted at ±4. Tracking and stored coordinates are unaffected.
 
-The script builds a deterministic weighted product beam with pt = ±0.004 at γ = 7 and checks its charge and emittances against analytic values. It compares the installed longitudinal plot extent with the dimensionless input and checks the axis label. Splitting each particle into two half-weight copies must preserve the extent.
+The script builds a deterministic weighted product beam with pt = ±0.004 at γ = 7 and checks its
+charge and emittances against analytic values. It compares the installed longitudinal plot extent
+against the dimensionless input range and checks the axis label, repeating with each particle split
+into two half-weight copies as an invariance check.
 """
 
 import os
@@ -29,9 +31,9 @@ os.environ["MPLCONFIGDIR"] = plot_config.name
 os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
 
 from importlib import import_module
-from importlib.metadata import version
 from itertools import product
 
+import impactx
 import matplotlib
 
 matplotlib.use("Agg")
@@ -65,12 +67,12 @@ sim.init_grids()
 
 try:
     print(
-        "impactx-noacc",
-        version("impactx-noacc"),
+        "impactx",
+        impactx.__version__,
         "numpy",
-        version("numpy"),
+        np.__version__,
         "matplotlib",
-        version("matplotlib"),
+        matplotlib.__version__,
     )
     print("Analytic product beam: 64 vertices; splitting each macroparticle preserves all physics")
     plotters = [("installed plotter", module.ix_pc_plot_mpl_phasespace)]

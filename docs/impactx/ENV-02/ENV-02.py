@@ -1,22 +1,21 @@
 """ENV-02: Nonlinear `DipEdge` optics omit `K5` fringe focusing
 
-For a `DipEdge` with the nonlinear fringe model, the linear transfer matrix that ImpactX reports,
-which envelope tracking uses, omits the vertical focusing from the fringe-field integral `K5`, which
-the particle map includes. The reported matrix must equal the particle map's small-amplitude
-derivative, whose vertical focusing changes in proportion to g·`K5`·sin ψ/cos³ψ (ψ the pole-face
-angle, g the gap). For a proton of 1000 MeV kinetic energy with ψ = 0.2 rad, `rc` = 1 m, g = 0.1 m
-and `K1` = 0, raising `K5` from 0 to 0.1 changes the particle map's R₄₃ = ∂py/∂y by 0.002110 m⁻¹,
-matching an independent derivation from its generating function, while the reported matrix is
-unchanged.
+For a nonlinear `DipEdge`, `transfer_map()` (used by envelope tracking) omits the vertical focusing
+from the fringe-field integral `K5` that the particle push includes. The documented linear map is
+the small-amplitude particle derivative, whose vertical focusing R₄₃ = ∂p_y/∂y shifts by
+g·`K5`·sin ψ/(rc·R·cos³ψ), with ψ the pole-face angle, g the gap, rc the bend radius and R the
+scale length. For a 1000 MeV kinetic-energy proton with ψ = 0.2 rad, rc = R = 1 m, g = 0.1 m and
+`K1` = 0, raising `K5` from 0 to 0.1 shifts the particle map's R₄₃ by 0.002110 m⁻¹, matching the
+generating-function derivative, while the reported R₄₃ is unchanged. Zero-angle and linear-model
+controls agree.
 
-The script first checks zero-angle controls (`K1` = `K5` = 0), where the reported R₄₃ equals the
+The script first checks zero-angle controls (`K1 = K5 = 0`), where the reported R₄₃ equals the
 particle map's derivative for the nonlinear model and for both linear models (`linear_slac75` and
-`linear_hwang_lee`). It then builds a realizable
-fringe with `K1` = 0 and `K5` = 0.1, whose field moments it verifies by Gauss–Hermite quadrature,
-pushes protons at small vertical offsets through the nonlinear `DipEdge` with `K5` = 0 and 0.1, and
-extracts R₄₃ by central differences with Richardson extrapolation. It compares that derivative with
-the analytic derivative of the generating function and checks that the reported R₄₃ does not change
-with `K5`.
+`linear_hwang_lee`). It then builds a realizable fringe with `K1 = 0` and `K5 = 0.1`, whose field
+moments it verifies by Gauss–Hermite quadrature, pushes protons at small vertical offsets through
+the nonlinear `DipEdge` with `K5 = 0` and `0.1`, and extracts R₄₃ by central differences with
+Richardson extrapolation. It compares that derivative with the analytic derivative of the
+generating function and verifies that the reported R₄₃ does not change with `K5`.
 """
 
 import os
@@ -31,17 +30,20 @@ for name in (
 ):
     os.environ[name] = "1"
 
-from importlib.metadata import version
 from math import cos, pi, sin, sqrt, tan
 
+import impactx
 import numpy as np
 from impactx import ImpactX, elements, push
 
-print("impactx-noacc", version("impactx-noacc"))
+print(f"impactx {impactx.__version__}, numpy {np.__version__}")
 sim = ImpactX()
 sim.particle_shape = 1
 sim.space_charge = False
 sim.diagnostics = False
+sim.slice_step_diagnostics = False
+sim.tiny_profiler = False
+sim.memory_profiler = False
 sim.verbose = 0
 sim.init_grids()
 

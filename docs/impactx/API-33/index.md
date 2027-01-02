@@ -12,11 +12,11 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
 | Tags | <span class="bb-tag">known-limitation</span> [?](../../methodology.md#tags) |
-| Source | [`Empty.H#L27-L38`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Empty.H#L27-L38)<br>[bound](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/elements.cpp#L439-L455)<br>[shared dictionary helper](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/elements.cpp#L509-L513)<br>[`_filter_kwargs()`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/extensions/KnownElementsList.py#L829-L855)<br>[`from_dicts`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/extensions/KnownElementsList.py#L863-L879)<br>[`to_py`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/extensions/KnownElementsList.py#L976-L1026)<br>[reconstruction contract](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/extensions/KnownElementsList.py#L1029-L1049)<br>[skip list](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/plot/Survey.py#L62-L83)<br>[legend](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/plot/Survey.py#L109-L126)<br>[`Empty`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L2232-L2234)<br>[serialization test](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/tests/python/test_element_serialization.py#L122-L126) |
+| Source | [`Empty.H#L28-L38`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/Empty.H#L28-L38)<br>[bound](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/elements.cpp#L1971-L1990)<br>[shared dictionary helper](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/elements.cpp#L439-L455)<br>[`_filter_kwargs()`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/extensions/KnownElementsList.py#L829-L855)<br>[`from_dicts`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/extensions/KnownElementsList.py#L863-L879)<br>[`to_py`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/extensions/KnownElementsList.py#L976-L1026)<br>[reconstruction contract](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/extensions/KnownElementsList.py#L1029-L1049)<br>[skip list](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/plot/Survey.py#L62-L83)<br>[legend](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/plot/Survey.py#L109-L126)<br>[`Empty`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/python.rst#L2286-L2288)<br>[serialization test](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/tests/python/test_element_serialization.py#L122-L126) |
 
-`Empty().to_dict()` returns the type tag `"None"` instead of the class name `Empty`. For a lattice containing an `Empty` element, `KnownElementsList().from_dicts(lattice.to_dicts())` and `lattice.to_py()` raise `AttributeError: module 'impactx.impactx_pybind.elements' has no attribute 'None'`, and `plot_survey()` draws the zero-length element as a vertical line with the legend entry `None`, which it omits for `Marker` and `Drift`. Each of the other 37 element classes reports its class name and survives both round trips.
+`Empty().to_dict()` returns the type tag `"None"` instead of the class name `Empty`. For a lattice containing an `Empty` element, `KnownElementsList().from_dicts(lattice.to_dicts())` and `lattice.to_py()` raise `AttributeError: module 'impactx.impactx_pybind.elements' has no attribute 'None'`, and `plot_survey()` draws the zero-length element as a vertical line with the legend entry `None`, which it omits for `Marker` and `Drift`. Each of the other 38 element classes reports its class name and survives both round trips.
 
 Run `python API-33.py`.
 
@@ -27,7 +27,7 @@ Run `python API-33.py`.
     ```python
     """API-33: `Empty` serializes as `"None"`, breaking lattice round trips and adding a survey glyph
 
-    `Empty().to_dict()` returns the type tag `"None"` instead of the class name `Empty`. For a lattice containing an `Empty` element, `KnownElementsList().from_dicts(lattice.to_dicts())` and `lattice.to_py()` raise `AttributeError: module 'impactx.impactx_pybind.elements' has no attribute 'None'`, and `plot_survey()` draws the zero-length element as a vertical line with the legend entry `None`, which it omits for `Marker` and `Drift`. Each of the other 37 element classes reports its class name and survives both round trips.
+    `Empty().to_dict()` returns the type tag `"None"` instead of the class name `Empty`. For a lattice containing an `Empty` element, `KnownElementsList().from_dicts(lattice.to_dicts())` and `lattice.to_py()` raise `AttributeError: module 'impactx.impactx_pybind.elements' has no attribute 'None'`, and `plot_survey()` draws the zero-length element as a vertical line with the legend entry `None`, which it omits for `Marker` and `Drift`. Each of the other 38 element classes reports its class name and survives both round trips.
 
     The script builds a drift, an `Empty`, a drift and a quadrupole, and the same lattice with a `Marker`
     in place of the `Empty` as the control, and passes both through `to_dict()`, `from_dicts()`, the
@@ -49,10 +49,10 @@ Run `python API-33.py`.
         os.environ[name] = "1"
 
     import warnings
-    from importlib.metadata import version
     from unittest.mock import patch
 
     import amrex.space3d as amr
+    import impactx
     import matplotlib
 
     matplotlib.use("Agg")
@@ -82,6 +82,7 @@ Run `python API-33.py`.
         "ChrDrift": dict(ds=DS),
         "ChrPlasmaLens": dict(ds=DS, k=K),
         "ChrQuad": dict(ds=DS, k=K),
+        "ChrSoftQuadrupole": dict(gscale=0.2, **PROFILE),
         "ConstF": dict(ds=DS, kx=K, ky=0.1, kt=0.03),
         "DipEdge": dict(psi=0.05, rc=1.2, g=0.01),
         "Drift": dict(ds=DS, name="drift"),
@@ -196,7 +197,7 @@ Run `python API-33.py`.
 
 
     print(
-        f"impactx-noacc {version('impactx-noacc')}, matplotlib {matplotlib.__version__}, backend {matplotlib.get_backend()}"
+        f"impactx {impactx.__version__}, matplotlib {matplotlib.__version__}, backend {matplotlib.get_backend()}"
     )
     empty = elements.Empty()
     marker = elements.Marker("station")
@@ -268,6 +269,8 @@ Run `python API-33.py`.
         raise RuntimeError(
             f"element classes changed: {sorted((set(classes) - {'Empty'}) ^ set(CATALOG))}"
         )
+    # plot_survey() raises KeyError: 'k' for these classes, a separate survey defect
+    SURVEY_RAISES = ("ChrSoftQuadrupole", "SoftQuadrupole")
     totals = dict(tag=0, from_dicts=0, to_py=0, survey=0)
     for kind in sorted(CATALOG, key=str.lower):
         element = classes[kind](**CATALOG[kind])
@@ -275,9 +278,8 @@ Run `python API-33.py`.
         tag = element.to_dict()["type"]
         rows = dict(tag=tag == kind, from_dicts=attempt(from_dicts, one), to_py=attempt(via_to_py, one))
         text = f"type {tag!r}; from_dicts {rows['from_dicts']}; to_py(), then get_lattice() {rows['to_py']}"
-        if kind == "SoftQuadrupole":
-            # plot_survey() raises KeyError: 'k' for SoftQuadrupole, a separate defect (API-24)
-            text += "; plot_survey() not tested (API-24)"
+        if kind in SURVEY_RAISES:
+            text += "; plot_survey() omitted (raises KeyError: 'k')"
         else:
             patches, labels, _ = surveyed(one)
             # drawn under its class name, or skipped by design without a rectangle or legend entry
@@ -290,7 +292,7 @@ Run `python API-33.py`.
     print(
         f"catalog of the {n} other element classes: type tag equals class name {totals['tag']} of {n}, from_dicts "
         f"{totals['from_dicts']} of {n}, to_py() {totals['to_py']} of {n}, survey legend equals class name or "
-        f"skipped {totals['survey']} of {n - 1} (SoftQuadrupole not tested)"
+        f"skipped {totals['survey']} of {n - len(SURVEY_RAISES)} ({', '.join(SURVEY_RAISES)} omitted; raise KeyError: 'k')"
     )
     print(f"Empty checks that fail (type tag, from_dicts, to_py, survey): {failures} of 4; expected 0")
     print("DEFECT REPRODUCED" if failures else "NOT REPRODUCED")

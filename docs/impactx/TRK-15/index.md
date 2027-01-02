@@ -12,11 +12,11 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
 | Tags | <span class="bb-tag">extreme-regime</span> [?](../../methodology.md#tags) |
 | Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1776]], fix, opened by others from this evidence |
 | Discussed in | [[gh:https://github.com/BLAST-ImpactX/impactx/issues/1765]] |
-| Source | [`ExactSbend.H#L230-L235`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ExactSbend.H#L230-L235) |
+| Source | [`ExactSbend.H#L224-L229`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/ExactSbend.H#L224-L229) |
 
 `ExactSbend` with a very small nonzero bend angle `phi` loses precision, because its position update subtracts large bend-radius terms and nearly equal longitudinal momenta. A 65-digit calculation of the Lorentz trajectory to the exit plane gives the correct exit coordinates, which approach the exact drift as the angle goes to zero. For a proton at γ = 2 entering `ExactSbend(ds=0.4, phi=1e-12, B=0)` (`phi` in degrees) at x = 0.01 m with `px` = 0.02, `x` exits at 0.02190 m instead of 0.01782 m, an error of 4.075 mm; at `phi` = 1e-10 degrees the error is 0.02487 mm. Bends of exactly zero and of 10° are correct, and both curvature signs fail.
 

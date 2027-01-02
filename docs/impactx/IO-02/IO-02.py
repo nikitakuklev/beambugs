@@ -1,15 +1,18 @@
 """IO-02: Phase-space charge histograms ignore particle weights
 
 The phase-space plot from `plot_phasespace()` labels its charge histograms Q [C/bin] but counts
-macroparticles instead of summing their charges q_ref·w, where q_ref is the reference-particle
-charge and w the number of real particles a macroparticle represents. The displayed values are
+macroparticles instead of summing their physical charges q₀·w, where q₀ is the reference-particle
+charge and w is the number of real particles each macroparticle represents. The displayed values are
 therefore counts, and bins whose particles carry different weights also have wrong relative charges.
-For a 1.550 nC test beam, a 2×2 x–px histogram shows 16 in every bin instead of the charges from
-8.613×10⁻¹¹ to 8.613×10⁻¹⁰ C that a direct sum of q_ref·w gives, and splitting each macroparticle
-into two half-weight copies doubles every bin while the beam is unchanged. The numerical charge and
-moment diagnostics are correct.
+For a 1.550 nC beam, a 2×2 horizontal histogram shows 16 in every bin instead of 8.613×10⁻¹¹ to
+8.613×10⁻¹⁰ C from a direct sum of q₀·w, and splitting each macroparticle into two half-weight
+copies doubles every bin for an identical beam. The numerical charge and moment diagnostics are
+unaffected.
 
-The script builds a deterministic weighted product beam at γ = 7 and checks its total charge and emittances against analytic values. It compares the installed two-bin phase-space histograms with charges summed directly over known sign categories. Repeating with each particle split into two half-weight copies must preserve the physical bin charges.
+The script builds a deterministic weighted product beam at γ = 7 and checks its total charge and
+emittances against analytic values. It compares the installed two-bin phase-space histograms against
+charges summed directly over known sign categories, then repeats with each macroparticle split into
+two half-weight copies as an invariance check.
 """
 
 import os
@@ -31,9 +34,9 @@ os.environ["MPLCONFIGDIR"] = plot_config.name
 os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
 
 from importlib import import_module
-from importlib.metadata import version
 from itertools import product
 
+import impactx
 import matplotlib
 
 matplotlib.use("Agg")
@@ -67,12 +70,12 @@ sim.init_grids()
 
 try:
     print(
-        "impactx-noacc",
-        version("impactx-noacc"),
+        "impactx",
+        impactx.__version__,
         "numpy",
-        version("numpy"),
+        np.__version__,
         "matplotlib",
-        version("matplotlib"),
+        matplotlib.__version__,
     )
     print("Analytic product beam: 64 vertices; splitting each macroparticle preserves all physics")
     plotters = [("installed plotter", module.ix_pc_plot_mpl_phasespace)]

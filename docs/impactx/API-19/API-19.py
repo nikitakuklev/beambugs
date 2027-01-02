@@ -11,7 +11,6 @@ spin-disabled controls. Temporary MAD-X decks live beside this script and are re
 """
 
 import contextlib
-import importlib.metadata
 import io
 import math
 import os
@@ -34,6 +33,7 @@ os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
 if len(os.sched_getaffinity(0)) != 1:
     raise RuntimeError("Launch pinned to one CPU, for example taskset -c 5")
 
+import impactx
 import numpy as np
 import scipy
 from impactx import Config, ImpactX, ImpactXParIter, RefPart, elements, read_beam
@@ -91,8 +91,8 @@ def run(directory):
     if config["precision"] != "DOUBLE" or config["precision_particles"] != "DOUBLE":
         raise RuntimeError("This reproducer requires double precision")
     print(
-        f"Python {platform.python_version()} impactx-noacc="
-        f"{importlib.metadata.version('impactx-noacc')} numpy={np.__version__} "
+        f"Python {platform.python_version()} impactx="
+        f"{impactx.__version__} numpy={np.__version__} "
         f"scipy={scipy.__version__}; CPU double serial SIMD={config['simd_size']}; "
         "two fixed axial particles, no random seed"
     )

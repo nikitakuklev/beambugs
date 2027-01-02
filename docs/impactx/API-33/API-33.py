@@ -1,6 +1,6 @@
 """API-33: `Empty` serializes as `"None"`, breaking lattice round trips and adding a survey glyph
 
-`Empty().to_dict()` returns the type tag `"None"` instead of the class name `Empty`. For a lattice containing an `Empty` element, `KnownElementsList().from_dicts(lattice.to_dicts())` and `lattice.to_py()` raise `AttributeError: module 'impactx.impactx_pybind.elements' has no attribute 'None'`, and `plot_survey()` draws the zero-length element as a vertical line with the legend entry `None`, which it omits for `Marker` and `Drift`. Each of the other 37 element classes reports its class name and survives both round trips.
+`Empty().to_dict()` returns the type tag `"None"` instead of the class name `Empty`. For a lattice containing an `Empty` element, `KnownElementsList().from_dicts(lattice.to_dicts())` and `lattice.to_py()` raise `AttributeError: module 'impactx.impactx_pybind.elements' has no attribute 'None'`, and `plot_survey()` draws the zero-length element as a vertical line with the legend entry `None`, which it omits for `Marker` and `Drift`. Each of the other 38 element classes reports its class name and survives both round trips.
 
 The script builds a drift, an `Empty`, a drift and a quadrupole, and the same lattice with a `Marker`
 in place of the `Empty` as the control, and passes both through `to_dict()`, `from_dicts()`, the
@@ -22,10 +22,10 @@ for name in (
     os.environ[name] = "1"
 
 import warnings
-from importlib.metadata import version
 from unittest.mock import patch
 
 import amrex.space3d as amr
+import impactx
 import matplotlib
 
 matplotlib.use("Agg")
@@ -55,6 +55,7 @@ CATALOG = {
     "ChrDrift": dict(ds=DS),
     "ChrPlasmaLens": dict(ds=DS, k=K),
     "ChrQuad": dict(ds=DS, k=K),
+    "ChrSoftQuadrupole": dict(gscale=0.2, **PROFILE),
     "ConstF": dict(ds=DS, kx=K, ky=0.1, kt=0.03),
     "DipEdge": dict(psi=0.05, rc=1.2, g=0.01),
     "Drift": dict(ds=DS, name="drift"),
@@ -169,7 +170,7 @@ def cell(middle):
 
 
 print(
-    f"impactx-noacc {version('impactx-noacc')}, matplotlib {matplotlib.__version__}, backend {matplotlib.get_backend()}"
+    f"impactx {impactx.__version__}, matplotlib {matplotlib.__version__}, backend {matplotlib.get_backend()}"
 )
 empty = elements.Empty()
 marker = elements.Marker("station")
@@ -241,6 +242,8 @@ if set(classes) - {"Empty"} != set(CATALOG):
     raise RuntimeError(
         f"element classes changed: {sorted((set(classes) - {'Empty'}) ^ set(CATALOG))}"
     )
+# plot_survey() raises KeyError: 'k' for these classes, a separate survey defect
+SURVEY_RAISES = ("ChrSoftQuadrupole", "SoftQuadrupole")
 totals = dict(tag=0, from_dicts=0, to_py=0, survey=0)
 for kind in sorted(CATALOG, key=str.lower):
     element = classes[kind](**CATALOG[kind])
@@ -248,9 +251,8 @@ for kind in sorted(CATALOG, key=str.lower):
     tag = element.to_dict()["type"]
     rows = dict(tag=tag == kind, from_dicts=attempt(from_dicts, one), to_py=attempt(via_to_py, one))
     text = f"type {tag!r}; from_dicts {rows['from_dicts']}; to_py(), then get_lattice() {rows['to_py']}"
-    if kind == "SoftQuadrupole":
-        # plot_survey() raises KeyError: 'k' for SoftQuadrupole, a separate defect (API-24)
-        text += "; plot_survey() not tested (API-24)"
+    if kind in SURVEY_RAISES:
+        text += "; plot_survey() omitted (raises KeyError: 'k')"
     else:
         patches, labels, _ = surveyed(one)
         # drawn under its class name, or skipped by design without a rectangle or legend entry
@@ -263,7 +265,7 @@ n = len(CATALOG)
 print(
     f"catalog of the {n} other element classes: type tag equals class name {totals['tag']} of {n}, from_dicts "
     f"{totals['from_dicts']} of {n}, to_py() {totals['to_py']} of {n}, survey legend equals class name or "
-    f"skipped {totals['survey']} of {n - 1} (SoftQuadrupole not tested)"
+    f"skipped {totals['survey']} of {n - len(SURVEY_RAISES)} ({', '.join(SURVEY_RAISES)} omitted; raise KeyError: 'k')"
 )
 print(f"Empty checks that fail (type tag, from_dicts, to_py, survey): {failures} of 4; expected 0")
 print("DEFECT REPRODUCED" if failures else "NOT REPRODUCED")

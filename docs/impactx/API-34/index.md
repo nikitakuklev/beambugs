@@ -12,9 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
 | Discussed in | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1699]] |
-| Source | [`src/python/ImpactX.cpp#L77-L83`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/ImpactX.cpp#L77-L83)<br>[type stub](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/impactx_pybind/__init__.pyi#L655-L662)<br>[`test_impactx_fodo_file`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/tests/python/test_impactx.py#L70-L88)<br>[fixture](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/tests/python/conftest.py#L27-L59)<br>[`ParmParse::addfile`](https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParmParse.cpp#L1680-L1707)<br>[`IOProcessor()`](https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParallelDescriptor.H#L278-L292)<br>[`MyProc()`](https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParallelDescriptor.H#L125-L131)<br>[parallel context](https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParallelContext.H#L52-L65)<br>[`StartParallel`](https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParallelDescriptor.cpp#L1166-L1174) |
+| Source | [`src/python/ImpactX.cpp#L77-L83`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/ImpactX.cpp#L77-L83)<br>[type stub](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/impactx_pybind/__init__.pyi#L662-L669)<br>[`test_impactx_fodo_file`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/tests/python/test_impactx.py#L70-L88)<br>[fixture](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/tests/python/conftest.py#L27-L59)<br>[`ParmParse::addfile`](https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParmParse.cpp#L1680-L1707)<br>[`IOProcessor()`](https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParallelDescriptor.H#L278-L292)<br>[`MyProc()`](https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParallelDescriptor.H#L125-L131)<br>[parallel context](https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParallelContext.H#L52-L65)<br>[`StartParallel`](https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/Base/AMReX_ParallelDescriptor.cpp#L1166-L1174) |
 
 Calling `load_inputs_file()` on a new `ImpactX` simulation object before AMReX is initialized terminates the Python process with a segmentation fault (signal 11) instead of loading the inputs file or raising an exception. The binding passes the file directly to AMReX's parameter parser, whose serial path looks up the process rank in a parallel context that exists only after initialization. Called after `init_grids()` or `amrex.initialize()`, the same file loads, and its 0.375 m drift lattice carries the reference particle through 0.375 m.
 
@@ -60,7 +60,8 @@ Run `python API-34.py`.
     import subprocess
     import sys
     import tempfile
-    from importlib.metadata import version
+
+    import impactx
 
     DS = 0.375  # drift length in m; the reference particle's path length s through it equals DS
     INPUTS = f"lattice.elements = d1\nd1.type = drift\nd1.ds = {DS!r}\n"
@@ -114,6 +115,9 @@ Run `python API-34.py`.
         check(f"track_reference() returned, s = {ref.s:.6g} m")
         sim.finalize()
         check(f"finalize() returned, amrex.initialized()={amr.initialized()}")
+        if amr.initialized():
+            # sim.finalize() leaves a caller-initialized AMReX active
+            amr.finalize()
 
 
     def status(code):
@@ -153,7 +157,7 @@ Run `python API-34.py`.
         child(sys.argv[2])
         sys.exit(0)
 
-    print(f"impactx-noacc {version('impactx-noacc')}")
+    print(f"impactx {impactx.__version__}")
     print("inputs file: " + "; ".join(INPUTS.splitlines()))
     print(f"reference particle: electron, kinetic energy 25 MeV; expected path length s = {DS:g} m")
     crashes = 0

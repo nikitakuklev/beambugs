@@ -12,9 +12,9 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`pals_to_impactx.py#L100-L130`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/pals_to_impactx.py#L100-L130) |
+| Source | [`pals_to_impactx.py#L100-L131`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/pals_to_impactx.py#L100-L131) |
 
 Importing a PALS (Particle Accelerator Lattice Standard) lattice into ImpactX silently ignores body offsets (`BodyShiftP`) and apertures (`ApertureP`) on drifts and quadrupoles. A body shift d displaces the element and its field, so a particle u is transported as M·(u − d) + d for element map M; native `ChrQuad(dx=d)` and `Drift` plus `Aperture` give them. For a γ = 5 proton, a 0.2 m quadrupole with `Kn1` = 2 m⁻² offset by 1 mm leaves an on-axis particle at normalized momentum pₓ = 0 instead of 3.947×10⁻⁴, and a 0.2 m drift with an active ±1 mm rectangular exit aperture passes all four particles where two should be lost. An inactive aperture correctly has no effect.
 

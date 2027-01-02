@@ -12,11 +12,13 @@ hide:
 | Priority | P1 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2026-10-28 on ImpactX commit [`b701a6e`](https://github.com/BLAST-ImpactX/impactx/commit/b701a6e9d1f9), committed 2026-10-23 |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad) (head build) |
 | Issue | [[gh:https://github.com/BLAST-ImpactX/impactx/issues/1718]], filed from this evidence |
+| Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1816]], fix, opened by others from this evidence |
 | Source | [`GatherAndPush.cpp#L222-L229`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/GatherAndPush.cpp#L222-L229) |
 
-With `2p5D` particle-in-cell space charge, the longitudinal kick multiplies the absolute 2D potential, whose logarithmic kernel implicitly fixes a reference length r₀ = 1 m that `2p5D` cannot change. Scaling all lengths at fixed charge and energy must leave the length-scaled kick unchanged; for a 1 pC electron bunch at γ = 10 the transverse kick obeys this, while the longitudinal kick changes by 7.879% when lengths double. Against the exact 3D field of a long round Gaussian bunch with γσz/σ⊥ = 50 (σz, σ⊥ the rms length and width), the on-axis longitudinal field has L2 errors of 73.62% (σ⊥ = 1 mm), 131.1% (σ⊥ = 0.1 mm) and 149.9% in a round pipe of radius 25 mm.
+With `2p5D` particle-in-cell space charge, the longitudinal kick multiplies the absolute 2D potential, whose logarithmic kernel fixes a reference length r₀ = 1 m that `2p5D` cannot change. Scaling all lengths at fixed charge and energy leaves the length-scaled kick invariant; for a 1 pC electron bunch at Lorentz factor γ = 10 the transverse kick obeys this, while the longitudinal kick changes by 7.879% when lengths double. Against the exact 3D field of a long round Gaussian bunch with γσz/σ⊥ = 50 (σz, σ⊥ the rms length and width), the on-axis longitudinal field has L2 errors of 73.62% (σ⊥ = 1 mm), 131.1% (σ⊥ = 0.1 mm) and 149.9% in a 25 mm pipe.
 
 Run `python COL-01.py`.
 
@@ -29,12 +31,12 @@ Run `python COL-01.py`.
     exposes
 
     With `2p5D` particle-in-cell space charge, the longitudinal kick multiplies the absolute 2D
-    potential, whose logarithmic kernel implicitly fixes a reference length r₀ = 1 m that `2p5D` cannot
-    change. Scaling all lengths at fixed charge and energy must leave the length-scaled kick unchanged;
-    for a 1 pC electron bunch at γ = 10 the transverse kick obeys this, while the longitudinal kick
+    potential, whose logarithmic kernel fixes a reference length r₀ = 1 m that `2p5D` cannot change.
+    Scaling all lengths at fixed charge and energy leaves the length-scaled kick invariant; for a 1 pC
+    electron bunch at Lorentz factor γ = 10 the transverse kick obeys this, while the longitudinal kick
     changes by 7.879% when lengths double. Against the exact 3D field of a long round Gaussian bunch
     with γσz/σ⊥ = 50 (σz, σ⊥ the rms length and width), the on-axis longitudinal field has L2 errors of
-    73.62% (σ⊥ = 1 mm), 131.1% (σ⊥ = 0.1 mm) and 149.9% in a round pipe of radius 25 mm.
+    73.62% (σ⊥ = 1 mm), 131.1% (σ⊥ = 0.1 mm) and 149.9% in a 25 mm pipe.
 
     The script gives 16384 Gaussian-distributed electrons (σx = σy = 0.1 mm, σt = 1 mm, 1 pC) at
     γ = 10 one `2p5D` space-charge kick over 1 mm with no transport, then repeats with every length

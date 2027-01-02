@@ -48,9 +48,14 @@ def track(lattice, coords, kin_MeV=938.27208816):
 
 ds, x, k4 = 1e-4, 1e-3, 1e4
 try:
-    base = dict(ds=ds, k_skew=[0.0] * 5, int_order=2, mapsteps=1)
-    with_k4 = track([elements.ExactCFbend(k_normal=[1e-3, 0, 0, 0, k4], **base)], [x, 0, 0, 0, 0, 0])[0, 1]
-    without = track([elements.ExactCFbend(k_normal=[1e-3, 0, 0, 0, 0], **base)], [x, 0, 0, 0, 0, 0])[0, 1]
+    with_k4 = track(
+        [elements.ExactCFbend(ds=ds, k_normal=[1e-3, 0, 0, 0, k4], k_skew=[0.0] * 5, int_order=2, mapsteps=1)],
+        [x, 0, 0, 0, 0, 0],
+    )[0, 1]
+    without = track(
+        [elements.ExactCFbend(ds=ds, k_normal=[1e-3, 0, 0, 0, 0], k_skew=[0.0] * 5, int_order=2, mapsteps=1)],
+        [x, 0, 0, 0, 0, 0],
+    )[0, 1]
     # The curvilinear decapole kick at y = 0 is k4*x^4/24 + O(k4 x^5/rc); the code evaluates it as a
     # difference of O(1) polynomial and log terms in rho = 1 + x/rc, multiplied by rc^4*k4.
     expected = -ds * k4 * x**4 / 24

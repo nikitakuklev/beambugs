@@ -1,10 +1,10 @@
 """COL-06: 3D FFT integrated Green function loses far-cell accuracy
 
-With the 3D FFT space-charge solver, cancellation in the integrated Green function can reverse the field on highly anisotropic meshes. On a 128³-cell mesh covering 1.280 mm × 1.280 µm × 1.280 mm, a symmetric eight-charge source carrying 1.000 nC at reference Lorentz factor γ₀ = 2 gives −23.23 V/m vertically where independent cell-volume quadrature and a 90-digit prism integral give +64.30 V/m, a 136.1% vector error. Both references include the implemented centered field stencil. An ordinary cubic-mesh control agrees within 3.562×10⁻¹⁰ relative.
+With the 3D FFT space-charge solver, cancellation in the eight-corner integrated Green function corrupts or reverses the field on highly anisotropic meshes, with error size and sign depending on compiler floating-point contraction. On a 128³-cell mesh of 1.280 mm × 1.280 µm × 1.280 mm, a symmetric eight-charge 1.000 nC source at reference Lorentz factor γ₀ = 2 gives vertical field −23.23 V/m (136.1% error, reversed sign) or +116.2 V/m (80.65% error, no fused multiply-add) in full-solver builds, and +46.46 V/m (27.74% error) in the kernel with fused multiply-add, against +64.30 V/m from cell-volume quadrature and a 90-digit prism integral. Both references include the implemented centered field stencil. An ordinary cubic-mesh control agrees within 4.496×10⁻¹⁰ relative.
 
 Setup: `taskset` on `PATH` and CPU 0 among the allowed CPUs; the script runs each case in a child process pinned to CPU 0.
 
-The script runs four public FFT solves with fixed positive sources and reads every nonzero deposited source cell. Independent 12- and 20-point Gauss–Legendre volume rules integrate a rationalized centered field stencil; a 90-digit logarithmic prism integral checks the wrong-sign case. A cubic mesh provides a control, and each serial child owns and finalizes one simulation.
+The script runs four public FFT solves with fixed positive sources and reads every nonzero deposited source cell. Independent 12- and 20-point Gauss–Legendre volume rules integrate a rationalized centered field stencil; a 90-digit logarithmic prism integral checks the first symmetric-mesh target. A cubic mesh provides a control, and each serial child owns and finalizes one simulation.
 """
 
 import json

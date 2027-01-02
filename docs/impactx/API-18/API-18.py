@@ -1,22 +1,23 @@
 """API-18: Marker insertion compresses field profiles and repeats linear maps in each piece
 
 `insert_element_every_ds()`, which places a thin element such as a `Marker` at regular spacing,
-splits the thick elements it falls in by copying them with a shorter `ds`, so each piece of a split
-`RFCavity`, `SoftQuadrupole` or `SoftSolenoid` holds a compressed copy of the whole field profile. A
-midpoint marker in a 1 m cavity with profile ½(1 − cos 2πs/L) cuts a 10 GeV electron's energy gain
-by 20.00%, to 0.1735 MeV instead of 0.2169 MeV; the unsplit cavity and ImpactX's own `nslice=2`
-subdivision match the analytic gain integral. Constant profiles are unaffected. It also splits
-`LinearMap` and `SpinMap`, documented as unsliceable, without an error, and each piece applies the
-whole map: a 60° `SpinMap` rotation becomes 120°.
+splits thick elements by copying them with a shorter `ds`, so each piece of a split `RFCavity`,
+`SoftQuadrupole`, `ChrSoftQuadrupole` or `SoftSolenoid` holds a compressed copy of the whole field
+profile. For a 1 m element with profile ½(1 − cos 2πs/L) and a midpoint marker, a 10 GeV electron's
+cavity gain drops 20.00% (0.1735 instead of 0.2169 MeV) and `ChrSoftQuadrupole` exit pₓ shifts from
+−1.601×10⁻³ to −1.425×10⁻³; unsplit and `nslice=2` runs match independent integrals. Constant
+profiles are unaffected. It also splits `LinearMap` and `SpinMap`, documented as unsliceable,
+without error, repeating each map whole: a 60° `SpinMap` rotation becomes 120°.
 
 The script splits each 1 m element at 0.5 m with a `Marker` and tracks a 10 GeV electron at x = 1
 mm, pₓ = 0.1 mrad through the unsplit element, `nslice=2` (profile elements) and the split copy,
 each in a fresh child process. The profile elements use f(s) = ½(1 − cos 2πs) over [0, 1] m
 (`cos_coefficients` [1, 0.5]): the cavity gain is compared with the ultrarelativistic integral
-mc²·∫f(s) sin(πs) ds, and the magnets with an RK4 integration of the paraxial quadrupole and
-canonical solenoid equations, for f(s) and for the compressed f(2s mod 1). `LinearMap` holds a 1 m
-drift matrix, `SpinMap` rotates the spin by 60° and `Programmable` drifts as in the documented
-how-to; constant profiles and an insertion at the element exit are the controls.
+mc²·∫f(s) sin(πs) ds, and the magnets with an RK4 integration of the paraxial quadrupole, nonlinear
+soft-quadrupole Maxwell-fringe and canonical solenoid equations, for f(s) and for the compressed
+f(2s mod 1). `LinearMap` holds a 1 m drift matrix, `SpinMap` rotates the spin by 60° and
+`Programmable` drifts as in the documented how-to; constant profiles and an insertion at the element
+exit are the controls.
 """
 
 import os
@@ -85,6 +86,8 @@ def run(config):
             el = elements.RFCavity(escale=1.0, freq=299792458.0 / 2, phase=-90.0, **field)
         elif kind == "SoftQuadrupole":
             el = elements.SoftQuadrupole(gscale=GSCALE, **field)
+        elif kind == "ChrSoftQuadrupole":
+            el = getattr(elements, kind)(gscale=GSCALE, **field)
         elif kind == "SoftSolenoid":
             el = elements.SoftSolenoid(bscale=BSCALE, unit=0, **field)
         elif kind == "LinearMap":
@@ -177,14 +180,35 @@ def f_profile(s, compressed):
     return 0.5 * (1 - math.cos(2 * math.pi * u))
 
 
+def f_profile_pp(s, compressed):
+    """Second derivative d^2f/ds^2 of the on-axis profile."""
+    u = (2 * s) % 1.0 if compressed else s
+    freq = 4 * math.pi if compressed else 2 * math.pi
+    return 0.5 * freq * freq * math.cos(2 * math.pi * u)
+
+
 def oracle_transverse(kind, compressed, n=4000):
-    """RK4 of the paraxial equations through the profile, from X0."""
+    """RK4 of the magnet equations through the profile, from X0."""
 
     def rhs(s, w):
         x, px, y, py = w
         if kind == "SoftQuadrupole":
             k = GSCALE * f_profile(s, compressed)
             return np.array([px, -k * x, py, k * y])
+        if kind == "ChrSoftQuadrupole":
+            # Vacuum Maxwell harmonic expansion: By = g x - (g''/12)(x^3 + 3 x y^2),
+            # Bx = g y - (g''/12)(y^3 + 3 y x^2); on y = py = 0, Bz = 0 and f'(0) = f'(1) = 0
+            # so canonical and mechanical momenta coincide at the ends.
+            k = GSCALE * f_profile(s, compressed)
+            kpp = GSCALE * f_profile_pp(s, compressed)
+            return np.array(
+                [
+                    px,
+                    -k * x + (kpp / 12.0) * (x**3 + 3.0 * x * y**2),
+                    py,
+                    k * y - (kpp / 12.0) * (y**3 + 3.0 * y * x**2),
+                ]
+            )
         # Canonical solenoid Hamiltonian H = ((px + a y)^2 + (py - a x)^2) / 2, a = bscale f / 2
         a = 0.5 * BSCALE * f_profile(s, compressed)
         vx, vy = px + a * y, py - a * x
@@ -236,8 +260,12 @@ def main():
     )
     defects.append(abs(rf["split"]["gain"] - gain_f) > 1e-3)
 
-    for kind in ("SoftQuadrupole", "SoftSolenoid"):
-        scale = f"gscale={GSCALE:g}/m^2" if kind == "SoftQuadrupole" else f"bscale={BSCALE:g}/m"
+    for kind in ("SoftQuadrupole", "ChrSoftQuadrupole", "SoftSolenoid"):
+        scale = (
+            f"gscale={GSCALE:g}/m^2"
+            if kind in ("SoftQuadrupole", "ChrSoftQuadrupole")
+            else f"bscale={BSCALE:g}/m"
+        )
         print(f"{kind}: {scale}; particle (x, px, y, py) at exit")
         ok, bad = oracle_transverse(kind, False), oracle_transverse(kind, True)
         print(f"  oracle RK4 f(s)        {fmt(ok)}")
@@ -257,7 +285,7 @@ def main():
 
     # Controls: a constant profile at the same step length, and an insertion at the exit.
     print("Controls (expected: split equals unsplit)")
-    for kind in ("RFCavity", "SoftQuadrupole", "SoftSolenoid"):
+    for kind in ("RFCavity", "SoftQuadrupole", "ChrSoftQuadrupole", "SoftSolenoid"):
         whole = child(dict(kind=kind, mode="unsplit", constant=True))
         halves = child(dict(kind=kind, mode="split", constant=True, steps=STEPS // 2))
         d_gain = abs(halves["gain"] - whole["gain"])

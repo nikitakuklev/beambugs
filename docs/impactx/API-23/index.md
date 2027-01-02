@@ -13,9 +13,9 @@ hide:
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-11-06 on ImpactX release [26.10](https://github.com/BLAST-ImpactX/impactx/tree/26.10) (`615921c`) |
-| Status | **Fixed upstream**: not reproduced on 2026-11-28 with ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad) (head build) |
 | Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1785]], fix, opened by others from this evidence |
-| Source | [thin-element paragraph in KnownElementsList.load_file](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/python.rst#L1211-L1218)<br>[append_thin_with_length()](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/impactx/madx_to_impactx.py#L324-L342)<br>[RFCAVITY dispatch](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/impactx/madx_to_impactx.py#L1463-L1478)<br>[ShortRF construction](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/impactx/madx_to_impactx.py#L1537-L1553) |
+| Source | [thin-element paragraph in `KnownElementsList.load_file`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/python.rst#L1211-L1218)<br>[`append_thin_with_length()`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/madx_to_impactx.py#L345-L363)<br>[`RFCAVITY` dispatch](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/madx_to_impactx.py#L1487-L1502)<br>[`ShortRF` construction](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/madx_to_impactx.py#L1561-L1577) |
 
 The MAD-X lattice-import documentation contains a malformed sentence combining “is a thin kick model” with “becomes”. It should state that a finite-length MAD-X RFCAVITY becomes ExactDrift + ShortRF + ExactDrift at `min_model="exact"`. A 1.600 m cavity correctly imports as a 0.8000 m drift, a zero-length ShortRF kick, and another 0.8000 m drift, so only the explanatory prose requires repair.
 
@@ -30,7 +30,7 @@ Run `python API-23.py` with [_slicing.py](../helpers/_slicing.py) in the same di
 
     The MAD-X lattice-import documentation contains a malformed sentence combining “is a thin kick model” with “becomes”. It should state that a finite-length MAD-X RFCAVITY becomes ExactDrift + ShortRF + ExactDrift at `min_model="exact"`. A 1.600 m cavity correctly imports as a 0.8000 m drift, a zero-length ShortRF kick, and another 0.8000 m drift, so only the explanatory prose requires repair.
 
-    Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx at tag `26.10`, and the run pinned to one CPU (`taskset -c <n>`); the script reads the Python usage manual from the clone, and the shared `_slicing` helper refuses to run on more CPUs.
+    Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx matching the version under test, and the run pinned to one CPU (`taskset -c <n>`); the script reads the Python usage manual from the clone, and the shared `_slicing` helper refuses to run on more CPUs.
 
     The script reads the Python usage manual from the clone and renders the RFCAVITY example with Docutils to check that the malformed sentence survives rendering. It imports inline finite-length and zero-length MAD-X cavities at all three model floors and compares their types and lengths with the documented drift-kick-drift construction. The shared helper caps numerical threads; temporary decks live beside this script and are removed on exit.
     """
@@ -46,6 +46,7 @@ Run `python API-23.py` with [_slicing.py](../helpers/_slicing.py) in the same di
     from contextlib import redirect_stdout
     from pathlib import Path
 
+    import impactx
     from _slicing import CPU
     from docutils.core import publish_parts
     from impactx.madx_to_impactx import read_lattice
@@ -127,7 +128,8 @@ Run `python API-23.py` with [_slicing.py](../helpers/_slicing.py) in the same di
 
     def main():
         versions = {
-            name: importlib.metadata.version(name) for name in ("impactx-noacc", "numpy", "docutils")
+            "impactx": impactx.__version__,
+            **{name: importlib.metadata.version(name) for name in ("numpy", "docutils")},
         }
         print(
             f"environment Python={sys.version.split()[0]} packages={versions} CPU={CPU} numerical_threads=1"

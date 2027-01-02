@@ -1,12 +1,12 @@
 """TRK-18: Low-energy `ExactDrift` corrupts co-moving arrival times
 
-At low energy, `ExactDrift` shifts the arrival time `t` of particles moving at the reference energy
-and direction, because its longitudinal-momentum radical subtracts the separately rounded terms (1/β
-− `pt`)² and 1/(βγ)², with β and γ those of the reference. Such particles must keep their relative
-arrival times, as a 90-digit evaluation of the drift confirms. For a proton (rest energy
-938.27208816 MeV) at 1 keV kinetic energy, a 1 m drift adds 0.002379 m (7.9 ps) to `t`, shifting the
-bunch centroid; off-energy and inclined particles get timing errors up to 0.002454 m and transverse
-errors up to 1.013e-7 m. At 1000 MeV the errors stay below 1e-16 m; at low energy their sign and
+At low energy, `ExactDrift` shifts the arrival time `t` of particles at the reference energy and
+direction, because its longitudinal-momentum radical subtracts the separately rounded terms (1/β −
+`pt`)² and 1/(βγ)² (reference velocity β and Lorentz factor γ). Co-moving particles must keep their
+relative arrival times, as a 90-digit drift evaluation confirms. For a proton (rest energy
+938.27208816 MeV) at 1 keV kinetic energy, a 1 m drift adds 0.002379 m (7.935 ps) to `t`, shifting
+the bunch centroid; off-energy and inclined particles acquire timing errors up to 0.002454 m and
+transverse errors up to 1.013e-7 m. At 1000 MeV errors stay below 1e-16 m; at low energy sign and
 size depend on floating-point rounding.
 
 The script drifts nine protons with the rest energy fixed at 938.27208816 MeV, spread in x, y and
@@ -96,13 +96,14 @@ def configure(sim):
 
 
 def environment():
+    import impactx
     from amrex import space3d as amr
     from impactx import Config
 
     print(
         f"Python {sys.version.split()[0]} numpy={np.__version__} "
         f"scipy={importlib.metadata.version('scipy')} "
-        f"impactx-noacc={importlib.metadata.version('impactx-noacc')} "
+        f"impactx={impactx.__version__} "
         f"pyamrex={amr.__version__}",
         flush=True,
     )
@@ -226,29 +227,41 @@ def main():
     finally:
         sim.finalize()
     base = results["zero_E0.001"]["dt"][0]
-    assert 0.002 < base < 0.003
     assert results["zero_Drift"]["max_t_error"] == 0
     assert results["zero_E1000"]["max_t_error"] == 0
     assert results["zero_L0"]["max_t_error"] == 0
     assert all(row["max_momentum_error"] == 0 for row in results.values())
-    for name in (
-        "zero_s7",
-        "zero_s128",
-        "zero_direct",
-        "zero_mass",
-        "zero_n1",
-        "zero_n4",
-        "zero_n5",
-    ):
-        assert abs(results[name]["dt"][0] - base) < 1e-16
-    for length in (0.125, 3.7, -0.25):
-        assert abs(results[f"zero_L{length:g}"]["dt"][0] - length * base) < 1e-16
     for slices in (1, 17):
-        assert 0.002 < results[f"spread_E0.001_s{slices}"]["max_t_error"] < 0.003
         assert results[f"spread_E1000_s{slices}"]["max_t_error"] < 1e-16
         assert results[f"spread_E1000_s{slices}"]["max_xy_error"] < 1e-17
+    reproduced = base != 0
+    if reproduced:
+        assert 0.002 < base < 0.003
+        for name in (
+            "zero_s7",
+            "zero_s128",
+            "zero_direct",
+            "zero_mass",
+            "zero_n1",
+            "zero_n4",
+            "zero_n5",
+        ):
+            assert abs(results[name]["dt"][0] - base) < 1e-16
+        for length in (0.125, 3.7, -0.25):
+            assert abs(results[f"zero_L{length:g}"]["dt"][0] - length * base) < 1e-16
+        for slices in (1, 17):
+            assert 0.002 < results[f"spread_E0.001_s{slices}"]["max_t_error"] < 0.003
+    else:
+        # A fixed map keeps every co-moving ExactDrift particle exact; off-energy and inclined
+        # particles keep only the rounding of the stored gamma0, one unit of which shifts the
+        # 1 keV spread case by 1.3e-9 m.
+        for name, row in results.items():
+            if name == "zero_ChrDrift":
+                continue
+            limit = 2e-9 if name.startswith("spread_") else 0
+            assert row["max_t_error"] <= limit, name
     print(f"Checked {len(results)} drift cases; momenta unchanged in every case.", flush=True)
-    print("DEFECT REPRODUCED", flush=True)
+    print("DEFECT REPRODUCED" if reproduced else "NOT REPRODUCED", flush=True)
 
 
 if __name__ == "__main__":

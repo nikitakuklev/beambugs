@@ -13,11 +13,11 @@ hide:
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-10-29 on ImpactX release [26.10](https://github.com/BLAST-ImpactX/impactx/tree/26.10) (`615921c`) |
-| Status | **Fixed upstream**: not reproduced on 2026-11-28 with ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad) (head build) |
 | Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1738]], fix |
 | Source | [`Thermal.H#L99-L108`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/particles/distribution/Thermal.H#L99-L108)<br>[`matched_scale_radius` at L162-L172](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/particles/distribution/Thermal.H#L162-L172)<br>[caller](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/initialization/InitDistribution.cpp#L310-L312)<br>[L354-L356](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/initialization/InitDistribution.cpp#L354-L356)<br>[sampler contract](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/particles/distribution/Thermal.H#L277-L290) |
 
-Initializing a `Thermal` distribution for a negatively charged species, such as electrons or H⁻, with positive focusing strength k and nonzero bunch charge returns NaN for every particle position, while the momenta are finite and the call returns normally. In the source, the radius calculation raises a self-field coefficient formed with the signed species charge to the power 2/3. Reversing the charge sign leaves the repulsive self-force unchanged, so the distribution must equal that of the opposite charge; an independent integration of Gauss's law with a Boltzmann density gives that finite solution. In the electron and H⁻ cases all 2049 positions are NaN, while positive species give finite positions and, at zero bunch charge, both signs give identical results.
+Initializing a `Thermal` distribution for a negatively charged species, such as electrons or H⁻, with positive focusing strength k and nonzero bunch charge returns NaN for every particle position, while momenta are finite and the call succeeds. The scale-radius calculation raises a self-field coefficient formed with the signed species charge to the power 2/3. Reversing the charge sign leaves the repulsive self-force unchanged, so the distribution matches the opposite charge; an independent integration of Gauss's law with a Boltzmann density gives that finite solution. For electrons and H⁻ all 2049 positions are NaN; positive species produce finite positions, and at zero bunch charge both signs match identically.
 
 Run `python IO-04.py`.
 
@@ -30,19 +30,20 @@ Run `python IO-04.py`.
 
     Initializing a `Thermal` distribution for a negatively charged species, such as electrons or H⁻,
     with positive focusing strength k and nonzero bunch charge returns NaN for every particle position,
-    while the momenta are finite and the call returns normally. In the source, the radius calculation
-    raises a self-field coefficient formed with the signed species charge to the power 2/3. Reversing
-    the charge sign leaves the repulsive self-force unchanged, so the distribution must equal that of
-    the opposite charge; an independent integration of Gauss's law with a Boltzmann density gives that
-    finite solution. In the electron and H⁻ cases all 2049 positions are NaN, while positive species
-    give finite positions and, at zero bunch charge, both signs give identical results.
+    while momenta are finite and the call succeeds. The scale-radius calculation raises a self-field
+    coefficient formed with the signed species charge to the power 2/3. Reversing the charge sign leaves
+    the repulsive self-force unchanged, so the distribution matches the opposite charge; an independent
+    integration of Gauss's law with a Boltzmann density gives that finite solution. For electrons and H⁻
+    all 2049 positions are NaN; positive species produce finite positions, and at zero bunch charge both
+    signs match identically.
 
     The script initializes `Thermal` distributions of 2049 particles for protons, H⁻, positrons and
     electrons at equal γ and intensity, for fixed-mass charges Z = ±1 and ±2, at zero and 10⁻²⁰ C bunch
     charge, and for a second parameter set with a halo, each in a fresh child process with the same
-    random seed. It checks whether negative-charge samples have finite positions, requires finite positive-charge and zero-charge controls, and compares opposite-sign samples and momenta. For opposite-sign pairs it integrates the spherical Gauss-law and
-    Boltzmann-density equations and requires identical finite solutions for both signs. Temporary arrays
-    are written beside the script and removed on exit.
+    random seed. It checks whether negative-charge samples have finite positions, requires finite
+    positive-charge and zero-charge controls, and compares opposite-sign samples and momenta. For
+    opposite-sign pairs it integrates the spherical Gauss-law and Boltzmann-density equations and
+    requires identical finite solutions for both signs.
     """
 
     import os
@@ -101,13 +102,14 @@ Run `python IO-04.py`.
 
 
     def environment():
+        import impactx
         from amrex import space3d as amr
         from impactx import Config
 
         print(
             f"Python {sys.version.split()[0]} numpy={np.__version__} "
             f"scipy={importlib.metadata.version('scipy')} "
-            f"impactx-noacc={importlib.metadata.version('impactx-noacc')} "
+            f"impactx={impactx.__version__} "
             f"pyamrex={amr.__version__}",
             flush=True,
         )

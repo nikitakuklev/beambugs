@@ -12,12 +12,12 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
 | Tags | <span class="bb-tag">known-limitation</span> <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Discussed in | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1694]] |
-| Source | [`BeamMonitor.cpp:257–269`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/diagnostics/BeamMonitor.cpp#L257-L269)<br>[`304–312`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/diagnostics/BeamMonitor.cpp#L304-L312)<br>[`397–402`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/diagnostics/BeamMonitor.cpp#L397-L402)<br>[`431–432`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/diagnostics/BeamMonitor.cpp#L431-L432)<br>[`493–496`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/diagnostics/BeamMonitor.cpp#L493-L496)<br>[monitor contract](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/dataanalysis/dataanalysis.rst#L11-L43)<br>[coordinate definitions](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/theory/coordinates_units.rst#L6-L17)<br>[openPMD 1.1.0 standard](https://github.com/openPMD/openPMD-standard/blob/1e1d1fe9fd5914628898ab36fb516c4cfc27eeca/STANDARD.md#L475-L514) |
+| Source | [`BeamMonitor.cpp#L257-L269`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/diagnostics/BeamMonitor.cpp#L257-L269)<br>[`BeamMonitor.cpp#L304-L312`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/diagnostics/BeamMonitor.cpp#L304-L312)<br>[`BeamMonitor.cpp#L406-L411`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/diagnostics/BeamMonitor.cpp#L406-L411)<br>[`BeamMonitor.cpp#L440-L441`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/diagnostics/BeamMonitor.cpp#L440-L441)<br>[`BeamMonitor.cpp#L502-L505`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/diagnostics/BeamMonitor.cpp#L502-L505)<br>[monitor contract](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/dataanalysis/dataanalysis.rst#L11-L43)<br>[coordinate definitions](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/theory/coordinates_units.rst#L6-L17)<br>[openPMD 1.1.0 standard](https://github.com/openPMD/openPMD-standard/blob/1e1d1fe9fd5914628898ab36fb516c4cfc27eeca/STANDARD.md#L475-L514) |
 
-With a BeamMonitor at a nonzero reference heading, reading the standard openPMD position-plus-positionOffset records combines local transverse deviations with laboratory reference coordinates. The sum omits the rotation required to obtain laboratory particle positions. In a 0.2000 rad bend example, the horizontal separation is 12.51 mm from the records instead of the geometrically correct 12.26 mm, a 2.034% error. Raw local coordinates, reference attributes, tracking maps, and aligned straight-line output are correct.
+With a `BeamMonitor` at a nonzero reference heading, adding the standard openPMD `position` and `positionOffset` records combines local transverse deviations with laboratory reference coordinates without rotating into the laboratory basis. Under the openPMD standard, those two records add component-wise in a common frame; rotating the local exit coordinates gives the laboratory positions. After a 0.2000 rad bend, the horizontal beam separation from the summed records is 12.51 mm instead of 12.26 mm, a 2.034% error. Raw local coordinates, custom reference attributes, tracking maps and aligned zero-heading output are unaffected.
 
 Run `python IO-05.py`.
 
@@ -28,23 +28,22 @@ Run `python IO-05.py`.
     ```python
     """IO-05: BeamMonitor additive position records omit the laboratory projection
 
-    With a BeamMonitor at a nonzero reference heading, reading the standard openPMD
-    position-plus-positionOffset records combines local transverse deviations with
-    laboratory reference coordinates. The sum omits the rotation required to obtain
-    laboratory particle positions. In a 0.2000 rad bend example, the horizontal
-    separation is 12.51 mm from the records instead of the geometrically correct
-    12.26 mm, a 2.034% error. Raw local coordinates, reference attributes, tracking
-    maps, and aligned straight-line output are correct.
+    With a `BeamMonitor` at a nonzero reference heading, adding the standard openPMD `position` and
+    `positionOffset` records combines local transverse deviations with laboratory reference coordinates
+    without rotating into the laboratory basis. Under the openPMD standard, those two records add
+    component-wise in a common frame; rotating the local exit coordinates gives the laboratory
+    positions. After a 0.2000 rad bend, the horizontal beam separation from the summed records is
+    12.51 mm instead of 12.26 mm, a 2.034% error. Raw local coordinates, custom reference attributes,
+    tracking maps and aligned zero-heading output are unaffected.
 
     Setup: run pinned to one CPU (`taskset -c <n>`), with `taskset` on `PATH`; the script refuses to run
     on more and pins its child processes to the same CPU.
 
-    Eight deterministic native cases run in fresh processes on one pinned CPU. A sector
-    Hamiltonian oscillator and independently integrated reference tangent provide
-    expected local coordinates and laboratory geometry. Straight, opposite-bend,
-    tilted-reference, closed-heading, encoding and metadata-only controls isolate
-    the geometry-output discrepancy. Temporary HDF5 files and child results live
-    beside the script and are removed on exit.
+    The script runs eight deterministic cases in fresh child processes covering straight transport,
+    opposite-sign and small bends, a tilted straight reference, a closed-heading line, file encoding
+    and metadata-only output. A sector-Hamiltonian oscillator and an independently integrated reference
+    tangent supply expected local coordinates and laboratory projections. Straight, closed-heading and
+    metadata-only cases serve as controls.
     """
 
     import json
@@ -93,8 +92,6 @@ Run `python IO-05.py`.
 
 
     def native(case, directory):
-        import importlib.metadata
-
         import h5py
         import impactx
         import numpy as np
@@ -187,7 +184,7 @@ Run `python IO-05.py`.
                 "python": sys.version,
                 "numpy": np.__version__,
                 "h5py": h5py.__version__,
-                "impactx_noacc": importlib.metadata.version("impactx-noacc"),
+                "impactx": impactx.__version__,
                 "impactx_module": impactx.__file__,
                 "config": impactx.Config.to_dict(),
             }
@@ -392,10 +389,10 @@ Run `python IO-05.py`.
                     import scipy
 
                     print(
-                        f"Python {sys.version.split()[0]} impactx-noacc={result['impactx_noacc']} "
+                        f"Python {sys.version.split()[0]} impactx={result['impactx']} "
                         f"numpy={result['numpy']} scipy={scipy.__version__} h5py={result['h5py']}; "
-                        "CPU, double, serial, SIMD width 4, HDF5, openPMD 1.1.0; "
-                        "12 fixed particles per case, no random seed",
+                        f"CPU, double, serial, SIMD width {result['config']['simd_size']}, "
+                        "HDF5, openPMD 1.1.0; 12 fixed particles per case, no random seed",
                         flush=True,
                     )
                 metrics.append(check(case, directory))

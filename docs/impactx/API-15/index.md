@@ -12,8 +12,9 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
-| Source | [`src/python/elements.cpp#L2239-L2251`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/elements.cpp#L2239-L2251)<br>[`src/elements/Programmable.cpp#L19-L57`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Programmable.cpp#L19-L57)<br>[`src/particles/PushAll.H#L105-L132`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/PushAll.H#L105-L132)<br>[`docs/source/usage/python.rst#L2323-L2352`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/python.rst#L2323-L2352) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
+| Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1832]], fix, opened by others from this evidence |
+| Source | [`src/python/elements.cpp#L2309-L2322`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/elements.cpp#L2309-L2322)<br>[`src/elements/Programmable.cpp#L19-L58`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/Programmable.cpp#L19-L58)<br>[`src/particles/PushAll.H#L111-L118`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/particles/PushAll.H#L111-L118)<br>[`#L140-L146`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/particles/PushAll.H#L140-L146)<br>[`docs/source/usage/python.rst#L2471-L2489`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/python.rst#L2471-L2489) |
 
 A `Programmable` element's reference-particle callback loses its changes to the reference particle unless the script holds a Python object for `sim.beam.ref` while tracking. The documented contract applies the reference update before beam transport with no such prerequisite, and analytic drift and energy-gain formulas give the required result. A 0.375 m programmable drift traversed over three periods at γ = 1.25 leaves the reference at s = 0 instead of 1.125 m, and an electron energy update leaves γ at 1.050 instead of 1.250, after which the beam's normalized momenta are off by up to 1.376×10⁻⁴. Holding `sim.beam.ref` gives the correct result, as the bundled example and tests do; holding only `sim.beam` or a copy of the reference does not.
 
@@ -252,7 +253,7 @@ Run `python API-15.py`.
     def verify_reference():
         rows = []
         # Vary gamma, reference direction, length, slice count, period count, and
-        # wrapper ownership independently of the discovery worker's fixtures.
+        # wrapper ownership across drift and energy-gain fixtures.
         for gamma, length, slices, periods, tilted in (
             (1.25, 0.375, 5, 3, True),
             (7.3, 0.14, 2, 2, False),

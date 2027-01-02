@@ -226,7 +226,7 @@ def provenance():
 def verify_reference():
     rows = []
     # Vary gamma, reference direction, length, slice count, period count, and
-    # wrapper ownership independently of the discovery worker's fixtures.
+    # wrapper ownership across drift and energy-gain fixtures.
     for gamma, length, slices, periods, tilted in (
         (1.25, 0.375, 5, 3, True),
         (7.3, 0.14, 2, 2, False),

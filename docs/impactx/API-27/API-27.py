@@ -1,12 +1,12 @@
 """API-27: MAD-X macro arguments inside longer names are not substituted
 
 Importing a MAD-X file whose macro builds a name from a formal argument, such as `setk(nn, vv):
-MACRO = { kq.nn = vv; };` with `EXEC, setk(f, ka);`, leaves the formal inside the name unreplaced:
-the reader substitutes only body tokens equal to a formal. MAD-X replaces the formal's text
-anywhere in the body, as its User Guide states and its examples use, so the call sets `kq.f`. A
-quadrupole with `K1 := kq.f` and `ka = 0.4` then silently imports with k = 0 instead of 0.4 m⁻²,
-the undefined `kq.f` being zero; a name built this way for an element of a `LINE` raises `Unknown
-line or element`. Formals that are whole tokens of the body are replaced correctly.
+MACRO = { kq.nn = vv; };` with `EXEC, setk(f, ka);`, leaves the formal inside the name unreplaced
+because the reader substitutes only whole-token matches. MAD-X replaces the formal's text anywhere
+in the body, as its User Guide states, so the call sets `kq.f`. A quadrupole with `K1 := kq.f` and
+`ka = 0.4` silently imports with k = 0 instead of 0.4 m⁻² (the undefined `kq.f` evaluates to zero),
+while an element name built this way for a `LINE` raises `Unknown line or element`. Whole-token
+formals are replaced correctly.
 
 The script writes small MAD-X files into a temporary directory and imports each with
 `lattice.load_file()`. Each macro builds a variable or element name from a formal argument, as
@@ -29,8 +29,8 @@ for name in (
 
 import tempfile
 import warnings
-from importlib.metadata import version
 
+import impactx
 from impactx import ImpactX
 from impactx.MADXParser import MADXInputError
 
@@ -95,7 +95,10 @@ def load(sim, path):
         try:
             sim.lattice.load_file(path)
         except MADXInputError as err:
-            return None, f"MADXInputError {os.path.basename(str(err.file))}:{err.line_number}: {err.message}"
+            err_file = os.path.basename(str(getattr(err, "file", None)))
+            err_line = getattr(err, "line_number", None)
+            err_msg = getattr(err, "message", str(err))
+            return None, f"MADXInputError {err_file}:{err_line}: {err_msg}"
     return [(el.to_dict()["type"], el.ds, el.to_dict().get("k")) for el in sim.lattice], None
 
 
@@ -104,7 +107,7 @@ def write(path, text):
         f.write(text)
 
 
-print(f"impactx-noacc {version('impactx-noacc')}")
+print(f"impactx {impactx.__version__}")
 sim = ImpactX()
 reproduced = False
 try:

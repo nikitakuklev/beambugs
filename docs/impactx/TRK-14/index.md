@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
 | Tags | <span class="bb-tag">extreme-regime</span> [?](../../methodology.md#tags) |
 | Issue | [[gh:https://github.com/BLAST-ImpactX/impactx/issues/1573]] |
-| Source | [`ChrUniformAcc.H#L172-L174`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ChrUniformAcc.H#L172-L174)<br>[`L204-L206`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ChrUniformAcc.H#L204-L206)<br>[`L273`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ChrUniformAcc.H#L273) |
+| Source | [`ChrUniformAcc.H#L172-L174`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/ChrUniformAcc.H#L172-L174)<br>[`L204-L206`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/ChrUniformAcc.H#L204-L206)<br>[`L273`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/ChrUniformAcc.H#L273) |
 
 `ChrAcc` with a tiny nonzero acceleration `ez` = qE/(mc²) (E the longitudinal electric field) divides a logarithm of a near-unity ratio and differences of nearly equal momenta by `ez`, so rounding corrupts the transverse map, the arrival time `t` and the reference time. A 65-digit quadrature of the documented Hamiltonian gives the correct values. For a proton at γ = 2 entering a 0.4 m element with `ez` = 1e-14 m⁻¹ at x = 0.01 m, `px` = 0.02, `x` exits at 0.01846 m instead of 0.01782 m, `t` is off by 0.002584 m and the reference `ct` is 0.4663 m instead of 0.4619 m. At `ez` = 1e-16 m⁻¹ the particle is not moved. Both signs fail.
 

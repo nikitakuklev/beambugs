@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
-| Source | [`MADXParser.py#L1416-L1434`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1416-L1434)<br>[`_parse_labeled_definition()`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L2039-L2061)<br>[`_parse_element_definition()`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L2063-L2126)<br>[`_parse_macro_definition()`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1923-L1926)<br>[`_parse_exec_command()`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1977)<br>[skipped](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1504-L1553)<br>[load_file contract](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L1209-L1211)<br>[MACRO section](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/doc/latexuguide/programflow.tex#L102-L117) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
+| Source | [`MADXParser.py#L1416-L1434`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/MADXParser.py#L1416-L1434)<br>[`_parse_labeled_definition()`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/MADXParser.py#L2039-L2061)<br>[`_parse_element_definition()`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/MADXParser.py#L2063-L2126)<br>[`_parse_macro_definition()`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/MADXParser.py#L1923-L1926)<br>[`_parse_exec_command()`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/MADXParser.py#L1977)<br>[skipped](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/MADXParser.py#L1504-L1553)<br>[`load_file` contract](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/python.rst#L1261-L1263)<br>[MACRO section](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/doc/latexuguide/programflow.tex#L102-L117) |
 
 Importing a MAD-X file that defines a macro without a parameter list, `name: MACRO = { … };`, raises `MADXInputError: Expected SEMICOLON, got EQUALS ('=')` at the definition, whether or not the macro is executed, so `lattice.load_file()` refuses the whole file. The MAD-X User Guide gives this as the first of its two macro forms, executed with `EXEC, name;`, and MAD-X reads such files without a warning. The same macro with an empty parameter list, `name(): MACRO = { … };`, imports and gives the MAD-X result: a body that changes a quadrupole's `K1` from 0.7 to 1.1 m⁻² yields the `Quad` strength k = 1.1 m⁻² after `EXEC`. Adding the empty parentheses avoids the error.
 
@@ -56,8 +56,8 @@ Run `python API-25.py`.
 
     import tempfile
     import warnings
-    from importlib.metadata import version
 
+    import impactx
     from impactx import ImpactX
     from impactx.MADXParser import MADXInputError
 
@@ -87,11 +87,14 @@ Run `python API-25.py`.
             try:
                 sim.lattice.load_file(path)
             except MADXInputError as err:
-                return None, f"MADXInputError {os.path.basename(str(err.file))}:{err.line_number}: {err.message}"
+                err_file = os.path.basename(str(getattr(err, "file", None)))
+                err_line = getattr(err, "line_number", None)
+                err_msg = getattr(err, "message", str(err))
+                return None, f"MADXInputError {err_file}:{err_line}: {err_msg}"
         return [(el.to_dict()["type"], el.ds, el.to_dict().get("k")) for el in sim.lattice], None
 
 
-    print(f"impactx-noacc {version('impactx-noacc')}")
+    print(f"impactx {impactx.__version__}")
     sim = ImpactX()
     results = {}
     reproduced = False

@@ -12,13 +12,13 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
 | Issue | [[gh:https://github.com/BLAST-ImpactX/impactx/issues/1771]] |
 | Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1776]], fix |
 | Discussed in | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1664#issuecomment-5706911843]] |
-| Source | [`ExactCFbend.H#L805-L859`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ExactCFbend.H#L805-L859)<br>[`CFbend.H#L373-L409`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/CFbend.H#L373-L409)<br>[`lineartransport.H#L75-L76`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/mixin/lineartransport.H#L75-L76) |
+| Source | [`ExactCFbend.H#L799-L853`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/ExactCFbend.H#L799-L853)<br>[`CFbend.H#L373-L409`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/CFbend.H#L373-L409)<br>[`lineartransport.H#L75-L76`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/mixin/lineartransport.H#L75-L76) |
 
-The linear maps of `ExactCFbend` and `CFbend`, used by `transfer_map()` and envelope tracking, have zero dispersion and a wrong path-length term when the gradient k₁ cancels the curvature focusing h² (h the curvature) up to rounding, as for k₁ = −h². The correct map is the finite zero-focusing limit, which the `ExactCFbend` particle push reproduces. For a 2 GeV kinetic-energy proton in a 1 m bend with h = 0.3 m⁻¹ and k₁ = −0.09 m⁻², the dispersion R₁₆ = ∂x/∂pₜ (pₜ the energy deviation) is 0 instead of −0.1583 m and the path-length term R₅₆ is 0.1135 m instead of 0.09685 m. The maps also return NaN: `ExactCFbend` at zero curvature, `CFbend` at exact cancellation and, in R₃₄ = ∂y/∂p_y, at zero gradient.
+The linear maps of `ExactCFbend` and `CFbend` (`transfer_map()` and envelope tracking) give zero dispersion and a wrong path-length term when gradient k₁ cancels curvature focusing h² (h the curvature) up to rounding, as for k₁ = −h². The finite zero-focusing limit is the exact map, reproduced by the `ExactCFbend` particle push. For a 2 GeV kinetic-energy proton in a 1 m bend with h = 0.3 m⁻¹ and k₁ = −0.09 m⁻², dispersion R₁₆ = ∂x/∂pₜ (pₜ the energy deviation) is 0 instead of −0.1583 m and path-length R₅₆ is 0.1135 m instead of 0.09685 m. NaN entries also appear: in `ExactCFbend` at zero curvature, and in `CFbend` at exact cancellation and (in R₃₄ = ∂y/∂p_y) zero gradient.
 
 Run `python ENV-04.py`.
 
@@ -29,14 +29,14 @@ Run `python ENV-04.py`.
     ```python
     """ENV-04: `ExactCFbend` and `CFbend` linear maps lose dispersion at cancelled horizontal focusing
 
-    The linear maps of `ExactCFbend` and `CFbend`, used by `transfer_map()` and envelope tracking, have
-    zero dispersion and a wrong path-length term when the gradient k₁ cancels the curvature focusing h²
-    (h the curvature) up to rounding, as for k₁ = −h². The correct map is the finite zero-focusing
-    limit, which the `ExactCFbend` particle push reproduces. For a 2 GeV kinetic-energy proton in a 1 m
-    bend with h = 0.3 m⁻¹ and k₁ = −0.09 m⁻², the dispersion R₁₆ = ∂x/∂pₜ (pₜ the energy deviation) is
-    0 instead of −0.1583 m and the path-length term R₅₆ is 0.1135 m instead of 0.09685 m. The maps also
-    return NaN: `ExactCFbend` at zero curvature, `CFbend` at exact cancellation and, in R₃₄ = ∂y/∂p_y,
-    at zero gradient.
+    The linear maps of `ExactCFbend` and `CFbend` (`transfer_map()` and envelope tracking) give zero
+    dispersion and a wrong path-length term when gradient k₁ cancels curvature focusing h² (h the
+    curvature) up to rounding, as for k₁ = −h². The finite zero-focusing limit is the exact map,
+    reproduced by the `ExactCFbend` particle push. For a 2 GeV kinetic-energy proton in a 1 m bend with
+    h = 0.3 m⁻¹ and k₁ = −0.09 m⁻², dispersion R₁₆ = ∂x/∂pₜ (pₜ the energy deviation) is 0 instead of
+    −0.1583 m and path-length R₅₆ is 0.1135 m instead of 0.09685 m. NaN entries also appear: in
+    `ExactCFbend` at zero curvature, and in `CFbend` at exact cancellation and (in R₃₄ = ∂y/∂p_y) zero
+    gradient.
 
     The script builds a 1 m `ExactCFbend` with h = 0.3 m⁻¹ and k₁ = −0.09 m⁻² for a 2 GeV proton and
     compares its `transfer_map()` with the exact solution of the linearized equations of motion, a
@@ -61,8 +61,7 @@ Run `python ENV-04.py`.
     ):
         os.environ[name] = "1"
 
-    from importlib.metadata import version
-
+    import impactx
     import numpy as np
     from impactx import ImpactX, RefPart, distribution, elements, push
 
@@ -121,7 +120,7 @@ Run `python ENV-04.py`.
         return f"{value + 0.0:.10g}"
 
 
-    print(f"impactx-noacc {version('impactx-noacc')}, numpy {np.__version__}")
+    print(f"impactx {impactx.__version__}, numpy {np.__version__}")
     sim = ImpactX()
     sim.particle_shape = 1
     sim.space_charge = False

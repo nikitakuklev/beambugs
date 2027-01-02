@@ -33,7 +33,8 @@ import signal
 import subprocess
 import sys
 import tempfile
-from importlib.metadata import version
+
+import impactx
 
 DS = 0.375  # drift length in m; the reference particle's path length s through it equals DS
 INPUTS = f"lattice.elements = d1\nd1.type = drift\nd1.ds = {DS!r}\n"
@@ -87,6 +88,9 @@ def child(case):
     check(f"track_reference() returned, s = {ref.s:.6g} m")
     sim.finalize()
     check(f"finalize() returned, amrex.initialized()={amr.initialized()}")
+    if amr.initialized():
+        # sim.finalize() leaves a caller-initialized AMReX active
+        amr.finalize()
 
 
 def status(code):
@@ -126,7 +130,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["--child"]:
     child(sys.argv[2])
     sys.exit(0)
 
-print(f"impactx-noacc {version('impactx-noacc')}")
+print(f"impactx {impactx.__version__}")
 print("inputs file: " + "; ".join(INPUTS.splitlines()))
 print(f"reference particle: electron, kinetic energy 25 MeV; expected path length s = {DS:g} m")
 crashes = 0

@@ -1,21 +1,22 @@
 """API-30: Inputs files ignore the documented element key `unit`, so SI strengths are read as rigidity-normalized
 
-The inputs-file reference documents the key `<name>.unit` for nine elements (`cfbend_exact`,
-`kicker`, `multipole_exact`, `plasma_lens_chromatic`, `quad_chromatic`, `quad_exact`, `quadedge`,
-`solenoid_softedge` and the tapered plasma lens), but the reader queries only `<name>.units`. With
-`<name>.unit = 1` (`T-m` for the kicker) the element keeps its default unit, so a strength given in
-T, T/m or T·m is taken as rigidity-normalized and acts Bρ times as strongly as intended, Bρ being
-the reference particle's magnetic rigidity in T·m. For a 2 GeV kinetic-energy proton (Bρ = 9.288
-T·m), a 0.02 T·m kick gives pₓ = 0.02 instead of 2.153×10⁻³. The run completes; the only signal is
-AMReX's unused-parameter notice. The key `<name>.units` and the Python argument `unit` work.
+The inputs-file reference documents the parameter key `<name>.unit` for nine elements
+(`cfbend_exact`, `kicker`, `multipole_exact`, `plasma_lens_chromatic`, `quad_chromatic`,
+`quad_exact`, `quadedge`, `solenoid_softedge` and the tapered plasma lens) and refers to
+`unit = 0` or `1` in the `gscale` text of `quadrupole_softedge_chromatic`, while the reader
+queries only `<name>.units`. With `<name>.unit = 1` (`T-m` for the kicker) all ten elements keep
+their default unit, so SI strengths are read as rigidity-normalized and act Bρ times as strongly
+as intended (Bρ is the magnetic rigidity in T·m). For a 2 GeV kinetic-energy proton
+(Bρ = 9.288 T·m), a 0.02 T·m kick gives pₓ = 0.02 instead of 2.153×10⁻³. Only AMReX's
+unused-parameter notice appears; `<name>.units` and Python `unit` work.
 
 The script runs one simulation per child process: each child reads a one-element lattice from an
 inputs file, tracks one off-axis proton through it and prints the element's unit setting and the
-final coordinates. For a kicker, a chromatic quadrupole and a soft-edge solenoid it writes the
-SI strength with the documented key `<name>.unit`, the same strength with `<name>.units`, and the
-strength divided by the rigidity Bρ, computed here, without a unit key. The last is the expected
-element, since the documentation defines the SI value as Bρ times the normalized one; closed-form
-maps of the kicker and the quadrupole check both readings.
+final coordinates. For a kicker, a chromatic quadrupole, a soft-edge solenoid and a chromatic
+soft-edge quadrupole it writes the SI strength with `<name>.unit`, the same strength with
+`<name>.units`, and the strength divided by the rigidity Bρ, computed here, without a unit key.
+The last is the expected element, since the documentation defines the SI value as Bρ times the
+normalized one; closed-form maps of the kicker and the quadrupole check both readings.
 """
 
 import os
@@ -35,7 +36,8 @@ import math
 import subprocess
 import sys
 import tempfile
-from importlib.metadata import version
+
+import impactx
 
 # Reference particle: proton of kinetic energy T = 2000 MeV. Magnetic rigidity
 # B rho = p / e = sqrt(T^2 + 2 T m c^2) / (c e), in T m with energies in eV (CODATA 2022).
@@ -48,12 +50,15 @@ X0, Y0 = 5.0e-3, 3.0e-3  # initial particle: x, y in m; px = py = t = pt = 0
 # inputs type: SI strengths, the SI value of the unit key, other keys. The documentation
 # (parameters.rst) gives each strength as "(SI value) / (magnetic rigidity in T-m) if unit = 0,
 # OR the SI value if unit = 1" (kicker: unit = dimensionless or T-m), and each element applies
-# S / rigidity when its unit is SI (Kicker.H L115, ChrQuad.H L115, SoftSol.H L412-L415).
+# S / rigidity when its unit is SI (Kicker.H L116, ChrQuad.H L115, SoftSol.H L412-L415,
+# ChrSoftQuad.H L201).
 ELEMENTS = {
     "kicker": ({"xkick": 0.02, "ykick": 0.0}, "T-m", {}),
     "quad_chromatic": ({"k": 10.0}, "1", {"ds": 0.5}),
     # default on-axis profile of the inputs file
     "solenoid_softedge": ({"bscale": 4.0}, "1", {"ds": 0.5}),
+    # default on-axis profile; parameters.rst documents .units, while its gscale text says unit = 0/1
+    "quadrupole_softedge_chromatic": ({"gscale": 10.0}, "1", {"ds": 0.5}),
 }
 VARIANTS = (
     ("documented", "SI strength, key <name>.unit as documented"),
@@ -156,7 +161,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["--child"]:
     child(sys.argv[2])
     sys.exit(0)
 
-print(f"impactx-noacc {version('impactx-noacc')}")
+print(f"impactx {impactx.__version__}")
 print(f"proton, kinetic energy {KIN_MEV:g} MeV: B rho = sqrt(T^2 + 2 T m c^2)/(c e) = {BRHO:.10g} T m")
 failures = 0
 with tempfile.TemporaryDirectory() as tmp:

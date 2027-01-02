@@ -12,7 +12,8 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2026-10-29 on ImpactX release [26.10](https://github.com/BLAST-ImpactX/impactx/tree/26.10) (`615921c`) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad) (head build) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1787]], fix, opened by others from this evidence |
 | Source | [`src/python/impactx/dashboard/Input/lattice/variable_handler.py#L128-L147`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Input/lattice/variable_handler.py#L128-L147)<br>[`src/python/impactx/dashboard/Input/lattice/ui.py#L137-L178`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Input/lattice/ui.py#L137-L178) |
@@ -36,8 +37,8 @@ Run `python API-16.py`.
     of −1.700 mm, with no error shown. Binding in index order or giving the drifts distinct names avoids
     it.
 
-    Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx at tag `26.10`; the script loads the
-    dashboard modules from it.
+    Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx matching the installed package; the
+    script loads the dashboard modules from it.
 
     The script loads fifteen unmodified dashboard modules from that clone, each checked equal to the
     installed copy, substitutes only the Trame UI construction and a state object that delivers every
@@ -45,7 +46,8 @@ Run `python API-16.py`.
     lengths to a variable L and change L. It exports each lattice with the dashboard's generator, tracks
     twelve particles at γ = 3.5 through it in a fresh child process and compares them with N drifts of
     the new length. Eight drifts bound in reverse order, and five and four with L decreased and
-    increased, show the bug; forward binding order and distinct names are the controls.
+    increased, test equal-element variable refresh; forward binding order and distinct names are the
+    controls.
     """
 
     import os
@@ -382,7 +384,7 @@ Run `python API-16.py`.
 
 
     def verify_variables(b):
-        rows = []
+        failures = []
         for count, order_kind, distinct, new_value in (
             (8, "reverse", False, 0.375),
             (8, "forward", False, 0.375),
@@ -437,11 +439,12 @@ Run `python API-16.py`.
             generated_error = float(np.max(abs(np.array(native_result["final"]) - generated_oracle)))
             assert generated_error < 3e-18
             assert abs(native_result["reference"]["s"] - generated_length) < 1e-14
-            if order_kind == "reverse" and not distinct:
-                assert after_flush != [new_value] * count
+            if after_flush != [new_value] * count:
+                # Forward binding order and distinct names are the controls.
+                assert order_kind == "reverse" and not distinct
                 assert error > 1e-6
+                failures.append(name)
             else:
-                assert after_flush == [new_value] * count
                 assert error < 3e-18
             repaired = []
             for _ in range(4):
@@ -463,9 +466,8 @@ Run `python API-16.py`.
                 events=events,
                 registry_count=len(b.state.lattice_elements_using_variables),
             )
-            rows.append(row)
             print("VARIABLES", json.dumps(row), flush=True)
-        return rows
+        return failures
 
 
     if __name__ == "__main__":
@@ -477,8 +479,8 @@ Run `python API-16.py`.
             print(
                 "Oracle: shared L requires total length N*L; x_f=x_i+N*L*px_i, y_f=y_i+N*L*py_i, t_f=t_i+N*L*pt_i/(gamma^2-1)"
             )
-            verify_variables(open_backend())
-            print("DEFECT REPRODUCED", flush=True)
+            failures = verify_variables(open_backend())
+            print("DEFECT REPRODUCED" if failures else "NOT REPRODUCED", flush=True)
 
     ```
 

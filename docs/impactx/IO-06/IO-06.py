@@ -1,16 +1,21 @@
 """IO-06: Source cannot reload empty BeamMonitor populations
 
-Loading a BeamMonitor file with zero saved particles through Source raises “Unallocated pointer passed during chunk loading.” instead of injecting an empty population. The reader passes a null buffer to openPMD even for a zero-length read. The same call is reached on MPI ranks assigned no particles when the file contains fewer particles than ranks. HDF5, JSON and TOML empty files fail in serial tests; one- and three-particle files preserve all tested coordinates and weights exactly.
+Loading a `BeamMonitor` file with zero saved particles through `Source` raises `Unallocated pointer
+passed during chunk loading.` instead of injecting an empty population. The reader resizes a pinned
+buffer to the local particle count and passes its null data pointer to openPMD even for a
+zero-length read. The same path is reached on MPI ranks assigned zero particles when a file contains
+fewer particles than ranks. Empty HDF5, JSON and TOML files fail in serial runs, whereas one- and
+three-particle files reload all coordinates and weights exactly.
 
 Setup: run pinned to one CPU (`taskset -c <n>`); the script refuses to run on more.
 
-Directly constructed zero-, one- and three-particle proton populations are written and reloaded
-through HDF5, JSON and TOML in both encodings and restoration modes. Independent HDF5 inspection and
-exact coordinate/weight sums establish the expected reads, while an existing sentinel checks empty
-injection. Temporary files live beside this script and are removed on exit.
+The script writes directly constructed zero-, one- and three-particle proton populations and reloads
+them through HDF5, JSON and TOML in both group and file encodings and both reference-restoration
+modes. Independent HDF5 inspection and exact coordinate and weight sums check the reloaded arrays,
+while an existing sentinel particle checks empty injection into a populated bunch. Nonempty one- and
+three-particle files serve as exact controls.
 """
 
-import importlib.metadata
 import os
 import platform
 import tomllib
@@ -32,6 +37,7 @@ if len(os.sched_getaffinity(0)) != 1:
     raise RuntimeError("Launch pinned to one CPU, for example taskset -c 5")
 
 import h5py
+import impactx
 import numpy as np
 from impactx import Config, ImpactX, ImpactXParIter, elements, push
 
@@ -79,10 +85,9 @@ def run(directory):
     ):
         raise RuntimeError("This reproducer requires openPMD with HDF5, JSON and TOML")
     print(
-        f"Python {platform.python_version()} impactx-noacc="
-        f"{importlib.metadata.version('impactx-noacc')} numpy={np.__version__} "
-        f"h5py={h5py.__version__}; CPU double serial SIMD={config['simd_size']}; "
-        "fixed particles, no random seed"
+        f"Python {platform.python_version()} impactx={impactx.__version__} "
+        f"numpy={np.__version__} h5py={h5py.__version__}; "
+        f"CPU double serial SIMD={config['simd_size']}; fixed particles, no random seed"
     )
     sim = ImpactX()
     try:

@@ -12,9 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
 | Tags | <span class="bb-tag">experimental</span> [?](../../methodology.md#tags) |
-| Source | [`CFbend.H#L171-L184`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/CFbend.H#L171-L184)<br>[spin push](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/CFbend.H#L327-L345)<br>[manual](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/parameters.rst#L2792-L2800) |
+| Source | [`CFbend.H#L171-L184`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/CFbend.H#L171-L184)<br>[spin push](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/CFbend.H#L327-L345)<br>[manual](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/parameters.rst#L3023-L3031) |
 
 With spin tracking (experimental), `CFbend` divides its spin coupling by k + (Gγh)², for gradient k, magnetic anomaly G and curvature h = 1/`rc`, which vanishes when the vertical focusing frequency √(−k) equals |Gγh|. The Thomas–BMT solution stays finite there; on the design orbit it is a rotation by GγhL about the vertical axis over length L. For electrons at γ = 0.5/G = 431.2 in a `CFbend` with `rc` = 1 m, `k` = −0.25 m⁻² and L = 0.31 m, all spin components are NaN while the orbit is correct. Nearby the spins are finite but wrong: at γ = 2 with G = 0.25 and the gradient detuned by a relative 1e-15, the error is 7.450e-5.
 

@@ -1,6 +1,6 @@
 """COL-07: ISR omits the particle path through the bend field
 
-With incoherent synchrotron radiation enabled in bends, mean energy loss and diffusion use the reference slice length instead of each particle's path through the magnetic field. A 1.000 m, 100.0 mrad bend with 30.00 mrad face angles has zero relative loss slope with horizontal displacement instead of 0.04003 m⁻¹. At 3.000 GeV and a 0.1000 mm offset, this omits 4.003 ppm of the bend's energy loss, about 0.04565 eV per pass. Refining or explicitly splitting the body preserves the error; the rectangular-face displacement term cancels physically.
+With incoherent synchrotron radiation enabled in bends, mean energy loss and diffusion use the reference slice length instead of each particle's path through the magnetic field. A 1.000 m, 100.0 mrad bend with 30.00 mrad face angles has zero relative loss slope with horizontal displacement instead of 0.04003 m⁻¹. For a 3.000 GeV electron at a 0.1000 mm offset, this omits 4.003 ppm of the bend's energy loss, about 0.04565 eV per pass. Refining or explicitly splitting the body preserves the error; the rectangular-face displacement term cancels physically.
 
 Setup: run pinned to one CPU (`taskset -c <n>`); the shared `_slicing` helper refuses to run on more, and child processes inherit that CPU.
 

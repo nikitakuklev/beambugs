@@ -2,19 +2,20 @@
 
 Initializing a `Thermal` distribution for a negatively charged species, such as electrons or H⁻,
 with positive focusing strength k and nonzero bunch charge returns NaN for every particle position,
-while the momenta are finite and the call returns normally. In the source, the radius calculation
-raises a self-field coefficient formed with the signed species charge to the power 2/3. Reversing
-the charge sign leaves the repulsive self-force unchanged, so the distribution must equal that of
-the opposite charge; an independent integration of Gauss's law with a Boltzmann density gives that
-finite solution. In the electron and H⁻ cases all 2049 positions are NaN, while positive species
-give finite positions and, at zero bunch charge, both signs give identical results.
+while momenta are finite and the call succeeds. The scale-radius calculation raises a self-field
+coefficient formed with the signed species charge to the power 2/3. Reversing the charge sign leaves
+the repulsive self-force unchanged, so the distribution matches the opposite charge; an independent
+integration of Gauss's law with a Boltzmann density gives that finite solution. For electrons and H⁻
+all 2049 positions are NaN; positive species produce finite positions, and at zero bunch charge both
+signs match identically.
 
 The script initializes `Thermal` distributions of 2049 particles for protons, H⁻, positrons and
 electrons at equal γ and intensity, for fixed-mass charges Z = ±1 and ±2, at zero and 10⁻²⁰ C bunch
 charge, and for a second parameter set with a halo, each in a fresh child process with the same
-random seed. It checks whether negative-charge samples have finite positions, requires finite positive-charge and zero-charge controls, and compares opposite-sign samples and momenta. For opposite-sign pairs it integrates the spherical Gauss-law and
-Boltzmann-density equations and requires identical finite solutions for both signs. Temporary arrays
-are written beside the script and removed on exit.
+random seed. It checks whether negative-charge samples have finite positions, requires finite
+positive-charge and zero-charge controls, and compares opposite-sign samples and momenta. For
+opposite-sign pairs it integrates the spherical Gauss-law and Boltzmann-density equations and
+requires identical finite solutions for both signs.
 """
 
 import os
@@ -73,13 +74,14 @@ def configure(sim):
 
 
 def environment():
+    import impactx
     from amrex import space3d as amr
     from impactx import Config
 
     print(
         f"Python {sys.version.split()[0]} numpy={np.__version__} "
         f"scipy={importlib.metadata.version('scipy')} "
-        f"impactx-noacc={importlib.metadata.version('impactx-noacc')} "
+        f"impactx={impactx.__version__} "
         f"pyamrex={amr.__version__}",
         flush=True,
     )

@@ -1,12 +1,13 @@
 """COL-02: ISR uses the electron classical radius for every species
 
 With incoherent synchrotron radiation (ISR) enabled, ImpactX uses the electron classical radius for
-every species, although the radiated power scales with the species radius r_q = q²/(4πε₀mc²).
-Classical radiation theory gives the ultrarelativistic fractional momentum loss over a path ds at
-bending radius ρ as (2/3)·r_q·(βγ)³·ds/ρ². A 7 TeV (kinetic) proton reference over 100 m at
-ρ = 2800 m loses 9.954×10⁻⁹ of its momentum instead of 5.421×10⁻¹², 1836 times too much. Electrons
-are correct, but ISR accepts any species, and an ion of mass M and charge Ze radiates M/(Z²mₑ) times
-too much; from the source, the same radius also sets the quantum-excitation variance.
+every species, although radiated power scales with the species radius r_q = q²/(4πε₀mc²) for charge
+q and mass m. Classical radiation theory gives the ultrarelativistic fractional momentum loss over
+a path ds at bending radius ρ as (2/3)·r_q·(βγ)³·ds/ρ², with βγ the dimensionless momentum. A 7 TeV
+kinetic-energy proton reference over 100 m at ρ = 2800 m loses 9.954×10⁻⁹ of its momentum instead
+of 5.421×10⁻¹², 1836 times too much. Electrons are unaffected, whereas an ion of mass M and charge
+Ze radiates and diffuses M/(Z²mₑ) times too much (mₑ the electron mass), including the
+quantum-excitation variance.
 
 The script tracks a 7 TeV proton reference through a 100 m `ExactSbend` with ρ = 2800 m, with
 first-order ISR applied to the reference particle. It compares the reference's fractional momentum

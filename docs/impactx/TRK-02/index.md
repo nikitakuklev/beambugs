@@ -13,12 +13,12 @@ hide:
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-10-27 on ImpactX release [26.10](https://github.com/BLAST-ImpactX/impactx/tree/26.10) (`615921c`) |
-| Status | **Fixed upstream**: not reproduced on 2026-11-28 with ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad) (head build) |
 | Tags | <span class="bb-tag">experimental</span> [?](../../methodology.md#tags) |
 | Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1779]], fix, opened by others from this evidence |
 | Source | [`RFCavity.H#L383-L386`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/RFCavity.H#L383-L386) |
 
-With spin tracking enabled (experimental in ImpactX), `RFCavity` rotates the spin incorrectly: one spin-coupling term omits the on-axis field profile, and two divide by √(1 + γ²) instead of the reference momentum βγ. Thomas–BMT spin precession vanishes where the field is zero and starts at the entrance with rate |dSₓ/ds| = E·`px`·(G + 1/(γ + 1)) for on-axis field E and magnetic anomaly G. For a proton at γ = 2, a cavity with `cos_coefficients=[0]` (no field) turns the spin from (0, 0, 1) to (−0.002864, −0.001091, 1.000); with E = 0.2 m⁻¹ and `px` = 0.001, the entrance rate is 3.294e-4 m⁻¹ instead of 4.252e-4 m⁻¹. Settings describing the same field give the same orbit but different spins; the orbit is unaffected.
+With spin tracking enabled (experimental in ImpactX), `RFCavity` rotates the spin incorrectly: one spin-coupling term omits the on-axis field profile, and two divide by √(1 + γ²) instead of βγ (γ the reference Lorentz factor, β = v/c). Thomas–BMT spin precession vanishes at zero field and starts at the entrance with rate |dSₓ/ds| = E·`px`·(G + 1/(γ + 1)) for on-axis field E and magnetic anomaly G. For a proton at γ = 2, `cos_coefficients=[0]` (no field) turns the spin from (0, 0, 1) to (−0.002864, −0.001091, 1.000); with E = 0.2 m⁻¹ and `px` = 0.001, the entrance rate is 3.294e-4 m⁻¹ instead of 4.252e-4 m⁻¹. The orbit is unaffected.
 
 Run `python TRK-02.py`.
 
@@ -30,13 +30,12 @@ Run `python TRK-02.py`.
     """TRK-02: `RFCavity` spin transport rotates spin without a field and uses `sqrt(1+pt²)` for βγ
 
     With spin tracking enabled (experimental in ImpactX), `RFCavity` rotates the spin incorrectly: one
-    spin-coupling term omits the on-axis field profile, and two divide by √(1 + γ²) instead of the
-    reference momentum βγ. Thomas–BMT spin precession vanishes where the field is zero and starts at the
-    entrance with rate |dSₓ/ds| = E·`px`·(G + 1/(γ + 1)) for on-axis field E and magnetic anomaly G. For
-    a proton at γ = 2, a cavity with `cos_coefficients=[0]` (no field) turns the spin from (0, 0, 1) to
+    spin-coupling term omits the on-axis field profile, and two divide by √(1 + γ²) instead of βγ (γ the
+    reference Lorentz factor, β = v/c). Thomas–BMT spin precession vanishes at zero field and starts at
+    the entrance with rate |dSₓ/ds| = E·`px`·(G + 1/(γ + 1)) for on-axis field E and magnetic anomaly G.
+    For a proton at γ = 2, `cos_coefficients=[0]` (no field) turns the spin from (0, 0, 1) to
     (−0.002864, −0.001091, 1.000); with E = 0.2 m⁻¹ and `px` = 0.001, the entrance rate is 3.294e-4 m⁻¹
-    instead of 4.252e-4 m⁻¹. Settings describing the same field give the same orbit but different spins;
-    the orbit is unaffected.
+    instead of 4.252e-4 m⁻¹. The orbit is unaffected.
 
     The script enables spin tracking and tracks a proton at 938.3 MeV kinetic energy (γ = 2) with
     initial spin (0, 0, 1). It first pushes an off-axis particle through a 0.7 m cavity with zero

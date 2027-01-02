@@ -12,9 +12,9 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
 | Tags | <span class="bb-tag">experimental</span> [?](../../methodology.md#tags) |
-| Source | [`src/python/impactx/madx_to_impactx.py:1707–1754`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/impactx/madx_to_impactx.py#L1707-L1754)<br>[__init__.py:22](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/__init__.py#L22-L22)<br>[62](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/__init__.py#L62-L62)<br>[`src/particles/ReferenceParticle.H:111–122`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/ReferenceParticle.H#L111-L122)<br>[`src/particles/ReferenceParticle.H:139–141`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/ReferenceParticle.H#L139-L141)<br>[`src/elements/Sol.H:116–123`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Sol.H#L116-L123)<br>[`src/elements/Sol.H:284–290`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Sol.H#L284-L290)<br>[zero-anomaly guard](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/tracking/particles.cpp#L109-L115)<br>[named-species contract](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/python.rst#L846-L854)<br>[load_file contract](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/python.rst#L888-L898)<br>[spin contract](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/parameters.rst#L2792-L2805) |
+| Source | [`src/python/impactx/madx_to_impactx.py#L1734-L1775`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/madx_to_impactx.py#L1734-L1775)<br>[`__init__.py#L22`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/__init__.py#L22)<br>[`#L62`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/__init__.py#L62)<br>[`ReferenceParticle.H#L111-L122`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/particles/ReferenceParticle.H#L111-L122)<br>[`ReferenceParticle.H#L142-L144`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/particles/ReferenceParticle.H#L142-L144)<br>[`Sol.H#L117-L124`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/Sol.H#L117-L124)<br>[`Sol.H#L285-L291`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/Sol.H#L285-L291)<br>[zero-anomaly guard](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/tracking/particles.cpp#L113-L120)<br>[named-species contract](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/python.rst#L956-L964)<br>[`load_file` contract](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/python.rst#L998-L1008)<br>[spin contract](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/parameters.rst#L3023-L3036) |
 
 With experimental spin tracking, importing a named electron beam through RefPart.load_file() after selecting protons retains the proton magnetic anomaly. At 150.0 MeV total energy, a 0.3500 T, 0.6000 m solenoid rotates an initially vertical unit spin to (−0.9216, 0.3881, 0) instead of (−0.4079, 0.9130, 0), a 0.5249 component error. An independent Thomas–BMT integration establishes the electron result. Explicitly setting the electron anomaly restores it, and imported orbital tracking remains unchanged.
 
@@ -38,7 +38,6 @@ Run `python API-19.py`.
     """
 
     import contextlib
-    import importlib.metadata
     import io
     import math
     import os
@@ -61,6 +60,7 @@ Run `python API-19.py`.
     if len(os.sched_getaffinity(0)) != 1:
         raise RuntimeError("Launch pinned to one CPU, for example taskset -c 5")
 
+    import impactx
     import numpy as np
     import scipy
     from impactx import Config, ImpactX, ImpactXParIter, RefPart, elements, read_beam
@@ -118,8 +118,8 @@ Run `python API-19.py`.
         if config["precision"] != "DOUBLE" or config["precision_particles"] != "DOUBLE":
             raise RuntimeError("This reproducer requires double precision")
         print(
-            f"Python {platform.python_version()} impactx-noacc="
-            f"{importlib.metadata.version('impactx-noacc')} numpy={np.__version__} "
+            f"Python {platform.python_version()} impactx="
+            f"{impactx.__version__} numpy={np.__version__} "
             f"scipy={scipy.__version__}; CPU double serial SIMD={config['simd_size']}; "
             "two fixed axial particles, no random seed"
         )

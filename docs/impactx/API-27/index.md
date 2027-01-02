@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
-| Source | [`MADXParser.py#L1964-L2022`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1964-L2022)<br>[L1945–L1962](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1945-L1962)<br>[`_read_identifier()`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L274-L295)<br>[`get_variable()`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1112-L1118)<br>[`exec_macro()`](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/mad_macro.c#L164-L213)<br>[`myrepl()`](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/mad_str.c#L69-L90)<br>[MACRO section](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/doc/latexuguide/programflow.tex#L119-L146)<br>[load_file contract](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L1209-L1211) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
+| Source | [`MADXParser.py#L1964-L2022`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/MADXParser.py#L1964-L2022)<br>[`#L1945-L1962`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/MADXParser.py#L1945-L1962)<br>[`_read_identifier()`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/MADXParser.py#L274-L295)<br>[`get_variable()`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/MADXParser.py#L1112-L1118)<br>[`exec_macro()`](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/mad_macro.c#L164-L213)<br>[`myrepl()`](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/mad_str.c#L69-L90)<br>[MACRO section](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/doc/latexuguide/programflow.tex#L119-L146)<br>[`load_file` contract](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/python.rst#L1261-L1263) |
 
-Importing a MAD-X file whose macro builds a name from a formal argument, such as `setk(nn, vv): MACRO = { kq.nn = vv; };` with `EXEC, setk(f, ka);`, leaves the formal inside the name unreplaced: the reader substitutes only body tokens equal to a formal. MAD-X replaces the formal's text anywhere in the body, as its User Guide states and its examples use, so the call sets `kq.f`. A quadrupole with `K1 := kq.f` and `ka = 0.4` then silently imports with k = 0 instead of 0.4 m⁻², the undefined `kq.f` being zero; a name built this way for an element of a `LINE` raises `Unknown line or element`. Formals that are whole tokens of the body are replaced correctly.
+Importing a MAD-X file whose macro builds a name from a formal argument, such as `setk(nn, vv): MACRO = { kq.nn = vv; };` with `EXEC, setk(f, ka);`, leaves the formal inside the name unreplaced because the reader substitutes only whole-token matches. MAD-X replaces the formal's text anywhere in the body, as its User Guide states, so the call sets `kq.f`. A quadrupole with `K1 := kq.f` and `ka = 0.4` silently imports with k = 0 instead of 0.4 m⁻² (the undefined `kq.f` evaluates to zero), while an element name built this way for a `LINE` raises `Unknown line or element`. Whole-token formals are replaced correctly.
 
 Run `python API-27.py`.
 
@@ -27,12 +27,12 @@ Run `python API-27.py`.
     """API-27: MAD-X macro arguments inside longer names are not substituted
 
     Importing a MAD-X file whose macro builds a name from a formal argument, such as `setk(nn, vv):
-    MACRO = { kq.nn = vv; };` with `EXEC, setk(f, ka);`, leaves the formal inside the name unreplaced:
-    the reader substitutes only body tokens equal to a formal. MAD-X replaces the formal's text
-    anywhere in the body, as its User Guide states and its examples use, so the call sets `kq.f`. A
-    quadrupole with `K1 := kq.f` and `ka = 0.4` then silently imports with k = 0 instead of 0.4 m⁻²,
-    the undefined `kq.f` being zero; a name built this way for an element of a `LINE` raises `Unknown
-    line or element`. Formals that are whole tokens of the body are replaced correctly.
+    MACRO = { kq.nn = vv; };` with `EXEC, setk(f, ka);`, leaves the formal inside the name unreplaced
+    because the reader substitutes only whole-token matches. MAD-X replaces the formal's text anywhere
+    in the body, as its User Guide states, so the call sets `kq.f`. A quadrupole with `K1 := kq.f` and
+    `ka = 0.4` silently imports with k = 0 instead of 0.4 m⁻² (the undefined `kq.f` evaluates to zero),
+    while an element name built this way for a `LINE` raises `Unknown line or element`. Whole-token
+    formals are replaced correctly.
 
     The script writes small MAD-X files into a temporary directory and imports each with
     `lattice.load_file()`. Each macro builds a variable or element name from a formal argument, as
@@ -55,8 +55,8 @@ Run `python API-27.py`.
 
     import tempfile
     import warnings
-    from importlib.metadata import version
 
+    import impactx
     from impactx import ImpactX
     from impactx.MADXParser import MADXInputError
 
@@ -121,7 +121,10 @@ Run `python API-27.py`.
             try:
                 sim.lattice.load_file(path)
             except MADXInputError as err:
-                return None, f"MADXInputError {os.path.basename(str(err.file))}:{err.line_number}: {err.message}"
+                err_file = os.path.basename(str(getattr(err, "file", None)))
+                err_line = getattr(err, "line_number", None)
+                err_msg = getattr(err, "message", str(err))
+                return None, f"MADXInputError {err_file}:{err_line}: {err_msg}"
         return [(el.to_dict()["type"], el.ds, el.to_dict().get("k")) for el in sim.lattice], None
 
 
@@ -130,7 +133,7 @@ Run `python API-27.py`.
             f.write(text)
 
 
-    print(f"impactx-noacc {version('impactx-noacc')}")
+    print(f"impactx {impactx.__version__}")
     sim = ImpactX()
     reproduced = False
     try:

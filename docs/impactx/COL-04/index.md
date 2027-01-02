@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
-| Source | [`Gauss2p5dPush.cpp#L62-L147`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/spacecharge/Gauss2p5dPush.cpp#L62-L147)<br>[caller](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/spacecharge/Gauss2p5dPush.cpp#L240-L299)<br>[manual](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/parameters.rst#L2462-L2480)<br>[`Gauss2p5dPush.cpp#L146`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/Gauss2p5dPush.cpp#L146)<br>[initial-interval estimate](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/Gauss2p5dPush.cpp#L63-L70)<br>[`pz −= (eintz + pz_push_const)·Fz·push_consts`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/Gauss2p5dPush.cpp#L303-L309)<br>[lines 242–246](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/Gauss2p5dPush.cpp#L242-L246)<br>[`HandleSpacecharge.cpp`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/HandleSpacecharge.cpp#L48-L63) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
+| Source | [`Gauss2p5dPush.cpp#L63-L148`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/particles/spacecharge/Gauss2p5dPush.cpp#L63-L148)<br>[`Gauss2p5dPush.cpp#L242-L309`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/particles/spacecharge/Gauss2p5dPush.cpp#L242-L309)<br>[manual](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/parameters.rst#L2602-L2620)<br>[`HandleSpacecharge.cpp#L49-L64`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/particles/spacecharge/HandleSpacecharge.cpp#L49-L64) |
 
-`Gauss2p5D` space charge evaluates its transverse forces and longitudinal kick with a quadrature that treats the initial interval [0, δ], δ = `gauss_taylor_delta`, separately, then divides that interval's contribution by three a second time when completing the Simpson sum. The resulting bias does not vanish as the number of quadrature points grows. Direct integration of the Gaussian Coulomb convolution and its potential gives the correct values. With δ = 0.01, 4001 points and aspect ratio σy/σx = 4, a particle at (x, y) = (σx, 0.6σy) has relative errors of −2.312×10⁻⁴ in px and −8.103×10⁻⁴ in py, and the transverse-position-dependent part of the longitudinal kick at (0, σy) has −7.684×10⁻⁴. At the default 101 points, ordinary Simpson discretization error adds to this bias.
+`Gauss2p5D` space charge computes its transverse forces and longitudinal kick with a quadrature that evaluates the initial interval [0, δ] (δ = `gauss_taylor_delta`) as a complete trapezoidal integral, then divides it by three alongside the unnormalized Simpson sum on [δ, 1]. The resulting bias persists as the quadrature resolution grows; direct integration of the Gaussian Coulomb convolution and potential gives the exact values. At δ = 0.01, 4001 points and rms-width ratio σy/σx = 4, a particle at (σx, 0.6σy) has relative kick errors of −2.312×10⁻⁴ in px and −8.103×10⁻⁴ in py, and the transverse-dependent longitudinal kick at (0, σy) errs by −7.684×10⁻⁴. At the default 101 points, Simpson discretization error adds to this bias.
 
 Run `python COL-04.py`.
 
@@ -26,14 +26,14 @@ Run `python COL-04.py`.
     ```python
     """COL-04: `Gauss2p5D` underweights the initial quadrature interval
 
-    `Gauss2p5D` space charge evaluates its transverse forces and longitudinal kick with a quadrature
-    that treats the initial interval [0, δ], δ = `gauss_taylor_delta`, separately, then divides that
-    interval's contribution by three a second time when completing the Simpson sum. The resulting bias
-    does not vanish as the number of quadrature points grows. Direct integration of the Gaussian Coulomb
-    convolution and its potential gives the correct values. With δ = 0.01, 4001 points and aspect ratio
-    σy/σx = 4, a particle at (x, y) = (σx, 0.6σy) has relative errors of −2.312×10⁻⁴ in px and
-    −8.103×10⁻⁴ in py, and the transverse-position-dependent part of the longitudinal kick at (0, σy)
-    has −7.684×10⁻⁴. At the default 101 points, ordinary Simpson discretization error adds to this bias.
+    `Gauss2p5D` space charge computes its transverse forces and longitudinal kick with a quadrature
+    that evaluates the initial interval [0, δ] (δ = `gauss_taylor_delta`) as a complete trapezoidal
+    integral, then divides it by three alongside the unnormalized Simpson sum on [δ, 1]. The resulting
+    bias persists as the quadrature resolution grows; direct integration of the Gaussian Coulomb
+    convolution and potential gives the exact values. At δ = 0.01, 4001 points and rms-width ratio
+    σy/σx = 4, a particle at (σx, 0.6σy) has relative kick errors of −2.312×10⁻⁴ in px and
+    −8.103×10⁻⁴ in py, and the transverse-dependent longitudinal kick at (0, σy) errs by −7.684×10⁻⁴.
+    At the default 101 points, Simpson discretization error adds to this bias.
 
     The script builds deterministic sources from eight-point elliptical rings in longitudinal bins,
     so that the model's measured widths are exact, and records one `Gauss2p5D` kick on zero-weight

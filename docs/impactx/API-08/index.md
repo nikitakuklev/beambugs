@@ -12,10 +12,11 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2026-10-28 on ImpactX release [26.10](https://github.com/BLAST-ImpactX/impactx/tree/26.10) (`615921c`) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad) (head build) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1787]], fix, opened by others from this evidence |
-| Source | [`helper.py#L35-L63`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Toolbar/file_imports/python/helper.py#L35-L63)<br>[`cyclotron/run_cyclotron.py` example](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Toolbar/examples_loader/loader.py#L18-L31) |
+| Source | [`helper.py#L35-L63`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Toolbar/file_imports/python/helper.py#L35-L63)<br>[`cyclotron/run_cyclotron.py` example](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/dashboard/Toolbar/examples_loader/loader.py#L18-L31) |
 
 The ImpactX dashboard's import of Python input files ignores `set_species()` and keeps its electron mass and charge defaults, so the bundled `cyclotron/run_cyclotron.py` example, which sets a proton reference, imports as an electron. Importing a script must preserve the species it defines; replacing `set_species("proton")` with explicit mass and charge setters does preserve it. At the example's 4 keV kinetic energy K the imported magnetic rigidity is −2.137×10⁻⁴ T·m instead of +9.139×10⁻³ T·m, the proton value of Bρ = √(K(K + 2mc²))/(qc).
 
@@ -35,8 +36,8 @@ Run `python API-08.py`.
     example's 4 keV kinetic energy K the imported magnetic rigidity is −2.137×10⁻⁴ T·m instead of
     +9.139×10⁻³ T·m, the proton value of Bρ = √(K(K + 2mc²))/(qc).
 
-    Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx at tag `26.10`; the script loads the
-    dashboard modules from it.
+    Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx matching the version under test; the
+    script loads the dashboard modules and bundled cyclotron example from it.
 
     The script loads the dashboard's unmodified parser modules from that clone behind package shells,
     replacing only the reactive state object so that no Trame web UI or server is needed, and parses the
@@ -128,8 +129,7 @@ Run `python API-08.py`.
             {key: values[key] for key in ("mass_MeV", "charge_qe", "kin_energy_MeV")},
         )
         assert values["kin_energy_MeV"] == 0.004
-        assert values["mass_MeV"] == defaults.DEFAULT_VALUES["mass_MeV"]
-        assert values["charge_qe"] == -1
+        assert values["charge_qe"] != 0
         # Establish proton rest energy independently from the constants used by the core.
         with localcontext() as ctx:
             ctx.prec = 60
@@ -138,10 +138,11 @@ Run `python API-08.py`.
             expected_proton = float(
                 (Decimal("0.004") * (Decimal("0.004") + 2 * proton_mass)).sqrt() * 1000000 / c
             )
-            expected_electron = float(
-                -(Decimal("0.004") * (Decimal("0.004") + 2 * Decimal(str(values["mass_MeV"])))).sqrt()
+            expected_imported = float(
+                (Decimal("0.004") * (Decimal("0.004") + 2 * Decimal(str(values["mass_MeV"])))).sqrt()
                 * 1000000
                 / c
+                / Decimal(str(values["charge_qe"]))
             )
         original = RefPart().set_species("proton").set_kin_energy_MeV(0.004)
         imported = (
@@ -153,9 +154,10 @@ Run `python API-08.py`.
         np.testing.assert_allclose(original.mass_MeV, float(proton_mass), rtol=3e-16, atol=0)
         # The core forms gamma^2-1 at K/m=4.3e-6. Bound the resulting cancellation
         # by four double-precision ulps in gamma^2-1, rather than an arbitrary tolerance.
+        bounds = {}
         for label, ref, expected in (
             ("proton", original, expected_proton),
-            ("imported", imported, expected_electron),
+            ("imported", imported, expected_imported),
         ):
             bg2 = float(
                 (Decimal(str(ref.kin_energy_MeV)) / Decimal(str(ref.mass_MeV)))
@@ -163,6 +165,7 @@ Run `python API-08.py`.
             )
             relative_bound = 4 * np.finfo(float).eps / bg2
             assert abs(ref.rigidity_Tm / expected - 1) < relative_bound
+            bounds[label] = relative_bound
             print(
                 f"C1 {label} mass_MeV={ref.mass_MeV:.15g} q={ref.charge_qe:g} Brho={ref.rigidity_Tm:.15g} analytic={expected:.15g} relerr={ref.rigidity_Tm / expected - 1:.3g}"
             )
@@ -171,6 +174,11 @@ Run `python API-08.py`.
         )
         assert control["charge_qe"] == 1 and control["mass_MeV"] == 938.2720894282573
         print("C1 explicit-setter control preserves proton mass and charge")
+        return (
+            abs(imported.rigidity_Tm / expected_proton - 1) >= bounds["proton"]
+            or imported.charge_qe != original.charge_qe
+            or not np.isclose(imported.mass_MeV, original.mass_MeV, rtol=3e-16, atol=0)
+        )
 
 
     if __name__ == "__main__":
@@ -178,8 +186,8 @@ Run `python API-08.py`.
             f"Python {sys.version.split()[0]} impactx={impactx.__version__} numpy={np.__version__}",
             flush=True,
         )
-        case1()
-        print("DEFECT REPRODUCED", flush=True)
+        defect = case1()
+        print("DEFECT REPRODUCED" if defect else "NOT REPRODUCED", flush=True)
 
     ```
 

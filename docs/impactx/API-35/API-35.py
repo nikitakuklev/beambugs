@@ -1,24 +1,24 @@
 """API-35: `abort_on_unused_inputs` segfaults before startup, fails to change enforcement after startup, and cannot read the default
 
-The documented `abort_on_unused_inputs` property of an `ImpactX` simulation, set to 1, should make
-a run fail at completion when an input parameter was never read. Set on a new simulation object
-before `init_grids()`, it terminates the Python process with a segmentation fault (signal 11). Set
-after `init_grids()`, it reads back as 1, yet finalization succeeds with an unused parameter,
-because AMReX reads the flag only at startup; setting 0 after startup likewise leaves an abort
-requested at startup in force. Reading the property after a default startup raises `RuntimeError:
-ParmParse: failed to parse false due to unknown symbol false`. Passing
-`amrex.abort_on_unused_inputs=1` to `amrex.initialize()` enforces the check.
+Setting `abort_on_unused_inputs` to 1 on an `ImpactX` simulation should fail a run at completion
+when an input parameter is unused. Set before `init_grids()`, both `abort_on_unused_inputs` and
+`abort_on_warning_threshold` terminate Python with a segmentation fault (signal 11). Set after
+`init_grids()`, `abort_on_unused_inputs` reads back as 1 yet finalization succeeds with an unused
+key, because AMReX reads the flag only at startup; setting 0 likewise leaves a startup-enabled
+abort in force, while `abort_on_warning_threshold` works after startup. Reading
+`abort_on_unused_inputs` after a default startup raises `RuntimeError` when parsing `false` as an
+integer. Passing `amrex.abort_on_unused_inputs=1` to `amrex.initialize()` and finalizing AMReX
+enforces the check.
 
-The script runs seven cases, each in its own child process with a new `ImpactX` object and an
-inputs file whose lattice is one 0.375 m drift; five of the files add a key that nothing reads,
-and every child that reaches tracking carries a 25 MeV electron reference particle through the
-drift and finalizes. It sets the property to 1 before and after `init_grids()`, reads it after a
-default startup, and sets it to 0 after a startup that passed `amrex.abort_on_unused_inputs=1` to
-`amrex.initialize()`. The controls are a default run, which lists the unused key and finalizes,
-and two runs with that startup argument, which finalize when every key is read and raise
-`RuntimeError: ERROR: unused ParmParse variables.` when one is not. The child that sets the
-property before `init_grids()` ends with signal 11 while the script itself exits normally and
-prints the verdict.
+The script runs nine cases, each in its own child process with a new `ImpactX` object and an
+inputs file whose lattice is one 0.375 m drift; five of the files add a key that nothing reads.
+It sets `abort_on_unused_inputs` to 1 before and after `init_grids()`, reads it after a default
+startup, sets it to 0 after a startup that passed `amrex.abort_on_unused_inputs=1` to
+`amrex.initialize()`, and sets `abort_on_warning_threshold` to `"high"` before and after
+`init_grids()` with an undefined hook name that triggers a high-priority warning. The controls are
+a default unused-key run, two startup-argument runs (finalizing AMReX when caller-owned), and the
+post-startup `abort_on_warning_threshold` run, which aborts on the warning. The pre-startup setter
+children end with signal 11 while the script exits normally and prints the verdict.
 """
 
 import os
@@ -38,7 +38,8 @@ import signal
 import subprocess
 import sys
 import tempfile
-from importlib.metadata import version
+
+import impactx
 
 DS = 0.375  # drift length in m; the reference particle's path length s through it equals DS
 LATTICE = f"lattice.elements = d1\nd1.type = drift\nd1.ds = {DS!r}\n"
@@ -46,11 +47,13 @@ UNUSED = "probe.deliberately_unused"
 UNUSED_LINE = f"{UNUSED} = 731"  # read by nothing, so AMReX lists it as unused
 UNUSED_ERROR = "ERROR: unused ParmParse variables."  # AMReX's message when it enforces the check
 FINALIZE_RAISED = 40  # child exit status after finalize() raised RuntimeError(UNUSED_ERROR)
+WARNING_RAISED = 41  # child exit status after track_particles() raised on a high-priority warning
 # The startup argument that enables the check; throw_exception=1 is what ImpactX's own startup
 # sets, so AMReX's abort reaches Python as a RuntimeError.
 AMREX_ARGS = ["amrex.abort_on_unused_inputs=1", "amrex.throw_exception=1"]
 STARTUP = "amrex.initialize() with amrex.abort_on_unused_inputs=1"
 RAISES = f"status={FINALIZE_RAISED}, finalize() raises RuntimeError: {UNUSED_ERROR}"
+WARNING_EXPECTED = f"status={WARNING_RAISED}, track_particles() raises RuntimeError on priority 'high' warning"
 
 # case: (what the child does, inputs file carries the unused key, control)
 CASES = {
@@ -64,6 +67,16 @@ CASES = {
         f"{STARTUP}, init_grids(), abort_on_unused_inputs = 0, unused key",
         True,
         False,
+    ),
+    "warning-setter-before-init": (
+        "abort_on_warning_threshold = 'high', init_grids(), unknown hook warning",
+        False,
+        False,
+    ),
+    "warning-setter-after-init": (
+        "init_grids(), abort_on_warning_threshold = 'high', unknown hook warning",
+        False,
+        True,
     ),
 }
 
@@ -92,15 +105,30 @@ def set_flag(sim, value, stage):
     read_flag(sim, "after the setter")
 
 
+def set_warning_threshold(sim, value, stage):
+    check(f"setting abort_on_warning_threshold = {value!r} {stage}")
+    try:
+        sim.abort_on_warning_threshold = value
+    except Exception as err:  # noqa: BLE001 -- reported; the case's outcome decides
+        check(f"setter raised {type(err).__name__}: {err}")
+        return
+    check("setter returned")
+    read = sim.abort_on_warning_threshold
+    check(f"abort_on_warning_threshold after the setter -> {read!r} ({type(read).__name__})")
+
+
 def child(case, unused):
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))  # no core file from a crashing case
     import amrex.space3d as amr
+    import numpy as np
     from impactx import ImpactX, RefPart
 
     sim = ImpactX()
     check(f"new ImpactX object, amrex.initialized()={amr.initialized()}")
     if case == "setter-before-init":
         set_flag(sim, 1, "before init_grids()")
+    if case == "warning-setter-before-init":
+        set_warning_threshold(sim, "high", "before init_grids()")
     if case == "default-getter":
         read_flag(sim, "before startup")
     if case.startswith("amrex-startup-flag"):
@@ -109,6 +137,9 @@ def child(case, unused):
         read_flag(sim, "after amrex.initialize()")
     sim.diagnostics = False
     sim.tiny_profiler = False
+    if case.startswith("warning-"):
+        sim.space_charge = False
+        sim.slice_step_diagnostics = False
     sim.init_grids()
     check("init_grids() returned")
     if case == "default-getter":
@@ -117,15 +148,41 @@ def child(case, unused):
         set_flag(sim, 1, "after init_grids()")
     if case == "amrex-startup-flag-late-disable":
         set_flag(sim, 0, "after init_grids()")
+    if case == "warning-setter-after-init":
+        set_warning_threshold(sim, "high", "after init_grids()")
     sim.load_inputs_file("inputs.in")
     sim.init_lattice_elements_from_inputs()
     check("inputs file loaded" + (f" with the unused key {UNUSED_LINE}" if unused else ""))
-    ref = RefPart().set_species("electron").set_kin_energy_MeV(25.0)
-    sim.track_reference(ref)
-    check(f"track_reference() returned, s = {ref.s:.6g} m")
+    if case.startswith("warning-"):
+        # An undefined hook name records a WarnPriority::high warning in early_param_check()
+        sim.hook["probe_unknown_hook"] = lambda _: None
+        ref = sim.beam.ref.set_species("electron").set_kin_energy_MeV(25.0)
+        one = np.ones(1)
+        qm_eev = ref.charge_qe / (ref.mass_MeV * 1.0e6)
+        sim.beam.add_n_particles(0 * one, 0 * one, 0 * one, 0 * one, 0 * one, 0 * one, qm_eev, w=one)
+        check("calling track_particles() with undefined hook name")
+        try:
+            sim.track_particles()
+        except RuntimeError as err:
+            if "priority 'high'" not in str(err):
+                raise
+            check("track_particles() raised RuntimeError on priority 'high' warning")
+            sim.finalize()
+            if amr.initialized():
+                amr.finalize()
+            sys.stdout.flush()
+            os._exit(WARNING_RAISED)
+        check("track_particles() returned")
+    else:
+        ref = RefPart().set_species("electron").set_kin_energy_MeV(25.0)
+        sim.track_reference(ref)
+        check(f"track_reference() returned, s = {ref.s:.6g} m")
     check("calling finalize()")
     try:
         sim.finalize()
+        if amr.initialized():
+            # sim.finalize() shuts down only an AMReX that ImpactX itself started
+            amr.finalize()
     except RuntimeError as err:
         if str(err) != UNUSED_ERROR:
             raise
@@ -142,6 +199,8 @@ def status(code):
         return f"status={code} (signal {-code}, {signal.Signals(-code).name})"
     if code == FINALIZE_RAISED:
         return f"status={code} (finalize() raised RuntimeError: {UNUSED_ERROR})"
+    if code == WARNING_RAISED:
+        return f"status={code} (track_particles() raised RuntimeError on priority 'high' warning)"
     return f"status={code}"
 
 
@@ -165,6 +224,14 @@ def run(tmp, case, unused):
     checks = [ln for ln in lines if ln.startswith("CHECK ")]
     # AMReX lists keys that nothing read under "Unused ParmParse Variables:" as [TOP]::<key>
     listed = any(ln.strip().startswith(f"[TOP]::{UNUSED}(") for ln in lines)
+    if case.startswith("warning-"):
+        valid = (
+            proc.returncode == WARNING_RAISED
+            and "CHECK track_particles() raised RuntimeError on priority 'high' warning" in checks
+        ) or (proc.returncode == 0 and "CHECK track_particles() returned" in checks)
+        if proc.returncode >= 0 and not valid:
+            raise RuntimeError(f"{case} failed: {status(proc.returncode)}\n{proc.stdout[-3000:]}")
+        return proc.returncode, checks, listed
     # A child that is not killed by a signal tracks through the drift and either finalizes or
     # exits after finalize() raised; anything else is a failed run, not an outcome.
     tracked = f"CHECK track_reference() returned, s = {DS:g} m" in checks
@@ -173,9 +240,9 @@ def run(tmp, case, unused):
     return proc.returncode, checks, listed
 
 
-def flag_read(checks, stage):
+def flag_read(checks, stage, prop="abort_on_unused_inputs"):
     """The child's reading of the property at stage, as 'read <stage> -> <value or error>'."""
-    prefix = f"CHECK abort_on_unused_inputs {stage} -> "
+    prefix = f"CHECK {prop} {stage} -> "
     value = next((ln.removeprefix(prefix) for ln in checks if ln.startswith(prefix)), "no value")
     return f"read {stage} -> {value}"
 
@@ -188,6 +255,14 @@ def evaluate(case, code, checks, listed):
         crashed_in_setter = code < 0 and checks[-1].startswith("CHECK setting")
         stop = ", the setter did not return" if crashed_in_setter else ""
         return f"{status(code)}{stop}", RAISES, code == FINALIZE_RAISED
+    if case == "warning-setter-before-init":
+        crashed_in_setter = code < 0 and checks[-1].startswith("CHECK setting")
+        stop = ", the setter did not return" if crashed_in_setter else ""
+        return f"{status(code)}{stop}", WARNING_EXPECTED, code == WARNING_RAISED
+    if case == "warning-setter-after-init":
+        read = flag_read(checks, "after the setter", prop="abort_on_warning_threshold")
+        expected = f"read after the setter -> 'high' (str), {WARNING_EXPECTED}"
+        return f"{read}, {status(code)}", expected, read.endswith("-> 'high' (str)") and code == WARNING_RAISED
     if case == "default-getter":
         read = flag_read(checks, "after init_grids()")
         expected = "read after init_grids() -> 0 (int), the documented default"
@@ -216,7 +291,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["--child"]:
     child(sys.argv[2], sys.argv[3] == "1")
     sys.exit(0)
 
-print(f"impactx-noacc {version('impactx-noacc')}")
+print(f"impactx {impactx.__version__}")
 print("inputs file: " + "; ".join(LATTICE.splitlines()) + f"; unused key: {UNUSED_LINE}")
 print(f"reference particle: electron, kinetic energy 25 MeV; expected path length s = {DS:g} m")
 defects = []

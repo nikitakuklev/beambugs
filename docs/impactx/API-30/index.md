@@ -12,10 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
-| Source | [`InitElement.cpp`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/initialization/InitElement.cpp#L364)<br>[`<solenoid_softedge_name>.unit`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/parameters.rst#L2108-L2112)<br>[`<quad_chromatic_name>.k`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/parameters.rst#L1516-L1522)<br>[kicker's key](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/parameters.rst#L1016-L1020)<br>[`py::arg("unit")`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/elements.cpp#L917)<br>[`Kicker.H#L115`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/Kicker.H#L115)<br>[`ChrQuad.H#L115`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/ChrQuad.H#L115)<br>[`SoftSol.H#L412-L415`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/SoftSol.H#L412-L415)<br>[`Warnings.cpp#L95`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/initialization/Warnings.cpp#L95)<br>[`amrex.abort_on_unused_inputs`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/parameters.rst#L3110-L3115)<br>[`examples/CMakeLists.txt#L114`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/examples/CMakeLists.txt#L114) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
+| Source | [`InitElement.cpp`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/initialization/InitElement.cpp#L364)<br>[`<solenoid_softedge_name>.unit`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/parameters.rst#L2193-L2197)<br>[`<quad_chromatic_name>.k`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/parameters.rst#L1516-L1522)<br>[kicker key](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/parameters.rst#L1016-L1020)<br>[`<quadrupole_softedge_chromatic_name>.units`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/parameters.rst#L1777-L1781)<br>[`gscale` description](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/parameters.rst#L1730-L1737)<br>[`py::arg("unit")`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/elements.cpp#L917)<br>[`elements.cpp#L3260`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/elements.cpp#L3260)<br>[`Kicker.H#L116`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/Kicker.H#L116)<br>[`ChrQuad.H#L115`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/ChrQuad.H#L115)<br>[`SoftSol.H#L412-L415`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/SoftSol.H#L412-L415)<br>[`ChrSoftQuad.H#L201`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/ChrSoftQuad.H#L201)<br>[`Warnings.cpp#L95`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/initialization/Warnings.cpp#L95)<br>[`amrex.abort_on_unused_inputs`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/parameters.rst#L3256-L3261)<br>[`examples/CMakeLists.txt#L114`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/examples/CMakeLists.txt#L114) |
 
-The inputs-file reference documents the key `<name>.unit` for nine elements (`cfbend_exact`, `kicker`, `multipole_exact`, `plasma_lens_chromatic`, `quad_chromatic`, `quad_exact`, `quadedge`, `solenoid_softedge` and the tapered plasma lens), but the reader queries only `<name>.units`. With `<name>.unit = 1` (`T-m` for the kicker) the element keeps its default unit, so a strength given in T, T/m or T·m is taken as rigidity-normalized and acts Bρ times as strongly as intended, Bρ being the reference particle's magnetic rigidity in T·m. For a 2 GeV kinetic-energy proton (Bρ = 9.288 T·m), a 0.02 T·m kick gives pₓ = 0.02 instead of 2.153×10⁻³. The run completes; the only signal is AMReX's unused-parameter notice. The key `<name>.units` and the Python argument `unit` work.
+The inputs-file reference documents the parameter key `<name>.unit` for nine elements (`cfbend_exact`, `kicker`, `multipole_exact`, `plasma_lens_chromatic`, `quad_chromatic`, `quad_exact`, `quadedge`, `solenoid_softedge` and the tapered plasma lens) and refers to `unit = 0` or `1` in the `gscale` text of `quadrupole_softedge_chromatic`, while the reader queries only `<name>.units`. With `<name>.unit = 1` (`T-m` for the kicker) all ten elements keep their default unit, so SI strengths are read as rigidity-normalized and act Bρ times as strongly as intended (Bρ is the magnetic rigidity in T·m). For a 2 GeV kinetic-energy proton (Bρ = 9.288 T·m), a 0.02 T·m kick gives pₓ = 0.02 instead of 2.153×10⁻³. Only AMReX's unused-parameter notice appears; `<name>.units` and Python `unit` work.
 
 Run `python API-30.py`.
 
@@ -26,22 +26,23 @@ Run `python API-30.py`.
     ```python
     """API-30: Inputs files ignore the documented element key `unit`, so SI strengths are read as rigidity-normalized
 
-    The inputs-file reference documents the key `<name>.unit` for nine elements (`cfbend_exact`,
-    `kicker`, `multipole_exact`, `plasma_lens_chromatic`, `quad_chromatic`, `quad_exact`, `quadedge`,
-    `solenoid_softedge` and the tapered plasma lens), but the reader queries only `<name>.units`. With
-    `<name>.unit = 1` (`T-m` for the kicker) the element keeps its default unit, so a strength given in
-    T, T/m or T·m is taken as rigidity-normalized and acts Bρ times as strongly as intended, Bρ being
-    the reference particle's magnetic rigidity in T·m. For a 2 GeV kinetic-energy proton (Bρ = 9.288
-    T·m), a 0.02 T·m kick gives pₓ = 0.02 instead of 2.153×10⁻³. The run completes; the only signal is
-    AMReX's unused-parameter notice. The key `<name>.units` and the Python argument `unit` work.
+    The inputs-file reference documents the parameter key `<name>.unit` for nine elements
+    (`cfbend_exact`, `kicker`, `multipole_exact`, `plasma_lens_chromatic`, `quad_chromatic`,
+    `quad_exact`, `quadedge`, `solenoid_softedge` and the tapered plasma lens) and refers to
+    `unit = 0` or `1` in the `gscale` text of `quadrupole_softedge_chromatic`, while the reader
+    queries only `<name>.units`. With `<name>.unit = 1` (`T-m` for the kicker) all ten elements keep
+    their default unit, so SI strengths are read as rigidity-normalized and act Bρ times as strongly
+    as intended (Bρ is the magnetic rigidity in T·m). For a 2 GeV kinetic-energy proton
+    (Bρ = 9.288 T·m), a 0.02 T·m kick gives pₓ = 0.02 instead of 2.153×10⁻³. Only AMReX's
+    unused-parameter notice appears; `<name>.units` and Python `unit` work.
 
     The script runs one simulation per child process: each child reads a one-element lattice from an
     inputs file, tracks one off-axis proton through it and prints the element's unit setting and the
-    final coordinates. For a kicker, a chromatic quadrupole and a soft-edge solenoid it writes the
-    SI strength with the documented key `<name>.unit`, the same strength with `<name>.units`, and the
-    strength divided by the rigidity Bρ, computed here, without a unit key. The last is the expected
-    element, since the documentation defines the SI value as Bρ times the normalized one; closed-form
-    maps of the kicker and the quadrupole check both readings.
+    final coordinates. For a kicker, a chromatic quadrupole, a soft-edge solenoid and a chromatic
+    soft-edge quadrupole it writes the SI strength with `<name>.unit`, the same strength with
+    `<name>.units`, and the strength divided by the rigidity Bρ, computed here, without a unit key.
+    The last is the expected element, since the documentation defines the SI value as Bρ times the
+    normalized one; closed-form maps of the kicker and the quadrupole check both readings.
     """
 
     import os
@@ -61,7 +62,8 @@ Run `python API-30.py`.
     import subprocess
     import sys
     import tempfile
-    from importlib.metadata import version
+
+    import impactx
 
     # Reference particle: proton of kinetic energy T = 2000 MeV. Magnetic rigidity
     # B rho = p / e = sqrt(T^2 + 2 T m c^2) / (c e), in T m with energies in eV (CODATA 2022).
@@ -74,12 +76,15 @@ Run `python API-30.py`.
     # inputs type: SI strengths, the SI value of the unit key, other keys. The documentation
     # (parameters.rst) gives each strength as "(SI value) / (magnetic rigidity in T-m) if unit = 0,
     # OR the SI value if unit = 1" (kicker: unit = dimensionless or T-m), and each element applies
-    # S / rigidity when its unit is SI (Kicker.H L115, ChrQuad.H L115, SoftSol.H L412-L415).
+    # S / rigidity when its unit is SI (Kicker.H L116, ChrQuad.H L115, SoftSol.H L412-L415,
+    # ChrSoftQuad.H L201).
     ELEMENTS = {
         "kicker": ({"xkick": 0.02, "ykick": 0.0}, "T-m", {}),
         "quad_chromatic": ({"k": 10.0}, "1", {"ds": 0.5}),
         # default on-axis profile of the inputs file
         "solenoid_softedge": ({"bscale": 4.0}, "1", {"ds": 0.5}),
+        # default on-axis profile; parameters.rst documents .units, while its gscale text says unit = 0/1
+        "quadrupole_softedge_chromatic": ({"gscale": 10.0}, "1", {"ds": 0.5}),
     }
     VARIANTS = (
         ("documented", "SI strength, key <name>.unit as documented"),
@@ -182,7 +187,7 @@ Run `python API-30.py`.
         child(sys.argv[2])
         sys.exit(0)
 
-    print(f"impactx-noacc {version('impactx-noacc')}")
+    print(f"impactx {impactx.__version__}")
     print(f"proton, kinetic energy {KIN_MEV:g} MeV: B rho = sqrt(T^2 + 2 T m c^2)/(c e) = {BRHO:.10g} T m")
     failures = 0
     with tempfile.TemporaryDirectory() as tmp:

@@ -13,11 +13,11 @@ hide:
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-10-28 on ImpactX release [26.10](https://github.com/BLAST-ImpactX/impactx/tree/26.10) (`615921c`) |
-| Status | **Fixed upstream**: not reproduced on 2026-11-28 with ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad) (head build) |
 | Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1762]], fix, opened by others from this evidence |
 | Source | [`ImpactXParticleContainer.py#L97-L125`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/extensions/ImpactXParticleContainer.py#L97-L125)<br>[`L239-L253`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/extensions/ImpactXParticleContainer.py#L239-L253) |
 
-The phase-space plot from `plot_phasespace()` labels its charge histograms Q [C/bin] but counts macroparticles instead of summing their charges q_ref·w, where q_ref is the reference-particle charge and w the number of real particles a macroparticle represents. The displayed values are therefore counts, and bins whose particles carry different weights also have wrong relative charges. For a 1.550 nC test beam, a 2×2 x–px histogram shows 16 in every bin instead of the charges from 8.613×10⁻¹¹ to 8.613×10⁻¹⁰ C that a direct sum of q_ref·w gives, and splitting each macroparticle into two half-weight copies doubles every bin while the beam is unchanged. The numerical charge and moment diagnostics are correct.
+The phase-space plot from `plot_phasespace()` labels its charge histograms Q [C/bin] but counts macroparticles instead of summing their physical charges q₀·w, where q₀ is the reference-particle charge and w is the number of real particles each macroparticle represents. The displayed values are therefore counts, and bins whose particles carry different weights also have wrong relative charges. For a 1.550 nC beam, a 2×2 horizontal histogram shows 16 in every bin instead of 8.613×10⁻¹¹ to 8.613×10⁻¹⁰ C from a direct sum of q₀·w, and splitting each macroparticle into two half-weight copies doubles every bin for an identical beam. The numerical charge and moment diagnostics are unaffected.
 
 Run `python IO-02.py`.
 
@@ -29,15 +29,18 @@ Run `python IO-02.py`.
     """IO-02: Phase-space charge histograms ignore particle weights
 
     The phase-space plot from `plot_phasespace()` labels its charge histograms Q [C/bin] but counts
-    macroparticles instead of summing their charges q_ref·w, where q_ref is the reference-particle
-    charge and w the number of real particles a macroparticle represents. The displayed values are
+    macroparticles instead of summing their physical charges q₀·w, where q₀ is the reference-particle
+    charge and w is the number of real particles each macroparticle represents. The displayed values are
     therefore counts, and bins whose particles carry different weights also have wrong relative charges.
-    For a 1.550 nC test beam, a 2×2 x–px histogram shows 16 in every bin instead of the charges from
-    8.613×10⁻¹¹ to 8.613×10⁻¹⁰ C that a direct sum of q_ref·w gives, and splitting each macroparticle
-    into two half-weight copies doubles every bin while the beam is unchanged. The numerical charge and
-    moment diagnostics are correct.
+    For a 1.550 nC beam, a 2×2 horizontal histogram shows 16 in every bin instead of 8.613×10⁻¹¹ to
+    8.613×10⁻¹⁰ C from a direct sum of q₀·w, and splitting each macroparticle into two half-weight
+    copies doubles every bin for an identical beam. The numerical charge and moment diagnostics are
+    unaffected.
 
-    The script builds a deterministic weighted product beam at γ = 7 and checks its total charge and emittances against analytic values. It compares the installed two-bin phase-space histograms with charges summed directly over known sign categories. Repeating with each particle split into two half-weight copies must preserve the physical bin charges.
+    The script builds a deterministic weighted product beam at γ = 7 and checks its total charge and
+    emittances against analytic values. It compares the installed two-bin phase-space histograms against
+    charges summed directly over known sign categories, then repeats with each macroparticle split into
+    two half-weight copies as an invariance check.
     """
 
     import os
@@ -59,9 +62,9 @@ Run `python IO-02.py`.
     os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
 
     from importlib import import_module
-    from importlib.metadata import version
     from itertools import product
 
+    import impactx
     import matplotlib
 
     matplotlib.use("Agg")
@@ -95,12 +98,12 @@ Run `python IO-02.py`.
 
     try:
         print(
-            "impactx-noacc",
-            version("impactx-noacc"),
+            "impactx",
+            impactx.__version__,
             "numpy",
-            version("numpy"),
+            np.__version__,
             "matplotlib",
-            version("matplotlib"),
+            matplotlib.__version__,
         )
         print("Analytic product beam: 64 vertices; splitting each macroparticle preserves all physics")
         plotters = [("installed plotter", module.ix_pc_plot_mpl_phasespace)]

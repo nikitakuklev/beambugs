@@ -30,8 +30,8 @@ for name in (
 
 import tempfile
 import warnings
-from importlib.metadata import version
 
+import impactx
 from impactx import ImpactX
 from impactx.MADXParser import MADXInputError
 
@@ -61,11 +61,14 @@ def load(sim, path):
         try:
             sim.lattice.load_file(path)
         except MADXInputError as err:
-            return None, f"MADXInputError {os.path.basename(str(err.file))}:{err.line_number}: {err.message}"
+            err_file = os.path.basename(str(getattr(err, "file", None)))
+            err_line = getattr(err, "line_number", None)
+            err_msg = getattr(err, "message", str(err))
+            return None, f"MADXInputError {err_file}:{err_line}: {err_msg}"
     return [(el.to_dict()["type"], el.ds, el.to_dict().get("k")) for el in sim.lattice], None
 
 
-print(f"impactx-noacc {version('impactx-noacc')}")
+print(f"impactx {impactx.__version__}")
 sim = ImpactX()
 results = {}
 reproduced = False

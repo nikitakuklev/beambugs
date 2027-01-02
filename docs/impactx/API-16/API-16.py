@@ -8,8 +8,8 @@ lattice is 2.5 m long instead of 3 m, and a test particle at γ = 3.5 exits at x
 of −1.700 mm, with no error shown. Binding in index order or giving the drifts distinct names avoids
 it.
 
-Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx at tag `26.10`; the script loads the
-dashboard modules from it.
+Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx matching the installed package; the
+script loads the dashboard modules from it.
 
 The script loads fifteen unmodified dashboard modules from that clone, each checked equal to the
 installed copy, substitutes only the Trame UI construction and a state object that delivers every
@@ -17,7 +17,8 @@ registered server-side handler, and drives the dashboard controls to create equa
 lengths to a variable L and change L. It exports each lattice with the dashboard's generator, tracks
 twelve particles at γ = 3.5 through it in a fresh child process and compares them with N drifts of
 the new length. Eight drifts bound in reverse order, and five and four with L decreased and
-increased, show the bug; forward binding order and distinct names are the controls.
+increased, test equal-element variable refresh; forward binding order and distinct names are the
+controls.
 """
 
 import os
@@ -354,7 +355,7 @@ def prepare_drifts(b, count, distinct=False):
 
 
 def verify_variables(b):
-    rows = []
+    failures = []
     for count, order_kind, distinct, new_value in (
         (8, "reverse", False, 0.375),
         (8, "forward", False, 0.375),
@@ -409,11 +410,12 @@ def verify_variables(b):
         generated_error = float(np.max(abs(np.array(native_result["final"]) - generated_oracle)))
         assert generated_error < 3e-18
         assert abs(native_result["reference"]["s"] - generated_length) < 1e-14
-        if order_kind == "reverse" and not distinct:
-            assert after_flush != [new_value] * count
+        if after_flush != [new_value] * count:
+            # Forward binding order and distinct names are the controls.
+            assert order_kind == "reverse" and not distinct
             assert error > 1e-6
+            failures.append(name)
         else:
-            assert after_flush == [new_value] * count
             assert error < 3e-18
         repaired = []
         for _ in range(4):
@@ -435,9 +437,8 @@ def verify_variables(b):
             events=events,
             registry_count=len(b.state.lattice_elements_using_variables),
         )
-        rows.append(row)
         print("VARIABLES", json.dumps(row), flush=True)
-    return rows
+    return failures
 
 
 if __name__ == "__main__":
@@ -449,5 +450,5 @@ if __name__ == "__main__":
         print(
             "Oracle: shared L requires total length N*L; x_f=x_i+N*L*px_i, y_f=y_i+N*L*py_i, t_f=t_i+N*L*pt_i/(gamma^2-1)"
         )
-        verify_variables(open_backend())
-        print("DEFECT REPRODUCED", flush=True)
+        failures = verify_variables(open_backend())
+        print("DEFECT REPRODUCED" if failures else "NOT REPRODUCED", flush=True)

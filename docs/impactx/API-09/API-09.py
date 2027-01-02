@@ -10,8 +10,8 @@ value; at the default of zero this also removes the 5.000×10⁻⁷ m x–pₓ c
 emittances lose their exponents as well; an emittance written in fixed-decimal form imports
 correctly.
 
-Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx at tag `26.10`; the script loads the
-dashboard modules from it.
+Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx matching the version under test; the
+script loads the dashboard modules from it.
 
 The script loads the dashboard's unmodified parser, defaults, distribution-conversion and export
 modules from that clone behind package shells, replacing only the reactive state object so that no
@@ -165,8 +165,8 @@ def case2():
         next(line.strip() for line in exported.splitlines() if "emitt_x=" in line),
     )
     print("C2 restored", restored)
-    assert restored["emitt_x"] == 1.0 and "alpha_x" not in restored
     sim = simulation()
+    blocks = {}
     try:
         ref = RefPart().set_species("proton").set_kin_energy_MeV(10)
         for label, params in (("intended", intended), ("restored", restored)):
@@ -185,12 +185,14 @@ def case2():
             )
             expected = emit * np.array([[beta, -alpha], [-alpha, (1 + alpha**2) / beta]])
             np.testing.assert_allclose(covariance[:2, :2], expected, rtol=8e-16, atol=1e-21)
+            blocks[label] = covariance[:2, :2]
             print(f"C2 {label} Cxx={covariance[0, 0]:.16g} Cxpx={covariance[0, 1]:.16g}")
     finally:
         sim.finalize()
     decimal_export = exported.replace("emitt_x=1e-06", "emitt_x=0.000001")
     assert float(parse(decimal_export)["distribution"]["parameters"]["emitt_x"]) == 1e-6
     print("C2 fixed-decimal control preserves emittance")
+    return not np.allclose(blocks["restored"], blocks["intended"], rtol=8e-16, atol=1e-21)
 
 
 if __name__ == "__main__":
@@ -198,5 +200,5 @@ if __name__ == "__main__":
         f"Python {sys.version.split()[0]} impactx={impactx.__version__} numpy={np.__version__}",
         flush=True,
     )
-    case2()
-    print("DEFECT REPRODUCED", flush=True)
+    defect = case2()
+    print("DEFECT REPRODUCED" if defect else "NOT REPRODUCED", flush=True)

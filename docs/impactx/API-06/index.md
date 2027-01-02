@@ -12,8 +12,8 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
-| Source | [`pals_to_impactx.py#L112-L130`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/pals_to_impactx.py#L112-L130) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
+| Source | [`pals_to_impactx.py#L112-L131`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/pals_to_impactx.py#L112-L131) |
 
 Importing a PALS (Particle Accelerator Lattice Standard) lattice into ImpactX ignores a quadrupole's tilt `tilt1` and skew coefficient `Ks1`: the converter builds a normal quadrupole from `Kn1` (or `Bn1`) alone and warns about neither. PALS defines the normalized coefficient as (`Kn1` + i·`Ks1`)·exp(−2i·`tilt1`); an independent matrix calculation from it and native rotated `ChrQuad` elements agree on the correct transport. For a γ = 5 proton at x = 1 mm in a 0.2 m quadrupole with k = 2 m⁻², a 90° tilt gives the normalized momentum pₓ = −3.947×10⁻⁴ instead of +4.054×10⁻⁴, and `Kn1=0, Ks1=2` gives p_y = 0 instead of 4.000×10⁻⁴. Untilted normal quadrupoles import correctly; a skew quadrupole without `Kn1` is rejected with an error.
 

@@ -12,12 +12,12 @@ hide:
 | Priority | P5 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
 | Tags | <span class="bb-tag">extreme-regime</span> [?](../../methodology.md#tags) |
 | Discussed in | [[gh:https://github.com/BLAST-WarpX/warpx/pull/7178]]<br>[[gh:https://github.com/BLAST-ImpactX/impactx/pull/1621]] |
-| Source | [`PoissonSolve.cpp#L52-L61`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/spacecharge/PoissonSolve.cpp#L52-L61)<br>[`PoissonSolver.H#L270-L284`](https://github.com/BLAST-WarpX/warpx/blob/ec1660d961696c865c87c26728b7e248b5454082/Source/ablastr/fields/PoissonSolver.H#L270-L284)<br>[integrated Green function](https://github.com/BLAST-WarpX/warpx/blob/93aa1ad4e58f1d2a6e0d3685aa51ca127a394962/Source/ablastr/fields/IntegratedGreenFunctionSolver.H#L83-L96)<br>[kick normalization](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/particles/spacecharge/GatherAndPush.cpp#L98-L119)<br>[`PoissonSolve.cpp#L62-L67`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/spacecharge/PoissonSolve.cpp#L62-L67)<br>[`PoissonSolver.H#L384-L391`](https://github.com/BLAST-WarpX/warpx/blob/93aa1ad4e58f1d2a6e0d3685aa51ca127a394962/Source/ablastr/fields/PoissonSolver.H#L384-L391)<br>[`MLNodeTensorLaplacian::setBeta`](https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/LinearSolvers/MLMG/AMReX_MLNodeTensorLaplacian.cpp#L24-L41)<br>[`scaledSigma`](https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/LinearSolvers/MLMG/AMReX_MLNodeTensorLaplacian.cpp#L44-L60)<br>[manual](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/parameters.rst#L2673-L2677)<br>[3D model contract](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/parameters.rst#L2456-L2460)<br>[equation](https://github.com/BLAST-WarpX/warpx/blob/ec1660d961696c865c87c26728b7e248b5454082/Source/ablastr/fields/PoissonSolver.H#L157-L172) |
+| Source | [`PoissonSolve.cpp#L53-L62`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/particles/spacecharge/PoissonSolve.cpp#L53-L62)<br>[`PoissonSolve.cpp#L136-L139`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/particles/spacecharge/PoissonSolve.cpp#L136-L139)<br>[`PoissonSolver.H#L274-L289`](https://github.com/BLAST-WarpX/warpx/blob/93aa1ad4e58f1d2a6e0d3685aa51ca127a394962/Source/ablastr/fields/PoissonSolver.H#L274-L289)<br>[integrated Green function](https://github.com/BLAST-WarpX/warpx/blob/93aa1ad4e58f1d2a6e0d3685aa51ca127a394962/Source/ablastr/fields/IntegratedGreenFunctionSolver.H#L83-L96)<br>[kick normalization](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/particles/spacecharge/GatherAndPush.cpp#L134-L155)<br>[`PoissonSolve.cpp#L64-L67`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/particles/spacecharge/PoissonSolve.cpp#L64-L67)<br>[`PoissonSolver.H#L384-L391`](https://github.com/BLAST-WarpX/warpx/blob/93aa1ad4e58f1d2a6e0d3685aa51ca127a394962/Source/ablastr/fields/PoissonSolver.H#L384-L391)<br>[`MLNodeTensorLaplacian::setBeta`](https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/LinearSolvers/MLMG/AMReX_MLNodeTensorLaplacian.cpp#L24-L41)<br>[`scaledSigma`](https://github.com/AMReX-Codes/amrex/blob/72d668eb80d1737e4550a5abf2fca5fcbc8ba637/Src/LinearSolvers/MLMG/AMReX_MLNodeTensorLaplacian.cpp#L44-L60)<br>[manual](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/parameters.rst#L2773-L2778)<br>[3D model contract](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/parameters.rst#L2596-L2600)<br>[equation](https://github.com/BLAST-WarpX/warpx/blob/93aa1ad4e58f1d2a6e0d3685aa51ca127a394962/Source/ablastr/fields/PoissonSolver.H#L155-L172) |
 
-For 3D particle-in-cell space charge, ImpactX passes only the rounded velocity β = √(1 − 1/γ²) to the WarpX/ABLASTR Poisson solver, whose FFT and multigrid solvers reconstruct the Lorentz factor γ from it, while ImpactX's own coordinate transforms keep the original γ. Lorentz similarity requires the transverse kick scaled by (βγ)² to stay unchanged for a fixed rest-frame source and mesh. At γ = 6.000×10⁷ (30.66 TeV electrons) the solvers use γ = 4.745×10⁷. For a uniform sphere on a 64³ mesh the FFT solver's rescaled transverse kick is 9.642% low, on a normalized kick of only 1.735×10⁻²⁰; the multigrid solver's is 11.91% low with grounded walls at twice the sphere's radius. The error shrinks at lower energy, to 2.716×10⁻⁹ at γ = 10⁴.
+For 3D particle-in-cell space charge, ImpactX passes only the rounded speed β = √(1 − 1/γ²) to the WarpX/ABLASTR Poisson solver, whose FFT and multigrid solvers reconstruct the Lorentz factor γ from β while ImpactX's transforms retain γ. Lorentz similarity requires the transverse kick scaled by (βγ)² to remain invariant for a fixed rest-frame source and mesh. At γ = 6.000×10⁷ (30.66 TeV electrons) the solvers reconstruct γ = 4.745×10⁷. For a uniform sphere on a 64³ mesh, the FFT rescaled transverse kick is 9.642% low (normalized kick 1.735×10⁻²⁰), and the multigrid kick is 11.91% low with grounded walls at twice the radius. At γ = 10⁴ the error drops to 2.716×10⁻⁹–3.214×10⁻⁹ depending on fused multiply-add contraction.
 
 Run `python COL-05.py`.
 
@@ -28,14 +28,14 @@ Run `python COL-05.py`.
     ```python
     """COL-05: The 3D PIC beta interface loses the supplied Lorentz factor
 
-    For 3D particle-in-cell space charge, ImpactX passes only the rounded velocity β = √(1 − 1/γ²) to
-    the WarpX/ABLASTR Poisson solver, whose FFT and multigrid solvers reconstruct the Lorentz factor γ
-    from it, while ImpactX's own coordinate transforms keep the original γ. Lorentz similarity requires
-    the transverse kick scaled by (βγ)² to stay unchanged for a fixed rest-frame source and mesh. At
-    γ = 6.000×10⁷ (30.66 TeV electrons) the solvers use γ = 4.745×10⁷. For a uniform sphere on a 64³
-    mesh the FFT solver's rescaled transverse kick is 9.642% low, on a normalized kick of only
-    1.735×10⁻²⁰; the multigrid solver's is 11.91% low with grounded walls at twice the sphere's radius.
-    The error shrinks at lower energy, to 2.716×10⁻⁹ at γ = 10⁴.
+    For 3D particle-in-cell space charge, ImpactX passes only the rounded speed β = √(1 − 1/γ²) to the
+    WarpX/ABLASTR Poisson solver, whose FFT and multigrid solvers reconstruct the Lorentz factor γ from
+    β while ImpactX's transforms retain γ. Lorentz similarity requires the transverse kick scaled by
+    (βγ)² to remain invariant for a fixed rest-frame source and mesh. At γ = 6.000×10⁷ (30.66 TeV
+    electrons) the solvers reconstruct γ = 4.745×10⁷. For a uniform sphere on a 64³ mesh, the FFT
+    rescaled transverse kick is 9.642% low (normalized kick 1.735×10⁻²⁰), and the multigrid kick is
+    11.91% low with grounded walls at twice the radius. At γ = 10⁴ the error drops to
+    2.716×10⁻⁹–3.214×10⁻⁹ depending on fused multiply-add contraction.
 
     Setup: Python 3.13 or later; the γ = 10⁴ control evaluates the fused reconstruction with
     `math.fma`.

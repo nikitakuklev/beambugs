@@ -1,18 +1,22 @@
 """API-26: Python `SoftQuadrupole`, `SoftSolenoid` and `RFCavity` constructors reject the documented default field profile
 
-The Python documentation lists the `cos_coefficients` and `sin_coefficients` arguments of
-`SoftQuadrupole`, `SoftSolenoid` and `RFCavity` as optional, with built-in default on-axis profiles
-(a tanh-fringe quadrupole, a thin-shell solenoid and a 9-cell TESLA cavity), and the constructor
-signatures show both as `None`. Omitting both, or passing `None`, raises `TypeError: incompatible
-constructor arguments`, because the Python wrapper forwards neither array and the compiled
-constructor requires both. An inputs file that omits them gets the documented default profiles of
-25, 35 and 25 Fourier terms, and passing those arrays explicitly constructs the same element.
+The Python documentation marks `cos_coefficients` and `sin_coefficients` optional with built-in
+default on-axis profiles for `SoftQuadrupole`, `ChrSoftQuadrupole`, `SoftSolenoid` and `RFCavity`,
+and also documents raw field-data keywords (`z`, `gradient_on_axis`, `ncoef`) for
+`ChrSoftQuadrupole`. Calling any of the four constructors with both coefficient arrays omitted or
+`None` raises `TypeError: incompatible constructor arguments`, because the compiled constructors
+require both arrays; `ChrSoftQuadrupole` has no Python wrapper, so it also rejects `z`,
+`gradient_on_axis` and `ncoef`. An inputs file omitting coefficients builds the documented defaults
+of 25, 25, 35 and 25 Fourier terms, and passing those arrays explicitly constructs equal elements;
+`SoftQuadrupole` accepts the raw field-data keywords.
 
-The script loads an inputs file with a `quadrupole_softedge`, a `solenoid_softedge` and an
-`rfcavity` element that give no coefficients, which yields the documented default profiles. It then
-calls each Python constructor with the same parameters, once omitting both arrays and once passing
-`None` for both, as the documented signature shows. Passing the default arrays explicitly is the
-control: it constructs an element equal to the one the inputs file gives.
+The script loads an inputs file with a `quadrupole_softedge`, a `quadrupole_softedge_chromatic`, a
+`solenoid_softedge` and an `rfcavity` element without coefficients, which yields the documented
+default profiles. It then calls each Python constructor with the same parameters, once omitting
+both arrays and once passing `None` for both, and also passes the documented raw field-data
+keywords (`z`, `gradient_on_axis`, `ncoef`) to `ChrSoftQuadrupole`. Passing the default arrays
+explicitly to each class and passing the raw field-data keywords to `SoftQuadrupole` are the
+controls.
 """
 
 import os
@@ -30,17 +34,18 @@ for name in (
 import inspect
 import sys
 import tempfile
-from importlib.metadata import version
 
+import impactx
 from impactx import ImpactX, elements
 
 # Python class, inputs-file type and the element parameters shared by both routes
 CASES = (
     ("SoftQuadrupole", "quadrupole_softedge", dict(ds=0.5, gscale=1.0)),
+    ("ChrSoftQuadrupole", "quadrupole_softedge_chromatic", dict(ds=0.5, gscale=1.0)),
     ("SoftSolenoid", "solenoid_softedge", dict(ds=0.5, bscale=1.0)),
     ("RFCavity", "rfcavity", dict(ds=0.5, escale=1.0, freq=1.3e9, phase=0.0)),
 )
-NAMES = ("q", "s", "r")
+NAMES = ("q", "c", "s", "r")
 
 
 def without_name(el):
@@ -56,7 +61,18 @@ def construct(cls, **kwargs):
     return el, None
 
 
-print(f"impactx-noacc {version('impactx-noacc')}")
+def signature_summary(cls):
+    try:
+        params = inspect.signature(cls.__init__).parameters
+    except ValueError:
+        return "compiled builtin (no Python wrapper; cos_coefficients and sin_coefficients required)"
+    return (
+        f"cos_coefficients={params['cos_coefficients'].default!r} "
+        f"sin_coefficients={params['sin_coefficients'].default!r}"
+    )
+
+
+print(f"impactx {impactx.__version__}")
 sim = ImpactX()
 sim.particle_shape = 1
 sim.space_charge = False
@@ -72,7 +88,7 @@ try:
     # element initializer starts from the class's default coefficients and keeps them when the
     # key is absent.
     lines = [f"lattice.elements = {' '.join(NAMES)}"]
-    for n, (_cls, kind, params) in zip(NAMES, CASES):
+    for n, (_cls, kind, params) in zip(NAMES, CASES, strict=True):
         lines.append(f"{n}.type = {kind}")
         lines += [f"{n}.{key} = {value!r}" for key, value in params.items()]
     with tempfile.TemporaryDirectory() as tmp:
@@ -84,13 +100,11 @@ try:
         sim.init_lattice_elements_from_inputs()
     defaults = list(sim.lattice)
 
-    for (cls_name, kind, params), default in zip(CASES, defaults):
+    for (cls_name, kind, params), default in zip(CASES, defaults, strict=True):
         cls = getattr(elements, cls_name)
         cos, sin = list(default.cos_coefficients), list(default.sin_coefficients)
-        signature = inspect.signature(cls.__init__).parameters
         print(
-            f"{cls_name}: Python signature cos_coefficients={signature['cos_coefficients'].default!r} "
-            f"sin_coefficients={signature['sin_coefficients'].default!r}; inputs-file {kind} without "
+            f"{cls_name}: Python signature {signature_summary(cls)}; inputs-file {kind} without "
             f"coefficients: {len(cos)} cosine and {len(sin)} sine terms"
         )
         # Control: the default arrays passed explicitly give the inputs-file element.
@@ -109,8 +123,34 @@ try:
                 f"  {label}: observed={observed}; expected=constructs with the default profile "
                 f"({len(cos)}/{len(sin)} terms), equal to the inputs-file element"
             )
+
+    # Raw on-axis field-data conversion keywords documented for both SoftQuadrupole and
+    # ChrSoftQuadrupole (python.rst): z, gradient_on_axis, ncoef -> Fourier coefficients.
+    z_grid = [-0.25 + 0.5 * i / 20 for i in range(21)]
+    g_grid = [1.0] * 21
+    field_kwargs = dict(ds=0.5, gscale=1.0, z=z_grid, gradient_on_axis=g_grid, ncoef=5)
+    sq_field, sq_err = construct(elements.SoftQuadrupole, **field_kwargs)
+    assert sq_err is None and sq_field is not None and len(sq_field.cos_coefficients) == 5, sq_err
+    print(
+        "SoftQuadrupole raw field-data control (z, gradient_on_axis, ncoef): constructs with "
+        f"{len(sq_field.cos_coefficients)} cosine and {len(sq_field.sin_coefficients)} sine terms"
+    )
+    csq_field, csq_err = construct(elements.ChrSoftQuadrupole, **field_kwargs)
+    csq_ok = (
+        csq_err is None
+        and csq_field is not None
+        and list(csq_field.cos_coefficients) == list(sq_field.cos_coefficients)
+        and list(csq_field.sin_coefficients) == list(sq_field.sin_coefficients)
+    )
+    failures += not csq_ok
+    observed = csq_err if csq_err else f"constructs, matching SoftQuadrupole: {csq_ok}"
+    print(
+        f"ChrSoftQuadrupole raw field-data (z, gradient_on_axis, ncoef): observed={observed}; "
+        "expected=constructs with 5/5 Fourier terms matching SoftQuadrupole"
+    )
 finally:
     sim.finalize()
 
-print(f"constructor calls that do not give the default profile: {failures} of {2 * len(CASES)}; expected 0")
+total_checks = 2 * len(CASES) + 1
+print(f"documented constructor calls that fail: {failures} of {total_checks}; expected 0")
 print("DEFECT REPRODUCED" if failures else "NOT REPRODUCED")

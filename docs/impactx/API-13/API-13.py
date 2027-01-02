@@ -258,7 +258,7 @@ cell:line=(m);use,period=cell;
                     px_oracle=float(oracle[0, 1]),
                 )
 
-    # Direct negative-strength control from the discovery quadrupole check.
+    # Direct negative-strength quadrupole control.
     ref = RefPart().set_species("proton")
     ref.set_kin_energy_MeV(2000 - ref.mass_MeV)
     sim.lattice.clear()

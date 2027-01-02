@@ -12,10 +12,10 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
-| Source | [`WakeConvolution.cpp#L36-L49`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/wakefields/WakeConvolution.cpp#L36-L49)<br>[`WakeConvolution.H#L56-L66`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/particles/wakefields/WakeConvolution.H#L56-L66) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
+| Source | [`WakeConvolution.cpp#L36-L49`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/particles/wakefields/WakeConvolution.cpp#L36-L49)<br>[`WakeConvolution.H#L57-L68`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/particles/wakefields/WakeConvolution.H#L57-L68)<br>[`src/python/WakeConvolution.cpp#L38`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/WakeConvolution.cpp#L38) |
 
-The Python helper `impactx.wakeconvolution.w_t_rf`, the short-range dipole wake W⊥(s) of a periodic accelerating structure at distance s behind the source, uses the bracket u·e⁻ᵘ with u = √(s/s₀) (s₀ a fitted length), where the cited Bane model (SLAC-PUB-9663, 2003, Eqs. 15–16) has 1 − (1 + u)·e⁻ᵘ. Bane's form rises linearly in s at short range; the implemented one starts as √s. For a cell resembling the Next Linear Collider design (iris radius 4.92 mm, gap 6.89 mm, period 8.75 mm) the wake is 19.34 times too large at s/s₀ = 0.01 and 1.392 times at s/s₀ = 1. Its documentation also calls it a resistive-wall wake and states units of V/m/pC/mm although it returns SI. Built-in tracking does not call it.
+The Python helper `impactx.wakeconvolution.w_t_rf`, the short-range dipole wake W⊥(s) of a periodic accelerating structure at distance s behind the source, uses the bracket u·e⁻ᵘ with u = √(s/s₀) (s₀ a fitted length), where Bane's cited model (SLAC-PUB-9663, 2003, Eqs. 15–16) has 1 − (1 + u)·e⁻ᵘ. Bane's wake rises linearly in s at short range, whereas the implemented form starts as √s. For a Next Linear Collider-like cell (iris radius 4.92 mm, gap 6.89 mm, period 8.75 mm), the wake is 19.34 times too large at s/s₀ = 0.01 and 1.392 times at s/s₀ = 1. Its documentation also labels it a resistive-wall wake in V/m/pC/mm, although it returns SI units. Built-in tracking does not call it.
 
 Run `python COL-03.py`.
 
@@ -28,12 +28,12 @@ Run `python COL-03.py`.
 
     The Python helper `impactx.wakeconvolution.w_t_rf`, the short-range dipole wake W⊥(s) of a periodic
     accelerating structure at distance s behind the source, uses the bracket u·e⁻ᵘ with u = √(s/s₀) (s₀
-    a fitted length), where the cited Bane model (SLAC-PUB-9663, 2003, Eqs. 15–16) has 1 − (1 + u)·e⁻ᵘ.
-    Bane's form rises linearly in s at short range; the implemented one starts as √s. For a cell
-    resembling the Next Linear Collider design (iris radius 4.92 mm, gap 6.89 mm, period 8.75 mm) the
-    wake is 19.34 times too large at s/s₀ = 0.01 and 1.392 times at s/s₀ = 1. Its documentation also
-    calls it a resistive-wall wake and states units of V/m/pC/mm although it returns SI. Built-in
-    tracking does not call it.
+    a fitted length), where Bane's cited model (SLAC-PUB-9663, 2003, Eqs. 15–16) has 1 − (1 + u)·e⁻ᵘ.
+    Bane's wake rises linearly in s at short range, whereas the implemented form starts as √s. For a
+    Next Linear Collider-like cell (iris radius 4.92 mm, gap 6.89 mm, period 8.75 mm), the wake is
+    19.34 times too large at s/s₀ = 0.01 and 1.392 times at s/s₀ = 1. Its documentation also labels it
+    a resistive-wall wake in V/m/pC/mm, although it returns SI units. Built-in tracking does not call
+    it.
 
     The script evaluates `w_t_rf` for that cell at s/s₀ = 0.01 and 1, with s₀ from the same fit the code
     uses. It compares the result with Bane's formula evaluated with the free-space impedance Z₀ = 377 Ω

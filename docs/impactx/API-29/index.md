@@ -12,8 +12,8 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
-| Source | [`MADXParser.py#L1977-L1985`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/MADXParser.py#L1977-L1985)<br>[`exec_macro()`](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/mad_macro.c#L164-L213)<br>[MACRO example](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/doc/latexuguide/programflow.tex#L139-L146)<br>[real-life example](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/doc/latexuguide/foot.tex#L163)<br>[load_file contract](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/docs/source/usage/python.rst#L1209-L1211) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
+| Source | [`MADXParser.py#L1977-L1985`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/MADXParser.py#L1977-L1985)<br>[`exec_macro()`](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/src/mad_macro.c#L164-L213)<br>[MACRO example](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/doc/latexuguide/programflow.tex#L139-L146)<br>[real-life example](https://github.com/MethodicalAcceleratorDesign/MAD-X/blob/7998e738eca575c82a424138517c2a17115f3cdb/doc/latexuguide/foot.tex#L163)<br>[`load_file` contract](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/python.rst#L1261-L1263) |
 
 Importing a MAD-X file that calls a macro with a number as argument, such as `EXEC, setk(2);`, raises `MADXInputError: Expected IDENTIFIER, got NUMBER (2.0)`, so `lattice.load_file()` refuses the whole file. MAD-X inserts the argument's text `2` for the formal in the macro body, its User Guide passes digits this way (`EXEC, mkho(1);`, `EXEC, tricky(quadrupole, $n, 1);`), and it reads such files without a warning. A body `kq = 0.1*vv` then gives the quadrupole strength k = 0.2 m⁻², as the same call with the variable `v2 = 2` as argument does, which imports correctly. Passing a variable name instead of the number avoids the error.
 
@@ -55,8 +55,8 @@ Run `python API-29.py`.
 
     import tempfile
     import warnings
-    from importlib.metadata import version
 
+    import impactx
     from impactx import ImpactX
     from impactx.MADXParser import MADXInputError
 
@@ -113,7 +113,10 @@ Run `python API-29.py`.
             try:
                 sim.lattice.load_file(path)
             except MADXInputError as err:
-                return None, f"MADXInputError {os.path.basename(str(err.file))}:{err.line_number}: {err.message}"
+                err_file = os.path.basename(str(getattr(err, "file", None)))
+                err_line = getattr(err, "line_number", None)
+                err_msg = getattr(err, "message", str(err))
+                return None, f"MADXInputError {err_file}:{err_line}: {err_msg}"
         return [(el.to_dict()["type"], el.ds, el.to_dict().get("k")) for el in sim.lattice], None
 
 
@@ -126,7 +129,7 @@ Run `python API-29.py`.
         return "[" + ", ".join(f"{t} ds={ds:.6g}" + ("" if k is None else f" k={k:.6g}") for t, ds, k in elements) + "]"
 
 
-    print(f"impactx-noacc {version('impactx-noacc')}")
+    print(f"impactx {impactx.__version__}")
     sim = ImpactX()
     reproduced = False
     try:

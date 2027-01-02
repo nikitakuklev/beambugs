@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# TRK-21 — Field-free zero-frequency RFCavity returns nonfinite transport
+# TRK-21 — Field-free zero-frequency `RFCavity` returns nonfinite transport
 
 | | |
 |---|---|
@@ -12,11 +12,11 @@ hide:
 | Priority | P3 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
-| Source | [`RFCavity.H:414–428`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/RFCavity.H#L414-L428)<br>[`464–481`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/RFCavity.H#L464-L481)<br>[`193–204`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/RFCavity.H#L193-L204)<br>[`145–150`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/RFCavity.H#L145-L150)<br>[`559–563`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/elements/RFCavity.H#L559-L563)<br>[`elements.cpp:2395–2398`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/python/elements.cpp#L2395-L2398)<br>[parameter contract](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/parameters.rst#L1748-L1774)<br>[`lineartransport.H:59–77`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/elements/mixin/lineartransport.H#L59-L77) |
+| Source | [`RFCavity.H:414–428`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/RFCavity.H#L414-L428)<br>[`464–481`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/RFCavity.H#L464-L481)<br>[`196–207`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/RFCavity.H#L196-L207)<br>[`148–153`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/RFCavity.H#L148-L153)<br>[`574–578`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/RFCavity.H#L574-L578)<br>[`elements.cpp:2479–2482`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/elements.cpp#L2479-L2482)<br>[parameter contract](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/parameters.rst#L1844-L1870)<br>[`lineartransport.H:59–77`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/mixin/lineartransport.H#L59-L77) |
 
-Setting a field-free finite-length RFCavity to zero frequency produces NaN transverse particle coordinates instead of linear drift transport. The constructor and frequency setter accept this value without an error, and the parameter documentation gives no nonzero-frequency restriction. For a 1.200 m element at reference Lorentz factor γ₀ = 3, an initial horizontal position of 0.004000 m and normalized horizontal momentum of 0.003000 should give 0.007600 m; the result is NaN. The transfer map and covariance transport are also nonfinite, and multiple slices contaminate all six coordinates. Positive-frequency field-free cavities and zero-frequency ShortRF controls remain finite.
+Setting a field-free finite-length `RFCavity` to zero frequency produces NaN transverse particle coordinates instead of linear drift transport. The constructor and frequency setter accept this value without an error, and the parameter documentation gives no nonzero-frequency restriction. For a 1.200 m element at reference Lorentz factor γ₀ = 3, an initial horizontal position of 0.004000 m and normalized horizontal momentum of 0.003000 should give 0.007600 m; the result is NaN. The transfer map and covariance transport are also nonfinite, and multiple slices contaminate all six coordinates. Positive-frequency field-free cavities and zero-frequency `ShortRF` controls remain finite.
 
 Run `python TRK-21.py`.
 
@@ -25,9 +25,9 @@ Run `python TRK-21.py`.
     [Download TRK-21.py](TRK-21.py)
 
     ```python
-    """TRK-21: Field-free zero-frequency RFCavity returns nonfinite transport
+    """TRK-21: Field-free zero-frequency `RFCavity` returns nonfinite transport
 
-    Setting a field-free finite-length RFCavity to zero frequency produces NaN transverse particle coordinates instead of linear drift transport. The constructor and frequency setter accept this value without an error, and the parameter documentation gives no nonzero-frequency restriction. For a 1.200 m element at reference Lorentz factor γ₀ = 3, an initial horizontal position of 0.004000 m and normalized horizontal momentum of 0.003000 should give 0.007600 m; the result is NaN. The transfer map and covariance transport are also nonfinite, and multiple slices contaminate all six coordinates. Positive-frequency field-free cavities and zero-frequency ShortRF controls remain finite.
+    Setting a field-free finite-length `RFCavity` to zero frequency produces NaN transverse particle coordinates instead of linear drift transport. The constructor and frequency setter accept this value without an error, and the parameter documentation gives no nonzero-frequency restriction. For a 1.200 m element at reference Lorentz factor γ₀ = 3, an initial horizontal position of 0.004000 m and normalized horizontal momentum of 0.003000 should give 0.007600 m; the result is NaN. The transfer map and covariance transport are also nonfinite, and multiple slices contaminate all six coordinates. Positive-frequency field-free cavities and zero-frequency `ShortRF` controls remain finite.
 
     Setup: `taskset` on `PATH` and CPU 0 among the allowed CPUs; the script runs each case in a child process pinned to CPU 0.
 
@@ -39,7 +39,6 @@ Run `python TRK-21.py`.
     import subprocess
     import sys
     from decimal import Decimal, localcontext
-    from importlib.metadata import version
     from pathlib import Path
     from typing import Any
 
@@ -154,7 +153,9 @@ Run `python TRK-21.py`.
             dict(base, name="drift", kind="Drift"),
             dict(base, name="short_zero", kind="ShortRF"),
         ]
-        print(f"Python {sys.version.split()[0]} impactx-noacc={version('impactx-noacc')} "
+        import impactx
+
+        print(f"Python {sys.version.split()[0]} impactx={impactx.__version__} "
               f"numpy={np.__version__}; CPU 0, double, serial; "
               "three fixed protons per case, no random seed", flush=True)
         failures = []

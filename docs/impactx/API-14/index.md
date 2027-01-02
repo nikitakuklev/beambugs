@@ -12,12 +12,12 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
 | Tags | <span class="bb-tag">known-limitation</span> [?](../../methodology.md#tags) |
 | Issue | [[gh:https://github.com/BLAST-ImpactX/impactx/issues/1755]], opened by others from this evidence |
-| Source | [`MADXParser.py#L746-L763`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/MADXParser.py#L746-L763)<br>[`_parse_beam_command()`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/MADXParser.py#L2243-L2254)<br>[`getFreq0()`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/MADXParser.py#L2668-L2670)<br>[RF branch](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/python/impactx/madx_to_impactx.py#L1480-L1553)<br>[public import contract](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/docs/source/usage/python.rst#L1139-L1246) |
+| Source | [`MADXParser.py#L899-L917`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/MADXParser.py#L899-L917)<br>[`_parse_beam_command()`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/MADXParser.py#L2760-L2771)<br>[`getFreq0()`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/MADXParser.py#L3256-L3258)<br>[RF branch](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/python/impactx/madx_to_impactx.py#L1504-L1577)<br>[public import contract](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/docs/source/usage/python.rst#L1261-L1346) |
 
-Importing into ImpactX a MAD-X ring whose `RFCAVITY` gives only the harmonic number h (`HARMON`), without `FREQ` or a beam `FREQ0`, creates a `ShortRF` with zero frequency and prints a warning. MAD-X derives the frequency from the ring circumference C as f = hβc/C, and native MAD-X does so for the same decks: a 1.4 GeV (total energy) proton ring with C = 73 m and h = 17 needs 51.82 MHz. For a 0.73 MV cavity at zero crossing, the slope of the energy kick along the bunch is 0 instead of −7.630×10⁻⁴ m⁻¹, so the cavity gives no longitudinal focusing. Cavities with an explicit `FREQ` or `FREQ0` import correctly; a source comment requires `HARMON` and `FREQ0` together, but the importer's documentation does not.
+Importing a MAD-X ring whose `RFCAVITY` gives only the harmonic number h (`HARMON`), without `FREQ` or a beam `FREQ0` or `CIRC`, creates a `ShortRF` at zero frequency with a warning. MAD-X derives the frequency from the ring circumference C as f = hβc/C, and native MAD-X does so for the same decks: a 1.4 GeV (total energy) proton ring with C = 73 m and h = 17 needs 51.82 MHz. For a 0.73 MV cavity at zero crossing, the energy-kick slope along the bunch is 0 instead of −7.630×10⁻⁴ m⁻¹, removing longitudinal focusing. Cavities with explicit `FREQ`, `FREQ0` or `CIRC` import correctly; a source comment requires `HARMON` and `FREQ0` together, whereas the documentation does not.
 
 Run `python API-14.py`.
 
@@ -28,14 +28,13 @@ Run `python API-14.py`.
     ```python
     """API-14: Harmonic-only MAD-X ring cavities import at zero frequency
 
-    Importing into ImpactX a MAD-X ring whose `RFCAVITY` gives only the harmonic number h (`HARMON`),
-    without `FREQ` or a beam `FREQ0`, creates a `ShortRF` with zero frequency and prints a warning.
-    MAD-X derives the frequency from the ring circumference C as f = hβc/C, and native MAD-X does so for
-    the same decks: a 1.4 GeV (total energy) proton ring with C = 73 m and h = 17 needs 51.82 MHz. For a
-    0.73 MV cavity at zero crossing, the slope of the energy kick along the bunch is 0 instead of
-    −7.630×10⁻⁴ m⁻¹, so the cavity gives no longitudinal focusing. Cavities with an explicit `FREQ` or
-    `FREQ0` import correctly; a source comment requires `HARMON` and `FREQ0` together, but the
-    importer's documentation does not.
+    Importing a MAD-X ring whose `RFCAVITY` gives only the harmonic number h (`HARMON`), without `FREQ`
+    or a beam `FREQ0` or `CIRC`, creates a `ShortRF` at zero frequency with a warning. MAD-X derives
+    the frequency from the ring circumference C as f = hβc/C, and native MAD-X does so for the same
+    decks: a 1.4 GeV (total energy) proton ring with C = 73 m and h = 17 needs 51.82 MHz. For a 0.73 MV
+    cavity at zero crossing, the energy-kick slope along the bunch is 0 instead of −7.630×10⁻⁴ m⁻¹,
+    removing longitudinal focusing. Cavities with explicit `FREQ`, `FREQ0` or `CIRC` import correctly;
+    a source comment requires `HARMON` and `FREQ0` together, whereas the documentation does not.
 
     The script writes four closed MAD-X rings of four 90° bends and four straight sections, two of them
     as `SEQUENCE` layouts with gaps, for protons at 1.4 and 4.7 GeV and electrons at 0.05 GeV, with C =

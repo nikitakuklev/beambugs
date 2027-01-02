@@ -12,10 +12,11 @@ hide:
 | Priority | P4 |
 | Failure | Crash or API hazard |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2026-10-29 on ImpactX release [26.10](https://github.com/BLAST-ImpactX/impactx/tree/26.10) (`615921c`) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad) (head build) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1787]], fix, opened by others from this evidence |
-| Source | [`src/python/impactx/dashboard/Run/simulation.py#L89-L131`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Run/simulation.py#L89-L131)<br>[`src/python/impactx/dashboard/Input/defaults.py#L64-L74`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Input/defaults.py#L64-L74)<br>[`src/ImpactX.cpp#L129-L154`](https://github.com/BLAST-ImpactX/impactx/blob/615921c6867c895cf3a8fcf1d12991079d0f7d75/src/ImpactX.cpp#L129-L154)<br>[`src/particles/ImpactXParticleContainer.cpp#L106-L123`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/particles/ImpactXParticleContainer.cpp#L106-L123) |
+| Source | [`src/python/impactx/dashboard/Run/simulation.py#L89-L131`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Run/simulation.py#L89-L131)<br>[`src/python/impactx/dashboard/Input/defaults.py#L64-L74`](https://github.com/BLAST-ImpactX/impactx/blob/f2d3bf8f8a6fc46870957067d4b611ab9b0aa2ef/src/python/impactx/dashboard/Input/defaults.py#L64-L74)<br>[`src/ImpactX.cpp#L152-L177`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/ImpactX.cpp#L152-L177)<br>[`src/particles/ImpactXParticleContainer.cpp#L106-L123`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/particles/ImpactXParticleContainer.cpp#L106-L123) |
 
 A simulation set up in the ImpactX dashboard with coherent synchrotron radiation (CSR) enabled and space charge disabled is exported without the required `particle_shape` setting, so the generated script raises `RuntimeError` ("particle_shape is not set") in `init_grids()`. The generator tests `if not state.space_charge`, but disabled space charge is the string `"false"`, which is truthy, so the shape line is skipped. ImpactX requires a particle shape whenever CSR is enabled; for 24 electrons at 75 MeV through a 0.125 m drift, inserting `sim.particle_shape = 1` before `init_grids()` lets the export run to s = 0.125 m. Exports with CSR off, or with CSR and 3D space charge, set the shape and run.
 
@@ -37,15 +38,16 @@ Run `python API-17.py`.
     `init_grids()` lets the export run to s = 0.125 m. Exports with CSR off, or with CSR and 3D space
     charge, set the shape and run.
 
-    Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx at tag `26.10`; the script loads the
-    dashboard modules from it.
+    Setup: `IMPACTX_SOURCE` set to a clone of BLAST-ImpactX/impactx matching the installed package; the
+    script loads the dashboard modules from it.
 
     The script loads the dashboard's unmodified modules from that clone, each checked equal to the
     installed copy, substitutes only the Trame UI construction and a state object that delivers every
     registered server-side handler, and exports a 75 MeV electron Gaussian beam of 24 particles through
-    one 0.125 m drift. Each export runs unchanged in a fresh child process; the CSR-only exports with
-    shapes 1 and 3 fail in `init_grids()`. The controls, the same exports with only `sim.particle_shape`
-    inserted before `init_grids()`, an export with CSR off and one with CSR and 3D space charge, must
+    one 0.125 m drift. Each export runs unchanged in a fresh child process for every CSR model offered
+    by the dashboard with shapes 1 and 3 and space charge disabled, checking whether `particle_shape` is
+    emitted and whether `init_grids()` succeeds. The controls—the same exports with `sim.particle_shape`
+    inserted before `init_grids()`, an export with CSR off and exports with CSR and 3D space charge—must
     keep the selected shape and 24 finite particles and reach s = 0.125 m.
     """
 
@@ -374,15 +376,19 @@ Run `python API-17.py`.
         s.kin_energy_MeV = 75.0
         s.bunch_charge_C = 1e-12
         s.csr_bins = 32
-        rows = []
-        for csr, shape, explicit_shape, charge_mode in (
-            (True, 1, False, "false"),
-            (True, 3, False, "false"),
-            (True, 1, True, "false"),
-            (True, 3, True, "false"),
-            (False, 2, False, "false"),
-            (True, 2, False, "3D"),
-        ):
+        failures = []
+        # The CSR control is a boolean switch in 26.11 and a model list in later revisions.
+        off, *models = getattr(s, "csr_list", [False, True])
+        cases = [(off, 2, False, "false")]
+        for model in models:
+            cases += [
+                (model, 1, False, "false"),
+                (model, 3, False, "false"),
+                (model, 1, True, "false"),
+                (model, 3, True, "false"),
+                (model, 2, False, "3D"),
+            ]
+        for csr, shape, explicit_shape, charge_mode in cases:
             s.space_charge, s.csr, s.particle_shape = charge_mode, csr, shape
             s.flush()
             script = b.generator.dashboard_sim_inputs(is_exporting=True)
@@ -391,22 +397,24 @@ Run `python API-17.py`.
                 script = script.replace(
                     "sim.init_grids()", f"sim.particle_shape = {shape}\nsim.init_grids()"
                 )
-            name = f"csr_{int(csr)}_shape{shape}_explicit{int(explicit_shape)}_sc{charge_mode}"
+            name = f"csr_{csr}_shape{shape}_explicit{int(explicit_shape)}_sc{charge_mode}"
             result = child("--export", script)
-            if csr and charge_mode == "false" and not explicit_shape:
-                assert emitted_shape is False
+            if not emitted_shape and not explicit_shape:
+                # CSR off and CSR with 3D space charge are the controls.
+                assert csr != off and charge_mode == "false"
                 assert result["error_type"] == "RuntimeError"
                 assert (
                     result["error"]
                     == "particle_shape is not set, cannot initialize grids with guard cells for collective effects."
                 )
+                failures.append(name)
             else:
                 assert result["error_type"] is None
                 assert result["shape"] == shape
                 assert abs(result["s"] - 0.125) < 1e-15
-            rows.append(dict(case=name, emitted_shape=emitted_shape, **result))
-            print("CSR", json.dumps(rows[-1]), flush=True)
-        return rows
+            row = dict(case=name, emitted_shape=emitted_shape, **result)
+            print("CSR", json.dumps(row), flush=True)
+        return failures
 
 
     if __name__ == "__main__":
@@ -418,8 +426,8 @@ Run `python API-17.py`.
             print(
                 "Contract: CSR requires selected particle_shape before init_grids; successful drift has s=0.125 m"
             )
-            verify_csr(open_backend())
-            print("DEFECT REPRODUCED", flush=True)
+            failures = verify_csr(open_backend())
+            print("DEFECT REPRODUCED" if failures else "NOT REPRODUCED", flush=True)
 
     ```
 

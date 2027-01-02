@@ -12,10 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-11-28 on ImpactX release [26.11](https://github.com/BLAST-ImpactX/impactx/tree/26.11) (`f2d3bf8`) |
+| Last reproduced | 2027-01-02 on ImpactX commit [`fe79b1e`](https://github.com/BLAST-ImpactX/impactx/commit/fe79b1e321ad), committed 2026-12-30 |
 | Issue | [[gh:https://github.com/BLAST-ImpactX/impactx/issues/1050]]<br>[[gh:https://github.com/BLAST-ImpactX/impactx/issues/1771]], opened by others from this evidence |
 | Pull request | [[gh:https://github.com/BLAST-ImpactX/impactx/pull/1774]], fix, opened by others from this evidence |
-| Source | [`ExactCFbend.H#L375-L389`](https://github.com/BLAST-ImpactX/impactx/blob/b701a6e9d1f9e30cefb9a3e18e82ae7e02b9d943/src/elements/ExactCFbend.H#L375-L389) |
+| Source | [`ExactCFbend.H#L355-L357`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/ExactCFbend.H#L355-L357)<br>[`ExactCFbend.H#L369-L384`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/ExactCFbend.H#L369-L384)<br>[`ExactCFbend.H#L487-L502`](https://github.com/BLAST-ImpactX/impactx/blob/fe79b1e321ad7f16de403fc63214c38d7a09dc1e/src/elements/ExactCFbend.H#L487-L502) |
 
 `ExactCFbend` evaluates its octupole and decapole kicks as differences of order-one terms in 1 + x/`rc` and then multiplies them by powers of the bend radius `rc`, so rounding dominates at small curvature: the error scales as ε·`rc`³·k₃ for the octupole and ε·`rc`⁴·k₄ for the decapole, with k₃ and k₄ their coefficients and ε the double-precision machine epsilon. In the straight limit at y = 0 the decapole kick rate is −k₄x⁴/24, which a 60-digit evaluation of the code's own expression reproduces. For `rc` = 1000 m, `ds` = 1e-4 m, k₄ = 1e4 m⁻⁵ and a particle at x = 1 mm, the decapole changes `px` by −6.889e-6 instead of −4.167e-14.
 
@@ -76,9 +76,14 @@ Run `python TRK-09.py`.
 
     ds, x, k4 = 1e-4, 1e-3, 1e4
     try:
-        base = dict(ds=ds, k_skew=[0.0] * 5, int_order=2, mapsteps=1)
-        with_k4 = track([elements.ExactCFbend(k_normal=[1e-3, 0, 0, 0, k4], **base)], [x, 0, 0, 0, 0, 0])[0, 1]
-        without = track([elements.ExactCFbend(k_normal=[1e-3, 0, 0, 0, 0], **base)], [x, 0, 0, 0, 0, 0])[0, 1]
+        with_k4 = track(
+            [elements.ExactCFbend(ds=ds, k_normal=[1e-3, 0, 0, 0, k4], k_skew=[0.0] * 5, int_order=2, mapsteps=1)],
+            [x, 0, 0, 0, 0, 0],
+        )[0, 1]
+        without = track(
+            [elements.ExactCFbend(ds=ds, k_normal=[1e-3, 0, 0, 0, 0], k_skew=[0.0] * 5, int_order=2, mapsteps=1)],
+            [x, 0, 0, 0, 0, 0],
+        )[0, 1]
         # The curvilinear decapole kick at y = 0 is k4*x^4/24 + O(k4 x^5/rc); the code evaluates it as a
         # difference of O(1) polynomial and log terms in rho = 1 + x/rc, multiplied by rc^4*k4.
         expected = -ds * k4 * x**4 / 24
