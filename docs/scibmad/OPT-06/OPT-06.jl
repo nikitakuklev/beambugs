@@ -1,13 +1,13 @@
 # OPT-06: Summary slip factor `etac` omits the closed-orbit longitudinal-advance term
 #
-# The `twiss` slip factor `etac`, η = (1/T₀) dT/dδ (T the turn time on the closed orbit, T₀ that of
-# the reference particle, δ the relative momentum offset), omits the velocity dependence of the
-# closed orbit's own longitudinal advance Δz₀ per turn, so it is off by Δz₀/(Cγ²) (C the orbit
-# length, γ the Lorentz factor). For 1 GeV/c protons in a 2 m ring of thin quadrupoles, two bends
-# and a 2e-4 rad kicker, Δz₀ = 0.2025 mm and `etac` is −0.3038997 instead of −0.3038523 from central
-# differences of the tracked turn time. Lattices whose closed orbit has no z advance, such as a
-# straight cell or an ideal ring on momentum, give the correct `etac`, and the momentum compaction
-# `alphac` is correct.
+# For a coasting beam, the `twiss` slip factor `etac`, η = (1/T₀) dT/dδ (T the closed-orbit turn
+# time, T₀ the reference turn time, δ the relative momentum offset), omits the velocity derivative
+# of the closed orbit's longitudinal advance Δz₀ per turn, shifting `etac` by −Δz₀/(Cγ²) on
+# momentum (C the reference length, γ the reference Lorentz factor). For 1 GeV/c protons in a 2 m
+# ring of thin quadrupoles, two bends and a 2×10⁻⁴ rad kicker, Δz₀ = 0.2025 mm and `etac` (−0.3039)
+# differs from tracked turn-time differences by −4.741×10⁻⁵, matching −Δz₀/(Cγ²) to 2.4×10⁻¹³.
+# Lattices with zero closed-orbit z advance, such as a straight cell or an ideal on-momentum ring,
+# give the expected `etac`, and momentum compaction `alphac` is unaffected.
 #
 # The script runs coasting `twiss` (RF off) for 1 GeV/c protons on a straight cell of thin
 # quadrupoles and drifts and on a cell of thick quadrupoles and two bends, and compares `alphac` and

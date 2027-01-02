@@ -1,14 +1,14 @@
 # LAT-18: Bmad SciBmad writer copies `phi0` (rad/2π) into a radians field with the wrong sign
 # convention
 #
-# Bmad's SciBmad exporter copies an rfcavity's `phi0`, which Bmad gives in turns (rad/2π), into
-# SciBmad's radians field and selects `PhaseRef.AboveTransition`, introducing both a scale and a
-# sign error. The required SciBmad phase is φ₀ = −2π·(`phi0` + `phi0_err`), and the export also
-# omits `phi0_err`. For a 1 m, 1 MV, 100 MHz cavity and a 1 GeV/c proton, `phi0 = 0.25` gives a
-# relative momentum deviation of −3.393×10⁻⁴ instead of 1.371×10⁻³ from Bmad's program Tao, while
-# `phi0 = 1` gives −1.154×10⁻³ instead of zero. Hand-built cavities using the corrected mapping
-# agree with Tao within a relative 2.500×10⁻⁴. Source inspection shows the 2π scaling missing for
-# lcavity export too.
+# Bmad's SciBmad exporter copies an `rfcavity`'s `phi0`, which Bmad defines in turns (rad/2π),
+# directly into SciBmad's radians field with `zero_phase = PhaseRef.AboveTransition`, introducing
+# both a 2π scale error and a sign inversion; for `rfcavity` it also omits `phi0_err`. Under
+# `PhaseRef.AboveTransition`, matching Bmad's cavity phase corresponds to φ₀ = −2π·(`phi0` +
+# `phi0_err`). For a 1 m, 1 MV, 100 MHz cavity and a 1 GeV/c proton, `phi0 = 0.25` gives a relative
+# momentum deviation of −3.393×10⁻⁴ instead of 1.371×10⁻³ in Bmad's Tao, while `phi0 = 1` gives
+# −1.154×10⁻³ instead of zero. Hand-built cavities using φ₀ = −2π·`phi0` agree with Tao within a
+# relative 2.497×10⁻⁴. Source inspection shows the 2π scaling is also absent for `lcavity` export.
 #
 # Setup: `BMAD_SOURCE` set to the root of a bmad-ecosystem `20261020-0` build (the directory
 # containing `production/bin`); the script runs its `bmad_to_scibmad` program.

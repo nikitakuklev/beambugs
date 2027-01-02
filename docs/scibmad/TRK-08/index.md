@@ -12,7 +12,7 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
+| Last reproduced | 2027-01-02 on BeamTracking release [v0.11.1](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.11.1) (`efc4cda`) |
 | Source | [src/utils/find_stuff.jl:22–43](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/utils/find_stuff.jl#L22-L43)<br>[src/kernels/integrators.jl:20–21](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/integrators.jl#L20-L21)<br>[src/kernels/integrators.jl:82–83](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/integrators.jl#L82-L83)<br>[src/callbacks.jl:4](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/callbacks.jl#L4)<br>[src/callbacks.jl:26–29](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/callbacks.jl#L26-L29) |
 
 A user callback inside an ordinary RF cavity or an electrostatic separator receives the element's entrance reference time at every interior step. The callback contract requires the reference time at the current position s, which at fixed reference energy grows with the reference flight time s/(β₀c), where β₀c is the reference speed. For a proton with reference momentum p₀c = 2mc², twice its rest energy, in a 2.000 m element tracked in four second-order symplectic steps, the callback at s = 1.500 m sees a time increment of 0 instead of 5.594 ns. Drifts report the correct times, and the element-exit callback is correct.
@@ -43,8 +43,8 @@ Run `julia TRK-08.jl`.
     #
     # BeamTracking 0.9 removed `Symplectic(order=2, n_steps=4)`: the integrator order is a property of
     # the tracking method, `n_steps` one of the element, and callbacks receive a `TrackPoint`.
-    using SciBmad
-    const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
+    using BeamTracking, Beamlines, StaticArrays, AtomicAndPhysicalConstants
+    const BT = BeamTracking
 
     const sp = Species("proton"); const pc = 2 * massof(sp); const beta0 = 2 / sqrt(5)
     const rec = Tuple{Float64,Float64}[]
@@ -72,7 +72,6 @@ Run `julia TRK-08.jl`.
     end
     bad = worst["drift (control)"] < 1e-20 && worst["RF cavity"] > 1e-9 && worst["E separator"] > 1e-9
     # --- Independent recheck: the reference-clock helper on builder-shaped parameter tuples -------
-    using SciBmad: StaticArrays
     let tm_ = 0.5, b0 = beta0, g2 = 5.0, SA = StaticArrays.SA
       pd = (b0, g2, tm_)
       # cavity! (radiation_params, beta_0, gamsqr_0, tilde_m, a, omega, t_ref, slip, E0_normalized, Ksol, Val{sol}, mm, kn, ks)

@@ -12,7 +12,7 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
+| Last reproduced | 2027-01-02 on BeamTracking release [v0.11.1](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.11.1) (`efc4cda`) |
 | Source | [`BeamTracking.jl/src/kernels/sagan_cavity.jl:221-226,243-244`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/sagan_cavity.jl#L221-L244)<br>[`SciBmad.jl/docs/src/sagancavity-physics.md:104-107`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/docs/src/sagancavity-physics.md#L104-L107) |
 
 The `SaganCavity` RF energy kick applies two full-strength electric spin rotations, doubling the leading spin rotation of particles with transverse momentum. An independent high-precision integral of the Thomas–BMT spin equation requires the single integrated electric impulse, or half-strength rotations if it is split around the acceleration. For a proton with P₀c, the reference momentum times the speed of light, equal to three rest energies and normalized horizontal momentum 0.1300, a 2000 eV energy gain in a zero-length cavity rotates the spin by −1.136 × 10⁻⁶ rad instead of −5.682 × 10⁻⁷ rad. Public tracking agrees with the kernel, and an on-axis particle is not rotated; exact doubling is established in the weak-gain limit, not for arbitrary finite gains.
@@ -41,8 +41,8 @@ Run `julia COL-11.jl`.
     # Thomas–BMT integral evaluated with 256-bit precision. It also tracks the same particle through a
     # zero-length `RFCavity` with `SaganCavity()`, which must match the direct kernel call, and checks
     # that an on-axis particle's spin is unchanged.
-    using SciBmad, LinearAlgebra, Printf
-    const BT = SciBmad.BeamTracking
+    using BeamTracking, Beamlines, AtomicAndPhysicalConstants, LinearAlgebra, Printf
+    const BT = BeamTracking
     BLAS.set_num_threads(1)
     sp=Species("proton"); mass=massof(sp); pc=3mass; anomaly=gyromagnetic_anomaly(sp)
     checks = Bool[]

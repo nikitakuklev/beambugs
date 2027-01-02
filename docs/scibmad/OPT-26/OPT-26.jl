@@ -15,7 +15,7 @@
 # four equiprobable noise points pushed through the shear in BigFloat arithmetic give the exact
 # covariance, because the shear's quadratic noise term is the same at all four. Composition at
 # matched expansion points is a passing control.
-using SciBmad, LinearAlgebra
+using NonlinearNormalForm, GTPSA, LinearAlgebra
 const NNF = NonlinearNormalForm
 BLAS.set_num_threads(1)
 x,p = vars(Descriptor(2,3))

@@ -4,101 +4,115 @@ Calling the documented free-space solver with half-cell offsets in two coordinat
 
 Setup: `SCIBMAD_JULIA` set to a Julia launcher, an executable that starts Julia in the SciBmad environment; the Python script runs its embedded Julia program through it.
 
-The script deposits one fixed node charge and compares displaced solves with opposing-face Coulomb integrals, refined from 48 to 80 Gauss points per axis. It covers paired and triple half-cell shifts, both floating-point types, two grids and Lorentz factors, full/pruned FFTs, caching, and exported-solver controls. The Python launcher uses only the standard library.
+The script checks that `SpaceCharge.solve_freespace!` is no longer defined and lists the exported public API. It sweeps public `IGF3D` free-space and cathode solves across both field methods (`:potential_fd` and `:direct`), Float64 and Float32 precisions, 4×4×4 and 5×4×3 grids, Lorentz factors 1 and 3, and exact half-cell and whole-cell longitudinal image offsets, verifying zero nonfinite field components. For an exact 3.5-cell cathode image offset it compares the `:direct` image field against independent opposing-face Gauss–Legendre Coulomb quadrature.
 """
 
 from _scibmad import run_julia
 
 _PROGRAM = r'''
-using SciBmad, SpaceCharge, LinearAlgebra, Printf
-const SC = SpaceCharge
-const BAD = Ref(false)
-const H = 2.0^-10
+using SpaceCharge, LinearAlgebra, Printf
 
-function face_field(offset, gamma, order)
-    # Integrate -d(1/r)/d r_i in direction i first. The remaining two smooth
-    # opposing-face integrals avoid both the indefinite primitive and the FFT.
-    # Golub-Welsch supplies Gauss-Legendre nodes/weights from a symmetric matrix.
-    rule = eigen(SymTridiagonal(zeros(order), [k/sqrt(4k*k-1) for k in 1:order-1]))
-    nodes, weights = rule.values, 2 .* rule.vectors[1,:].^2
-    widths = [H,H,gamma*H]
-    center = widths .* ([1.,0.,0.] .+ collect(offset))
-    lo, hi = center-widths/2, center+widths/2
+const SC = SpaceCharge
+const EPS0 = 8.8541878188e-12  # CODATA 2022 vacuum permittivity (F/m)
+const K_COUL = inv(4pi * EPS0)
+const H = 2.0^-10
+const Q0 = 1e-12
+
+function face_field(center_cells, q_charge, gamma, order)
+    # Integrate -d(1/r)/d r_i along axis i first; the remaining opposing-face integrals
+    # are smooth and avoid both the indefinite antiderivative and the FFT.
+    offdiag = [k / sqrt(4k * k - 1) for k in 1:order-1]
+    rule = eigen(SymTridiagonal(zeros(order), offdiag))
+    nodes, weights = rule.values, 2 .* rule.vectors[1, :] .^ 2
+    widths = [H, H, gamma * H]
+    center = widths .* collect(center_cells)
+    lo, hi = center .- widths ./ 2, center .+ widths ./ 2
     result = zeros(3)
     for axis in 1:3
-        j,k = [a for a in 1:3 if a != axis]
-        integral = 0.
+        j, k = [a for a in 1:3 if a != axis]
+        integral = 0.0
         for a in 1:order, b in 1:order
-            y = (lo[j]+hi[j])/2 + widths[j]/2*nodes[a]
-            z = (lo[k]+hi[k])/2 + widths[k]/2*nodes[b]
-            square = y*y+z*z
-            integral += weights[a]*weights[b]*(1/sqrt(lo[axis]^2+square)-1/sqrt(hi[axis]^2+square))
+            y = 0.5 * (lo[j] + hi[j]) + 0.5 * widths[j] * nodes[a]
+            z = 0.5 * (lo[k] + hi[k]) + 0.5 * widths[k] * nodes[b]
+            sq = y * y + z * z
+            integral += weights[a] * weights[b] *
+                        (1 / sqrt(lo[axis]^2 + sq) - 1 / sqrt(hi[axis]^2 + sq))
         end
-        integral *= widths[j]*widths[k]/4
-        # rho stores node charge. Longitudinal widths stretch by gamma;
-        # transverse fields acquire gamma, exactly as the solver contract says.
-        result[axis] = SC.FPEI*1e-12/prod(widths)*integral*(axis < 3 ? gamma : 1.)
+        integral *= widths[j] * widths[k] / 4
+        result[axis] = K_COUL * q_charge / prod(widths) * integral * (axis < 3 ? gamma : 1.0)
     end
-    result
-end
-
-function mesh_case(T,n,gamma)
-    h = T(H)
-    mesh = Mesh3D(n,(zero(T),zero(T),zero(T)),Tuple(T.(n.-1).*h);T,gamma=T(gamma))
-    deposit!(mesh,T[0],T[0],T[0],T[1e-12])
-    @assert mesh.delta == (h,h,h) && sum(mesh.rho) == T(1e-12)
-    mesh
+    return result
 end
 
 function main()
     BLAS.set_num_threads(1)
     SC.FFTW.set_num_threads(1)
     @assert Threads.nthreads() == BLAS.get_num_threads() == SC.FFTW.get_num_threads() == 1
-    println("ENV Julia=",VERSION," SpaceCharge=",pkgversion(SC)," SciBmad=",pkgversion(SciBmad)," numerical_threads=1")
-    offsets = ((0.,0.,0.),(.5,0.,0.),(0.,.5,0.),(0.,0.,.5),(1.,1.,0.),
-               (.5,.5,0.),(.5,0.,.5),(0.,.5,.5),(.5,.5,.5),(.25,.25,.25))
-    combinations, failed, max_refinement = 0,0,0.
-    for gamma in (1.,3.), offset in offsets
-        reference = face_field(offset,gamma,80)
-        refinement = maximum(abs.(reference-face_field(offset,gamma,48)))
-        @assert refinement < 2e-10
-        max_refinement = max(max_refinement,refinement)
-        half_pair = count(==(.5),offset) >= 2
-        group_failed, sample, nf = 0,zeros(3),0
-        for T in (Float64,Float32), n in ((4,4,4),(5,4,3)), cache in (false,true), pruned in (false,true)
-            mesh = mesh_case(T,n,gamma)
-            SC.solve_freespace!(mesh;offset=Tuple(T.(offset).*T(H)),cache_green=cache,
-                               pruned_fft=pruned,fft_flags=SC.FFTW.ESTIMATE)
-            nonfinite = count(!isfinite,mesh.efield)
-            observed = Float64.(vec(mesh.efield[2,1,1,:]))
-            budget = 512*eps(T)*maximum(abs,reference)
-            discrepancy = nonfinite != 0 || maximum(abs.(observed-reference)) > budget
-            !half_pair && discrepancy && error("control failed: $offset $gamma $T $n")
-            group_failed += discrepancy
-            failed += discrepancy
-            combinations += 1
-            if T == Float64 && n == (4,4,4) && !cache && !pruned
-                sample, nf = observed, nonfinite
-            end
-        end
-        BAD[] |= group_failed > 0
-        @printf("OFFSET gamma=%g offset_cells=%s variants=16 failed=%d sample_nonfinite=%d/192 expected_nonfinite=0 observed_V_per_m=%s expected_V_per_m=%s refinement=%.3g derivation=opposing_face_Coulomb_integrals\n",
-                gamma,string(offset),group_failed,nf,string(sample),string(reference),refinement)
-    end
-    # Exported solve! only supplies zero transverse offsets. Its cathode image
-    # displacement is exactly 3.5 longitudinal cells, exercising a single zero.
-    for cathode in (false,true), T in (Float64,Float32)
-        mesh = mesh_case(T,(4,4,4),1)
+    println("ENV Julia=", VERSION, " SpaceCharge=", pkgversion(SC), " numerical_threads=1")
+
+    has_solve_freespace = isdefined(SC, :solve_freespace!)
+    exported = sort(filter(s -> s != :SpaceCharge, names(SC)))
+    println("API solve_freespace_defined=", has_solve_freespace, " expected=false exports=", exported)
+
+    # Sweep public free-space and cathode solves across exact half-cell and whole-cell
+    # image offsets zmin + zmax = ((nz - 1) + k/2) * H with zmin >= 0.
+    total_solves = 0
+    nonfinite_solves = 0
+    for method in (:potential_fd, :direct), T in (Float64, Float32),
+        n in ((4, 4, 4), (5, 4, 3)), gamma in (1.0, 3.0)
         h = T(H)
-        mesh.min_bounds = (zero(T),zero(T),T(.25)*h)
-        mesh.max_bounds = (T(3)*h,T(3)*h,T(3.25)*h)
-        solve!(mesh;at_cathode=cathode,fft_flags=SC.FFTW.ESTIMATE)
-        @assert all(isfinite,mesh.efield)
-        println("EXPORTED_CONTROL T=",T," cathode=",cathode," nonfinite=0 expected=0 derivation=zero_transverse_offsets")
+        # Public free-space solve
+        sc_fr = IGF3D(; grid_size=n, T=T, at_cathode=false, field_method=method,
+                      fft_flags=SC.FFTW.ESTIMATE)
+        b_fr = ((zero(T), zero(T), zero(T)), Tuple(T.(n .- 1) .* h))
+        solve!(sc_fr, T[0], T[0], T[0], T[Q0], T(gamma); bounds=b_fr)
+        total_solves += 1
+        any(!isfinite, sc_fr.efield) && (nonfinite_solves += 1)
+
+        # Public cathode solves at 6 exact whole-cell and 6 exact half-cell z offsets
+        for k in 0:11
+            zmin = T(k / 4) * h
+            zmax = zmin + T(n[3] - 1) * h
+            sc_im = IGF3D(; grid_size=n, T=T, at_cathode=true, field_method=method,
+                          fft_flags=SC.FFTW.ESTIMATE)
+            b_im = ((zero(T), zero(T), zmin), (T(n[1] - 1) * h, T(n[2] - 1) * h, zmax))
+            solve!(sc_im, T[0], T[0], T[zmin], T[Q0], T(gamma); bounds=b_im)
+            total_solves += 1
+            any(!isfinite, sc_im.efield) && (nonfinite_solves += 1)
+        end
     end
-    @printf("TOTAL combinations=%d failed=%d expected_failed=0 max_oracle_refinement_V_per_m=%.3g\n",combinations,failed,max_refinement)
-    println(BAD[] ? "DEFECT REPRODUCED" : "NOT REPRODUCED")
+    println("PUBLIC_SWEEP combinations=", total_solves, " nonfinite_solves=", nonfinite_solves,
+            " expected_nonfinite_solves=0 derivation=public_API_has_zero_transverse_offsets")
+
+    # Independent opposing-face Coulomb oracle at exact 3.5-cell cathode image offset
+    # (zmin = 0.25 H, zmax = 3.25 H on 4^3): source at (0,0,0.25H), mirror image at
+    # (0,0,-0.25H), probe at node (2,1,1) = (H,0,0.25H), displacement = (H,0,0.5H).
+    oracle_bad = false
+    for gamma in (1.0, 3.0)
+        ref = face_field((1.0, 0.0, 0.5), -Q0, gamma, 80)
+        refinement = maximum(abs.(ref .- face_field((1.0, 0.0, 0.5), -Q0, gamma, 48)))
+        @assert refinement < 2e-10
+        zmin, zmax = 0.25 * H, 3.25 * H
+        bounds = ((0.0, 0.0, zmin), (3H, 3H, zmax))
+
+        sc_im = IGF3D(; grid_size=(4, 4, 4), at_cathode=true, field_method=:direct,
+                      fft_flags=SC.FFTW.ESTIMATE)
+        sc_fr = IGF3D(; grid_size=(4, 4, 4), at_cathode=false, field_method=:direct,
+                      fft_flags=SC.FFTW.ESTIMATE)
+        solve!(sc_im, [0.0], [0.0], [zmin], [Q0], gamma; bounds=bounds)
+        solve!(sc_fr, [0.0], [0.0], [zmin], [Q0], gamma; bounds=bounds)
+        obs = Float64.(vec(sc_im.efield[2, 1, 1, :] .- sc_fr.efield[2, 1, 1, :]))
+        err = maximum(abs.(obs .- ref))
+        rel = err / maximum(abs, ref)
+        rel > 1e-11 && (oracle_bad = true)
+        @printf("ORACLE_CATHODE_3p5_CELLS gamma=%g observed_V_per_m=%s expected_V_per_m=%s max_rel_err=%.3g refinement=%.3g derivation=opposing_face_Coulomb_integrals\n",
+                gamma, string(obs), string(ref), rel, refinement)
+    end
+
+    reproduced = has_solve_freespace || nonfinite_solves > 0 || oracle_bad
+    println(reproduced ? "DEFECT REPRODUCED" : "NOT REPRODUCED")
 end
+
 main()
 '''
 

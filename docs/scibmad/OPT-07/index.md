@@ -13,7 +13,7 @@ hide:
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
 | Last reproduced | 2026-10-22 on SciBmad release [v0.6.0](https://github.com/bmad-sim/SciBmad.jl/tree/v0.6.0) (`62399f9`) |
-| Status | **Fixed upstream**: not reproduced on 2026-12-05 with SciBmad release [v0.9.1](https://github.com/bmad-sim/SciBmad.jl/tree/v0.9.1) (`b93a922`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with SciBmad commit [`10ee7eb`](https://github.com/bmad-sim/SciBmad.jl/commit/10ee7ebb700e) (head build) |
 | Pull request | [[gh:https://github.com/bmad-sim/SciBmad.jl/pull/172]], fix |
 | Source | [`src/twiss/twiss_operators.jl:649-654`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss_operators.jl#L649-L654)<br>[`twiss_operators.jl:691-696`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss_operators.jl#L691-L696)<br>[`twiss_operators.jl:645-646`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss_operators.jl#L645-L646)<br>[`NonlinearNormalForm.jl/src/sagan_rubin.jl:48-50`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/7e40539857368faf9784736ad29c8f0ae6e70a23/src/sagan_rubin.jl#L48-L50) |
 

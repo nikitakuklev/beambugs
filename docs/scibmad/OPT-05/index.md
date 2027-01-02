@@ -12,8 +12,10 @@ hide:
 | Priority | P3 |
 | Failure | Crash or API hazard |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-12-05 on SciBmad release [v0.9.1](https://github.com/bmad-sim/SciBmad.jl/tree/v0.9.1) (`b93a922`) |
+| Last reproduced | 2026-10-22 on SciBmad release [v0.6.0](https://github.com/bmad-sim/SciBmad.jl/tree/v0.6.0) (`62399f9`) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with SciBmad commit [`10ee7eb`](https://github.com/bmad-sim/SciBmad.jl/commit/10ee7ebb700e) (head build) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
+| Pull request | [[gh:https://github.com/bmad-sim/SciBmad.jl/pull/213]], fix |
 | Source | [`julia/src/twiss/twiss_operators.jl:210-223`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss_operators.jl#L210-L223)<br>[`haskey(cache.persistent_matrix, nj_mat)`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss_operators.jl#L217)<br>[`twiss_operators.jl:220`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss_operators.jl#L220)<br>[`twiss_operators.jl:218`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss_operators.jl#L218)<br>[`twiss.jl:226-234`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss.jl#L226-L234)<br>[`twiss_operators.jl:122`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss_operators.jl#L122) |
 
 Requesting the De Moivre matrix `E1` from coasting `twiss` above order 1, such as `twiss(chrom=2)`, throws `UndefVarError: nj_mat` instead of returning the documented matrix, because its map-valued branch reads undefined variables. For a thin-quadrupole test cell, both −B₁S from the working `B1` output (S the symplectic form) and the Twiss form [β −α; −α γ] give E₁ = [3.441 1.376; 1.376 0.8412], with β in m and γ in m⁻¹. By source inspection, `E1` and `E2` fail in higher-order coasting runs, and `E1`–`E3` in higher-order RF runs with knob parameters. Order-1 optics and RF optics without knobs take a separate linear branch; `E3` is explicitly unavailable for coasting beams.

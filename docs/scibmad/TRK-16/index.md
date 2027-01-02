@@ -13,7 +13,7 @@ hide:
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
 | Last reproduced | 2026-10-30 on BeamTracking commit [`d8e45fd`](https://github.com/bmad-sim/BeamTracking.jl/commit/d8e45fdc25db), committed 2026-10-23 |
-| Status | **Fixed upstream**: not reproduced on 2026-12-05 with BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with BeamTracking release [v0.11.1](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.11.1) (`efc4cda`) (head build) |
 | Pull request | [[gh:https://github.com/bmad-sim/BeamTracking.jl/pull/395]], fix |
 | Source | [src/utils/math_simd.jl:30–38](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/utils/math_simd.jl#L30-L38)<br>[src/utils/math_simd.jl:47–55](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/utils/math_simd.jl#L47-L55)<br>[src/utils/math_simd.jl:35](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/utils/math_simd.jl#L35)<br>[src/utils/math_simd.jl:52](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/utils/math_simd.jl#L52)<br>[src/utils/math_simd.jl:97](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/utils/math_simd.jl#L97)<br>[src/kernels/bend_kick.jl:114](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/bend_kick.jl#L114)<br>[src/kernels/bend_kick.jl:141](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/bend_kick.jl#L141)<br>[src/kernels/solenoid_kick.jl:74](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/solenoid_kick.jl#L74)<br>[src/kernels/elsep.jl:43](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/elsep.jl#L43)<br>[src/utils/coord_transforms.jl:80](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/utils/coord_transforms.jl#L80)<br>[src/utils/math_simd.jl:24–29](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/utils/math_simd.jl#L24-L29)<br>[src/utils/math_simd.jl:91–96](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/utils/math_simd.jl#L91-L96)<br>[src/utils/math_simd.jl:33](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/utils/math_simd.jl#L33)<br>[src/utils/math_simd.jl:50](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/utils/math_simd.jl#L50) |
 
@@ -43,9 +43,9 @@ Run `julia TRK-16.jl`.
     # `Exact()` `SBend` (`fringe_at = Fringe.NoEnd`) at bend angles inside and outside the window, and
     # compares the exit coordinates with a circular trajectory intersected with the exit face, computed
     # in `BigFloat` without BeamTracking code. Arguments outside the window are the controls.
-    using SciBmad
-    const BT = SciBmad.BeamTracking
-    const FD = SciBmad.ForwardDiff
+    using BeamTracking, Beamlines, ForwardDiff, AtomicAndPhysicalConstants
+    const BT = BeamTracking
+    const FD = ForwardDiff
     setprecision(BigFloat, 256)
     # The series 1 -+ x^2/6 drops x^4/120, which is below double rounding only for |x| < (120 eps)^(1/4)
     # = 4.0e-4, the threshold the same functions use for Float16 and Float32; the Float64 threshold is

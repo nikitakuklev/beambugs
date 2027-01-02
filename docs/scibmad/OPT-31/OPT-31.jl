@@ -15,8 +15,8 @@
 # result for the known normalizer T, then repeats with the repeated angles separated by 10⁻⁵.
 # Finally it applies the degenerate-pair orthogonalization `orthogonalize_degenerate_pairs!` alone
 # to exact eigenvectors built from T and (1, i)/√2.
-using SciBmad, LinearAlgebra, Printf
-const NNF = SciBmad.NonlinearNormalForm
+using NonlinearNormalForm, GTPSA, LinearAlgebra, Printf
+const NNF = NonlinearNormalForm
 BLAS.set_num_threads(1)
 rotation(t) = [cos(t) sin(t); -sin(t) cos(t)]
 function main()

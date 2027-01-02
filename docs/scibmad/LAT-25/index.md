@@ -12,7 +12,7 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-12-05 on Beamlines release [v0.14.1](https://github.com/bmad-sim/Beamlines.jl/tree/v0.14.1) (`5b90c01`) |
+| Last reproduced | 2027-01-02 on Beamlines release [v0.15.2](https://github.com/bmad-sim/Beamlines.jl/tree/v0.15.2) (`0606c71`) |
 | Source | [`Beamlines.jl/src/element.jl:440-462`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/element.jl#L440-L462)<br>[`Beamlines.jl/src/virtual.jl:123-192`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/virtual.jl#L123-L192)<br>[`:164`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/virtual.jl#L164)<br>[`:181`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/virtual.jl#L181)<br>[`:25-98`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/virtual.jl#L25-L98)<br>[`Beamlines.jl/src/bmultipole.jl:22-30`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/bmultipole.jl#L22-L30)<br>[`:46-57`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/bmultipole.jl#L46-L57)<br>[`Beamlines.jl/src/virtual.jl:142-145`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/virtual.jl#L142-L145) |
 
 A magnetic strength can be set as a field (B) or normalized to rigidity (K), integrated or per unit length. Reassigning a nonzero strength its current value through a name that changes both choices at once rescales the unassigned normal or skew partner by an extra L or 1/L, where L is the element length; this self-assignment must preserve the field, as two successive single-change self-assignments do. For a proton dipole with L = 0.25 m, rigidity R = 7.3 T·m, `Bn0` = −0.21 T and `Bs0` = 0.13 T, assigning `Kn0L` its own value keeps the kick Δpx = 7.192×10⁻³ but reduces Δpy from 4.452×10⁻³, the uniform-field Lorentz-force value, to 1.113×10⁻³. A zero partner or L = 1 m hides the error.
@@ -42,8 +42,8 @@ Run `julia LAT-25.jl`.
     # dipole after a `Kn0L` or `Ks0L` self-assignment and compares the kicks with the uniform-field
     # Lorentz kicks Δpx = −`Bn0`·L/R and Δpy = `Bs0`·L/R, which the same dipole built directly in that
     # convention reproduces; further dipole and round-trip cases follow.
-    using SciBmad, Printf, LinearAlgebra
-    using SciBmad.BeamTracking: track!
+    using Beamlines, BeamTracking, AtomicAndPhysicalConstants, Printf, LinearAlgebra
+    using BeamTracking: track!
     BLAS.set_num_threads(1)
 
     key(order, normal, normalized, integrated) = Symbol(normalized ? "K" : "B", normal ? "n" : "s", order, integrated ? "L" : "")

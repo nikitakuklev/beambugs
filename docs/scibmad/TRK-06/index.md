@@ -13,7 +13,7 @@ hide:
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
 | Last reproduced | 2026-10-22 on BeamTracking release [v0.8.7](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.8.7) (`65e343f`) |
-| Status | **Fixed upstream**: not reproduced on 2026-12-05 with BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with BeamTracking release [v0.11.1](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.11.1) (`efc4cda`) (head build) |
 | Issue | [[gh:https://github.com/bmad-sim/BeamTracking.jl/issues/367]]<br>[[gh:https://github.com/bmad-sim/BeamTracking.jl/issues/388]] |
 | Pull request | [[gh:https://github.com/bmad-sim/BeamTracking.jl/pull/391]], fix |
 | Discussed in | [[gh:https://github.com/bmad-sim/BeamTracking.jl/pull/369]] |
@@ -44,8 +44,8 @@ Run `julia TRK-06.jl`.
     # `p_over_q_ref` and the energy implied by the bunch metadata, which must have risen by 1 MeV. A
     # control repeats this with ordinary RF (at `phi0 = π`, which compensates the ordinary crest phase
     # error), which keeps the gain.
-    using SciBmad
-    const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
+    using BeamTracking, Beamlines, AtomicAndPhysicalConstants
+    const BT = BeamTracking
 
     const sp = Species("proton"); const pc = 2 * massof(sp); const M = massof(sp)
     const E0 = hypot(pc, M)

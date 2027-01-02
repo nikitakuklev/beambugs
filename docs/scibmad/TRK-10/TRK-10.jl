@@ -18,8 +18,8 @@
 # The defect was found on BeamTracking 0.8, where the default tracking method (`SciBmadStandard`),
 # `Symplectic`, `DriftKick` and `Exact` also dropped the field. BeamTracking 0.9 renamed `RungeKutta`
 # to `RK4`.
-using SciBmad
-const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants
+const BT = BeamTracking
 
 const sp = Species("proton"); const pc = 2 * massof(sp); const R = pc / C_LIGHT
 field(x, y, s, t, p = nothing) = (0.0, 0.0, 0.0, 0.0, 0.01, 0.0)   # uniform By = 0.01 T

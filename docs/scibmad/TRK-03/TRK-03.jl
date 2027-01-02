@@ -17,9 +17,8 @@
 # BeamTracking 0.9 removed `Symplectic`; the bend-kick split it ran for an `SBend` is now
 # `BendKick`, and `fringe_at` is an element property. The script uses `BendKick(order=2)` as the
 # control and also checks that an `Exact()` bend with `fringe_at = Fringe.NoEnd` drops its edge kicks.
-using SciBmad
-const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
-using SciBmad: ForwardDiff
+using BeamTracking, Beamlines, ForwardDiff, AtomicAndPhysicalConstants
+const BT = BeamTracking
 using LinearAlgebra
 
 const sp = Species("proton"); const pc = 2 * massof(sp)

@@ -12,12 +12,12 @@ hide:
 | Priority | P1 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-12-05 on SciBmad release [v0.9.1](https://github.com/bmad-sim/SciBmad.jl/tree/v0.9.1) (`b93a922`) |
+| Last reproduced | 2027-01-02 on SciBmad commit [`10ee7eb`](https://github.com/bmad-sim/SciBmad.jl/commit/10ee7ebb700e), committed 2026-12-30 |
 | Issue | [[gh:https://github.com/bmad-sim/SciBmad.jl/issues/152]], filed from this evidence |
-| Pull request | [[gh:https://github.com/bmad-sim/SciBmad.jl/pull/153]], filed from this evidence<br>[[gh:https://github.com/bmad-sim/SciBmad.jl/pull/165]], fix |
-| Source | [`julia/src/twiss/twiss.jl:990`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss.jl#L990)<br>[`twiss_operators.jl:806-818`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss_operators.jl#L806-L818)<br>[`twiss.jl:554`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss.jl#L554)<br>[`bmad/code/momentum_compaction.f90:47-59`](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/bmad/code/momentum_compaction.f90#L47-L59)<br>[`tao_evaluate_a_datum.f90:1718`](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/tao/code/tao_evaluate_a_datum.f90#L1718)<br>[`:2771`](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/tao/code/tao_evaluate_a_datum.f90#L2771)<br>[`src/twiss/twiss.jl:750-751`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss.jl#L750-L751)<br>[`twiss_operators.jl:624-696`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss_operators.jl#L624-L696)<br>[`twiss.jl:358`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss.jl#L358) |
+| Pull request | [[gh:https://github.com/bmad-sim/SciBmad.jl/pull/153]], filed from this evidence<br>[[gh:https://github.com/bmad-sim/SciBmad.jl/pull/165]], fix<br>[[gh:https://github.com/bmad-sim/SciBmad.jl/pull/234]], fix |
+| Source | [`julia/src/twiss/twiss.jl:1008`](https://github.com/bmad-sim/SciBmad.jl/blob/10ee7ebb700e970bcab0971dcc884f95d131e383/julia/src/twiss/twiss.jl#L1008)<br>[`twiss_operators.jl:808-821`](https://github.com/bmad-sim/SciBmad.jl/blob/10ee7ebb700e970bcab0971dcc884f95d131e383/julia/src/twiss/twiss_operators.jl#L808-L821)<br>[`twiss.jl:572`](https://github.com/bmad-sim/SciBmad.jl/blob/10ee7ebb700e970bcab0971dcc884f95d131e383/julia/src/twiss/twiss.jl#L572)<br>[`bmad/code/momentum_compaction.f90:47-59`](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/bmad/code/momentum_compaction.f90#L47-L59)<br>[`tao_evaluate_a_datum.f90:1718`](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/tao/code/tao_evaluate_a_datum.f90#L1718)<br>[`:2771`](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/tao/code/tao_evaluate_a_datum.f90#L2771)<br>[`src/twiss/twiss.jl:750-751`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss.jl#L750-L751)<br>[`twiss_operators.jl:624-696`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss_operators.jl#L624-L696)<br>[`twiss.jl:358`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss.jl#L358) |
 
-The `twiss` slip factor `etac`, η = (1/T₀) dT/dδ (T the turn time on the closed orbit, T₀ that of the reference particle, δ the relative momentum offset), omits the velocity dependence of the closed orbit's own longitudinal advance Δz₀ per turn, so it is off by Δz₀/(Cγ²) (C the orbit length, γ the Lorentz factor). For 1 GeV/c protons in a 2 m ring of thin quadrupoles, two bends and a 2e-4 rad kicker, Δz₀ = 0.2025 mm and `etac` is −0.3038997 instead of −0.3038523 from central differences of the tracked turn time. Lattices whose closed orbit has no z advance, such as a straight cell or an ideal ring on momentum, give the correct `etac`, and the momentum compaction `alphac` is correct.
+For a coasting beam, the `twiss` slip factor `etac`, η = (1/T₀) dT/dδ (T the closed-orbit turn time, T₀ the reference turn time, δ the relative momentum offset), omits the velocity derivative of the closed orbit's longitudinal advance Δz₀ per turn, shifting `etac` by −Δz₀/(Cγ²) on momentum (C the reference length, γ the reference Lorentz factor). For 1 GeV/c protons in a 2 m ring of thin quadrupoles, two bends and a 2×10⁻⁴ rad kicker, Δz₀ = 0.2025 mm and `etac` (−0.3039) differs from tracked turn-time differences by −4.741×10⁻⁵, matching −Δz₀/(Cγ²) to 2.4×10⁻¹³. Lattices with zero closed-orbit z advance, such as a straight cell or an ideal on-momentum ring, give the expected `etac`, and momentum compaction `alphac` is unaffected.
 
 Run `julia OPT-06.jl`.
 
@@ -28,14 +28,14 @@ Run `julia OPT-06.jl`.
     ```julia
     # OPT-06: Summary slip factor `etac` omits the closed-orbit longitudinal-advance term
     #
-    # The `twiss` slip factor `etac`, η = (1/T₀) dT/dδ (T the turn time on the closed orbit, T₀ that of
-    # the reference particle, δ the relative momentum offset), omits the velocity dependence of the
-    # closed orbit's own longitudinal advance Δz₀ per turn, so it is off by Δz₀/(Cγ²) (C the orbit
-    # length, γ the Lorentz factor). For 1 GeV/c protons in a 2 m ring of thin quadrupoles, two bends
-    # and a 2e-4 rad kicker, Δz₀ = 0.2025 mm and `etac` is −0.3038997 instead of −0.3038523 from central
-    # differences of the tracked turn time. Lattices whose closed orbit has no z advance, such as a
-    # straight cell or an ideal ring on momentum, give the correct `etac`, and the momentum compaction
-    # `alphac` is correct.
+    # For a coasting beam, the `twiss` slip factor `etac`, η = (1/T₀) dT/dδ (T the closed-orbit turn
+    # time, T₀ the reference turn time, δ the relative momentum offset), omits the velocity derivative
+    # of the closed orbit's longitudinal advance Δz₀ per turn, shifting `etac` by −Δz₀/(Cγ²) on
+    # momentum (C the reference length, γ the reference Lorentz factor). For 1 GeV/c protons in a 2 m
+    # ring of thin quadrupoles, two bends and a 2×10⁻⁴ rad kicker, Δz₀ = 0.2025 mm and `etac` (−0.3039)
+    # differs from tracked turn-time differences by −4.741×10⁻⁵, matching −Δz₀/(Cγ²) to 2.4×10⁻¹³.
+    # Lattices with zero closed-orbit z advance, such as a straight cell or an ideal on-momentum ring,
+    # give the expected `etac`, and momentum compaction `alphac` is unaffected.
     #
     # The script runs coasting `twiss` (RF off) for 1 GeV/c protons on a straight cell of thin
     # quadrupoles and drifts and on a cell of thick quadrupoles and two bends, and compares `alphac` and

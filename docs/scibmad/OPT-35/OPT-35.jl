@@ -11,102 +11,186 @@
 #
 # The script inverts the canonical map X = 2x + 0.3p, P = −0.7x + 0.395p + h(X, a, b), with identity
 # parameter rows, for h = cXa, cX²a, cXab, ca², ca and cX², coefficients c = 0.7, −1.3 and 0.4 +
-# 0.9i, and total orders 4 and 6. It compares each inverse with the algebraic reversal of the linear
-# map and shear, with `inv!` into a destination seeded with identity parameter rows, and with
-# NonlinearNormalForm's `DAMap` inverse, and scales the seeded parameter rows to show how the result
-# depends on them. A parameter-free map and the shear (x, p + cκx², κ) at orders 3 and 5 complete
-# the checks.
-using SciBmad, LinearAlgebra, Printf
+# 0.9i, total orders 4 and 6, and dynamic and static descriptors. It compares `inv`, `inv!` (into
+# zero, identity-seeded, garbage, rescaled-parameter-row, nv-only and aliased destinations),
+# `TPSAInterface.inv!`, `TPSAInterface.pminv!` and NonlinearNormalForm's `DAMap` inverse against the
+# exact algebraic reversal, and checks point evaluations, a parameter-free control and the shear
+# (x, p + cκx², κ) at orders 3 and 5.
+using GTPSA, LinearAlgebra, Printf
+import TPSAInterface as TI
+import NonlinearNormalForm as N
+
 BLAS.set_num_threads(1)
-const G=GTPSA
-const N=NonlinearNormalForm
-err(a,b)=maximum(G.normTPS.(a.-b))
+const G = GTPSA
+err(a, b) = maximum(G.normTPS.(a .- b))
+desc(nv, o, np) = np == 0 ? Descriptor(nv, o) : Descriptor(nv, o; np=np, po=o, ko=o, to=o)
 
 function main()
-    # Compose a canonical linear map A with a parameter-dependent shear.
-    # A=[2 .3; -.7 .395], det(A)=1. The inverse follows by reversing
-    # these two explicit operations; it requires no numerical inversion.
-    for order in (4,6), c in (0.7,-1.3,0.4+0.9im)
-        d=Descriptor(2,order,2,order)
-        xr,pr=vars(d); ar,br=params(d)
-        unit=one(c)
-        x,p,a,b=unit*xr,unit*pr,unit*ar,unit*br
-        id=[x,p,a,b]
-        for (label,n,u,v) in (("x_a",1,1,0),("x2_a",2,1,0),
-                               ("x_a_b",1,1,1),("a2",0,2,0),
-                               ("linear_a",0,1,0),("x2",2,0,0))
-            h(q)=c*q^n*a^u*b^v
-            X=2x+0.3p
-            Y=-0.7x+0.395p+h(X)
-            f=[X,Y,a,b]
-            pi=p-h(x)
-            expected=[0.395x-0.3pi,0.7x+2pi,a,b]
-            result=inv(f)
-            zero_dest=zero.(f)
-            G.inv!(zero_dest,f)
-            seeded=copy.(id)
-            G.inv!(seeded,f)
-            # Destination orbital garbage should always be overwritten.
-            garbage=[x+x^2,p-p^3,a,b]
-            G.inv!(garbage,f)
-            nnf_result=inv(N.DAMap(nv=2,v=copy.(f[1:2])))
-            eo=err(result[1:2],expected[1:2])
-            es=err(seeded,expected)
-            en=err(nnf_result.v,expected)
-            eg=err(garbage,expected)
-            @printf("CASE order=%d c=%s monomial=%s orbital_error=%.17g seeded=%.17g nnf=%.17g orbital_garbage=%.17g zero_dest_equivalence=%.17g\n",order,string(c),label,eo,es,en,eg,err(zero_dest,result))
-            @assert es<2e-13 && en<2e-13 && eg<2e-13
-            @assert err(zero_dest,result)<2e-13
-            if u+v>0 && n+u+v>1
-                @assert eo>0.1
-            else
-                @assert eo<2e-13
+    println("ENV Julia=", VERSION, " GTPSA=", pkgversion(G),
+            " TPSAInterface=", pkgversion(TI), " NonlinearNormalForm=", pkgversion(N))
+    worst = Dict{String, Float64}()
+    note(k, e) = (worst[k] = max(get(worst, k, 0.0), e))
+    reproduced = false
+    tol = 1e-12
+    ncases = 0
+
+    # Compose canonical linear map A = [2 0.3; -0.7 0.395] (det(A) = 1) with a parameter-dependent
+    # shear h(X, a, b). Reversing the two maps gives the exact polynomial inverse without numerical
+    # inversion: Q = P - h(X, a, b), (x, p) = (0.395X - 0.3Q, 0.7X + 2Q).
+    for order in (4, 6), c in (0.7, -1.3, 0.4 + 0.9im), static in (false, true)
+        d = desc(2, order, 2)
+        xr, pr = static ? vars(Val(d)) : vars(d)
+        ar, br = static ? prms(Val(d)) : prms(d)
+        u = one(c)
+        x, p, a, b = u * xr, u * pr, u * ar, u * br
+        id = [x, p, a, b]
+        for (label, n, ua, vb) in (("x_a", 1, 1, 0), ("x2_a", 2, 1, 0),
+                                   ("x_a_b", 1, 1, 1), ("a2", 0, 2, 0),
+                                   ("linear_a", 0, 1, 0), ("x2", 2, 0, 0))
+            h(q) = c * q^n * a^ua * b^vb
+            X = 2x + 0.3p
+            Y = -0.7x + 0.395p + h(X)
+            f = [X, Y, a, b]
+            f_copy = copy.(f)
+            pi_ = p - h(x)
+            expected = [0.395x - 0.3pi_, 0.7x + 2pi_, a, b]
+
+            result = inv(f)
+            e_inv = err(result, expected)
+            note("inv", e_inv)
+            note("input_changed", err(f, f_copy))
+
+            zero_dest = zero.(f)
+            G.inv!(zero_dest, f)
+            e_zero = err(zero_dest, expected)
+            note("inv!_zero_dest", e_zero)
+
+            ti_dest = zero.(f)
+            TI.inv!(ti_dest, f)
+            e_ti = err(ti_dest, expected)
+            note("TI.inv!_zero_dest", e_ti)
+
+            seeded = copy.(id)
+            G.inv!(seeded, f)
+            e_seeded = err(seeded, expected)
+            note("inv!_seeded", e_seeded)
+
+            garbage = [x + x^2, p - p^3, a + x, b^2 + 3]
+            G.inv!(garbage, f)
+            e_garbage = err(garbage, expected)
+            note("inv!_garbage", e_garbage)
+
+            scaled = [zero(x), zero(p), 2a, 0.5b]
+            G.inv!(scaled, f)
+            e_scaled = err(scaled, expected)
+            note("inv!_scaled_param_rows", e_scaled)
+
+            nv_only = zero.(f[1:2])
+            G.inv!(nv_only, f)
+            e_nv = err(nv_only, expected[1:2])
+            note("inv!_nv_only", e_nv)
+
+            aliased = copy.(f)
+            G.inv!(aliased, aliased)
+            e_alias = err(aliased, expected)
+            note("inv!_aliased", e_alias)
+
+            pm_dest = zero.(f)
+            TI.pminv!(pm_dest, f, (1, 2))
+            e_pm = err(pm_dest[1:2], expected[1:2])
+            note("TI.pminv!_all_vars", e_pm)
+
+            rt = G.compose(result, f)
+            e_rt = err(rt[1:2], [x, p])
+            note("compose_inv_f_minus_id", e_rt)
+
+            e_nnf = 0.0
+            if !static
+                nnf_result = inv(N.DAMap(nv=2, v=copy.(f[1:2])))
+                e_nnf = err(nnf_result.v, expected)
+                note("NNF_DAMap_inv", e_nnf)
+                @assert e_nnf < 2e-13
             end
-            @assert G.normTPS(result[3])==0 && G.normTPS(result[4])==0
-            if order==4 && c==0.7 && label=="x_a_b"
-                # Keep external parameters fixed when evaluating orbital rows.
-                # This removes returned parameter metadata from the oracle.
-                for q in ([0.08,-0.03,0.4,-0.6],[-0.06,0.02,-0.2,0.3])
-                    Xq=2q[1]+0.3q[2]
-                    Yq=-0.7q[1]+0.395q[2]+c*Xq*q[3]*q[4]
-                    forward=[Xq,Yq,q[3],q[4]]
-                    actual=G.evaluate.(result[1:2],Ref(forward))
-                    exact=G.evaluate.(expected[1:2],Ref(forward))
-                    @printf("POINT q=%s actual=%s exact=%s residual=%s\n",string(q),string(actual),string(exact),string(actual-q[1:2]))
-                    @assert maximum(abs,exact-q[1:2])<2e-16
+            @assert e_seeded < 2e-13
+            @assert err(f, f_copy) == 0.0
+
+            if max(e_inv, e_zero, e_ti, e_garbage, e_scaled, e_nv, e_alias, e_pm) > tol
+                reproduced = true
+            end
+            ncases += 1
+
+            if !static && order == 4 && c == 0.7 && label in ("x_a", "x_a_b", "linear_a", "x2")
+                @printf("CASE order=%d c=%s monomial=%s inv_err=%.4g zero_dest_err=%.4g ti_inv_err=%.4g seeded=%.4g nnf=%.4g expected=0 derivation=algebraic_reversal\n",
+                        order, string(c), label, e_inv, e_zero, e_ti, e_seeded, e_nnf)
+            end
+
+            if !static && order == 4 && c == 0.7 && label == "x_a_b"
+                @printf("HEADLINE x_a_b inverse_p[X*a*b]=%.17g expected=%.17g derivation=algebraic_reversal\n",
+                        result[2][[1, 0, 1, 1]], -2c)
+                for q in ([0.08, -0.03, 0.4, -0.6], [-0.06, 0.02, -0.2, 0.3])
+                    Xq = 2q[1] + 0.3q[2]
+                    Yq = -0.7q[1] + 0.395q[2] + c * Xq * q[3] * q[4]
+                    forward = [Xq, Yq, q[3], q[4]]
+                    actual = G.evaluate.(result[1:2], Ref(forward))
+                    exact = G.evaluate.(expected[1:2], Ref(forward))
+                    @assert maximum(abs, exact - q[1:2]) < 2e-16
+                    @printf("POINT q=%s actual=%s exact=%s residual=%s\n",
+                            string(q), string(actual), string(exact), string(actual - q[1:2]))
+                    if maximum(abs, actual - q[1:2]) > tol
+                        reproduced = true
+                    end
                 end
-                # Probe destination-parameter dependence without changing f.
-                for scale in (0.0,0.5,1.0,2.0)
-                    dest=[zero(x),zero(p),scale*a,scale*b]
-                    G.inv!(dest,f)
-                    @printf("SEED scale=%.6g inverse_p[x*a*b]=%s expected=%s\n",scale,string(dest[2][[1,0,1,1]]),string(-2c))
-                    @assert abs(dest[2][[1,0,1,1]]+2c*scale^2)<2e-14
+                for scale in (0.0, 0.5, 1.0, 2.0)
+                    dest = [zero(x), zero(p), scale * a, scale * b]
+                    G.inv!(dest, f)
+                    got_c = dest[2][[1, 0, 1, 1]]
+                    @printf("SEED scale=%.6g inverse_p[X*a*b]=%.17g expected=%.17g err=%.4g\n",
+                            scale, got_c, -2c, abs(got_c - (-2c)))
+                    note("inv!_scaled_param_rows", err(dest, expected))
+                    if abs(got_c - (-2c)) > tol
+                        reproduced = true
+                    end
                 end
             end
         end
     end
-    # A descriptor without parameters provides a separate dimensional control.
-    d0=Descriptor(2,4); x0,p0=vars(d0)
-    f0=[x0,p0-0.9x0^3]
-    e0=err(inv(f0),[x0,p0+0.9x0^3])
-    @printf("NO_PARAMETERS coefficient_error=%.17g\n",e0)
-    @assert e0<1e-14
-    # The discovery's simple shear gives an exact-coefficient control at the
-    # minimal total order that retains x^2*k, with real and complex coefficients.
-    for order in (3,5), c in (1.0,1.0+0.5im)
-        d=Descriptor(2,order,1,order)
-        xr,pr=vars(d); kr=only(params(d))
-        x,p,k=one(c)*xr,one(c)*pr,one(c)*kr
-        f=[x,p+c*k*x^2,k]
-        expected=[x,p-c*k*x^2,k]
-        result=inv(f)
-        seeded=[copy(x),copy(p),copy(k)]
-        G.inv!(seeded,f)
-        nnf=inv(N.DAMap(nv=2,v=copy.(f[1:2])))
-        @printf("SHEAR order=%d c=%s actual_p[x2*k]=%s expected=%s seeded=%.17g nnf=%.17g\n",order,string(c),string(result[2][[2,0,1]]),string(-c),err(seeded,expected),err(nnf.v,expected))
-        @assert result[2][[2,0,1]]==0
-        @assert err(seeded,expected)==0 && err(nnf.v,expected)==0
+
+    # Parameter-free control.
+    d0 = Descriptor(2, 4)
+    x0, p0 = vars(d0)
+    f0 = [x0, p0 - 0.9x0^3]
+    e0 = err(inv(f0), [x0, p0 + 0.9x0^3])
+    @printf("NO_PARAMETERS coefficient_error=%.17g expected=0 derivation=algebraic_reversal\n", e0)
+    @assert e0 < 1e-14
+
+    # Parameterized shear (x, p + c*k*x^2, k) at orders 3 and 5, real and complex.
+    for order in (3, 5), c in (1.0, 1.0 + 0.5im)
+        d = desc(2, order, 1)
+        xr, pr = vars(d)
+        kr = only(prms(d))
+        x, p, k = one(c) * xr, one(c) * pr, one(c) * kr
+        f = [x, p + c * k * x^2, k]
+        expected = [x, p - c * k * x^2, k]
+        result = inv(f)
+        seeded = [copy(x), copy(p), copy(k)]
+        G.inv!(seeded, f)
+        nnf = inv(N.DAMap(nv=2, v=copy.(f[1:2])))
+        e_sh = err(result, expected)
+        note("shear", e_sh)
+        @assert err(seeded, expected) == 0 && err(nnf.v, expected) == 0
+        @printf("SHEAR order=%d c=%s actual_p[x2*k]=%s expected=%s err=%.4g seeded=%.4g nnf=%.4g\n",
+                order, string(c), string(result[2][[2, 0, 1]]), string(-c), e_sh,
+                err(seeded, expected), err(nnf.v, expected))
+        if e_sh > tol
+            reproduced = true
+        end
     end
-    println("DEFECT REPRODUCED")
+
+    println("CASES_CHECKED=", ncases)
+    for k in sort(collect(keys(worst)))
+        @printf("MAX_ERROR %-24s %.4g\n", k, worst[k])
+    end
+    println(reproduced ? "DEFECT REPRODUCED" : "NOT REPRODUCED")
 end
+
 main()

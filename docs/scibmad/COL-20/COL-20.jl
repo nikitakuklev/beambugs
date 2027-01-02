@@ -3,7 +3,8 @@
 # With an intrabeam-scattering (IBS) model selected through `ibs_model` on a positive-length `RFCavity` tracked by `SaganCavity()`, tracking leaves every particle exactly as with IBS off. The cavity must apply the IBS kick for its length at its entrance, as the `SolenoidKick()` and `DriftKick()` methods do for the same element. For 1.000 × 10¹⁰ electrons at 100.0 MeV/c in one 0.6000 m, 500.0 MHz, 0.7500 MV cavity at the RF zero crossing, an analytic damping kick for equal rest-frame momentum widths predicts a 7.040 × 10⁻⁷ rms change in the relative momentum deviation pz, which both other methods reproduce. `SaganCavity()` gives exactly zero for the damping-only, fluctuation-only and combined models, in direct and prepared tracking.
 #
 # The script tracks 1600 electrons with exactly prescribed Gaussian moments through one unsliced cavity with each method and each IBS model, and compares the exit coordinates with the same method's IBS-off result. The expected damping-only change applies the analytic entrance kick to each particle and tracks the kicked coordinates through the method's own IBS-off cavity. `SolenoidKick()` and `DriftKick()` are the controls; the RF field changes pz by far more than the IBS kick under every method.
-using SciBmad
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants
+const BTBL = Base.get_extension(BeamTracking, :BeamTrackingBeamlinesExt)
 import BeamTracking
 using LinearAlgebra, Printf, Random
 
@@ -61,7 +62,7 @@ function cavity_track(method, model, v; prepared=false)
                            weight=NREAL / NMAC)
     Random.seed!(271828)
     if prepared
-        BeamTracking.track!(b, SciBmad.BTBL.prepare(b, bl; notify=false))
+        BeamTracking.track!(b, BTBL.prepare(b, bl; notify=false))
     else
         BeamTracking.track!(b, bl; notify=false)
     end
@@ -74,8 +75,8 @@ rms(x) = sqrt(sum(abs2, x) / length(x))
 changed_words(a, b) = count(reinterpret(UInt64, a) .!= reinterpret(UInt64, b))
 
 function main()
-    @printf("ENV Julia=%s SciBmad=%s BeamTracking=%s Beamlines=%s threads=%d\n", VERSION,
-            pkgversion(SciBmad), pkgversion(BeamTracking), pkgversion(SciBmad.Beamlines), Threads.nthreads())
+    @printf("ENV Julia=%s BeamTracking=%s Beamlines=%s threads=%d\n", VERSION,
+            pkgversion(BeamTracking), pkgversion(Beamlines), Threads.nthreads())
     v = input_bunch()
     damped = analytic_damping(v)
     sagan_ignores = true

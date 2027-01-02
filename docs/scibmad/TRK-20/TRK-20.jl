@@ -20,8 +20,7 @@
 # BeamTracking 0.9 removed `Symplectic` and `SciBmadStandard` and made `fringe_at` and `n_steps`
 # element properties. The script runs `BendKick(order=4)` with `n_steps = 3` where it ran
 # `Symplectic`, and `BendKick()` with fringes on, the `SBend` default, as the default method.
-using SciBmad, LinearAlgebra, Printf
-using SciBmad: BeamTracking
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants, LinearAlgebra, Printf
 BLAS.set_num_threads(1)
 const sp = Species("proton")
 const vin = [0.002 0.013 -0.001 -0.009 0.004 -0.21;
@@ -37,7 +36,7 @@ function transport(v, a, g, k, L, method, alignment; simd=false, pc=1.7e9)
          (;tilt=0.023) : error("Unknown alignment case: $alignment")
     e = SBend(;L,g_ref=g,Kn0=k,tilt_ref=a,tracking_method=method[1],method[2]...,kw...)
     b = Bunch(copy(v),species=sp,p_over_q_ref=pc/C_LIGHT)
-    BeamTracking.track!(b,Beamline([e],species_ref=sp,pc_ref=pc);use_explicit_SIMD=simd)   # track! is not exported by SciBmad
+    track!(b,Beamline([e],species_ref=sp,pc_ref=pc);use_explicit_SIMD=simd)
     @assert all(b.state .== BeamTracking.STATE_ALIVE)
     return copy(b.v)
 end

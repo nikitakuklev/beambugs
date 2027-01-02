@@ -18,9 +18,9 @@
 # BeamTracking 0.9 removed its own `R_to_v`, `R_to_gamma` and `E_to_v`; its Beamlines extension
 # imports the Beamlines helpers instead. When the BeamTracking helpers are absent, the script checks
 # the ones BeamTracking now uses.
-using SciBmad
-const BT = SciBmad.BeamTracking
-const BL = SciBmad.Beamlines
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants
+const BT = BeamTracking
+const BL = Beamlines
 const H = isdefined(BT, :R_to_gamma) ? BT : BL   # the helper owner BeamTracking tracks with
 
 s = Species("#4He+2"); M = massof(s); q = chargeof(s)

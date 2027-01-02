@@ -14,8 +14,8 @@
 # the outlier. As an independent check it moves the same aperture into a preceding drift without
 # IBS. Controls offset the drift horizontally, which must leave the kick unchanged, and remove the
 # aperture, which leaves the live kicks identical.
-using SciBmad, Random
-const BT = SciBmad.BeamTracking
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants, Random
+const BT = BeamTracking
 
 Random.seed!(1)
 n = 200
@@ -25,8 +25,7 @@ sp = Species("proton")
 const W = 1e4                               # macroparticle weight
 # Deterministic IBS damping only. Up to BeamTracking 0.9 IBS is switched on through the `Symplectic`
 # tracking method; from BeamTracking 0.10 on it is the element's `ibs_model`.
-ibs = isdefined(SciBmad, :IBSModel) ? (ibs_model = SciBmad.IBSModel.GaussianDampingOnly,) :
-      (tracking_method = SciBmad.Symplectic(ibs_damping_on = true, ibs_fluctuations_on = false),)
+ibs = (ibs_model = Beamlines.IBSModel.GaussianDampingOnly,)
 drift(; kw...) = Drift(; L = 1.0, ibs..., kw...)
 line(eles...) = Beamline(collect(eles), species_ref = sp, E_ref = 1.0e9)
 aperture = (x1_limit = -1e-3, x2_limit = 1e-3, y1_limit = -1e-3, y2_limit = 1e-3)  # 10 sigma

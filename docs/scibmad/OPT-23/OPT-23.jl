@@ -54,7 +54,7 @@ end
 # Re-evaluate _make_ri_lin! with r_lin given the identity quaternion; the h columns with spin must
 # then equal those without, since the orbital normal form does not depend on spin.
 src = read(joinpath(dirname(pathof(SciBmad)), "twiss", "twiss_operators.jl"), String)
-i = findfirst("@inline function _make_ri_lin!(twi, cache)", src); j = findnext("\n  return ri_lin\nend", src, last(i))
+i = findfirst(r"(?:@inline )?function _make_ri_lin!\(twi, cache\)", src); j = findnext("\n  return ri_lin\nend", src, last(i))
 Core.eval(SciBmad, Meta.parse(replace(src[first(i):last(j)],
   "r_lin = zero(r)\n" => "r_lin = zero(r)\n  isnothing(r_lin.q) || NNF.setquat!(r_lin.q, q=I)\n")))
 tws = twiss(fodo, cols=cols, spin=true, order=2); tw0 = twiss(fodo, cols=cols, spin=false, order=2)

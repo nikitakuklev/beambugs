@@ -13,11 +13,11 @@ hide:
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
 | Last reproduced | 2026-10-30 on SciBmad commit [`5f0fb83`](https://github.com/bmad-sim/SciBmad.jl/commit/5f0fb83ac889), committed 2026-10-15 |
-| Status | **Fixed upstream**: not reproduced on 2026-12-05 with SciBmad release [v0.9.1](https://github.com/bmad-sim/SciBmad.jl/tree/v0.9.1) (`b93a922`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with SciBmad commit [`10ee7eb`](https://github.com/bmad-sim/SciBmad.jl/commit/10ee7ebb700e) (head build) |
 | Pull request | [[gh:https://github.com/bmad-sim/SciBmad.jl/pull/172]], fix |
 | Source | [`src/twiss/twiss.jl:283-286`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss.jl#L283-L286)<br>[`twiss.jl:82`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss.jl#L82)<br>[`docs/src/optimize.md:130`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/optimize.md#L130)<br>[`140`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/optimize.md#L140)<br>[`147`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/optimize.md#L147)<br>[`docs/src/optimize.md:100`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/optimize.md#L100)<br>[`63`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/parametric-nf.md#L63)<br>[`130`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/parametric-nf.md#L130)<br>[`167`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/parametric-nf.md#L167)<br>[`NonlinearNormalForm.jl/src/normal.jl:61-94`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/7e40539857368faf9784736ad29c8f0ae6e70a23/src/normal.jl#L61-L94)<br>[`normal.jl:116`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/7e40539857368faf9784736ad29c8f0ae6e70a23/src/normal.jl#L116)<br>[`twiss.jl:78-85`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss.jl#L78-L85)<br>[`:102`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss.jl#L102) |
 
-With `twiss(chrom=2)`, the default GTPSA descriptor caps each phase-space coordinate at degree 1 and so drops the squares x² and pₓ² that carry the dispersion feed-down, silently corrupting chromatic optics. Chromaticity is dQ/dδ of the one-turn map linearized on the momentum-dependent closed orbit; tracking and `twiss(order=2, chrom=2)` agree on it. In the documentation's 18 GeV/c electron FODO with sextupoles, started where the dispersion is 0.5317 m, ξₓ is +0.1220 instead of −0.06914 and `dbeta1` is −39.28 m instead of −30.65 m, and the documented matching recipe reaches a tracked ξₓ of 0.5128 instead of 1. Dispersive starts with feed-down from bends or multipoles, and the documented low-cap knob descriptors for orbit-moving knobs without dispersion, show the error; on-momentum linear optics stay correct.
+With `twiss(chrom=2)`, the default GTPSA descriptor caps each phase-space coordinate at degree 1 and drops the squares x² and pₓ² (position and horizontal momentum) that carry start-point dispersion feed-down into chromatic optics; the documented low-cap knob descriptors behave likewise for orbit-moving knobs. Chromaticity ξ = dQ/dδ (derivative of tune Q with respect to momentum deviation δ) is evaluated on the δ-dependent closed orbit, where tracking and `twiss(order=2, chrom=2)` agree. In the documentation's 18 GeV/c electron FODO cell with sextupoles started at dispersion 0.5317 m, ξₓ is +0.1220 instead of −0.06914, `dbeta1` is −39.28 m instead of −30.65 m, and the documented matching recipe reaches tracked ξₓ = 0.5128 instead of 1. On-momentum linear optics and zero-dispersion starts without orbit-moving knobs are unaffected.
 
 Run `julia OPT-17.jl`.
 
@@ -30,14 +30,14 @@ Run `julia OPT-17.jl`.
     # documented knob descriptors)
     #
     # With `twiss(chrom=2)`, the default GTPSA descriptor caps each phase-space coordinate at degree 1
-    # and so drops the squares x² and pₓ² that carry the dispersion feed-down, silently corrupting
-    # chromatic optics. Chromaticity is dQ/dδ of the one-turn map linearized on the momentum-dependent
-    # closed orbit; tracking and `twiss(order=2, chrom=2)` agree on it. In the documentation's 18 GeV/c
-    # electron FODO with sextupoles, started where the dispersion is 0.5317 m, ξₓ is +0.1220 instead of
-    # −0.06914 and `dbeta1` is −39.28 m instead of −30.65 m, and the documented matching recipe reaches
-    # a tracked ξₓ of 0.5128 instead of 1. Dispersive starts with feed-down from bends or multipoles,
-    # and the documented low-cap knob descriptors for orbit-moving knobs without dispersion, show the
-    # error; on-momentum linear optics stay correct.
+    # and drops the squares x² and pₓ² (position and horizontal momentum) that carry start-point
+    # dispersion feed-down into chromatic optics; the documented low-cap knob descriptors behave
+    # likewise for orbit-moving knobs. Chromaticity ξ = dQ/dδ (derivative of tune Q with respect to
+    # momentum deviation δ) is evaluated on the δ-dependent closed orbit, where tracking and
+    # `twiss(order=2, chrom=2)` agree. In the documentation's 18 GeV/c electron FODO cell with
+    # sextupoles started at dispersion 0.5317 m, ξₓ is +0.1220 instead of −0.06914, `dbeta1` is −39.28 m
+    # instead of −30.65 m, and the documented matching recipe reaches tracked ξₓ = 0.5128 instead of 1.
+    # On-momentum linear optics and zero-dispersion starts without orbit-moving knobs are unaffected.
     #
     # The script builds the documentation's FODO cell with sextupoles and bends (18 GeV/c electrons, RF
     # off), started at the focusing quadrupole, and takes the expected ξ, `dbeta1` and `dx_2` from

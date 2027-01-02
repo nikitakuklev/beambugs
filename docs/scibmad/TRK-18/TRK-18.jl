@@ -1,8 +1,8 @@
 # TRK-18: GTPSA differentiation drops the derivative at a zero bend face angle `e1` or `e2`
 #
 # Differentiating tracking with GTPSA, the truncated power series package behind SciBmad's Taylor
-# maps, with respect to a bend face angle `e1` or `e2` whose nominal value is zero silently discards
-# its first-order response. Finite differences of floating-point tracking and ForwardDiff
+# maps, with respect to a bend face angle `e1` or `e2` whose nominal value is zero silently returns
+# zero for its first-order response. Finite differences of floating-point tracking and ForwardDiff
 # derivatives establish the response: for a 5.000 GeV electron entering a 0.5000 m bend of curvature
 # 0.02000 m⁻¹ at horizontal offset 13.00 mm, the GTPSA derivative of the exit normalized horizontal
 # momentum with respect to `e1` is 0 instead of 2.599 × 10⁻⁴ rad⁻¹. Tilts, skew strengths and the
@@ -16,16 +16,14 @@
 # Each derivative is compared with a four-point finite difference of floating-point tracking; the
 # quadrupole's alignment tilt is the control, and ForwardDiff at a = 10⁻⁹ shows that the derivative
 # is lost only at exactly zero.
-using SciBmad
-using SciBmad: BeamTracking, ForwardDiff
-using SciBmad.GTPSA
+using BeamTracking, Beamlines, GTPSA, ForwardDiff, AtomicAndPhysicalConstants
 const sp = Species("electron")
-const R = SciBmad.Beamlines.E_to_R(sp, 5e9)
+const R = Beamlines.E_to_R(sp, 5e9)
 const v0 = [0.013 0.021 -0.009 -0.017 0.025 0.08]
 const NE = Fringe.NoEnd
 function trackv(ele, z)
     b = Bunch(v0 .+ z, species=sp, p_over_q_ref=R)
-    BeamTracking.track!(b, Beamline([ele], species_ref=sp, p_over_q_ref=R))   # track! is not exported by SciBmad
+    track!(b, Beamline([ele], species_ref=sp, p_over_q_ref=R))
     return vec(b.coords.v)
 end
 const X = vars(Descriptor(1, 1))[1]
@@ -33,12 +31,12 @@ fd4(f, h) = (f(-2h) - 8f(-h) + 8f(h) - f(2h)) / (12h)    # independent: Float tr
 bad = false
 println(rpad("element, angle a", 50), rpad("max|FD|", 12), rpad("|ForwardDiff - FD|", 20), rpad("|GTPSA - FD|", 16), "|ForwardDiff at 1e-9 - FD|")
 # On BeamTracking 0.8 the builders constructed the frame-rotation quaternion only if !(angle ≈ 0),
-# and the curved-bend fringe applies e1, e2 only if they are nonzero. GTPSA's isapprox and == compare
-# only the scalar part, so a knob on a nominally zero angle takes the no-rotation (no-face) branch; a
-# ForwardDiff Dual with value ±0 took the ≈ branch for one sign of its partial. The angle of a
-# straight multipole is atan2(ks, kn) of the tilted strengths. BeamTracking 0.10 builds the
-# rotations with an exact-zero test (utils_bl.jl `exactly_zero`: isequal for a TPS); the curved
-# fringe (src/kernels/fringe.jl) still tests e1 == 0 and e2 == 0.
+# and the curved-bend fringe applies e1, e2 only if they are nonzero. GTPSA 1's isapprox and ==
+# compared only the scalar part, so a knob on a nominally zero angle took the no-rotation (no-face)
+# branch; a ForwardDiff Dual with value ±0 took the ≈ branch for one sign of its partial. The angle
+# of a straight multipole is atan2(ks, kn) of the tilted strengths. BeamTracking 0.10.4 checked
+# rotations with `exactly_zero` (isequal for a TPS), BeamTracking 0.10.5 added `has_face` in
+# src/kernels/fringe.jl, and BeamTracking 0.11 / GTPSA 2 compares all TPS coefficients with ==.
 for (name, mk, defect) in (
         ("Quadrupole, tilt1 = a  (MatrixKick)", a -> Quadrupole(L=0.2, Kn1=0.5 + zero(a), tilt1=a), true),
         ("Quadrupole, tilt1 = -a (MatrixKick)", a -> Quadrupole(L=0.2, Kn1=0.5 + zero(a), tilt1=-a), true),

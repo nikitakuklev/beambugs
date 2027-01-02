@@ -21,8 +21,7 @@
 # BeamTracking 0.9 removed `Symplectic` and `LineElement`: the element is a `LatElement` tracked
 # with `Implicit(order=2)` and `n_steps = 5`, and callbacks receive a `TrackPoint` whose transforms
 # are `transforms_out!` and `transforms_in!`.
-using SciBmad
-using SciBmad: BeamTracking
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants
 using LinearAlgebra, Printf
 const BT = BeamTracking
 const EXT = Base.get_extension(BT, :BeamTrackingBeamlinesExt)

@@ -12,7 +12,7 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
+| Last reproduced | 2027-01-02 on BeamTracking release [v0.11.1](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.11.1) (`efc4cda`) |
 | Source | [src/kernels/patch.jl:7](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/patch.jl#L7)<br>[ext/BeamTrackingBeamlinesExt/unpack_bl.jl:90](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L90)<br>[ext/BeamTrackingBeamlinesExt/unpack_bl.jl:348](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L348)<br>[src/patch.jl:16](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/patch.jl#L16)<br>[src/patch.jl:29](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/patch.jl#L29)<br>[bmad/low_level/track_a_patch.f90:84](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/bmad/low_level/track_a_patch.f90#L84) |
 
 `Patch(dt)` shifts each particle's longitudinal coordinate z but leaves the bunch reference time `t_ref` unchanged, so the absolute particle time reconstructed from them jumps. A reference-time shift must advance `t_ref` by dt with z and preserve the particle's arrival time t, as the definition z = βc(`t_ref` − t) (β is speed over light speed c) and Bmad's patch implementation require. With dt = 2.000 ns and an initial `t_ref` of 30.00 ns, `t_ref` advances by 0 instead of 2.000 ns and the particle time changes by −2.000 ns instead of 0. Every later time-dependent element samples the wrong time: a dipole kick ramped at 3.000 × 10⁵ s⁻¹ changes by 6.000 × 10⁻⁴ when the patch is inserted.
@@ -40,8 +40,8 @@ Run `julia TRK-05.jl`.
     # particle time t = `t_ref` − z/(βc), against the expected dt, βc·dt and 0. A recheck tracks the
     # particle through a `Multipole` whose dipole kick ramps as 3 × 10⁵ s⁻¹ × `Time()`, with and without
     # the patch in front; the kick should not change.
-    using SciBmad
-    const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
+    using BeamTracking, Beamlines, AtomicAndPhysicalConstants
+    const BT = BeamTracking
 
     const sp = Species("proton"); const pc = 2 * massof(sp)
     const R = pc / (C_LIGHT * chargeof(sp))

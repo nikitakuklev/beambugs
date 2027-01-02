@@ -12,7 +12,7 @@
 # and this replay is the vector-potential term, compared with its analytic value and with the
 # correct derivative. K = 0, the on-axis particle and a standing-wave cavity are controls, and
 # scalar and explicit SIMD tracking are compared.
-using SciBmad, BeamTracking, LinearAlgebra, Printf
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants, LinearAlgebra, Printf
 using BeamTracking: SA
 import BeamTracking as BT
 BLAS.set_num_threads(1)
@@ -63,7 +63,7 @@ end
 # Replay of the traveling-wave cavity with active length L from the upstream kernels.
 function replay(V, K, n; subtract, radius=r)
     b = bunch(K; radius)
-    drift(ds) = BT.sagan_cavity_outside_drift!(1, b.coords, Val(false), Val(false), Val(true), Val(true),
+    drift(ds) = BT.sagan_cavity_outside_drift!(1, b.coords, Val(false), nothing, Val(true), Val(true),
                                                SA[0], SA[K], SA[0.0], 1, a, m, P, ds)
     edge(e) = rf_call!(BT.sagan_cavity_fringe!, b, K, subtract, a, V / L, omega, 0.0, 0.0, m, P, e)
     kick(dV) = rf_call!(BT.sagan_cavity_kick!, b, K, subtract, a, dV, omega, 0.0, 0.0, m, P)

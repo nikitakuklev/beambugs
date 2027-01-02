@@ -13,7 +13,7 @@ hide:
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
 | Last reproduced | 2026-10-30 on SciBmad commit [`5f0fb83`](https://github.com/bmad-sim/SciBmad.jl/commit/5f0fb83ac889), committed 2026-10-15 |
-| Status | **Fixed upstream**: not reproduced on 2026-12-05 with SciBmad release [v0.9.1](https://github.com/bmad-sim/SciBmad.jl/tree/v0.9.1) (`b93a922`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with SciBmad commit [`10ee7eb`](https://github.com/bmad-sim/SciBmad.jl/commit/10ee7ebb700e) (head build) |
 | Pull request | [[gh:https://github.com/bmad-sim/SciBmad.jl/pull/172]], fix |
 | Source | [`src/normal.jl:627-628`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/7e40539857368faf9784736ad29c8f0ae6e70a23/src/normal.jl#L627-L628)<br>[`SciBmad.jl/src/twiss/twiss.jl:737-747`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss.jl#L737-L747)<br>[`twiss.jl:374-457`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss.jl#L374-L457)<br>[`twiss.jl:62`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss.jl#L62)<br>[`twiss.jl:151`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/src/twiss/twiss.jl#L151) |
 

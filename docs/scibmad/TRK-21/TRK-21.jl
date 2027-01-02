@@ -24,7 +24,7 @@
 # the script runs `BendKick` with the stated order, steps and fringe selector where it ran
 # `Symplectic`.
 
-using SciBmad, LinearAlgebra
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants, LinearAlgebra
 BLAS.set_num_threads(1)
 
 # Work in Cartesian unit directions, intersect with the exit plane, and advance
@@ -57,7 +57,7 @@ function ray(v, L, g, ratio, roll)
     end
 end
 
-const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
+const BT = BeamTracking
 const NE = Fringe.NoEnd; const BE = Fringe.BothEnds
 const DEFECT = Ref(true); const CONTROLS = Ref(true)
 failed(b) = all(row->any(x->!isfinite(x),row), eachrow(b.v)) && all(==(0x02), b.state)
@@ -183,7 +183,7 @@ main()
 branches()
 
 module DiscoveryRayCheck
-using SciBmad, LinearAlgebra, Printf
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants, LinearAlgebra, Printf
 import ..BT, ..DEFECT, ..CONTROLS
 BLAS.set_num_threads(1)
 const sp=Species("proton")

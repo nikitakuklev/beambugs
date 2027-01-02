@@ -12,8 +12,10 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-12-05 on SciBmad release [v0.9.1](https://github.com/bmad-sim/SciBmad.jl/tree/v0.9.1) (`b93a922`) |
+| Last reproduced | 2026-10-22 on SciBmad release [v0.6.0](https://github.com/bmad-sim/SciBmad.jl/tree/v0.6.0) (`62399f9`) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with SciBmad commit [`10ee7eb`](https://github.com/bmad-sim/SciBmad.jl/commit/10ee7ebb700e) (head build) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
+| Pull request | [[gh:https://github.com/bmad-sim/SciBmad.jl/pull/213]], fix |
 | Source | [`julia/src/twiss/twiss_operators.jl:132-136`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss_operators.jl#L132-L136)<br>[`twiss_operators.jl:200-207`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss_operators.jl#L200-L207)<br>[`twiss_operators.jl:60`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss_operators.jl#L60)<br>[`twiss.jl:226-234`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss.jl#L226-L234)<br>[`NonlinearNormalForm.jl/src/de_moivre.jl:5-11`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/de_moivre.jl#L5-L11) |
 
 In its linear branch (expansion order 1), `twiss` builds the De Moivre matrices `B` and `E`, which split the one-turn matrix and the beam moments by mode, from columns of A⁻¹, the inverse normalizing matrix, instead of its rows. In an uncoupled plane the documented definition gives E₁ = [β −α; −α γ], and the corresponding B₁ matches a tracked one-turn Jacobian to 1.8e-15. For a thin-quadrupole cell with β = 3.441 m and α = −1.376, the returned E₁[1,2] and E₁[2,1] are 0 and 1.776 instead of 1.376, and E₁[2,2] is 0.2906 m⁻¹ instead of 0.8412 m⁻¹. The beam sizes `dynamic_aperture` takes from the diagonal entries E[1,1] and E[3,3] stay correct in uncoupled lattices; by source algebra, coupled lattices are wrong.

@@ -2,11 +2,12 @@
 #
 # A `twiss` chromatic derivative column `d<col>_<n>` with scalar output, such as `dx_2` or
 # `dbeta1_2`, returns the nth derivative with respect to the momentum offset δ divided by n. The
-# docstring promises the nth derivative itself, n! times the stored Taylor coefficient, which the
+# docstring documents the nth derivative itself, n! times the stored Taylor coefficient, which the
 # `as_taylor_series=true` output, nested ForwardDiff and finite differences of tracking all give.
 # For a thin-quadrupole cell with `chrom=4`, `dbeta1_2` is 2.585 m instead of 5.171 m, and
-# `dbeta1_3` is −7.457 m instead of −22.37 m. Every scalar column of order 2 and higher is low by
-# exactly n; first-order columns such as `dx` and `dbeta1` are correct.
+# `dbeta1_3` is −7.457 m instead of −22.37 m. Scalar chromatic derivative columns of order n ≥ 2
+# share `_chrom_derivative` and are scaled by 1/n; first-order columns such as `dx` and `dbeta1`
+# are unaffected.
 #
 # The script runs `twiss(chrom=4)` on a periodic cell of thin quadrupoles and 1 m drifts (1 GeV/c
 # electrons, RF off) and reads `dbeta1_2` and `dbeta1_3` with scalar and Taylor-series output. It

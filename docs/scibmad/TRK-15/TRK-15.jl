@@ -12,9 +12,9 @@
 # docstring names `Yoshida` and no such name is defined, so its verdict reflects the build it runs on.
 # Beamlines 0.12 removed `SciBmadStandard` and `Symplectic`; the script then reads the docstrings of
 # every tracking method Beamlines defines and reports any that names a `Yoshida(...)` call.
-using SciBmad
-const BL = SciBmad.Beamlines
-const BT = SciBmad.BeamTracking
+using Beamlines, BeamTracking
+const BL = Beamlines
+const BT = BeamTracking
 
 const METHODS = (:SciBmadStandard, :Symplectic, :DriftKick, :MatrixKick, :BendKick, :SolenoidKick,
                  :Implicit, :Exact, :SaganCavity, :RK4)
@@ -29,6 +29,6 @@ println("tracking-method docstrings naming a Yoshida(...) call: ", isempty(calls
 # Control that the docstrings are read: the symplectic methods describe their `opt_scheme = false`
 # integrator as "the standard Yoshida scheme", a scheme name, not a binding.
 isdefined(BL, :DriftKick) && println("control: DriftKick docstring mentions the Yoshida scheme: ", occursin("Yoshida scheme", docof(:DriftKick)))
-defined = isdefined(SciBmad, :Yoshida) || isdefined(BL, :Yoshida) || isdefined(BT, :Yoshida)
-println("Yoshida defined in SciBmad, Beamlines or BeamTracking: ", defined)
+defined = isdefined(BL, :Yoshida) || isdefined(BT, :Yoshida)
+println("Yoshida defined in Beamlines or BeamTracking: ", defined)
 println((doc_yoshida || !isempty(calls)) && !defined ? "DEFECT REPRODUCED" : "NOT REPRODUCED")

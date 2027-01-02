@@ -12,7 +12,7 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
+| Last reproduced | 2027-01-02 on BeamTracking release [v0.11.1](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.11.1) (`efc4cda`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Source | [`SciBmad docs/src/timedependent.md:25–44`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/timedependent.md#L25-L44)<br>[`src/utils/z_to_time.jl:15–29`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/utils/z_to_time.jl#L15-L29)<br>[`src/kernel.jl:239–246`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernel.jl#L239-L246)<br>[`src/kernel.jl:256–261`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernel.jl#L256-L261)<br>[`ext/BeamTrackingBeamlinesExt/sagan_cavity_bl.jl:15–19`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/sagan_cavity_bl.jl#L15-L19)<br>[`src/kernels/sagan_cavity.jl:207–239`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/sagan_cavity.jl#L207-L239) |
 
@@ -37,8 +37,8 @@ Run `python TRK-24.py` with [_scibmad.py](../helpers/_scibmad.py) in the same di
     from _scibmad import run_julia
 
     _PROGRAM = r'''
-    using SciBmad, LinearAlgebra, Printf, SpaceCharge
-    const BT=SciBmad.BeamTracking   # track! is not exported by SciBmad
+    using BeamTracking, Beamlines, AtomicAndPhysicalConstants, LinearAlgebra, Printf, SpaceCharge
+    const BT=BeamTracking
     const BAD=Ref(false)
     BLAS.set_num_threads(1); SpaceCharge.FFTW.set_num_threads(1)
     setprecision(BigFloat,256)
@@ -47,7 +47,7 @@ Run `python TRK-24.py` with [_scibmad.py](../helpers/_scibmad.py) in the same di
     const pc=sqrt(3.0)*mass
     const velocity=(pc/mass)/sqrt(1+(pc/mass)^2)*C_LIGHT
     @assert Threads.nthreads()==BLAS.get_num_threads()==SpaceCharge.FFTW.get_num_threads()==1
-    println("ENV Julia=",VERSION," SciBmad=",pkgversion(SciBmad)," BeamTracking=",pkgversion(BT)," Beamlines=",pkgversion(SciBmad.Beamlines)," numerical_threads=1")
+    println("ENV Julia=",VERSION," BeamTracking=",pkgversion(BT)," Beamlines=",pkgversion(Beamlines)," numerical_threads=1")
     function track_rf(A,fc,fm,tau;simd=false,dynamic=true)
         z=velocity*tau
         omega_c=2pi*fc; omega_m=2pi*fm

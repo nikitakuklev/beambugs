@@ -12,7 +12,7 @@ hide:
 | Priority | P4 |
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-12-05 on BatchSolve release [v0.1.10](https://github.com/mattsignorelli/BatchSolve.jl/tree/v0.1.10) (`ac7774e`) |
+| Last reproduced | 2027-01-02 on BatchSolve commit [`c991391`](https://github.com/mattsignorelli/BatchSolve.jl/commit/c99139192ea1), committed 2026-12-15 |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Source | [`src/rootfinders/newton.jl:310-342`](https://github.com/mattsignorelli/BatchSolve.jl/blob/ac7774eb9e505c2644bbeaeac01afe5df4db9e7b/src/rootfinders/newton.jl#L310-L342)<br>[`:331`](https://github.com/mattsignorelli/BatchSolve.jl/blob/ac7774eb9e505c2644bbeaeac01afe5df4db9e7b/src/rootfinders/newton.jl#L331)<br>[`:339`](https://github.com/mattsignorelli/BatchSolve.jl/blob/ac7774eb9e505c2644bbeaeac01afe5df4db9e7b/src/rootfinders/newton.jl#L339)<br>[`:341`](https://github.com/mattsignorelli/BatchSolve.jl/blob/ac7774eb9e505c2644bbeaeac01afe5df4db9e7b/src/rootfinders/newton.jl#L341)<br>[`newton.jl:208-215`](https://github.com/mattsignorelli/BatchSolve.jl/blob/ac7774eb9e505c2644bbeaeac01afe5df4db9e7b/src/rootfinders/newton.jl#L208-L215)<br>[`SciBmad.jl/julia/src/closed_orbit.jl:188`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/closed_orbit.jl#L188)<br>[`one-torus.jl:64-69`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/experimental/one-torus.jl#L64-L69) |
 

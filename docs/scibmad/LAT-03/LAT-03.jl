@@ -12,8 +12,8 @@
 # It compares the speed from Beamlines' `R_to_v` and the `rf_frequency` getter with v = c·pc/E and
 # h·v/L. As controls it prints the drift clock's speed `beta_gamma_to_v(R_to_beta_gamma)`, the RF
 # frequency of the tracking setup `rf_omega_calc` and `R_to_gamma` against E/m.
-using SciBmad
-const BT = SciBmad.BeamTracking
+using Beamlines, BeamTracking, AtomicAndPhysicalConstants
+const BT = BeamTracking
 ext = Base.get_extension(BT, :BeamTrackingBeamlinesExt)
 he = Species("#4He++")
 q = chargeof(he); m = massof(he)

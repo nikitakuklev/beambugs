@@ -9,32 +9,63 @@
 # so this is a genuine spin-initialization failure. The map tests establish the omitted coefficients
 # without asserting that a zero constant quaternion represents a physical spin rotation.
 #
-# The script calls each constructor with a `q_map` requesting q1[x] = 0.375 and q3[p] = −0.125,
-# first alone and then with an explicit zero `q`, then applies `setquat!(q_map=…)` directly to the
-# first result, and reads the two coefficients each time. It supplies orbital rays, and explicit
-# `nv=2` for the maps, so that the separate dimension-inference faults stay out of the way.
-using SciBmad, LinearAlgebra
-const NNF = NonlinearNormalForm
-BLAS.set_num_threads(1)
-x,p = vars(Descriptor(2,3))
-checks = Bool[]
-qm=zeros(4,2); qm[2,1]=0.375; qm[4,2]=-0.125
-for kind in (VectorField, DAMap, NNF.TPSAMap)
-    if kind === VectorField
-        a = kind(v=[zero(x),zero(p)], q_map=qm)
-        c = kind(v=[zero(x),zero(p)], q=zeros(4), q_map=qm)
-    else
-        a = kind(nv=2,v=[x,p], q_map=qm)
-        c = kind(nv=2,v=[x,p], q=zeros(4), q_map=qm)
-    end
-    println(kind," alone = ",(a.q.q1[[1,0]], a.q.q3[[0,1]])," explicit q = ",(c.q.q1[[1,0]], c.q.q3[[0,1]]))
-    @assert a.q !== nothing
-    push!(checks, a.q.q1[[1,0]] == 0 && a.q.q3[[0,1]] == 0)
-    @assert c.q.q1[[1,0]] == qm[2,1] && c.q.q3[[0,1]] == qm[4,2]
-    NNF.setquat!(a.q; q_map=qm)
-    println("independent: direct setquat! = ",(a.q.q1[[1,0]], a.q.q3[[0,1]]))
-    @assert a.q.q1[[1,0]] == qm[2,1] && a.q.q3[[0,1]] == qm[4,2]
-end
-println("VectorField zero constant is a valid spin generator")
+# The script imports `NonlinearNormalForm`, `GTPSA`, `TPSAInterface` and `LinearAlgebra` directly on
+# `Descriptor(2, 3)`. For `VectorField`, `DAMap` and `TPSAMap`, it requests `(q1[x], q3[p]) =
+# (0.375, -0.125)` through `q_map` alone, with explicit `q = zeros(4)`, with `q = [1, 0, 0, 0]`,
+# with `q = I`, and without `v` (`tpsa=d, nv=2`), comparing each against a direct `setquat!` call.
+using NonlinearNormalForm, GTPSA, LinearAlgebra
+import NonlinearNormalForm as NNF, TPSAInterface as TI
 
-println(all(checks) ? "DEFECT REPRODUCED" : "NOT REPRODUCED")
+function main()
+    println("ENV Julia=", VERSION, " NonlinearNormalForm=", pkgversion(NNF),
+            " GTPSA=", pkgversion(GTPSA), " TPSAInterface=", pkgversion(TI))
+    BLAS.set_num_threads(1)
+
+    d = Descriptor(2, 3)
+    x, p = vars(d)
+    z = zero(x)
+    qm = zeros(4, 2)
+    qm[2, 1] = 0.375
+    qm[4, 2] = -0.125
+    expected_pair = (qm[2, 1], qm[4, 2])
+
+    pair(m) = (TI.geti(m.q.q1, 1), TI.geti(m.q.q3, 2))
+    lin(m) = [TI.geti(m.q[i], j) for i in 1:4, j in 1:2]
+    con(m) = [TI.scalar(m.q[i]) for i in 1:4]
+
+    reproduced = false
+    for kind in (VectorField, DAMap, NNF.TPSAMap)
+        kw = kind === VectorField ? (; v = [z, z]) : (; nv = 2, v = [x, p])
+        a = kind(; kw..., q_map = qm)
+        c0 = kind(; kw..., q = zeros(4), q_map = qm)
+        c1 = kind(; kw..., q = [1.0, 0.0, 0.0, 0.0], q_map = qm)
+        cI = kind(; kw..., q = I, q_map = qm)
+        nv_only = kind(; tpsa = d, nv = 2, q_map = qm)
+
+        @assert a.q !== nothing
+        # Independent check: direct setquat! on a fresh zero destination.
+        ref = zero(a)
+        NNF.setquat!(ref.q; q_map = qm)
+        @assert lin(ref) == qm && con(ref) == zeros(4)
+
+        bad = lin(a) != qm || con(a) != zeros(4) ||
+              lin(c0) != qm || con(c0) != zeros(4) ||
+              lin(c1) != qm || con(c1) != [1.0, 0.0, 0.0, 0.0] ||
+              lin(cI) != qm || con(cI) != [1.0, 0.0, 0.0, 0.0] ||
+              lin(nv_only) != qm || con(nv_only) != zeros(4)
+        bad && (reproduced = true)
+
+        println(rpad(string(nameof(kind)), 12),
+                " alone = ", pair(a),
+                "  q=0 = ", pair(c0),
+                "  q=[1,0,0,0] = ", pair(c1),
+                "  q=I = ", pair(cI),
+                "  no v = ", pair(nv_only),
+                "  direct setquat! = ", pair(ref),
+                "  expected = ", expected_pair)
+    end
+    println("VectorField zero constant is a valid spin generator")
+    println(reproduced ? "DEFECT REPRODUCED" : "NOT REPRODUCED")
+end
+
+main()

@@ -16,8 +16,8 @@
 # dipole after a `Kn0L` or `Ks0L` self-assignment and compares the kicks with the uniform-field
 # Lorentz kicks Δpx = −`Bn0`·L/R and Δpy = `Bs0`·L/R, which the same dipole built directly in that
 # convention reproduces; further dipole and round-trip cases follow.
-using SciBmad, Printf, LinearAlgebra
-using SciBmad.BeamTracking: track!
+using Beamlines, BeamTracking, AtomicAndPhysicalConstants, Printf, LinearAlgebra
+using BeamTracking: track!
 BLAS.set_num_threads(1)
 
 key(order, normal, normalized, integrated) = Symbol(normalized ? "K" : "B", normal ? "n" : "s", order, integrated ? "L" : "")

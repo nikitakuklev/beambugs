@@ -12,7 +12,7 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
+| Last reproduced | 2027-01-02 on BeamTracking release [v0.11.1](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.11.1) (`efc4cda`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Discussed in | [[gh:https://github.com/bmad-sim/BeamTracking.jl/pull/246]] |
 | Source | [SciBmad docs/src/track.md:202–214](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/track.md#L202-L214)<br>[docs/src/sagancavity-tracking.md:22–32](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/sagancavity-tracking.md#L22-L32)<br>[BeamTracking src/kernel.jl:18–26](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernel.jl#L18-L26)<br>[188–189](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernel.jl#L188-L189)<br>[src/kernels/sagan_cavity.jl:207–239](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/sagan_cavity.jl#L207-L239)<br>[285–290](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/sagan_cavity.jl#L285-L290)<br>[src/kernels/sagan_cavity.jl:360–373](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/sagan_cavity.jl#L360-L373)<br>[378–380](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/sagan_cavity.jl#L378-L380)<br>[src/kernels/sagan_cavity.jl:74–116](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/sagan_cavity.jl#L74-L116)<br>[src/kernels/rfcavity_kick.jl:56–101](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/rfcavity_kick.jl#L56-L101) |
@@ -40,8 +40,8 @@ Run `python TRK-23.py`.
     from pathlib import Path
 
     _PROGRAM = r'''
-    using SciBmad, LinearAlgebra, Printf
-    const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
+    using BeamTracking, Beamlines, AtomicAndPhysicalConstants, LinearAlgebra, Printf
+    const BT = BeamTracking
     BLAS.set_num_threads(1)
     setprecision(BigFloat, 384)
     const SP = Species("proton")
@@ -87,8 +87,8 @@ Run `python TRK-23.py`.
 
     function main()
         @assert Threads.nthreads()==1 && BLAS.get_num_threads()==1
-        @printf("ENV Julia=%s SciBmad=%s BeamTracking=%s Beamlines=%s Julia_threads=%d BLAS_threads=%d\n",
-            VERSION,pkgversion(SciBmad),pkgversion(BT),pkgversion(SciBmad.Beamlines),
+        @printf("ENV Julia=%s BeamTracking=%s Beamlines=%s Julia_threads=%d BLAS_threads=%d\n",
+            VERSION,pkgversion(BT),pkgversion(Beamlines),
             Threads.nthreads(),BLAS.get_num_threads())
         body_bad = false
         fringe_bad = false
@@ -126,7 +126,7 @@ Run `python TRK-23.py`.
                 # Mirror the public lowering of its stored reference, not decimal inputs: the
                 # stored p/q can return a momentum one ulp from P, so the kernel gets that value.
                 # (Energy conversions live in Beamlines since BeamTracking 0.9.)
-                pc = T(sqrt(SciBmad.Beamlines.R_to_E(SP,line.p_over_q_ref)^2-M^2))
+                pc = T(sqrt(Beamlines.R_to_E(SP,line.p_over_q_ref)^2-M^2))
                 @assert abs(pc-T(P)) <= eps(T(P))
                 agree &= bunch.v[1,6]==direct(T,1000.0;pc=pc)
                 npublic += 1

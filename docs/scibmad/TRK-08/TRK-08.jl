@@ -17,8 +17,8 @@
 #
 # BeamTracking 0.9 removed `Symplectic(order=2, n_steps=4)`: the integrator order is a property of
 # the tracking method, `n_steps` one of the element, and callbacks receive a `TrackPoint`.
-using SciBmad
-const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
+using BeamTracking, Beamlines, StaticArrays, AtomicAndPhysicalConstants
+const BT = BeamTracking
 
 const sp = Species("proton"); const pc = 2 * massof(sp); const beta0 = 2 / sqrt(5)
 const rec = Tuple{Float64,Float64}[]
@@ -46,7 +46,6 @@ for (name, ele) in (("drift (control)", Drift(L = 2.0, tracking_method = tm, n_s
 end
 bad = worst["drift (control)"] < 1e-20 && worst["RF cavity"] > 1e-9 && worst["E separator"] > 1e-9
 # --- Independent recheck: the reference-clock helper on builder-shaped parameter tuples -------
-using SciBmad: StaticArrays
 let tm_ = 0.5, b0 = beta0, g2 = 5.0, SA = StaticArrays.SA
   pd = (b0, g2, tm_)
   # cavity! (radiation_params, beta_0, gamsqr_0, tilde_m, a, omega, t_ref, slip, E0_normalized, Ksol, Val{sol}, mm, kn, ks)

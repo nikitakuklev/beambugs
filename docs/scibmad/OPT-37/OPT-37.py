@@ -10,8 +10,8 @@ The script constructs uncoupled canonical blocks, checks both eigensystem APIs, 
 from _scibmad import run_julia
 
 _PROGRAM = r'''
-using SciBmad, LinearAlgebra, Printf
-const NNF = SciBmad.NonlinearNormalForm
+using NonlinearNormalForm, GTPSA, LinearAlgebra, Printf
+const NNF = NonlinearNormalForm
 const BAD = Ref(false)
 
 function blocks(a, frequencies, betas)
@@ -136,7 +136,7 @@ function main()
     BLAS.set_num_threads(1)
     @assert Threads.nthreads()==1 && BLAS.get_num_threads()==1
     println("ENV Julia=",VERSION," NonlinearNormalForm=",pkgversion(NNF),
-            " SciBmad=",pkgversion(SciBmad)," numerical_threads=1")
+            " numerical_threads=1")
     betas, ws = (2.,.5,1.5), (.2,.2,.22)
     M = blocks(.8,ws,betas)
     metrics("ANALYTIC",M,analytic_vectors(.8,ws,betas);control=true)

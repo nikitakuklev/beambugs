@@ -12,7 +12,7 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
+| Last reproduced | 2027-01-02 on BeamTracking release [v0.11.1](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.11.1) (`efc4cda`) |
 | Source | [src/kernels/implicit.jl:792–810](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/implicit.jl#L792-L810)<br>[src/kernels/implicit.jl:792](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/implicit.jl#L792)<br>[docs/src/track.md:178–203](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/track.md#L178-L203)<br>[src/kernels/rfcavity_kick.jl:51–102](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/rfcavity_kick.jl#L51-L102) |
 
 A callback whose coordinate transforms only take particles out for observation and back in changes their momentum in a time-dependent scalar potential. The observer contract requires an unchanged trajectory, and an independent mass-shell calculation identifies an incorrect time in the inward conversion. For a proton in a 0.6000 m element with dimensionless potential φ = κct·16(s/L)²(1 − s/L)², where κ = 0.3000 m⁻¹, c is light speed, t is time, s is position and L is the element length, the final relative momentum offset is 0.1993 instead of 0.1835. Constant-potential and no-op-callback controls agree with tracking without an observer; the error requires both the coordinate transforms and time dependence.
@@ -47,8 +47,7 @@ Run `julia TRK-19.jl`.
     # BeamTracking 0.9 removed `Symplectic` and `LineElement`: the element is a `LatElement` tracked
     # with `Implicit(order=2)` and `n_steps = 5`, and callbacks receive a `TrackPoint` whose transforms
     # are `transforms_out!` and `transforms_in!`.
-    using SciBmad
-    using SciBmad: BeamTracking
+    using BeamTracking, Beamlines, AtomicAndPhysicalConstants
     using LinearAlgebra, Printf
     const BT = BeamTracking
     const EXT = Base.get_extension(BT, :BeamTrackingBeamlinesExt)

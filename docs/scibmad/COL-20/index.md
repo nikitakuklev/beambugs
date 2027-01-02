@@ -12,7 +12,7 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
+| Last reproduced | 2027-01-02 on BeamTracking release [v0.11.1](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.11.1) (`efc4cda`) |
 | Source | [`ext/BeamTrackingBeamlinesExt/sagancavity_bl.jl:4–188`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/ext/BeamTrackingBeamlinesExt/sagancavity_bl.jl#L4-L188)<br>[`33–39`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/ext/BeamTrackingBeamlinesExt/sagancavity_bl.jl#L33-L39)<br>[`114`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/ext/BeamTrackingBeamlinesExt/sagancavity_bl.jl#L114)<br>[`149`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/ext/BeamTrackingBeamlinesExt/sagancavity_bl.jl#L149)<br>[`180–187`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/ext/BeamTrackingBeamlinesExt/sagancavity_bl.jl#L180-L187)<br>[`unpack_bl.jl:263`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L263)<br>[`unpack_bl.jl:336–338`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L336-L338)<br>[`src/ibs.jl:2–13`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/ibs.jl#L2-L13)<br>[`docs/src/collective.md:38–49`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/docs/src/collective.md#L38-L49)<br>[`docs/src/tracking-methods.md:102–105`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/docs/src/tracking-methods.md#L102-L105)<br>[`src/element_kinds.jl:9–11`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/element_kinds.jl#L9-L11) |
 
 With an intrabeam-scattering (IBS) model selected through `ibs_model` on a positive-length `RFCavity` tracked by `SaganCavity()`, tracking leaves every particle exactly as with IBS off. The cavity must apply the IBS kick for its length at its entrance, as the `SolenoidKick()` and `DriftKick()` methods do for the same element. For 1.000 × 10¹⁰ electrons at 100.0 MeV/c in one 0.6000 m, 500.0 MHz, 0.7500 MV cavity at the RF zero crossing, an analytic damping kick for equal rest-frame momentum widths predicts a 7.040 × 10⁻⁷ rms change in the relative momentum deviation pz, which both other methods reproduce. `SaganCavity()` gives exactly zero for the damping-only, fluctuation-only and combined models, in direct and prepared tracking.
@@ -29,7 +29,8 @@ Run `julia COL-20.jl`.
     # With an intrabeam-scattering (IBS) model selected through `ibs_model` on a positive-length `RFCavity` tracked by `SaganCavity()`, tracking leaves every particle exactly as with IBS off. The cavity must apply the IBS kick for its length at its entrance, as the `SolenoidKick()` and `DriftKick()` methods do for the same element. For 1.000 × 10¹⁰ electrons at 100.0 MeV/c in one 0.6000 m, 500.0 MHz, 0.7500 MV cavity at the RF zero crossing, an analytic damping kick for equal rest-frame momentum widths predicts a 7.040 × 10⁻⁷ rms change in the relative momentum deviation pz, which both other methods reproduce. `SaganCavity()` gives exactly zero for the damping-only, fluctuation-only and combined models, in direct and prepared tracking.
     #
     # The script tracks 1600 electrons with exactly prescribed Gaussian moments through one unsliced cavity with each method and each IBS model, and compares the exit coordinates with the same method's IBS-off result. The expected damping-only change applies the analytic entrance kick to each particle and tracks the kicked coordinates through the method's own IBS-off cavity. `SolenoidKick()` and `DriftKick()` are the controls; the RF field changes pz by far more than the IBS kick under every method.
-    using SciBmad
+    using BeamTracking, Beamlines, AtomicAndPhysicalConstants
+    const BTBL = Base.get_extension(BeamTracking, :BeamTrackingBeamlinesExt)
     import BeamTracking
     using LinearAlgebra, Printf, Random
 
@@ -87,7 +88,7 @@ Run `julia COL-20.jl`.
                                weight=NREAL / NMAC)
         Random.seed!(271828)
         if prepared
-            BeamTracking.track!(b, SciBmad.BTBL.prepare(b, bl; notify=false))
+            BeamTracking.track!(b, BTBL.prepare(b, bl; notify=false))
         else
             BeamTracking.track!(b, bl; notify=false)
         end
@@ -100,8 +101,8 @@ Run `julia COL-20.jl`.
     changed_words(a, b) = count(reinterpret(UInt64, a) .!= reinterpret(UInt64, b))
 
     function main()
-        @printf("ENV Julia=%s SciBmad=%s BeamTracking=%s Beamlines=%s threads=%d\n", VERSION,
-                pkgversion(SciBmad), pkgversion(BeamTracking), pkgversion(SciBmad.Beamlines), Threads.nthreads())
+        @printf("ENV Julia=%s BeamTracking=%s Beamlines=%s threads=%d\n", VERSION,
+                pkgversion(BeamTracking), pkgversion(Beamlines), Threads.nthreads())
         v = input_bunch()
         damped = analytic_damping(v)
         sagan_ignores = true

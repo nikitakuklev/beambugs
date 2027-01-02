@@ -10,26 +10,20 @@
 # pure straight dipoles get incorrect radiation damping on the default path; curved bends are
 # unaffected.
 #
-# The script tests rotation covariance, orbit and spin, for a proton with p₀c = 2mc² through 0.2 m
-# straight elements under `BendKick` with fringes off: a dipole plus sextupole tilted as a whole by
-# 0.37 rad against the untilted magnet between coordinate rotations, and a negative dipole against
-# the π-rotated positive one; a stored zero sextupole and `Symplectic` tracking are controls. A
-# recheck compares converged `BendKick` and `Symplectic` with `RungeKutta` integration of the
-# Lorentz force, and with `RungeKutta` tracking of the magnet the frame error predicts. Further
-# checks rebuild the kernel call with in-frame coefficients, confirm that a curved bend is
-# covariant, and measure the damping error of a tilted pure dipole on the default path.
-#
-# BeamTracking 0.9 removed `SciBmadStandard`, `Symplectic` and `RungeKutta` and made `fringe_at`,
-# `n_steps` and `rad_damping` element properties. The script runs `DriftKick` where it ran
-# `Symplectic` on a straight multipole, `BendKick(order=2)` where it ran `Symplectic` on a pure
-# dipole, `BendKick` where the default method tracked a straight or curved dipole, and `RK4` where it
-# ran `RungeKutta`.
-using SciBmad
-const BT = SciBmad.BeamTracking
-const SA = SciBmad.SA
+# The script tests orbit and spin rotation covariance for a proton with p₀c = 2mc² through 0.2000 m
+# straight elements under `BendKick` with fringes off: a dipole plus sextupole tilted by 0.3700 rad
+# against the untilted magnet between coordinate rotations, and a negative dipole against the
+# π-rotated positive one, with a stored zero sextupole and `DriftKick` as controls. It also compares
+# converged `BendKick` and `DriftKick` against `RK4` Lorentz-force integration, rebuilds the
+# `bkb_multipole!` kernel with unrotated versus dipole-frame strengths, checks curved `SBend`
+# covariance, and checks radiation-damping covariance for a tilted 5.000 GeV electron pure dipole.
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants, StaticArrays
+const BT = BeamTracking
+const BL = Beamlines
 const EXT = Base.get_extension(BT, :BeamTrackingBeamlinesExt)
-const BL = SciBmad.Beamlines
 const NE = Fringe.NoEnd
+
+println("BeamTracking ", pkgversion(BT), ", Beamlines ", pkgversion(BL), ", Julia ", VERSION)
 
 const sp = Species("proton"); const R = 2 * massof(sp) / C_LIGHT          # P0c = 2 M
 const v0 = [0.013, 0.021, -0.009, -0.017, 0.025, 0.08]; const t = 0.37
@@ -46,25 +40,24 @@ function cov(tilted, untilted, a; v=v0, kw...)              # residual of the co
     md(o, rot(ou, a)), q === nothing ? NaN : md(q, rotq(qu, a))
 end
 
-# thick_bdipole(::BendKick) rotates the coordinates by phi = atan2(Ks0, Kn0) so that the dipole
-# becomes a normal dipole |K0|, but passes the unrotated kn, ks to multipole_kick!, rotate_spin! and
-# deterministic_radiation_multipole! inside that frame. There the order-m coefficient must be (kn +
-# i ks) exp(-i m phi), the rotation get_strengths applies for a per-multipole tilt; using (kn + i
-# ks) itself acts in the element frame as the order-m multipole times exp(+i m phi). Covariance
-# contract: a magnet whose multipoles are all tilted by t equals rotating the coordinates by -t,
-# tracking the untilted magnet and rotating back by t, in orbit and spin. Fringes are off (NoEnd) so
-# that only the body is tested.
+# In the dipole frame rotated by phi = atan2(Ks0, Kn0), the order-m multipole coefficient must be
+# (kn + i ks) exp(-i m phi), the rotation get_strengths applies for a per-multipole tilt; passing
+# unrotated (kn, ks) makes order-m act in the element frame as (kn + i ks) exp(+i m phi).
+# Covariance contract: tilting all multipoles by t equals rotating coordinates by -t, tracking the
+# untilted magnet and rotating back by t, in orbit and spin. Fringes are off (NoEnd) for the body.
 bk = BendKick()                                               # order 4, one step; fringe_at = NE on each element
 res = Dict{String,Tuple{Float64,Float64}}()
 println("Rotation covariance, L = 0.2, expected residual 0 (rounding ~1e-16):")
 for (name, k, a) in (("Kn0 = 0.3, Kn2 = 0.0, tilts t (control)", (Kn0=0.3, Kn2=0.0), t),
                      ("Kn0 = 0.3, Kn2 = 0.8, tilts t", (Kn0=0.3, Kn2=0.8), t))
-    res[name] = cov(LatElement(L=0.2; k..., tilt0=t, tilt2=t, tracking_method=bk, fringe_at=NE), LatElement(L=0.2; k..., tracking_method=bk, fringe_at=NE), a)
+    res[name] = cov(LatElement(L=0.2; k..., tilt0=t, tilt2=t, tracking_method=bk, fringe_at=NE),
+                    LatElement(L=0.2; k..., tracking_method=bk, fringe_at=NE), a)
     println("  BendKick   ", rpad(name, 40), " orbit ", res[name][1], "  spin quaternion ", res[name][2])
 end
 # Tilting by pi flips the odd orders: (Kn0, Kn2) = (-0.3, -0.8) is (0.3, 0.8) rotated by pi.
 name = "(-0.3, -0.8) = pi-rotated (0.3, 0.8)"
-res[name] = cov(LatElement(L=0.2, Kn0=-0.3, Kn2=-0.8, tracking_method=bk, fringe_at=NE), LatElement(L=0.2, Kn0=0.3, Kn2=0.8, tracking_method=bk, fringe_at=NE), pi)
+res[name] = cov(LatElement(L=0.2, Kn0=-0.3, Kn2=-0.8, tracking_method=bk, fringe_at=NE),
+                LatElement(L=0.2, Kn0=0.3, Kn2=0.8, tracking_method=bk, fringe_at=NE), pi)
 println("  BendKick   ", rpad(name, 40), " orbit ", res[name][1], "  spin quaternion ", res[name][2])
 sy = cov(LatElement(L=0.2, Kn0=0.3, Kn2=0.8, tilt0=t, tilt2=t, tracking_method=DriftKick(), fringe_at=NE),
          LatElement(L=0.2, Kn0=0.3, Kn2=0.8, tracking_method=DriftKick(), fringe_at=NE), t)
@@ -90,43 +83,43 @@ for (name, k, kpred) in (("Kn0 = Kn2 tilts t", (Kn0=0.3, Kn2=0.8, tilt0=t, tilt2
             "  |BendKick - RK(predicted magnet)| = ", rc[name][3])
 end
 
-# --- Mechanism and fix: one bkb_multipole! call equals BendKick(order 2, one step). Feeding it the
-# in-frame coefficients restores covariance.
+# --- Mechanism and fix: one bkb_multipole! call equals BendKick(order 2, one step). Passing the
+# dipole-frame coefficients (knr, ksr) satisfies covariance; passing unrotated (kn, ks) reproduces
+# the original fault. `bc = nothing` lets the kernel compute exact_bend_constants inline.
 L = 0.2; tm2 = BendKick(order=2)
 ele = LatElement(L=L, Kn0=0.3, Kn2=0.8, tilt0=t, tilt2=t, tracking_method=tm2, fringe_at=NE)
 kn, ks = EXT.get_strengths(ele.BMultipoleParams, L, R, 1)
 phi = atan(ks[1], kn[1]); mm = SA[1, 3]
 knr = @. kn * cos(mm * phi) + ks * sin(mm * phi); ksr = @. -kn * sin(mm * phi) + ks * cos(mm * phi)
-println("builder (kn, ks) = ", (kn, ks), "; in the dipole frame = ", (knr, ksr), "  (untilted: (0.3, 0.8), (0, 0))")
+println("element-frame (kn, ks) = ", (kn, ks), "; dipole-frame (knr, ksr) = ", (knr, ksr), "  (untilted: (0.3, 0.8), (0, 0))")
 tilde_m, _, beta_0 = EXT.drift_params(sp, R)
 function kernel(knx, ksx)
     b = Bunch(v=reshape(copy(v0), 1, 6), spin=true, species=sp, p_over_q_ref=R)
     BT.bkb_multipole!(1, b.coords, 0.0, nothing, tilde_m, beta_0, gyromagnetic_anomaly(sp), 0,
-                      BT.rot_quaternion(0, 0, phi), BT.inv_rot_quaternion(0, 0, phi), hypot(kn[1], ks[1]), mm, knx, ksx, L)
+                      BT.rot_quaternion(0, 0, phi), BT.inv_rot_quaternion(0, 0, phi), hypot(kn[1], ks[1]), mm, knx, ksx, nothing, L)
     vec(copy(b.coords.v)), vec(copy(b.coords.q))
 end
 pub = trk(ele, v0); ref = trk(LatElement(L=L, Kn0=0.3, Kn2=0.8, tracking_method=tm2, fringe_at=NE), rot(v0, -t))
 ref = (rot(ref[1], t), rotq(ref[2], t)); kas = kernel(kn, ks); kfx = kernel(knr, ksr)
-println("kernel: |public - kernel(builder kn, ks)| orbit ", md(pub[1], kas[1]), " spin ", md(pub[2], kas[2]))
-println("kernel: |public - covariant reference|    orbit ", md(pub[1], ref[1]), " spin ", md(pub[2], ref[2]))
-println("kernel: |kernel(in-frame) - reference|    orbit ", md(kfx[1], ref[1]), " spin ", md(kfx[2], ref[2]))
+println("kernel: |public - kernel(unrotated kn, ks)| orbit ", md(pub[1], kas[1]), " spin ", md(pub[2], kas[2]))
+println("kernel: |public - covariant reference|      orbit ", md(pub[1], ref[1]), " spin ", md(pub[2], ref[2]))
+println("kernel: |kernel(in-frame) - reference|      orbit ", md(kfx[1], ref[1]), " spin ", md(kfx[2], ref[2]))
 
-# --- Scope. (a) Curved bends rotate by -tilt_ref and treat kn, ks as body-frame strengths:
-# covariance holds under BendKick. (b) A tilted pure straight dipole under BendKick with radiation
-# damping: on BeamTracking 0.8 the unrotated (kn, ks) reached the in-frame radiation damping kick and
-# covariance failed by a small amount (5 GeV electron).
+# --- Scope. (a) Curved bends treat kn, ks as body-frame strengths: covariance holds under BendKick.
+# (b) Tilted pure straight dipole under BendKick with radiation damping (5 GeV electron).
 c1 = cov(SBend(L=0.5, g=0.2, Kn0=0.2, Kn2=0.8, tilt2=0.1, tilt_ref=t), SBend(L=0.5, g=0.2, Kn0=0.2, Kn2=0.8, tilt2=0.1), t)
 println("scope: BendKick SBend tilt_ref = t with Kn2 (curved, body frame): orbit ", c1[1], " spin ", c1[2])
 el = Species("electron"); Re = BL.E_to_R(el, 5e9); ve = [0.001, 0.02, -0.001, -0.015, 0.0, 0.0]
 for rad in (false, true)
     tm = BendKick()
-    c = cov(LatElement(L=1.0, Kn0=0.1, tilt0=t, tracking_method=tm, rad_damping=rad), LatElement(L=1.0, Kn0=0.1, tracking_method=tm, rad_damping=rad), t; v=ve, s=el, R=Re)
+    c = cov(LatElement(L=1.0, Kn0=0.1, tilt0=t, tracking_method=tm, rad_damping=rad),
+            LatElement(L=1.0, Kn0=0.1, tracking_method=tm, rad_damping=rad), t; v=ve, s=el, R=Re)
     res["damping=$rad"] = c
     println("scope: BendKick pure dipole tilt0 = t, rad_damping = $rad: orbit ", c[1], " spin ", c[2],
             "  (pz after = ", trk(LatElement(L=1.0, Kn0=0.1, tilt0=t, tracking_method=tm, rad_damping=rad), ve; s=el, R=Re)[1][6], ")")
 end
-# Damping kernel rebuild (BendKick(order 2), one step, NoEnd = one bkb_multipole! call): element-frame
-# (kn, ks) as the builder passed them on BeamTracking 0.8, against the in-frame dipole (|K0|, 0).
+# Damping kernel rebuild (BendKick(order 2), one step, NoEnd = one bkb_multipole! call): unrotated
+# element-frame (kn, ks) versus in-frame dipole (|K0|, 0).
 let L = 1.0, tm = BendKick(order=2)
     ele = LatElement(L=L, Kn0=0.1, tilt0=t, tracking_method=tm, fringe_at=NE, rad_damping=true)
     knv, ksv = EXT.get_strengths(ele.BMultipoleParams, L, Re, 1); kn1, ks1 = knv[1], ksv[1]
@@ -135,12 +128,12 @@ let L = 1.0, tm = BendKick(order=2)
         b = Bunch(v=reshape(copy(ve), 1, 6), spin=true, species=el, p_over_q_ref=Re)
         BT.bkb_multipole!(1, b.coords, 0.0, (chargeof(el), massof(el), massof(el) / tm_e / b0_e), tm_e, b0_e,
                           gyromagnetic_anomaly(el), 0, BT.rot_quaternion(0, 0, ph), BT.inv_rot_quaternion(0, 0, ph),
-                          hypot(kn1, ks1), SA[1], SA[knx], SA[ksx], L)
+                          hypot(kn1, ks1), SA[1], SA[knx], SA[ksx], nothing, L)
         vec(copy(b.coords.v))
     end
     pubd = trk(ele, ve; s=el, R=Re)[1]
     refd = rot(trk(LatElement(L=L, Kn0=0.1, tracking_method=tm, fringe_at=NE, rad_damping=true), rot(ve, -t); s=el, R=Re)[1], t)
-    println("scope: damping kernel: |public - kernel(builder kn, ks)| ", md(pubd, kern(kn1, ks1)),
+    println("scope: damping kernel: |public - kernel(unrotated kn, ks)| ", md(pubd, kern(kn1, ks1)),
             "  |kernel(|K0|, 0) - reference| ", md(kern(hypot(kn1, ks1), 0.0), refd))
 end
 

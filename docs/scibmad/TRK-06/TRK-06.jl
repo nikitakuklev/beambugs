@@ -14,8 +14,8 @@
 # `p_over_q_ref` and the energy implied by the bunch metadata, which must have risen by 1 MeV. A
 # control repeats this with ordinary RF (at `phi0 = π`, which compensates the ordinary crest phase
 # error), which keeps the gain.
-using SciBmad
-const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants
+const BT = BeamTracking
 
 const sp = Species("proton"); const pc = 2 * massof(sp); const M = massof(sp)
 const E0 = hypot(pc, M)

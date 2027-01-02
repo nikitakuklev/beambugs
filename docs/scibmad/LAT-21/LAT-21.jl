@@ -1,12 +1,12 @@
 # LAT-21: Bmad SciBmad writer drops the last exponent digit of aperture limits
 #
-# Bmad's SciBmad exporter writes aperture limits through a 24-character string, dropping the final
-# exponent digit of the 25-character number format. A nonzero limit a·10ᵉ m therefore loads as a·10ᵗ
-# m, with t = e/10 truncated toward zero; only magnitudes in [1, 10) m keep their exponent.
-# Half-apertures of 0.01 m, 0.3 m and 15 m load as 1 m, 3 m and 1.5 m, and a particle at x = 0.02 m
-# passes a collimator whose intended half-aperture is 0.01 m. An independent model of the format
-# reproduces the loaded values, and tracking confirms the missed loss. The wrong limits load without
-# a warning.
+# Bmad's SciBmad exporter formats aperture limits through a 24-character string, dropping the final
+# exponent digit of the 25-character scientific notation format. A nonzero limit a·10ᵉ m therefore
+# loads as a·10ᵗ m, where t = e/10 is truncated toward zero; only magnitudes in [1, 10) m retain
+# their exponent. Half-apertures of 0.01 m, 0.3 m and 15 m load as 1 m, 3 m and 1.5 m, and a
+# particle at x = 0.02 m passes a collimator whose intended half-aperture is 0.01 m. An independent
+# model of the format reproduces the loaded values, and tracking confirms the missed loss. The
+# truncated limits load without warning.
 #
 # Setup: `BMAD_SOURCE` set to the root of a bmad-ecosystem `20261020-0` build (the directory
 # containing `production/bin`); the script runs its `bmad_to_scibmad` program.

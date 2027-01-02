@@ -12,8 +12,8 @@
 # form the tracking call site uses. It reports the defect only while the docstring prescribes the
 # three-argument form, that callback fails and the call-site form runs, so its verdict reflects the
 # build it runs on.
-using SciBmad
-const BT = SciBmad.BeamTracking
+using Beamlines, BeamTracking, AtomicAndPhysicalConstants
+const BT = BeamTracking
 const THREE = "callback(coords::Coords, ds_step, g)"
 const NINE = "callback(i, coords, cur_s, cur_t_ref, cur_beta_gamma_ref, last_ds_step, last_g, transforms_out!, transforms_in!)"
 const TRACKPOINT = "callback(i, coords, p::TrackPoint)"
@@ -24,7 +24,7 @@ println("Bunch docstring of the loaded BeamTracking: prescribes three-argument (
 bl = Beamline([Drift(L=1.0)], species_ref=Species("electron"), E_ref=1e9)
 v0 = [1e-3 0 0 0 0 0]
 runcb(cb) = try
-    track(bl; v0=v0, callbacks=(cb,)); "ran"
+    BT.track!(BT.Bunch(copy(v0); species=bl.species_ref, p_over_q_ref=bl.p_over_q_ref, callbacks=(cb,)), bl); "ran"
 catch e
     "ERROR: " * first(split(sprint(showerror, e; context=:limit => true), '\n'))
 end

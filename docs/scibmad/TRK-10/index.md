@@ -12,7 +12,7 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
+| Last reproduced | 2027-01-02 on BeamTracking release [v0.11.1](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.11.1) (`efc4cda`) |
 | Source | [ext/BeamTrackingBeamlinesExt/sagancavity_bl.jl:29–39](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/ext/BeamTrackingBeamlinesExt/sagancavity_bl.jl#L29-L39)<br>[ext/BeamTrackingBeamlinesExt/unpack_bl.jl:139–318](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L139-L318)<br>[ext/BeamTrackingBeamlinesExt/unpack_bl.jl:357–366](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L357-L366)<br>[ext/BeamTrackingBeamlinesExt/rungekutta.jl:16–21](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/rungekutta.jl#L16-L21)<br>[ext/BeamTrackingBeamlinesExt/rungekutta.jl:70](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/rungekutta.jl#L70)<br>[src/misc.jl:147–169](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/misc.jl#L147-L169)<br>[src/element.jl:12](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/element.jl#L12)<br>[ext/BeamTrackingBeamlinesExt/unpack_bl.jl:263](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L263)<br>[ext/BeamTrackingBeamlinesExt/rungekutta.jl:39–51](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/rungekutta.jl#L39-L51) |
 
 Tracking an RF cavity with `SaganCavity` silently omits a field that the same element carries in `EMFieldParams`. The field-definition contract and an independent Lorentz-impulse calculation require its force; the other tracking methods that cannot integrate such a field raise an error instead. A proton with reference momentum p₀c = 2mc², twice its rest energy, crossing on axis a 1.000 m, 1.000 kV, 100.0 MHz cavity that also carries a uniform vertical field of 0.01000 T exits with normalized horizontal momentum 0 instead of −1.598 × 10⁻³.
@@ -44,8 +44,8 @@ Run `julia TRK-10.jl`.
     # The defect was found on BeamTracking 0.8, where the default tracking method (`SciBmadStandard`),
     # `Symplectic`, `DriftKick` and `Exact` also dropped the field. BeamTracking 0.9 renamed `RungeKutta`
     # to `RK4`.
-    using SciBmad
-    const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
+    using BeamTracking, Beamlines, AtomicAndPhysicalConstants
+    const BT = BeamTracking
 
     const sp = Species("proton"); const pc = 2 * massof(sp); const R = pc / C_LIGHT
     field(x, y, s, t, p = nothing) = (0.0, 0.0, 0.0, 0.0, 0.01, 0.0)   # uniform By = 0.01 T

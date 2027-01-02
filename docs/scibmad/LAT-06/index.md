@@ -13,7 +13,7 @@ hide:
 | Failure | Crash or API hazard |
 | Evidence | Probe-pinned |
 | Last reproduced | 2026-10-22 on Beamlines release [v0.11.0](https://github.com/bmad-sim/Beamlines.jl/tree/v0.11.0) (`35fe016`) |
-| Status | **Fixed upstream**: not reproduced on 2026-12-05 with Beamlines release [v0.14.1](https://github.com/bmad-sim/Beamlines.jl/tree/v0.14.1) (`5b90c01`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with Beamlines release [v0.15.2](https://github.com/bmad-sim/Beamlines.jl/tree/v0.15.2) (`0606c71`) (head build) |
 | Pull request | [[gh:https://github.com/bmad-sim/Beamlines.jl/pull/199]], fix |
 | Source | [`Beamlines.jl/src/bmultipole.jl:151-158`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/bmultipole.jl#L151-L158)<br>[`Beamlines.jl/src/emultipole.jl:135-141`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/emultipole.jl#L135-L141)<br>[`Beamlines.jl/src/element.jl:486-493`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/element.jl#L486-L493)<br>[`element.jl:493`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/element.jl#L493)<br>[`bmultipole.jl:129`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/bmultipole.jl#L129)<br>[`:159-165`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/bmultipole.jl#L159-L165) |
 
@@ -41,8 +41,8 @@ Run `julia LAT-06.jl`.
     # Float32 quadrupole, a `Dual` `tilt1` on a Float64 quadrupole and `etilt1 = 0.1` on a Float32
     # electric multipole. Two controls must succeed: a tilt for a new order on the Float32 quadrupole
     # and a tilt that needs no promotion.
-    using SciBmad
-    const FD = SciBmad.ForwardDiff
+    using Beamlines, ForwardDiff, AtomicAndPhysicalConstants
+    const FD = ForwardDiff
     function attempt(label, f, expected)
         try
             val = f()

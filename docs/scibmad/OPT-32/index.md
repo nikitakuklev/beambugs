@@ -12,7 +12,7 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-12-05 on SciBmad release [v0.9.1](https://github.com/bmad-sim/SciBmad.jl/tree/v0.9.1) (`b93a922`) |
+| Last reproduced | 2027-01-02 on SciBmad commit [`10ee7eb`](https://github.com/bmad-sim/SciBmad.jl/commit/10ee7ebb700e), committed 2026-12-30 |
 | Source | [`julia/src/twiss/twiss_operators.jl:1015-1077`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss_operators.jl#L1015-L1077)<br>[`julia/src/twiss/twiss.jl:220-225`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss.jl#L220-L225)<br>[`bmad/doc/optics.tex:505-527`](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/bmad/doc/optics.tex#L505-L527) |
 
 In uncoupled transverse optics, the scalar Montague chromatic functions `w`, W = √(A² + B²) built from the δ-derivatives β′ and α′ of the Twiss functions, use canonical-coordinate beta derivatives without the standard momentum normalization. With δ the relative momentum offset, the angle-coordinate beta is β_angle = (1+δ)β_c, so B requires β_c′/β_c + 1/(1+δ), and A = α_c′ − α_cB. Analytic drift transport and exact rational propagation confirm that momentum-independent angle ellipses have W = 0. For entrance (β_angle, α) = (2 m, 0.3) and (3 m, −0.2), `twiss` instead gives W = 1.044 and 1.020 initially, then 1.080 and 1.193 after 1.3 m of drift. This corrupts the chromatic-amplitude diagnostic without invalidating the canonical-coordinate beta convention itself.

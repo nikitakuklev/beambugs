@@ -19,8 +19,8 @@
 #
 # BeamTracking 0.9 removed `SciBmadStandard`; ordinary RF is tracked by `SolenoidKick`, the
 # `RFCavity` default.
-using SciBmad
-const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants
+const BT = BeamTracking
 
 function gain(species, method, zp, z)
   M = massof(species); pc = 2M; E0 = hypot(pc, M)

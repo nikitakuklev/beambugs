@@ -15,8 +15,8 @@
 # Thomas–BMT integral evaluated with 256-bit precision. It also tracks the same particle through a
 # zero-length `RFCavity` with `SaganCavity()`, which must match the direct kernel call, and checks
 # that an on-axis particle's spin is unchanged.
-using SciBmad, LinearAlgebra, Printf
-const BT = SciBmad.BeamTracking
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants, LinearAlgebra, Printf
+const BT = BeamTracking
 BLAS.set_num_threads(1)
 sp=Species("proton"); mass=massof(sp); pc=3mass; anomaly=gyromagnetic_anomaly(sp)
 checks = Bool[]

@@ -12,7 +12,7 @@ hide:
 | Priority | P2 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-12-05 on SciBmad release [v0.9.1](https://github.com/bmad-sim/SciBmad.jl/tree/v0.9.1) (`b93a922`) |
+| Last reproduced | 2027-01-02 on SciBmad commit [`10ee7eb`](https://github.com/bmad-sim/SciBmad.jl/commit/10ee7ebb700e), committed 2026-12-30 |
 | Source | [`julia/src/twiss/twiss.jl:496`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss.jl#L496)<br>[`twiss.jl:133-138`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/julia/src/twiss/twiss.jl#L133-L138)<br>[`Beamlines.jl/src/misc.jl:18-52`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/misc.jl#L18-L52) |
 
 With `damping` and the initial normalizer `a_initial` omitted, `twiss` decides whether the optics are damped by checking the normalizer's symplecticity instead of the transport map's, and misses damping in a supported user transport map. For M = A·diag(ρᵢRᵢ)·A⁻¹ with symplectic Courant–Snyder A, rotations Rᵢ and amplitude factors ρᵢ, the matched beta functions must be periodic. With β = (2, 3, 4) m and ρ = (0.93, 0.87, 0.81), automatic selection instead changes β₁ from 2.000 to 1.730 m and β₂ from 3.000 to 2.271 m and omits damping summaries. Explicit `damping=true` restores periodicity and the analytic decrements −log ρᵢ. The undamped control passes.

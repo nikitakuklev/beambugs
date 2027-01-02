@@ -13,7 +13,7 @@ hide:
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
 | Last reproduced | 2026-10-22 on BeamTracking release [v0.8.7](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.8.7) (`65e343f`) |
-| Status | **Fixed upstream**: not reproduced on 2026-12-05 with Beamlines release [v0.14.1](https://github.com/bmad-sim/Beamlines.jl/tree/v0.14.1) (`5b90c01`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with Beamlines release [v0.15.2](https://github.com/bmad-sim/Beamlines.jl/tree/v0.15.2) (`0606c71`) (head build) |
 | Pull request | [[gh:https://github.com/bmad-sim/Beamlines.jl/pull/198]], fix |
 | Source | [src/element.jl:250–256](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/element.jl#L250-L256)<br>[ext/BeamTrackingBeamlinesExt/scibmadstandard_bl.jl:1–32](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/scibmadstandard_bl.jl#L1-L32) |
 
@@ -40,9 +40,9 @@ Run `julia TRK-15.jl`.
     # docstring names `Yoshida` and no such name is defined, so its verdict reflects the build it runs on.
     # Beamlines 0.12 removed `SciBmadStandard` and `Symplectic`; the script then reads the docstrings of
     # every tracking method Beamlines defines and reports any that names a `Yoshida(...)` call.
-    using SciBmad
-    const BL = SciBmad.Beamlines
-    const BT = SciBmad.BeamTracking
+    using Beamlines, BeamTracking
+    const BL = Beamlines
+    const BT = BeamTracking
 
     const METHODS = (:SciBmadStandard, :Symplectic, :DriftKick, :MatrixKick, :BendKick, :SolenoidKick,
                      :Implicit, :Exact, :SaganCavity, :RK4)
@@ -57,8 +57,8 @@ Run `julia TRK-15.jl`.
     # Control that the docstrings are read: the symplectic methods describe their `opt_scheme = false`
     # integrator as "the standard Yoshida scheme", a scheme name, not a binding.
     isdefined(BL, :DriftKick) && println("control: DriftKick docstring mentions the Yoshida scheme: ", occursin("Yoshida scheme", docof(:DriftKick)))
-    defined = isdefined(SciBmad, :Yoshida) || isdefined(BL, :Yoshida) || isdefined(BT, :Yoshida)
-    println("Yoshida defined in SciBmad, Beamlines or BeamTracking: ", defined)
+    defined = isdefined(BL, :Yoshida) || isdefined(BT, :Yoshida)
+    println("Yoshida defined in Beamlines or BeamTracking: ", defined)
     println((doc_yoshida || !isempty(calls)) && !defined ? "DEFECT REPRODUCED" : "NOT REPRODUCED")
 
     ```

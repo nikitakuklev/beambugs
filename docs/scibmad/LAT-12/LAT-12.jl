@@ -10,7 +10,7 @@
 # The script calls `writebl` on a Beamline holding one element with `En0 = 1.0` and expects a
 # `Beamline` expression containing `En0=1.0`. It also prints the field names of the electric
 # multipole, and writes a magnetic element with `Kn1` and `tilt1` as a control.
-using SciBmad
+using Beamlines, AtomicAndPhysicalConstants
 bl = Beamline([LatElement(L=1.0, En0=1.0)], species_ref=Species("proton"), pc_ref=1e9)
 # writebl reads `em.tilt` from each electric multipole, whose field is named `etilt`.
 r = try

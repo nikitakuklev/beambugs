@@ -12,7 +12,7 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
+| Last reproduced | 2027-01-02 on BeamTracking release [v0.11.1](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.11.1) (`efc4cda`) |
 | Tags | <span class="bb-tag">partly-source-only</span> [?](../../methodology.md#tags) |
 | Source | [`BeamTracking.jl/src/kernels/ibs_kick.jl:24-37`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/ibs_kick.jl#L24-L37)<br>[`ext/BeamTrackingBeamlinesExt/general_bl.jl:98-167`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/general_bl.jl#L98-L167)<br>[`BeamTrackingBeamlinesExt.jl:12-55`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/BeamTrackingBeamlinesExt.jl#L12-L55)<br>[`unpack_bl.jl:1-55`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L1-L55)<br>[`unpack_bl.jl:156-160`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L156-L160)<br>[`unpack_bl.jl:267-274`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L267-L274)<br>[`538`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L538)<br>[`unpack_bl.jl:345`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L345)<br>[`symplectic_bl.jl:73-94`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/symplectic_bl.jl#L73-L94)<br>[`src/kernels/solenoid_kick.jl:63-66`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/kernels/solenoid_kick.jl#L63-L66)<br>[`src/types.jl:74`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/src/types.jl#L74)<br>[`docs/src/track.md:24-29`](https://github.com/bmad-sim/SciBmad.jl/blob/ae9423d703b4e612ae66e9deb0546aa79f62a340/docs/src/track.md#L24-L29)<br>[`src/tracking_methods.jl:8-45`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/tracking_methods.jl#L8-L45)<br>[`utils_bl.jl:230-244`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/utils_bl.jl#L230-L244)<br>[`src/kernels/integrators.jl:5-33`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/integrators.jl#L5-L33) |
 
@@ -50,9 +50,9 @@ Run `julia COL-15.jl`.
     # Independent sample and Lorentz-equation oracle. Deterministic IBS is measured
     # in delta, which a static solenoid body conserves. No kick coefficients from
     # BeamTracking are used in the expected translation or helix.
-    using SciBmad, LinearAlgebra, Statistics, Printf, Random
+    using BeamTracking, Beamlines, AtomicAndPhysicalConstants, LinearAlgebra, Statistics, Printf, Random
     BLAS.set_num_threads(1)
-    const BT = SciBmad.BeamTracking
+    const BT = BeamTracking
 
     function physical_sample(;gaussian=false)
         widths = [2.0^-10,2.0^-12,2.0^-11,2.0^-13,2.0^-6,2.0^-10]
@@ -105,11 +105,8 @@ Run `julia COL-15.jl`.
     # Second-order solenoid integrator without fringes and deterministic IBS only. Up to BeamTracking 0.9
     # these are `Symplectic` settings; from BeamTracking 0.10 on the steps, fringes and IBS model are
     # element properties.
-    solenoid_kw(n_steps,ibs) = isdefined(SciBmad,:Symplectic) ?
-        (tracking_method=SciBmad.Symplectic(order=2,n_steps=n_steps,fringe_at=Fringe.NoEnd,
-            ibs_damping_on=ibs,ibs_fluctuations_on=false),) :
-        (tracking_method=SciBmad.SolenoidKick(order=2),n_steps=n_steps,fringe_at=Fringe.NoEnd,
-            ibs_model=ibs ? SciBmad.IBSModel.GaussianDampingOnly : SciBmad.IBSModel.None)
+    solenoid_kw(n_steps,ibs) = (tracking_method=SolenoidKick(order=2),n_steps=n_steps,fringe_at=Fringe.NoEnd,
+            ibs_model=ibs ? IBSModel.GaussianDampingOnly : IBSModel.None)
     function run(v,K,L,sp,bg,weight,simd;ibs=true,n_steps=1)
         line = Beamline([Solenoid(;L=L,Ksol=K,solenoid_kw(n_steps,ibs)...)],
             species_ref=sp,pc_ref=bg*massof(sp))
@@ -195,7 +192,7 @@ Run `julia COL-15.jl`.
     end
 
     module DiscoveryChecks
-    using SciBmad, LinearAlgebra, Printf
+    using BeamTracking, Beamlines, AtomicAndPhysicalConstants, LinearAlgebra, Printf
     BLAS.set_num_threads(1)
     const BT=BeamTracking
     const SP=Species("proton")

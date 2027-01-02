@@ -14,8 +14,8 @@
 # particle time t = `t_ref` − z/(βc), against the expected dt, βc·dt and 0. A recheck tracks the
 # particle through a `Multipole` whose dipole kick ramps as 3 × 10⁵ s⁻¹ × `Time()`, with and without
 # the patch in front; the kick should not change.
-using SciBmad
-const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants
+const BT = BeamTracking
 
 const sp = Species("proton"); const pc = 2 * massof(sp)
 const R = pc / (C_LIGHT * chargeof(sp))

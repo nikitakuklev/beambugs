@@ -10,8 +10,8 @@ The script tracks fixed proton bunches through zero-length RF cavities and an in
 from _scibmad import run_julia
 
 _PROGRAM = r'''
-using SciBmad, LinearAlgebra, Printf, SpaceCharge
-const BT=SciBmad.BeamTracking   # track! is not exported by SciBmad
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants, LinearAlgebra, Printf, SpaceCharge
+const BT=BeamTracking
 const BAD=Ref(false)
 BLAS.set_num_threads(1); SpaceCharge.FFTW.set_num_threads(1)
 setprecision(BigFloat,256)
@@ -20,7 +20,7 @@ const mass=massof(sp)
 const pc=sqrt(3.0)*mass
 const velocity=(pc/mass)/sqrt(1+(pc/mass)^2)*C_LIGHT
 @assert Threads.nthreads()==BLAS.get_num_threads()==SpaceCharge.FFTW.get_num_threads()==1
-println("ENV Julia=",VERSION," SciBmad=",pkgversion(SciBmad)," BeamTracking=",pkgversion(BT)," Beamlines=",pkgversion(SciBmad.Beamlines)," numerical_threads=1")
+println("ENV Julia=",VERSION," BeamTracking=",pkgversion(BT)," Beamlines=",pkgversion(Beamlines)," numerical_threads=1")
 function track_rf(A,fc,fm,tau;simd=false,dynamic=true)
     z=velocity*tau
     omega_c=2pi*fc; omega_m=2pi*fm

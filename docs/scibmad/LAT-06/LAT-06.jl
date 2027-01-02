@@ -13,8 +13,8 @@
 # Float32 quadrupole, a `Dual` `tilt1` on a Float64 quadrupole and `etilt1 = 0.1` on a Float32
 # electric multipole. Two controls must succeed: a tilt for a new order on the Float32 quadrupole
 # and a tilt that needs no promotion.
-using SciBmad
-const FD = SciBmad.ForwardDiff
+using Beamlines, ForwardDiff, AtomicAndPhysicalConstants
+const FD = ForwardDiff
 function attempt(label, f, expected)
     try
         val = f()

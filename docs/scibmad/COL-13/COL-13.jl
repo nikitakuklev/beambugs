@@ -8,73 +8,123 @@
 # depositing the total 2.000 pC; a 17-node grid also fails even though its upper bound exceeds 1 m.
 # Automatic Float64 bounds and sufficiently padded manual Float32 bounds deposit successfully.
 #
-# The script builds automatic Float32 meshes of 9, 17, 33, 65 and 129 × 9 × 9 nodes around two
-# particles at x = 0 and 1 m, deposits their charges, and checks each outcome against the cell index
-# predicted from the mesh bounds. Controls deposit the same particles on an automatic Float64 mesh
-# and on a manual Float32 mesh padded by 10⁻⁵ m, and exact rational arithmetic shows that the
-# 65-node padding is smaller than half a Float32 unit in the last place at 1.
-using SpaceCharge, Printf
-using LinearAlgebra
-BLAS.set_num_threads(1)
-SpaceCharge.FFTW.set_num_threads(1)
+# The script builds automatic Float32 `IGF3D` meshes of 9, 17, 33, 65 and 129 × 9 × 9 nodes around
+# two particles at x = 0 and 1 m, exercising `solve!`, explicit `deposit!` and `field!` gather,
+# and checks charge conservation, boundary-plane placement and gathered fields. Controls run an
+# automatic Float64 mesh, a manually padded Float32 mesh and an independent pairwise Coulomb field
+# comparison, while exact rational arithmetic verifies that the 65-node automatic padding still
+# rounds away in Float32 and that closed upper-face cell mapping keeps deposition and gather valid.
+using SpaceCharge, LinearAlgebra, Printf
 
-# Nondegenerate extents in every direction; only x has the fine grid.
-# Reverse z ordering so this is not just two opposite unit-cube corners.
-const X = Float32[0,1]
-const Y = Float32[-0.25,0.25]
-const Z = Float32[0.5,-0.5]
-const Q = Float32[1.25e-12,0.75e-12]
-const TOTAL = sum(Float64,Q)
+const SC = SpaceCharge
+const EPS0 = 8.8541878188e-12  # CODATA 2022 vacuum permittivity (F/m)
+const K_COUL = inv(4pi * EPS0)
 
-function deposit_check(mesh,label)
+# Nondegenerate extents in every direction; only x uses the finer grid.
+const X = Float32[0, 1]
+const Y = Float32[-0.25, 0.25]
+const Z = Float32[0.5, -0.5]
+const Q = Float32[1.25e-12, 0.75e-12]
+const TOTAL = sum(Float64, Q)
+
+function pairwise_coulomb(x, y, z, q)
+    # Two-charge rest-frame electric field at each particle from the other charge.
+    dx, dy, dz = Float64(x[1] - x[2]), Float64(y[1] - y[2]), Float64(z[1] - z[2])
+    invr3 = (dx * dx + dy * dy + dz * dz)^(-1.5)
+    e1 = (K_COUL * Float64(q[2]) * dx * invr3,
+          K_COUL * Float64(q[2]) * dy * invr3,
+          K_COUL * Float64(q[2]) * dz * invr3)
+    e2 = (-K_COUL * Float64(q[1]) * dx * invr3,
+          -K_COUL * Float64(q[1]) * dy * invr3,
+          -K_COUL * Float64(q[1]) * dz * invr3)
+    return e1, e2
+end
+
+function run_case(nx::Int, ::Type{T}, label::String; method::Symbol=:potential_fd, bounds=nothing) where {T}
+    xt, yt, zt, qt = T.(X), T.(Y), T.(Z), T.(Q)
+    sc = IGF3D(; grid_size=(nx, 9, 9), T=T, field_method=method, fft_flags=SC.FFTW.ESTIMATE)
     try
-        deposit!(mesh,X,Y,Z,Q)
-        charge = sum(Float64,mesh.rho)
-        error = abs(charge-TOTAL)
-        # Only roundoff from the eight Float32 CIC weights is allowed.
-        @assert error <= 4*eps(Float32)*TOTAL
-        @printf("%s deposit=ok charge=%.17g expected=%.17g absolute_error=%.3g\n",label,charge,TOTAL,error)
-        return true
+        solve!(sc, xt, yt, zt, qt, one(T); bounds=bounds)
+        # Re-deposit and re-solve through the explicit deposit! + solve!(sc, gamma) workflow.
+        deposit!(sc, xt, yt, zt, qt)
+        solve!(sc, one(T))
+        ex, ey, ez = similar(xt), similar(yt), similar(zt)
+        field!(ex, ey, ez, sc, xt, yt, zt)
+
+        charge = sum(Float64, sc.rho)
+        q_err = abs(charge - TOTAL)
+        first_plane = sum(Float64, sc.rho[1, :, :])
+        last_plane = sum(Float64, sc.rho[nx, :, :])
+        u1 = (xt[1] - sc.min_bounds[1]) * inv(sc.delta[1])
+        u_raw = (xt[2] - sc.min_bounds[1]) * inv(sc.delta[1])
+        raw_lower = floor(Int, u_raw) + 1
+        # Exact trilinear plane-charge expectation under closed-box mapping.
+        exp_first = (1 - Float64(u1)) * Float64(qt[1])
+        exp_last = min(Float64(u_raw) - (nx - 2), 1.0) * Float64(qt[2])
+        finite_e = all(isfinite, ex) && all(isfinite, ey) && all(isfinite, ez)
+        ok = q_err <= 4 * eps(T) * TOTAL &&
+             abs(first_plane - exp_first) <= 8 * eps(T) * TOTAL &&
+             abs(last_plane - exp_last) <= 8 * eps(T) * TOTAL &&
+             finite_e
+        @printf("%s nx=%-3d min=%.9g max=%.9g u_raw=%.9g raw_lower=%d charge=%.10g expected=%.10g q_err=%.3g planes=(%.4g,%.4g) finite_E=%s ok=%s\n",
+                label, nx, sc.min_bounds[1], sc.max_bounds[1], u_raw, raw_lower,
+                charge, TOTAL, q_err, first_plane, last_plane, finite_e, ok)
+        return ok, sc, (Float64.(ex), Float64.(ey), Float64.(ez))
     catch err
         err isa BoundsError || rethrow()
-        println(label," deposit=BoundsError indices=",err.i," array_size=",size(err.a))
-        return false
+        println(label, " nx=", nx, " status=BoundsError indices=", err.i, " array_size=", size(err.a))
+        return false, sc, nothing
     end
 end
 
 function main()
-    for nx in (9,17,33,65,129)
-        mesh = Mesh3D((nx,9,9),X,Y,Z;T=Float32)
-        ux = (X[2]-mesh.min_bounds[1])/mesh.delta[1]
-        lower = floor(Int,ux)+1
-        safe = lower+1 <= nx
-        @printf("auto Float32 nx=%d min=%.17g max=%.17g delta=%.17g u=%.17g lower_1based=%d safe=%s\n",
-                nx,mesh.min_bounds[1],mesh.max_bounds[1],mesh.delta[1],ux,lower,safe)
-        ok = deposit_check(mesh,"auto Float32 nx=$nx")
-        @assert ok == safe
-        nx == 65 && @assert !ok
+    BLAS.set_num_threads(1)
+    SC.FFTW.set_num_threads(1)
+    println("ENV Julia=", VERSION, " SpaceCharge=", pkgversion(SC), " numerical_threads=1")
+
+    reproduced = false
+    for nx in (9, 17, 33, 65, 129)
+        ok, _, _ = run_case(nx, Float32, "auto_Float32")
+        ok || (reproduced = true)
     end
 
-    mesh64 = Mesh3D((65,9,9),X,Y,Z;T=Float64)
-    @assert deposit_check(mesh64,"auto Float64")
-    lo = (-1e-5,-0.25-1e-5,-0.5-1e-5)
-    hi = (1+1e-5,0.25+1e-5,0.5+1e-5)
-    manual = Mesh3D((65,9,9),lo,hi;T=Float32)
-    @assert deposit_check(manual,"manual Float32 representable padding")
+    ok64, _, _ = run_case(65, Float64, "control_auto_Float64")
+    @assert ok64
 
-    # An exact integer lattice-index oracle, independent of deposit!'s floor logic.
-    # Padding is 10^-6 * (1/64); it is below half an ulp at x=1.
-    pad = big(1)//(big(64)*10^6)
-    half_ulp_at_one = big(1)//big(2)^24
-    println("nx=65 exact padding=",Float64(pad)," half_ulp_above_1=",Float64(half_ulp_at_one))
+    lo = (-1e-5, -0.25 - 1e-5, -0.5 - 1e-5)
+    hi = (1 + 1e-5, 0.25 + 1e-5, 0.5 + 1e-5)
+    ok_man, _, _ = run_case(65, Float32, "control_manual_Float32"; bounds=(lo, hi))
+    @assert ok_man
+
+    # Gather check on the 65-node mesh (:direct removes face finite-difference self-fields).
+    ok_d32, sc65, e32 = run_case(65, Float32, "direct_Float32"; method=:direct)
+    ok_d64, _, e64 = run_case(65, Float64, "direct_Float64"; method=:direct)
+    @assert ok_d32 && ok_d64
+    _, e2_exact = pairwise_coulomb(X, Y, Z, Q)
+    v32_2 = [e32[1][2], e32[2][2], e32[3][2]]
+    v64_2 = [e64[1][2], e64[2][2], e64[3][2]]
+    # Verify exact upper-face corner gather (x = X[2] = max_bounds[1] maps to node 65 with weight 1).
+    cx, cy, cz = Float32[0], Float32[0], Float32[0]
+    field!(cx, cy, cz, sc65, Float32[X[2]], Float32[sc65.max_bounds[2]], Float32[sc65.min_bounds[3]])
+    node_upper = Float64.(vec(sc65.efield[65, 9, 1, :]))
+    rel_corner = norm([cx[1], cy[1], cz[1]] .- node_upper) / norm(node_upper)
+    vex_2 = collect(e2_exact)
+    rel_f32_f64 = norm(v32_2 .- v64_2) / norm(v64_2)
+    rel_f32_exact = norm(v32_2 .- vex_2) / norm(vex_2)
+    @printf("GATHER_UPPER_FACE nx=65 rel_corner_vs_node=%.3g rel_F32_vs_F64=%.3g rel_F32_vs_Coulomb=%.3g exact_E2_V_per_m=%s derivation=upper_node_and_pairwise_Coulomb\n",
+            rel_corner, rel_f32_f64, rel_f32_exact, string(vex_2))
+    (rel_corner > 4 * eps(Float32) || rel_f32_f64 > 1e-2 || rel_f32_exact > 1e-2) && (reproduced = true)
+
+    # Exact rational arithmetic oracle: 65-node automatic padding is below half an ulp at x = 1.
+    pad = big(1) // (big(64) * 10^6)
+    half_ulp_at_one = big(1) // big(2)^24
     @assert pad < half_ulp_at_one
-    mesh = Mesh3D((65,9,9),X,Y,Z;T=Float32)
-    @assert mesh.max_bounds[1] == 1f0
-    @assert mesh.min_bounds[1] < 0f0  # Lower padding survives conversion.
-    @assert mesh.delta[1] == 1f0/64
-    @assert (X[2]-mesh.min_bounds[1]) == 1f0  # But subtraction rounds it away.
-    @assert (X[2]-mesh.min_bounds[1])/mesh.delta[1] == 64f0
-    println("nx=65: upper point requires nodes 65 and 66; grid has 65 nodes")
-    println("DEFECT REPRODUCED")
+    @assert sc65.max_bounds[1] == 1f0
+    @assert (X[2] - sc65.min_bounds[1]) * inv(sc65.delta[1]) == 64f0
+    @printf("RATIONAL_ORACLE nx=65 exact_padding=%.6g half_ulp_at_1=%.6g raw_u=64 upper_face_mapped_in_bounds=%s\n",
+            Float64(pad), Float64(half_ulp_at_one), !reproduced)
+
+    println(reproduced ? "DEFECT REPRODUCED" : "NOT REPRODUCED")
 end
+
 main()

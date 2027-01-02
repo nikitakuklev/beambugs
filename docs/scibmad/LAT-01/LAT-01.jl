@@ -13,7 +13,7 @@
 # an electron-to-proton species change and by assignment to a proton line. It compares the stored R,
 # `pc_ref` and `E_ref` with the forward-momentum values R = +3 T·m, pc = 3c eV and E = √(pc² + m²).
 # An electron line given R = +3, which the setter correctly flips to −3, is the control.
-using SciBmad
+using Beamlines, AtomicAndPhysicalConstants
 p = Species("proton")
 c = C_LIGHT
 m = massof(p)

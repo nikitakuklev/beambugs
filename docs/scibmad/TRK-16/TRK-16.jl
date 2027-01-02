@@ -15,9 +15,9 @@
 # `Exact()` `SBend` (`fringe_at = Fringe.NoEnd`) at bend angles inside and outside the window, and
 # compares the exit coordinates with a circular trajectory intersected with the exit face, computed
 # in `BigFloat` without BeamTracking code. Arguments outside the window are the controls.
-using SciBmad
-const BT = SciBmad.BeamTracking
-const FD = SciBmad.ForwardDiff
+using BeamTracking, Beamlines, ForwardDiff, AtomicAndPhysicalConstants
+const BT = BeamTracking
+const FD = ForwardDiff
 setprecision(BigFloat, 256)
 # The series 1 -+ x^2/6 drops x^4/120, which is below double rounding only for |x| < (120 eps)^(1/4)
 # = 4.0e-4, the threshold the same functions use for Float16 and Float32; the Float64 threshold is

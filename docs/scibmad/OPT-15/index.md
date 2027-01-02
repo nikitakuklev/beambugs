@@ -12,7 +12,7 @@ hide:
 | Priority | P4 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-12-05 on BatchSolve release [v0.1.10](https://github.com/mattsignorelli/BatchSolve.jl/tree/v0.1.10) (`ac7774e`) |
+| Last reproduced | 2027-01-02 on BatchSolve commit [`c991391`](https://github.com/mattsignorelli/BatchSolve.jl/commit/c99139192ea1), committed 2026-12-15 |
 | Source | [`src/rootfinders/newton.jl:32`](https://github.com/mattsignorelli/BatchSolve.jl/blob/ac7774eb9e505c2644bbeaeac01afe5df4db9e7b/src/rootfinders/newton.jl#L32)<br>[`:65`](https://github.com/mattsignorelli/BatchSolve.jl/blob/ac7774eb9e505c2644bbeaeac01afe5df4db9e7b/src/rootfinders/newton.jl#L65)<br>[`src/minimizers/brent.jl:24`](https://github.com/mattsignorelli/BatchSolve.jl/blob/ac7774eb9e505c2644bbeaeac01afe5df4db9e7b/src/minimizers/brent.jl#L24)<br>[`:38`](https://github.com/mattsignorelli/BatchSolve.jl/blob/ac7774eb9e505c2644bbeaeac01afe5df4db9e7b/src/minimizers/brent.jl#L38) |
 
 The docstrings of BatchSolve's allocating `newton` and `brent` say that the returned solution `u` is the caller's `x`, mutated in place, but both work on a copy and leave `x` unchanged. The in-place `brent!` does alias its argument, so the text describes the in-place functions. Calling `newton` from x = [2.0] returns u = [1.000] and leaves x = [2.0], with `u === x` false. Code that follows the docstring and reads `x` after the call gets the initial guess. The allocating behavior itself is sensible; only the documentation is wrong.

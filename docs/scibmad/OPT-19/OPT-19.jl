@@ -1,44 +1,92 @@
 # OPT-19: Reading a monomial the descriptor does not hold terminates the process
 #
 # In GTPSA, reading the coefficient of a monomial that the descriptor does not hold ends the Julia
-# process from the C library with the message `invalid monomial`, with no Julia exception or stack
-# trace; code in `catch`, `finally` and `atexit` never runs. An out-of-range indexing call should
-# throw a catchable exception, and GTPSA's own validity test `mad_desc_isvalidm` already identifies
-# such monomials. For t = (x + y)² under `Descriptor([1,1,1], 2)`, whose per-variable caps of 1
-# exclude every square, `t[[1,1,0]]` correctly returns 2.000, but `t[[2,0,0]]` ends the session with
-# exit status 1. Per-variable caps, such as those of the default `twiss(chrom=2)` descriptor, make
-# such reads easy to issue; by source reading, the monomial setter lacks the same check.
+# process from the C library with `invalid monomial`, leaving no Julia exception or stack trace and
+# skipping `catch`, `finally` and `atexit`. Out-of-range indexing is expected to throw a catchable
+# exception, and GTPSA's `mad_desc_isvalidm` identifies invalid monomials. For t = (x + y)² under a
+# degree-2 descriptor with per-variable caps of 1 (excluding every square), `t[[1,1,0]]` returns
+# 2.000, while `t[[2,0,0]]` ends the session with exit status 1. Per-variable caps, such as those of
+# default `twiss(chrom=2)`, make such accesses easy to issue; the monomial setter reaches the same C
+# error path.
 #
-# Setup: when the defect reproduces, the script exits with status 1 after printing the verdict,
-# because the library ends the process with C `exit`.
+# Setup: if the C library terminates the process on an invalid access, the run ends with a nonzero
+# exit status before printing the final verdict line.
 #
-# The script builds t = (x + y)² under `Descriptor([1,1,1], 2)`, asks `mad_desc_isvalidm` about
-# [1,1,0] and [2,0,0], reads the valid coefficient as a control, then reads `t[[2,0,0]]` inside
-# `try`/`catch`. Because the library ends the process with C `exit`, a C-level exit handler
-# registered with `__cxa_atexit` prints the verdict while the read is pending, and a Julia `atexit`
-# hook that stays silent shows that Julia never unwinds. Nothing after the invalid read survives.
-using SciBmad
-# The library ends the process with C exit(1), which skips Julia's own atexit hooks and any
-# try/catch, so this C-level handler prints the verdict, but only while the invalid read is pending.
-const PENDING = Ref(false)
-onexit(_) = (PENDING[] && ccall(:puts, Cint, (Cstring,), "DEFECT REPRODUCED (process terminated inside t[[2,0,0]])"); nothing)
-ccall((:__cxa_atexit, "libc.so.6"), Cint, (Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}), @cfunction(onexit, Cvoid, (Ptr{Cvoid},)), C_NULL, C_NULL)
-try_catch_saw = Ref("nothing")
-atexit(() -> PENDING[] && println("julia atexit hook ran"))   # independent: does Julia unwind?
-d = Descriptor([1, 1, 1], 2); x = vars(d)
-t = (x[1] + x[2])^2
-okm = Cuchar[1, 1, 0]; badm = Cuchar[2, 0, 0]
-println("independent: mad_desc_isvalidm([1,1,0]) = ", GTPSA.mad_desc_isvalidm(d.desc, Cint(3), okm),
-        "  mad_desc_isvalidm([2,0,0]) = ", GTPSA.mad_desc_isvalidm(d.desc, Cint(3), badm))
-println("control: t[[1,1,0]] = ", t[[1, 1, 0]], " (expected 2.0, the x*y coefficient of (x+y)^2)")
-println("expected: t[[2,0,0]] throws a Julia exception (or returns 0.0)")
-flush(stdout)
-PENDING[] = true
-v = try
-    t[[2, 0, 0]]
-catch e
-    try_catch_saw[] = string(nameof(typeof(e))); nothing
+# The script builds t = (x + y)² (real and complex) under `Descriptor(3, 2; no=[1, 1, 1])`, verifies
+# `mad_desc_isvalidm` / `TPSAInterface.isvalidm` and the valid control read `t[[1,1,0]] == 2.0`,
+# then exercises invalid monomial reads, invalid monomial writes, wrong-length monomials and
+# out-of-bounds flat indices inside `try`/`catch`. It checks that every invalid access throws a
+# catchable `GTPSA.GTPSAError`, leaves `t` unchanged and leaves GTPSA usable afterwards.
+using GTPSA, Printf
+import TPSAInterface as TI
+
+function main()
+    println("ENV Julia=", VERSION, " GTPSA=", pkgversion(GTPSA), " TPSAInterface=", pkgversion(TI))
+    d = Descriptor(3, 2; no=[1, 1, 1])
+    x = vars(d)
+    t_real = (x[1] + x[2])^2
+    t_cplx = complex(t_real)
+
+    ok_c = GTPSA.mad_desc_isvalidm(d.desc, Cint(3), Cuchar[1, 1, 0])
+    bad_c = GTPSA.mad_desc_isvalidm(d.desc, Cint(3), Cuchar[2, 0, 0])
+    ok_ti = TI.isvalidm(d, [1, 1, 0])
+    bad_ti = TI.isvalidm(d, [2, 0, 0])
+    @assert ok_c && !bad_c && ok_ti && !bad_ti
+    @assert t_real[[1, 1, 0]] == 2.0
+    @assert t_cplx[[1, 1, 0]] == 2.0 + 0.0im
+    println("CONTROL mad_desc_isvalidm([1,1,0])=", ok_c, " mad_desc_isvalidm([2,0,0])=", bad_c,
+            " isvalidm([1,1,0])=", ok_ti, " isvalidm([2,0,0])=", bad_ti)
+    println("CONTROL real t[[1,1,0]]=", t_real[[1, 1, 0]], " complex t[[1,1,0]]=", t_cplx[[1, 1, 0]],
+            " expected=2.0 derivation=xy_coeff_of_(x+y)^2")
+    flush(stdout)
+
+    cases = [
+        ("get_orders",  t -> t[[2, 0, 0]]),
+        ("get_tuple",   t -> t[(2, 0, 0)]),
+        ("get_pair",    t -> t[1 => 2]),
+        ("get_ti",      t -> TI.getm(t, [2, 0, 0])),
+        ("get_total",   t -> t[[1, 1, 1]]),
+        ("set_orders",  t -> (t[[2, 0, 0]] = 1.0)),
+        ("set_pair",    t -> (t[1 => 2] = 1.0)),
+        ("set_ti",      t -> TI.setm!(t, 1.0, [2, 0, 0])),
+        ("get_toolong", t -> t[[1, 0, 0, 1]]),
+        ("set_toolong", t -> (t[[1, 0, 0, 1]] = 1.0)),
+        ("get_oob",     t -> t[10^4]),
+        ("set_oob",     t -> (t[10^4] = 1.0)),
+        ("get_neg",     t -> t[-1]),
+    ]
+
+    reproduced = false
+    caught_count = 0
+    for (kind, t0) in (("real", t_real), ("complex", t_cplx))
+        for (name, fn) in cases
+            t = copy(t0)
+            before = GTPSA.normTPS(t)
+            outcome = try
+                v = fn(t)
+                reproduced = true
+                "RETURNED " * string(v)
+            catch e
+                if e isa GTPSA.GTPSAError
+                    caught_count += 1
+                else
+                    reproduced = true
+                end
+                "THREW " * sprint(showerror, e)
+            end
+            after = GTPSA.normTPS(t)
+            ctrl = t[[1, 1, 0]]
+            trig_err = GTPSA.normTPS(sin(t)^2 + cos(t)^2 - 1)
+            @assert after == before && ctrl == (kind == "real" ? 2.0 : 2.0 + 0.0im) && trig_err < 1e-14
+            println("CASE kind=", kind, " access=", name, " ", outcome,
+                    " norm_unchanged=", after == before, " trig_err=", trig_err)
+        end
+    end
+
+    total = 2 * length(cases)
+    println("SUMMARY caught_GTPSAError=", caught_count, "/", total,
+            " expected=", total, "/", total, " derivation=catchable_C_error_handler")
+    println(reproduced ? "DEFECT REPRODUCED" : "NOT REPRODUCED")
 end
-PENDING[] = false
-println("t[[2,0,0]] returned ", v, "; exception caught: ", try_catch_saw[])
-println("NOT REPRODUCED")
+
+main()

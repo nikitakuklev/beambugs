@@ -9,14 +9,16 @@
 # coasting-beam tunes or chromaticity, which the `twiss` documentation says require `rf_on=false`.
 # With its RF on, the cavity tracks normally.
 #
-# The script places a 0.5000 m `RFCavity` after a 1.000 m drift in a 5.000 GeV electron line and
-# tracks one particle with the cavity at zero voltage, with `track(...; rf_on=false)` at 1.000 MV,
-# and with `RFParams` in the cavity's `ignore_params`, under `SaganCavity` (multi-cell and single-kick)
-# and under `SolenoidKick` and `DriftKick`. It compares each result with the analytic drift map over
-# 1.500 m, and computes the tunes of a 20-cell FODO ring containing the cavity with
-# `twiss(ring; rf_on=false)` against the same ring with the cavity replaced by a drift. Tracking the
-# `SaganCavity` with RF on is the control.
-using SciBmad, Printf
+# The script uses `BeamTracking.track!` directly to place a 0.5000 m `RFCavity` after a 1.000 m
+# drift in a 5.000 GeV electron line and tracks one particle with the cavity at zero voltage, with
+# `track!(...; rf_on=false)` at 1.000 MV, with `RFParams` in `ignore_params`, and at zero voltage
+# with a superimposed quadrupole (`Kn1 = 0.1000 m⁻²`), under `SaganCavity()` (`n_cells = -1`),
+# `SaganCavity(n_cells=0)`, `SaganCavity(L_active=0.0)`, `SolenoidKick()` and `DriftKick()`. It
+# compares each field-free RF-off result with the analytic drift map over 1.500 m, checks a
+# 20-cell FODO ring containing the cavity with `rf_on=false` against the same ring with the cavity
+# replaced by a drift, and checks a linac `Branch` cavity with `dE_ref = 1.000 MeV` and
+# `rf_on=false`. Tracking the `SaganCavity` with RF on is the control.
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants, Printf
 
 const electron = Species("electron")
 const E_ref = 5e9       # total reference energy [eV]
@@ -24,16 +26,27 @@ const Lc = 0.5          # cavity length [m]
 const Ld = 1.0          # drift before the cavity [m]
 const v_in = [1e-3 2e-4 -5e-4 1e-4 2e-3 1e-3]   # x px y py z pz
 
-cavity(tm; voltage) = RFCavity(L=Lc, voltage=voltage, rf_frequency=5e8,
-                               zero_phase=PhaseRef.AboveTransition, tracking_method=tm)
-line(cav) = Beamline([Drift(L=Ld), cav]; E_ref=E_ref, species_ref=electron)
-exit_coords(bl; kw...) = vec(track(bl; v0=copy(v_in), verbose=false, kw...).v[turn=1])
+cavity(tm; voltage, kw...) = RFCavity(; L=Lc, voltage=voltage, rf_frequency=5e8,
+                                      zero_phase=PhaseRef.AboveTransition,
+                                      tracking_method=tm, kw...)
+line(ele) = Beamline([Drift(L=Ld), ele]; E_ref=E_ref, species_ref=electron)
+
+const p_over_q_ref0 = Beamline([Marker()]; E_ref=E_ref, species_ref=electron).p_over_q_ref
+
+function exit_coords(target; kw...)
+    b = Bunch(copy(v_in); species=electron, p_over_q_ref=p_over_q_ref0)
+    for bl in (target isa Beamline ? (target,) : target.beamlines)
+        track!(b, bl; kw...)
+    end
+    @assert only(b.coords.state) == BeamTracking.STATE_ALIVE
+    return vec(copy(b.coords.v))
+end
 
 # Field-free drift of length s in (x, px, y, py, z, pz) with pz = δ = P/P₀ − 1 and z = −βc(t − t₀):
 # x += s px/ps, y += s py/ps, z += s (β/β₀ − (1+δ)/ps), ps = √((1+δ)² − px² − py²).
 function drift_map(v, s)
     x, px, y, py, z, d = v
-    m = massof(electron)
+    m = Float64(massof(electron))
     P0 = sqrt(E_ref^2 - m^2)
     ps = sqrt((1 + d)^2 - px^2 - py^2)
     beta0 = P0 / E_ref
@@ -59,21 +72,34 @@ function ring(cell_end)
     push!(elements, cell_end)
     return Beamline(elements; E_ref=E_ref, species_ref=electron)
 end
-tunes(t) = (t.q1[end], t.q2[end])
+
+function linac_branch(tm)
+    return Branch([Beamline([Marker()]; E_ref=E_ref, species_ref=electron),
+                   Beamline([cavity(tm; voltage=1e6, dE_ref=1e6)])])
+end
 
 function main()
-    println("SciBmad ", pkgversion(SciBmad), ", BeamTracking ", pkgversion(SciBmad.BeamTracking),
-            ", Beamlines ", pkgversion(SciBmad.Beamlines), ", Julia ", VERSION)
+    println("BeamTracking ", pkgversion(BeamTracking),
+            ", Beamlines ", pkgversion(Beamlines),
+            ", Julia ", VERSION)
     expected = drift_map(vec(v_in), Ld + Lc)
+    sagan_methods = (("SaganCavity()", SaganCavity()),
+                     ("SaganCavity(n_cells=0)", SaganCavity(n_cells=0)),
+                     ("SaganCavity(L_active=0.0)", SaganCavity(L_active=0.0)))
+    other_methods = (("SolenoidKick()", SolenoidKick()),
+                     ("DriftKick()", DriftKick()))
+    all_methods = (sagan_methods..., other_methods...)
+
     sagan_rejects = true
     others_drift = true
-    cases = (("voltage=0", tm -> exit_coords(line(cavity(tm; voltage=0.0)))),
-             ("voltage=1 MV, rf_on=false", tm -> exit_coords(line(cavity(tm; voltage=1e6)); rf_on=false)),
-             ("voltage=1 MV, ignore_params=[RFParams]",
-              tm -> (c = cavity(tm; voltage=1e6); push!(c.ignore_params, RFParams); exit_coords(line(c)))))
-    for (label, run) in cases
-        for (name, tm) in (("SaganCavity()", SaganCavity()), ("SaganCavity(n_cells=0)", SaganCavity(n_cells=0)),
-                           ("SolenoidKick()", SolenoidKick()), ("DriftKick()", DriftKick()))
+    drift_cases = (
+        ("voltage=0", tm -> exit_coords(line(cavity(tm; voltage=0.0)))),
+        ("voltage=1 MV, rf_on=false", tm -> exit_coords(line(cavity(tm; voltage=1e6)); rf_on=false)),
+        ("voltage=1 MV, ignore_params=[RFParams]",
+         tm -> (c = cavity(tm; voltage=1e6); push!(c.ignore_params, RFParams); exit_coords(line(c)))),
+    )
+    for (label, run) in drift_cases
+        for (name, tm) in all_methods
             r = attempt(() -> run(tm))
             if r isa String
                 println("$label $name: ERROR $r")
@@ -88,32 +114,63 @@ function main()
         end
     end
 
-    # Coasting optics: twiss with rf_on=false; the expected tunes are those of the ring whose
-    # cavity is a drift of the same length.
-    q_drift = tunes(twiss(ring(Drift(L=Lc)); at=[1]))
-    @printf("twiss expected (cavity replaced by Drift): q1=%.10f q2=%.10f\n", q_drift...)
-    twiss_ok = true
-    for (name, tm) in (("SaganCavity()", SaganCavity()), ("SolenoidKick()", SolenoidKick()))
-        r = attempt(() -> tunes(twiss(ring(cavity(tm; voltage=1e6)); rf_on=false, at=[1])))
+    # Zero-voltage cavity with a superimposed quadrupole (Kn1 = 0.1 m^-2): SaganCavity still rejects,
+    # while SolenoidKick and DriftKick match a pure quadrupole under the same method.
+    quad_ok = true
+    for (name, tm) in all_methods
+        r = attempt(() -> exit_coords(line(cavity(tm; voltage=0.0, Kn1=0.1))))
         if r isa String
-            println("twiss rf_on=false $name: ERROR $r")
+            println("voltage=0, Kn1=0.1 $name: ERROR $r")
             sagan_rejects &= tm isa SaganCavity && occursin("without RFParams is undefined", r)
+            quad_ok &= tm isa SaganCavity
         else
-            @printf("twiss rf_on=false %s: q1=%.10f q2=%.10f\n", name, r...)
-            twiss_ok &= maximum(abs, r .- q_drift) < 1e-9
+            ref_q = exit_coords(line(Quadrupole(L=Lc, Kn1=0.1, tracking_method=tm)))
+            err_q = maximum(abs, r .- ref_q)
+            err_d = maximum(abs, r .- expected)
+            @printf("voltage=0, Kn1=0.1 %s: max |v - Quadrupole| = %.3e (max |v - drift| = %.3e)\n",
+                    name, err_q, err_d)
             sagan_rejects &= !(tm isa SaganCavity)
+            quad_ok &= err_q <= 1e-15 && err_d > 1e-5
         end
+    end
+
+    # 20-cell FODO ring with rf_on=false: SaganCavity rejects; SolenoidKick and DriftKick match
+    # the same ring with the cavity replaced by a 0.5000 m drift.
+    v_ring_drift = exit_coords(ring(Drift(L=Lc)); rf_on=false)
+    ring_ok = true
+    for (name, tm) in all_methods
+        r = attempt(() -> exit_coords(ring(cavity(tm; voltage=1e6)); rf_on=false))
+        if r isa String
+            println("FODO ring rf_on=false $name: ERROR $r")
+            sagan_rejects &= tm isa SaganCavity && occursin("without RFParams is undefined", r)
+            ring_ok &= tm isa SaganCavity
+        else
+            err = maximum(abs, r .- v_ring_drift)
+            @printf("FODO ring rf_on=false %s: max |v - drift ring| = %.3e\n", name, err)
+            sagan_rejects &= !(tm isa SaganCavity)
+            ring_ok &= err <= 1e-15
+        end
+    end
+
+    # Linac cavity with dE_ref = 1.000 MeV in a Branch with rf_on=false: SaganCavity rejects.
+    for (name, tm) in sagan_methods
+        r = attempt(() -> exit_coords(linac_branch(tm); rf_on=false))
+        println("dE_ref=1 MeV, rf_on=false $name: ", r isa String ? "ERROR $r" : "unexpected success")
+        sagan_rejects &= r isa String && occursin("without RFParams is undefined", r)
     end
 
     # Control: with RF on, the SaganCavity tracks and agrees with SolenoidKick on the energy gain.
     on = Dict(name => attempt(() -> exit_coords(line(cavity(tm; voltage=1e6))))
               for (name, tm) in (("SaganCavity()", SaganCavity()), ("SolenoidKick()", SolenoidKick())))
-    control = !(on["SaganCavity()"] isa String) && isapprox(on["SaganCavity()"][6], on["SolenoidKick()"][6]; rtol=1e-5)
+    control = !(on["SaganCavity()"] isa String) &&
+              !(on["SolenoidKick()"] isa String) &&
+              isapprox(on["SaganCavity()"][6], on["SolenoidKick()"][6]; rtol=1e-5)
     @printf("CONTROL rf on, voltage=1 MV: pz SaganCavity %s, SolenoidKick %s\n",
             on["SaganCavity()"] isa String ? on["SaganCavity()"] : @sprintf("%.6e", on["SaganCavity()"][6]),
-            @sprintf("%.6e", on["SolenoidKick()"][6]))
+            on["SolenoidKick()"] isa String ? on["SolenoidKick()"] : @sprintf("%.6e", on["SolenoidKick()"][6]))
 
-    println(sagan_rejects && others_drift && twiss_ok && control ? "DEFECT REPRODUCED" : "NOT REPRODUCED")
+    println(sagan_rejects && others_drift && quad_ok && ring_ok && control ?
+            "DEFECT REPRODUCED" : "NOT REPRODUCED")
 end
 
 main()

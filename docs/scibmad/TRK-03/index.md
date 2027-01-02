@@ -13,7 +13,7 @@ hide:
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
 | Last reproduced | 2026-10-22 on BeamTracking release [v0.8.7](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.8.7) (`65e343f`) |
-| Status | **Fixed upstream**: not reproduced on 2026-12-05 with BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with BeamTracking release [v0.11.1](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.11.1) (`efc4cda`) (head build) |
 | Pull request | [[gh:https://github.com/bmad-sim/BeamTracking.jl/pull/385]], fix |
 | Source | [ext/BeamTrackingBeamlinesExt/exact_bl.jl:12–31](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/exact_bl.jl#L12-L31)<br>[src/kernels/bend_kick.jl:187–195](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/kernels/bend_kick.jl#L187-L195)<br>[ext/BeamTrackingBeamlinesExt/exact_bl.jl:34–42](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/exact_bl.jl#L34-L42)<br>[src/bend.jl:7–9](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/bend.jl#L7-L9)<br>[src/bend.jl:23–24](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/bend.jl#L23-L24)<br>[src/tracking_methods.jl:69–74](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/src/tracking_methods.jl#L69-L74)<br>[bmad/modules/fringe_mod.f90:183–207](https://github.com/bmad-sim/bmad-ecosystem/blob/19b8afb46a400d12a53a92d616e02359b3b2b71f/bmad/modules/fringe_mod.f90#L183-L207) |
 
@@ -45,9 +45,8 @@ Run `julia TRK-03.jl`.
     # BeamTracking 0.9 removed `Symplectic`; the bend-kick split it ran for an `SBend` is now
     # `BendKick`, and `fringe_at` is an element property. The script uses `BendKick(order=2)` as the
     # control and also checks that an `Exact()` bend with `fringe_at = Fringe.NoEnd` drops its edge kicks.
-    using SciBmad
-    const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
-    using SciBmad: ForwardDiff
+    using BeamTracking, Beamlines, ForwardDiff, AtomicAndPhysicalConstants
+    const BT = BeamTracking
     using LinearAlgebra
 
     const sp = Species("proton"); const pc = 2 * massof(sp)

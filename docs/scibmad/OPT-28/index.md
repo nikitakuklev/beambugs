@@ -12,7 +12,7 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-12-05 on NonlinearNormalForm release [v0.5.5](https://github.com/bmad-sim/NonlinearNormalForm.jl/tree/v0.5.5) (`c9eeff4`) |
+| Last reproduced | 2027-01-02 on NonlinearNormalForm release [v0.7.0](https://github.com/bmad-sim/NonlinearNormalForm.jl/tree/v0.7.0) (`e21cf88`) |
 | Source | [`src/operators.jl:80-95`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/operators.jl#L80-L95) |
 
 For a NonlinearNormalForm `DAMap`, `TPSAMap` or `VectorField`, `I - M`, with `I` the identity, replaces only the diagonal linear coefficients and the scalar quaternion coefficient by one minus their values, and every other coefficient keeps its original sign. Coefficient subtraction must satisfy (I − M) + M = I, and ordinary subtraction `one(M) - M` gives the analytic result. For the shear M = (x, p − 2.5x + 0.75x²), the second component of `I - M` has x and x² coefficients −2.5 and 0.75 instead of 2.5 and −0.75. A spin coefficient q1[x] = 0.2 stays 0.2 instead of becoming −0.2. `M - I` is correct.
@@ -38,7 +38,7 @@ Run `julia OPT-28.jl`.
     # and x² coefficients of the second component of `I - M` with those of `one(M) - M`, and prints the
     # coefficient norm of (I − M) + M − `one(M)`. It also subtracts from `I` a `VectorField` with spin
     # coefficient q1[x] = 0.2; `M - I` against `M - one(M)` is a passing control.
-    using SciBmad, LinearAlgebra
+    using NonlinearNormalForm, GTPSA, LinearAlgebra
     const NNF = NonlinearNormalForm
     BLAS.set_num_threads(1)
     x,p = vars(Descriptor(2,3))

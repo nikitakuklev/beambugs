@@ -13,8 +13,8 @@
 # drift Beamline in a `Branch`, once also with a 7 m drift Beamline downstream. For each, it
 # compares the `rf_frequency` getter and the frequency of the tracking setup with the documented
 # v/(3 m); the whole-Branch harmonic v/(12 m) is printed for reference.
-using SciBmad
-const BT = SciBmad.BeamTracking
+using Beamlines, BeamTracking, AtomicAndPhysicalConstants
+const BT = BeamTracking
 ext = Base.get_extension(BT, :BeamTrackingBeamlinesExt)
 p = Species("proton"); pc = 1e9
 v = C_LIGHT * pc / sqrt(pc^2 + massof(p)^2)

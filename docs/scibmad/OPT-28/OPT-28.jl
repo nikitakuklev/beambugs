@@ -12,7 +12,7 @@
 # and x² coefficients of the second component of `I - M` with those of `one(M) - M`, and prints the
 # coefficient norm of (I − M) + M − `one(M)`. It also subtracts from `I` a `VectorField` with spin
 # coefficient q1[x] = 0.2; `M - I` against `M - one(M)` is a passing control.
-using SciBmad, LinearAlgebra
+using NonlinearNormalForm, GTPSA, LinearAlgebra
 const NNF = NonlinearNormalForm
 BLAS.set_num_threads(1)
 x,p = vars(Descriptor(2,3))

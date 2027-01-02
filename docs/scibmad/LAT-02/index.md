@@ -13,7 +13,7 @@ hide:
 | Failure | Silent wrong result |
 | Evidence | Probe-pinned |
 | Last reproduced | 2026-10-22 on Beamlines release [v0.11.0](https://github.com/bmad-sim/Beamlines.jl/tree/v0.11.0) (`35fe016`) |
-| Status | **Fixed upstream**: not reproduced on 2026-12-05 with Beamlines release [v0.14.1](https://github.com/bmad-sim/Beamlines.jl/tree/v0.14.1) (`5b90c01`) (head build) |
+| Status | **Fixed upstream**: not reproduced on 2027-01-02 with Beamlines release [v0.15.2](https://github.com/bmad-sim/Beamlines.jl/tree/v0.15.2) (`0606c71`) (head build) |
 | Pull request | [[gh:https://github.com/bmad-sim/Beamlines.jl/pull/198]], fix |
 | Source | [`Beamlines.jl/src/virtual.jl:754-755`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/virtual.jl#L754-L755)<br>[`Beamlines.jl/src/virtual.jl:667-673`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/virtual.jl#L667-L673)<br>[`Beamlines.jl/src/virtual.jl:688-694`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/virtual.jl#L688-L694)<br>[`Beamlines.jl/src/beamline.jl:161-166`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/beamline.jl#L161-L166)<br>[`Beamlines.jl/src/beamline.jl:585-587`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/beamline.jl#L585-L587)<br>[`:723`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/virtual.jl#L723)<br>[`:755`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/virtual.jl#L755)<br>[`:755`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/virtual.jl#L755)<br>[`:672`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/virtual.jl#L672)<br>[`:693`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/virtual.jl#L693) |
 
@@ -42,7 +42,7 @@ Run `julia LAT-02.jl`.
     # upstream-zero convention makes equal. It then builds a four-segment Branch (`pc_ref` = 1 GeV/c,
     # then `dpc_ref` = +0.2 GeV/c, then a segment with no reference parameters and one that sets only
     # `species_ref`) and checks that the last two report `dpc_ref` = 0.
-    using SciBmad
+    using Beamlines, AtomicAndPhysicalConstants
     p = Species("proton")
     m = massof(p)
     bad = false

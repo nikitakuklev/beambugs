@@ -12,8 +12,8 @@ import subprocess
 from pathlib import Path
 
 _PROGRAM = r'''
-using SciBmad, LinearAlgebra, Printf
-const BT = SciBmad.BeamTracking   # track! is not exported by SciBmad
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants, LinearAlgebra, Printf
+const BT = BeamTracking
 BLAS.set_num_threads(1)
 setprecision(BigFloat, 384)
 const SP = Species("proton")
@@ -59,8 +59,8 @@ end
 
 function main()
     @assert Threads.nthreads()==1 && BLAS.get_num_threads()==1
-    @printf("ENV Julia=%s SciBmad=%s BeamTracking=%s Beamlines=%s Julia_threads=%d BLAS_threads=%d\n",
-        VERSION,pkgversion(SciBmad),pkgversion(BT),pkgversion(SciBmad.Beamlines),
+    @printf("ENV Julia=%s BeamTracking=%s Beamlines=%s Julia_threads=%d BLAS_threads=%d\n",
+        VERSION,pkgversion(BT),pkgversion(Beamlines),
         Threads.nthreads(),BLAS.get_num_threads())
     body_bad = false
     fringe_bad = false
@@ -98,7 +98,7 @@ function main()
             # Mirror the public lowering of its stored reference, not decimal inputs: the
             # stored p/q can return a momentum one ulp from P, so the kernel gets that value.
             # (Energy conversions live in Beamlines since BeamTracking 0.9.)
-            pc = T(sqrt(SciBmad.Beamlines.R_to_E(SP,line.p_over_q_ref)^2-M^2))
+            pc = T(sqrt(Beamlines.R_to_E(SP,line.p_over_q_ref)^2-M^2))
             @assert abs(pc-T(P)) <= eps(T(P))
             agree &= bunch.v[1,6]==direct(T,1000.0;pc=pc)
             npublic += 1

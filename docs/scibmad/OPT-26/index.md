@@ -12,7 +12,7 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-12-05 on NonlinearNormalForm release [v0.5.5](https://github.com/bmad-sim/NonlinearNormalForm.jl/tree/v0.5.5) (`c9eeff4`) |
+| Last reproduced | 2027-01-02 on NonlinearNormalForm release [v0.7.0](https://github.com/bmad-sim/NonlinearNormalForm.jl/tree/v0.7.0) (`e21cf88`) |
 | Source | [`src/map.jl:464-468`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/map.jl#L464-L468)<br>[`src/map.jl:525-530`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/map.jl#L525-L530)<br>[`map.jl:15-19`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/map.jl#L15-L19)<br>[`:93-104`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/map.jl#L93-L104) |
 
 When NonlinearNormalForm composes stochastic `TPSAMap`s, which carry a noise covariance S, it transports the incoming covariance with the second map's Jacobian at that map's own expansion point instead of at the incoming orbit. First-order transport requires S₂₁ = J₂S₁J₂ᵀ + S₂, with the Jacobian J₂ evaluated at the first map's output. Translating x by 0.75 with S₁ = diag(4, 9)×10⁻¹² and then applying the shear (x, p) → (x, p + x²) returns diag(4, 9)×10⁻¹² instead of [4 6; 6 18]×10⁻¹². Re-expanding the identical shear about the incoming orbit restores the expected covariance, and an exact finite-distribution calculation agrees with it to 3.029×10⁻²⁷. Matched expansion points pass.
@@ -41,7 +41,7 @@ Run `julia OPT-26.jl`.
     # four equiprobable noise points pushed through the shear in BigFloat arithmetic give the exact
     # covariance, because the shear's quadratic noise term is the same at all four. Composition at
     # matched expansion points is a passing control.
-    using SciBmad, LinearAlgebra
+    using NonlinearNormalForm, GTPSA, LinearAlgebra
     const NNF = NonlinearNormalForm
     BLAS.set_num_threads(1)
     x,p = vars(Descriptor(2,3))

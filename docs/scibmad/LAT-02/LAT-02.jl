@@ -14,7 +14,7 @@
 # upstream-zero convention makes equal. It then builds a four-segment Branch (`pc_ref` = 1 GeV/c,
 # then `dpc_ref` = +0.2 GeV/c, then a segment with no reference parameters and one that sets only
 # `species_ref`) and checks that the last two report `dpc_ref` = 0.
-using SciBmad
+using Beamlines, AtomicAndPhysicalConstants
 p = Species("proton")
 m = massof(p)
 bad = false

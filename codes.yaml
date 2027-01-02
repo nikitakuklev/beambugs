@@ -95,6 +95,7 @@ scibmad:
     BeamTracking: bmad-sim/BeamTracking.jl
     Beamlines: bmad-sim/Beamlines.jl
     GTPSA: bmad-sim/GTPSA.jl
+    TPSAInterface: bmad-sim/TPSAInterface.jl
     NonlinearNormalForm: bmad-sim/NonlinearNormalForm.jl
     SpaceCharge: bmad-sim/SpaceCharge.jl
     FundamentalFrequencies: bmad-sim/FundamentalFrequencies.jl
@@ -110,8 +111,13 @@ scibmad:
   modules: []
   run: |
     1. Install Julia.
-    2. In one Julia environment, add SciBmad, BeamTracking, AtomicAndPhysicalConstants and
-       SpaceCharge. A package at an unreleased commit is added as `] add <Package>#<commit>`.
+    2. For `SciBmad`-owned entries (and `BatchSolve` / `FundamentalFrequencies`), add `SciBmad`
+       and `SpaceCharge` in one Julia environment. For core-package entries (`BeamTracking`,
+       `Beamlines`, `GTPSA`, `TPSAInterface`, `NonlinearNormalForm`, `SpaceCharge`,
+       `AtomicAndPhysicalConstants`), when their `main` branches are ahead of `SciBmad`'s
+       `[compat]` bounds, install those owning packages directly into a separate Julia
+       environment (`] add <Package>#<commit>` for unreleased commits); their reproducers import
+       their owning packages directly without `using SciBmad`.
     3. Download a reproducer. For a Python launcher (`<ID>.py`), also download the `_*.py` helpers
        linked on its entry page from the shared [helpers directory](helpers/index.md) and save them
        beside the script.

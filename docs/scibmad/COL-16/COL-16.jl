@@ -4,7 +4,7 @@
 #
 # A fixed-seed antithetic Gaussian cloud supplies nonsingular IBS statistics. The normal library builder produces an impulse that is executed without a drift or reference-clock advance; a 256-bit oracle preserves event time using the measured outgoing momentum. Public drift tracking is checked against independent Cartesian flight, with IBS-disabled, zero-z, population and relativistic controls.
 
-using SciBmad
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants
 using BeamTracking
 using AtomicAndPhysicalConstants
 using LinearAlgebra
@@ -56,17 +56,10 @@ function impulse(v, bg, weight; damping=true, fluctuations=false)
     chain = BT.KernelChain(Val(1), ref)
     # Up to BeamTracking 0.9 the builder takes the `Symplectic` tracking method that carries the IBS
     # switches; from BeamTracking 0.10 on it takes the element's IBSParams.
-    if isdefined(SciBmad, :Symplectic)
-        tm = SciBmad.Symplectic(order=2, n_steps=1, ibs_damping_on=damping,
-                                ibs_fluctuations_on=fluctuations)
-        chain = EXT.ibs_kick(tm, chain, bunch.p_over_q_ref, bunch, nothing, L)
-    else
-        model = damping ? (fluctuations ? IBSModel.Gaussian : IBSModel.GaussianDampingOnly) :
-                          (fluctuations ? IBSModel.GaussianFluctuationsOnly : IBSModel.None)
-        # Tracking builds no IBS kernel for IBSModel.None (the builder itself reads None as both terms on).
-        model == IBSModel.None && return bunch
-        chain = EXT.ibs_kick(chain, bunch, SciBmad.Beamlines.IBSParams(ibs_model=model), nothing, L, false)
-    end
+    model = damping ? (fluctuations ? IBSModel.Gaussian : IBSModel.GaussianDampingOnly) :
+                      (fluctuations ? IBSModel.GaussianFluctuationsOnly : IBSModel.None)
+    model == IBSModel.None && return bunch
+    chain = EXT.ibs_kick(chain, bunch, Beamlines.IBSParams(ibs_model=model), nothing, L, false)
     call = only(chain.chain)
     call.kernel === BT.ibs_damping_and_diffusion! || error("Unexpected kernel")
     Random.seed!(0xc502)
@@ -82,9 +75,7 @@ end
 
 function public_flight(v, bg, weight; enabled=true, simd=false)
     bunch = newbunch(v, bg, weight)
-    kw = isdefined(SciBmad, :Symplectic) ?
-         (tracking_method=SciBmad.Symplectic(order=2, n_steps=1, ibs_damping_on=enabled),) :
-         (ibs_model=enabled ? IBSModel.GaussianDampingOnly : IBSModel.None,)
+    kw = (ibs_model=enabled ? IBSModel.GaussianDampingOnly : IBSModel.None,)
     line = Beamline([Drift(; L=L, kw...)],
                     species_ref=species, pc_ref=bg*massof(species))
     Random.seed!(0xc502)
@@ -172,7 +163,7 @@ end
 
 println("Julia=", VERSION, " threads=", Threads.nthreads(), " BLAS_threads=", BLAS.get_num_threads())
 for (uuid, info) in sort(collect(Pkg.dependencies()); by=x->x[2].name)
-    if info.name in ("SciBmad", "BeamTracking", "Beamlines", "AtomicAndPhysicalConstants")
+    if info.name in ("BeamTracking", "Beamlines", "AtomicAndPhysicalConstants")
         println("PACKAGE name=",info.name," version=",info.version," tree=",info.tree_hash," source=",info.source)
     end
 end

@@ -12,7 +12,7 @@ hide:
 | Priority | P4 |
 | Failure | Documentation or example mismatch |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-12-05 on SciBmad release [v0.9.1](https://github.com/bmad-sim/SciBmad.jl/tree/v0.9.1) (`b93a922`) |
+| Last reproduced | 2027-01-02 on SciBmad commit [`10ee7eb`](https://github.com/bmad-sim/SciBmad.jl/commit/10ee7ebb700e), committed 2026-12-30 |
 | Pull request | [[gh:https://github.com/bmad-sim/SciBmad.jl/pull/165]], fix |
 | Source | [`SciBmad.jl/examples/julia/ags-spin-ramp.ipynb:560`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/examples/julia/ags-spin-ramp.ipynb#L560)<br>[`723-724`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/examples/julia/ags-spin-ramp.ipynb#L723-L724)<br>[`ags-spin-ramp.ipynb:228`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/examples/julia/ags-spin-ramp.ipynb#L228)<br>[`ags-spin-ramp.ipynb:292`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/examples/julia/ags-spin-ramp.ipynb#L292)<br>[`ags-spin-ramp.ipynb:319`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/examples/julia/ags-spin-ramp.ipynb#L319)<br>[`ags-spin-ramp.ipynb:390`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/examples/julia/ags-spin-ramp.ipynb#L390)<br>[`ags-spin-ramp.ipynb:560`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/examples/julia/ags-spin-ramp.ipynb#L560)<br>[`ags-spin-ramp.ipynb:723-724`](https://github.com/bmad-sim/SciBmad.jl/blob/b93a92230a99f35bb004cd3340a1d6e4393619c7/examples/julia/ags-spin-ramp.ipynb#L723-L724) |
 

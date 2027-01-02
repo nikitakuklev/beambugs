@@ -12,7 +12,7 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-12-05 on NonlinearNormalForm release [v0.5.5](https://github.com/bmad-sim/NonlinearNormalForm.jl/tree/v0.5.5) (`c9eeff4`) |
+| Last reproduced | 2027-01-02 on NonlinearNormalForm release [v0.7.0](https://github.com/bmad-sim/NonlinearNormalForm.jl/tree/v0.7.0) (`e21cf88`) |
 | Issue | [[gh:https://github.com/bmad-sim/NonlinearNormalForm.jl/issues/65]] |
 | Source | [`mat_eigen`, `src/matrix.jl:2–26`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/matrix.jl#L2-L26)<br>[`mat_eigen!`, `src/matrix.jl:31–39`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/matrix.jl#L31-L39)<br>[`moveback_unstable!`, `src/matrix.jl:241–254`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/matrix.jl#L241-L254)<br>[`normalize_eigenmode!`, `src/matrix.jl:172–205`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/matrix.jl#L172-L205)<br>[`orthogonalize_degenerate_pairs!`, `src/matrix.jl:124–150`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/matrix.jl#L124-L150)<br>[`src/normal.jl:100–108`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/normal.jl#L100-L108)<br>[`equilibrium_moments`, `src/normal.jl:567–609`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/normal.jl#L567-L609)<br>[exported, `src/NonlinearNormalForm.jl:58–72`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/NonlinearNormalForm.jl#L58-L72)<br>[damped maps, `docs/src/index.md:9`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/docs/src/index.md#L9)<br>[normalization and equilibrium covariance, `docs/src/index.md:36–46`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/docs/src/index.md#L36-L46) |
 
@@ -37,8 +37,8 @@ Run `python OPT-37.py` with [_scibmad.py](../helpers/_scibmad.py) in the same di
     from _scibmad import run_julia
 
     _PROGRAM = r'''
-    using SciBmad, LinearAlgebra, Printf
-    const NNF = SciBmad.NonlinearNormalForm
+    using NonlinearNormalForm, GTPSA, LinearAlgebra, Printf
+    const NNF = NonlinearNormalForm
     const BAD = Ref(false)
 
     function blocks(a, frequencies, betas)
@@ -163,7 +163,7 @@ Run `python OPT-37.py` with [_scibmad.py](../helpers/_scibmad.py) in the same di
         BLAS.set_num_threads(1)
         @assert Threads.nthreads()==1 && BLAS.get_num_threads()==1
         println("ENV Julia=",VERSION," NonlinearNormalForm=",pkgversion(NNF),
-                " SciBmad=",pkgversion(SciBmad)," numerical_threads=1")
+                " numerical_threads=1")
         betas, ws = (2.,.5,1.5), (.2,.2,.22)
         M = blocks(.8,ws,betas)
         metrics("ANALYTIC",M,analytic_vectors(.8,ws,betas);control=true)

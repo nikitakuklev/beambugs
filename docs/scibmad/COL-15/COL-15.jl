@@ -23,9 +23,9 @@ module IndependentChecks
 # Independent sample and Lorentz-equation oracle. Deterministic IBS is measured
 # in delta, which a static solenoid body conserves. No kick coefficients from
 # BeamTracking are used in the expected translation or helix.
-using SciBmad, LinearAlgebra, Statistics, Printf, Random
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants, LinearAlgebra, Statistics, Printf, Random
 BLAS.set_num_threads(1)
-const BT = SciBmad.BeamTracking
+const BT = BeamTracking
 
 function physical_sample(;gaussian=false)
     widths = [2.0^-10,2.0^-12,2.0^-11,2.0^-13,2.0^-6,2.0^-10]
@@ -78,11 +78,8 @@ end
 # Second-order solenoid integrator without fringes and deterministic IBS only. Up to BeamTracking 0.9
 # these are `Symplectic` settings; from BeamTracking 0.10 on the steps, fringes and IBS model are
 # element properties.
-solenoid_kw(n_steps,ibs) = isdefined(SciBmad,:Symplectic) ?
-    (tracking_method=SciBmad.Symplectic(order=2,n_steps=n_steps,fringe_at=Fringe.NoEnd,
-        ibs_damping_on=ibs,ibs_fluctuations_on=false),) :
-    (tracking_method=SciBmad.SolenoidKick(order=2),n_steps=n_steps,fringe_at=Fringe.NoEnd,
-        ibs_model=ibs ? SciBmad.IBSModel.GaussianDampingOnly : SciBmad.IBSModel.None)
+solenoid_kw(n_steps,ibs) = (tracking_method=SolenoidKick(order=2),n_steps=n_steps,fringe_at=Fringe.NoEnd,
+        ibs_model=ibs ? IBSModel.GaussianDampingOnly : IBSModel.None)
 function run(v,K,L,sp,bg,weight,simd;ibs=true,n_steps=1)
     line = Beamline([Solenoid(;L=L,Ksol=K,solenoid_kw(n_steps,ibs)...)],
         species_ref=sp,pc_ref=bg*massof(sp))
@@ -168,7 +165,7 @@ println("IndependentChecks PASS")
 end
 
 module DiscoveryChecks
-using SciBmad, LinearAlgebra, Printf
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants, LinearAlgebra, Printf
 BLAS.set_num_threads(1)
 const BT=BeamTracking
 const SP=Species("proton")

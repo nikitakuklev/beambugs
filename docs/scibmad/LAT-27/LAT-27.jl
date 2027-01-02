@@ -14,7 +14,7 @@
 # ratio-preserving value from exact rational arithmetic on the example's literals and with two
 # public assignment sequences that change one strength convention at a time; lengths 1 m and 2 m
 # and a zero skew strength are controls.
-using SciBmad, Printf
+using Beamlines, AtomicAndPhysicalConstants, Printf
 
 # The raw docstring text of the loaded Beamlines (a `Base.Docs.DocStr` without the REPL).
 doc = join(x for x in (@doc BMultipoleParams).text if x isa AbstractString)
@@ -29,7 +29,7 @@ same_literals = all(s -> occursin(s, example), literals)
 
 # Evaluate the example statement by statement, as a reader would, keeping each comparison.
 module Example
-using SciBmad
+using Beamlines
 end
 asserted_Bs1 = nothing
 for ex in Meta.parseall(example).args
@@ -53,7 +53,7 @@ oracle_Bs1 = Bn1q * (Ks1q * Lq / Kn1Lq)
 # remove integration first (Kn1 = Kn1, physical value unchanged), or change normalization first
 # at the same integrated field (Bn1L = 0.5·L); then assign Bn1 = 0.5. Both must give the oracle.
 # Beamlines 0.12 renames `LineElement` to `LatElement`; use the one the loaded version defines.
-const Element = isdefined(SciBmad, :LatElement) ? getfield(SciBmad, :LatElement) : LineElement
+const Element = isdefined(Beamlines, :LatElement) ? getfield(Beamlines, :LatElement) : LineElement
 function paths(L, Ks1)
     expected = 0.5 * (Ks1 * L / 0.3)
     function start()

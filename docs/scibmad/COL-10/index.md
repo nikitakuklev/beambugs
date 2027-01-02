@@ -12,7 +12,7 @@ hide:
 | Priority | P3 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-12-05 on BeamTracking release [v0.10.4](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.10.4) (`6a11a33`) |
+| Last reproduced | 2027-01-02 on BeamTracking release [v0.11.1](https://github.com/bmad-sim/BeamTracking.jl/tree/v0.11.1) (`efc4cda`) |
 | Tags | <span class="bb-tag">contract-unsettled</span> [?](../../methodology.md#tags) |
 | Pull request | [[gh:https://github.com/bmad-sim/BeamTracking.jl/pull/385]], fix |
 | Source | [`BeamTracking.jl/ext/BeamTrackingBeamlinesExt/unpack_bl.jl:336-338`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L336-L338)<br>[`unpack_bl.jl:376-392`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/ext/BeamTrackingBeamlinesExt/unpack_bl.jl#L376-L392)<br>[`BeamTracking.jl/ext/BeamTrackingBeamlinesExt/general_bl.jl:16-21`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/ext/BeamTrackingBeamlinesExt/general_bl.jl#L16-L21)<br>[`AGENTS.md:95-98`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/AGENTS.md#L95-L98) |
@@ -42,8 +42,8 @@ Run `julia COL-10.jl`.
     # the outlier. As an independent check it moves the same aperture into a preceding drift without
     # IBS. Controls offset the drift horizontally, which must leave the kick unchanged, and remove the
     # aperture, which leaves the live kicks identical.
-    using SciBmad, Random
-    const BT = SciBmad.BeamTracking
+    using BeamTracking, Beamlines, AtomicAndPhysicalConstants, Random
+    const BT = BeamTracking
 
     Random.seed!(1)
     n = 200
@@ -53,8 +53,7 @@ Run `julia COL-10.jl`.
     const W = 1e4                               # macroparticle weight
     # Deterministic IBS damping only. Up to BeamTracking 0.9 IBS is switched on through the `Symplectic`
     # tracking method; from BeamTracking 0.10 on it is the element's `ibs_model`.
-    ibs = isdefined(SciBmad, :IBSModel) ? (ibs_model = SciBmad.IBSModel.GaussianDampingOnly,) :
-          (tracking_method = SciBmad.Symplectic(ibs_damping_on = true, ibs_fluctuations_on = false),)
+    ibs = (ibs_model = Beamlines.IBSModel.GaussianDampingOnly,)
     drift(; kw...) = Drift(; L = 1.0, ibs..., kw...)
     line(eles...) = Beamline(collect(eles), species_ref = sp, E_ref = 1.0e9)
     aperture = (x1_limit = -1e-3, x2_limit = 1e-3, y1_limit = -1e-3, y2_limit = 1e-3)  # 10 sigma

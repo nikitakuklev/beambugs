@@ -17,7 +17,7 @@
 # zero-gain cases are controls. A second test translates moving particles in a way that preserves
 # mechanical momentum, which must not change their spin. Local copies of the RF impulse show that
 # halving its spin strength alone leaves the error, while supplying the vector potential removes it.
-using SciBmad, BeamTracking, LinearAlgebra, Printf
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants, LinearAlgebra, Printf
 BLAS.set_num_threads(1)
 
 # These local impulse controls retain the pinned orbital arithmetic. The

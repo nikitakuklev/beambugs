@@ -12,7 +12,7 @@ hide:
 | Priority | P2 |
 | Failure | Wrong physics |
 | Evidence | Probe-pinned |
-| Last reproduced | 2026-12-05 on Beamlines release [v0.14.1](https://github.com/bmad-sim/Beamlines.jl/tree/v0.14.1) (`5b90c01`) |
+| Last reproduced | 2027-01-02 on Beamlines release [v0.15.2](https://github.com/bmad-sim/Beamlines.jl/tree/v0.15.2) (`0606c71`) |
 | Tags | <span class="bb-tag">contract-unsettled</span> [?](../../methodology.md#tags) |
 | Source | [`Beamlines.jl/src/virtual.jl:556`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/virtual.jl#L556)<br>[`BeamTracking.jl/ext/BeamTrackingBeamlinesExt/utils_bl.jl:277`](https://github.com/bmad-sim/BeamTracking.jl/blob/6a11a33f1d0050f9ba210a437b80462d80e4486a/ext/BeamTrackingBeamlinesExt/utils_bl.jl#L277)<br>[`:204`](https://github.com/bmad-sim/BeamTracking.jl/blob/0bf3585fdc9c5b41859b23b92854376b933a4fe6/ext/BeamTrackingBeamlinesExt/utils_bl.jl#L204)<br>[`Beamlines.jl/src/beamline.jl:553-562`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/beamline.jl#L553-L562)<br>[`Beamlines.jl/src/rf.jl:37-38`](https://github.com/bmad-sim/Beamlines.jl/blob/5b90c01a93a2bc213c035777b376a5094cd10b87/src/rf.jl#L37-L38)<br>[`Beamlines.jl/src/branch.jl:156-158`](https://github.com/bmad-sim/Beamlines.jl/blob/35fe0162c72d0899a02a67eb929e8a900a165bc1/src/branch.jl#L156-L158) |
 
@@ -40,8 +40,8 @@ Run `julia LAT-04.jl`.
     # drift Beamline in a `Branch`, once also with a 7 m drift Beamline downstream. For each, it
     # compares the `rf_frequency` getter and the frequency of the tracking setup with the documented
     # v/(3 m); the whole-Branch harmonic v/(12 m) is printed for reference.
-    using SciBmad
-    const BT = SciBmad.BeamTracking
+    using Beamlines, BeamTracking, AtomicAndPhysicalConstants
+    const BT = BeamTracking
     ext = Base.get_extension(BT, :BeamTrackingBeamlinesExt)
     p = Species("proton"); pc = 1e9
     v = C_LIGHT * pc / sqrt(pc^2 + massof(p)^2)

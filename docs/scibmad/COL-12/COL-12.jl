@@ -8,41 +8,95 @@
 # normal-sextupole strength is −2.784 × 10⁻⁴ rad·m³ instead of −1.392 × 10⁻⁴ rad·m³. All four
 # normal/skew and entrance/exit derivative checks give a factor 2.000.
 #
-# The script calls the straight-magnet `fringe!` kernel for a proton at x = 0.08 m, y = 0.13 m with
-# zero transverse momentum, for normal and skew sextupole strengths at the entrance and the exit,
-# and takes central derivatives of the spin angle with respect to strength (±10⁻⁷) to remove the
-# orbital-fringe correction. It compares each derivative with the Maxwell value −edge·(1 + a)·Ψ,
-# where Ψ is the scalar potential, a the anomaly and edge is +1 at the entrance and −1 at the exit,
-# and checks that the gradient of Ψ matches the package's body field.
-using SciBmad, LinearAlgebra, Printf
-const BT = SciBmad.BeamTracking
+# The script first calls the straight-magnet `fringe!` kernel directly for a proton at x = 0.08 m,
+# y = 0.13 m with zero transverse momentum for normal and skew sextupole strengths at the entrance
+# and exit, taking central derivatives of the spin angle with respect to strength (±10⁻⁷) and
+# comparing with the Maxwell value −edge·(1 + a)·Ψ, while checking that the gradient of Ψ matches
+# `normalized_field`. It then tests public `BeamTracking.track!` for multipole orders 1–4 (normal
+# and skew, both ends, `DriftKick`, `BendKick` and `MatrixKick`), isolating a single hard edge by
+# subtracting the `Fringe.NoEnd` spin angle.
+using BeamTracking, Beamlines, AtomicAndPhysicalConstants, LinearAlgebra, Printf
+const BT = BeamTracking
 BLAS.set_num_threads(1)
-sp=Species("proton"); mass=massof(sp); pc=3mass; anomaly=gyromagnetic_anomaly(sp)
-checks = Bool[]
-xx,yy=0.08,0.13
-# Body b_y+i*b_x=(Kn2+i*Ks2)*(x+i*y)^2/2!.
-# A scalar potential Psi has gradient (b_x,b_y), hence an entrance step
-# has integral b_s ds=Psi. These definitions fix the factorial independently.
-psi(kn,ks)=kn*(xx^2*yy-yy^3/3)/2 + ks*(xx^3/3-xx*yy^2)/2
-function fringe_angle(kn,ks,edge)
-    b=Bunch(v=[xx 0. yy 0. 0. 0.],spin=true,species=sp,p_over_q_ref=pc/C_LIGHT)
-    BT.fringe!(1,b.coords,anomaly,mass/pc,nothing,nothing,nothing,nothing,nothing,kn,ks,Val(edge))
-    2atan(b.coords.q[1,4],b.coords.q[1,1])
-end
-for (kn,ks) in ((1.,0.),(0.,1.)), edge in (1,-1)
-    epsk=1e-7
-    # Central strength derivative removes leading changes in fringe orbit.
-    derivative=(fringe_angle(epsk*kn,epsk*ks,edge)-fringe_angle(-epsk*kn,-epsk*ks,edge))/(2epsk)
-    # Integral b_s ds = edge*Psi; for zero transverse momentum the leading BMT angle is
-    # -edge*(1+anomaly)*Psi.
-    expected=-edge*(1+anomaly)*psi(kn,ks)
-    @printf("normal=%.0f skew=%.0f edge=%d spin derivative=%.17g Maxwell=%.17g ratio=%.17g\n",kn,ks,edge,derivative,expected,derivative/expected)
-    push!(checks, abs(derivative/expected-2) < 3e-14)
-    bx,by=BT.normalized_field(BT.SA[3],(kn,),(ks,),xx,yy,0)
-    dxpsi=kn*xx*yy+ks*(xx^2-yy^2)/2
-    dypsi=kn*(xx^2-yy^2)/2-ks*xx*yy
-    @assert abs(bx-dxpsi) < 1e-17 && abs(by-dypsi) < 1e-17
-end
-println("independent: body field equals the scalar-potential gradient at both edges for normal/skew sextupoles")
 
-println(all(checks) ? "DEFECT REPRODUCED" : "NOT REPRODUCED")
+function main()
+    @printf("ENV Julia=%s BeamTracking=%s Beamlines=%s threads=%d\n",
+            VERSION, pkgversion(BT), pkgversion(Beamlines), Threads.nthreads())
+    sp = Species("proton")
+    mass = massof(sp)
+    pc = 3 * mass
+    p_over_q = pc / (chargeof(sp) * C_LIGHT)
+    anomaly = gyromagnetic_anomaly(sp)
+    beta0 = 1 / sqrt(1 + (mass / pc)^2)
+    xx, yy = 0.08, 0.13
+    z = complex(xx, yy)
+    ang(q) = 2 * atan(q[4], q[1])
+
+    # Part 1: direct `fringe!` call on the original sextupole cases (order n = 2, mm = [3]).
+    # Body b_y + i*b_x = (Kn2 + i*Ks2) * (x + i*y)^2 / 2!.
+    # Scalar potential Psi has gradient (b_x, b_y), hence an entrance step has integral b_s ds = Psi.
+    psi2(kn, ks) = kn * (xx^2 * yy - yy^3 / 3) / 2 + ks * (xx^3 / 3 - xx * yy^2) / 2
+    function direct_fringe_angle(kn, ks, edge)
+        b = Bunch(v = [xx 0.0 yy 0.0 0.0 0.0], spin = true, species = sp, p_over_q_ref = p_over_q)
+        BT.fringe!(1, b.coords, anomaly, mass / pc, beta0, nothing, nothing, nothing,
+                   nothing, nothing, BT.SA[3], (kn,), (ks,), false, 2, Val(edge))
+        return ang(vec(b.coords.q))
+    end
+
+    reproduced = false
+    for (kn, ks) in ((1.0, 0.0), (0.0, 1.0)), edge in (1, -1)
+        epsk = 1e-7
+        derivative = (direct_fringe_angle(epsk * kn, epsk * ks, edge) -
+                      direct_fringe_angle(-epsk * kn, -epsk * ks, edge)) / (2 * epsk)
+        expected = -edge * (1 + anomaly) * psi2(kn, ks)
+        ratio = derivative / expected
+        @printf("direct normal=%.0f skew=%.0f edge=%+d spin_derivative=%.17g Maxwell=%.17g ratio=%.17g\n",
+                kn, ks, edge, derivative, expected, ratio)
+        reproduced |= abs(ratio - 1) > 1e-10
+        bx, by = BT.normalized_field(BT.SA[3], (kn,), (ks,), xx, yy, 0)
+        dxpsi = kn * xx * yy + ks * (xx^2 - yy^2) / 2
+        dypsi = kn * (xx^2 - yy^2) / 2 - ks * xx * yy
+        @assert abs(bx - dxpsi) < 1e-17 && abs(by - dypsi) < 1e-17
+    end
+    println("independent: body field equals the scalar-potential gradient at both edges for normal/skew sextupoles")
+
+    # Part 2: public `BeamTracking.track!` across orders 1-4, normal and skew, both ends, three methods.
+    v0 = [xx 0.0 yy 0.0 0.0 0.0]
+    hh = HardEdge(max_bmultipole = 4)
+    keys_by_order = ((:Kn1, :Ks1), (:Kn2, :Ks2), (:Kn3, :Ks3), (:Kn4, :Ks4))
+    methods = (("DriftKick", DriftKick()), ("BendKick", BendKick()), ("MatrixKick", MatrixKick()))
+    worst = 0.0
+    count = 0
+    for (mn, tm) in methods, n in 1:4, (isk, key) in enumerate(keys_by_order[n]),
+        (en, fa, edge) in (("in", Fringe.EntranceEnd, 1), ("out", Fringe.ExitEnd, -1))
+        function track_angle(K, f)
+            ele = LatElement(; L = 0.01, key => K, tracking_method = tm,
+                             fringe_in = hh, fringe_out = hh, fringe_at = f)
+            b = Bunch(v = copy(v0), spin = true, species = sp, p_over_q_ref = p_over_q)
+            BT.track!(b, Beamline([ele]; species_ref = sp, p_over_q_ref = p_over_q);
+                      use_explicit_SIMD = false, notify = false)
+            @assert b.coords.state[1] == BT.STATE_ALIVE
+            return ang(vec(b.coords.q))
+        end
+        epsk = 1e-5
+        d = ((track_angle(epsk, fa) - track_angle(-epsk, fa)) -
+             (track_angle(epsk, Fringe.NoEnd) - track_angle(-epsk, Fringe.NoEnd))) / (2 * epsk)
+        # Body b_y + i*b_x = (Kn + i*Ks) * z^n / n!; scalar potential Psi = Im[(Kn + i*Ks) * z^(n+1)] / (n+1)!.
+        psi = imag((isk == 1 ? 1.0 : im) * z^(n + 1)) / factorial(n + 1)
+        expected = -edge * (1 + anomaly) * psi
+        ratio = d / expected
+        err = abs(ratio - 1)
+        worst = max(worst, err)
+        count += 1
+        reproduced |= err > 1e-10
+        if mn == "DriftKick" && n == 2
+            @printf("public %-10s %s %-3s spin_derivative=%.17g Maxwell=%.17g ratio=%.17g\n",
+                    mn, key, en, d, expected, ratio)
+        end
+    end
+    @printf("public sweep cases=%d methods=3 orders=1..4 normal_skew=2 ends=2 max_abs_ratio_minus_1=%.3e\n",
+            count, worst)
+    println(reproduced ? "DEFECT REPRODUCED" : "NOT REPRODUCED")
+end
+
+main()

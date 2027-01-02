@@ -9,24 +9,76 @@
 # fails earlier because no TPSA definition was supplied; it does not demonstrate this counting
 # error.
 #
-# The script builds a 2×2 rotation generator M on `Descriptor(2, 2)` and calls the keyword
-# constructor with `init` and `v_matrix=M`, with `init` and a constant quaternion `q` only, and with
-# `init` alone. As controls, it builds the same field from the explicit rays M·(x, p) and passes
-# `v_matrix=M` to the `DAMap` keyword constructor with explicit `nv=2`, which uses the same ray
-# setter, and prints the linear coefficients of both.
-using SciBmad
-const NNF = NonlinearNormalForm
-const TI = SciBmad.TI
-d = Descriptor(2, 2); x, p = vars(d)
-init = TI.InitGTPSA{GTPSA.Dynamic,Descriptor}(dynamic_descriptor=d)
-M = [0.0 1.0; -1.0 0.0]
-res(f) = try f(); "ok" catch err; first(split(sprint(showerror, err), '\n')) end
-e = res(() -> VectorField(init=init, v_matrix=M))
-println("VectorField(init, v_matrix=M)       -> ", e)
-println("VectorField(init, q=[1,0,0,0])      -> ", res(() -> VectorField(init=init, q=[1.0, 0, 0, 0])))
-println("VectorField(init)                   -> ", res(() -> VectorField(init=init)))
-F = VectorField(v=[M[1, 1] * x + M[1, 2] * p, M[2, 1] * x + M[2, 2] * p])
-println("independent: VectorField(v = M*[x,p]) rays = ", [TI.geti(F.v[i], j) for i in 1:2, j in 1:2])
-m = DAMap(init=init, nv=2, v_matrix=M)
-println("independent: DAMap(init, nv=2, v_matrix=M) rays = ", [TI.geti(m.v[i], j) for i in 1:2, j in 1:2])
-println(occursin("length(::Nothing)", e) ? "DEFECT REPRODUCED" : "NOT REPRODUCED")
+# The script imports `NonlinearNormalForm`, `GTPSA` and `TPSAInterface` directly and tests the
+# `VectorField` keyword constructor without `v` on `Descriptor(2, 2)` and `Descriptor(6, 2)`. It
+# checks `v_matrix = M` with both `tpsa` and legacy `init`, verifies `exp(VectorField(tpsa=d2,
+# v_matrix=0.1M), m)` against the exact 0.1 rad rotation matrix, checks `q`-only and `tpsa`-only
+# calls with and without explicit `nv`, and runs the explicit-ray `VectorField` and `DAMap`
+# controls.
+using NonlinearNormalForm, GTPSA
+import NonlinearNormalForm as NNF, TPSAInterface as TI
+
+function main()
+    println("ENV Julia=", VERSION, " NonlinearNormalForm=", pkgversion(NNF),
+            " GTPSA=", pkgversion(GTPSA), " TPSAInterface=", pkgversion(TI))
+
+    d2 = Descriptor(2, 2)
+    d6 = Descriptor(6, 2)
+    x, p = vars(d2)
+    M = [0.0 1.0; -1.0 0.0]
+
+    lin(F) = [TI.geti(F.v[i], j) for i in 1:length(F.v), j in 1:length(F.v)]
+    res(f) = try
+        (true, f())
+    catch err
+        (false, string(typeof(err)) * ": " * first(split(sprint(showerror, err), '\n')))
+    end
+
+    ok_mat, r_mat = res(() -> lin(VectorField(tpsa = d2, v_matrix = M)))
+    ok_init, r_init = res(() -> lin(VectorField(init = d2, v_matrix = M)))
+    ok_q2, r_q2 = res(() -> NNF.nvars(VectorField(tpsa = d2, q = [1.0, 0.0, 0.0, 0.0])))
+    ok_t2, r_t2 = res(() -> NNF.nvars(VectorField(tpsa = d2)))
+    ok_q2nv, r_q2nv = res(() -> NNF.nvars(VectorField(tpsa = d2, nv = 2, q = [1.0, 0.0, 0.0, 0.0])))
+    ok_t2nv, r_t2nv = res(() -> NNF.nvars(VectorField(tpsa = d2, nv = 2)))
+    ok_q6, r_q6 = res(() -> NNF.nvars(VectorField(tpsa = d6, q = [1.0, 0.0, 0.0, 0.0])))
+    ok_t6, r_t6 = res(() -> NNF.nvars(VectorField(tpsa = d6)))
+
+    println("VectorField(tpsa=d2, v_matrix=M)            -> ", r_mat, "  expected ", M)
+    println("VectorField(init=d2, v_matrix=M)            -> ", r_init, "  expected ", M)
+    println("VectorField(tpsa=d2, q=[1,0,0,0])           -> ", r_q2)
+    println("VectorField(tpsa=d2)                        -> ", r_t2)
+    println("VectorField(tpsa=d2, nv=2, q=[1,0,0,0])     -> nv = ", r_q2nv, "  expected 2")
+    println("VectorField(tpsa=d2, nv=2)                  -> nv = ", r_t2nv, "  expected 2")
+    println("VectorField(tpsa=d6, q=[1,0,0,0])           -> nv = ", r_q6, "  expected 6")
+    println("VectorField(tpsa=d6)                        -> nv = ", r_t6, "  expected 6")
+
+    # Analytic check: exp(0.1 M) = [cos(0.1) sin(0.1); -sin(0.1) cos(0.1)].
+    m_id = DAMap(v = [x, p], nv = 2)
+    F_rot = VectorField(tpsa = d2, v_matrix = 0.1 * M)
+    R_exact = [cos(0.1) sin(0.1); -sin(0.1) cos(0.1)]
+    exp_err = maximum(abs, NNF.jacobian(exp(F_rot, m_id)) - R_exact)
+    println("exp(VectorField(tpsa=d2, v_matrix=0.1M))    -> max|J - exp(0.1M)| = ", exp_err,
+            "  expected = 0  derivation=exact_rotation_matrix")
+
+    # Independent controls: explicit rays and DAMap with v_matrix.
+    F_v = VectorField(v = [M[1, 1] * x + M[1, 2] * p, M[2, 1] * x + M[2, 2] * p])
+    m_mat = DAMap(tpsa = d2, nv = 2, v_matrix = M)
+    println("independent: VectorField(v = M*[x,p]) rays  = ", lin(F_v))
+    println("independent: DAMap(tpsa=d2, nv=2, v_matrix) = ", lin(m_mat))
+    @assert lin(F_v) == M && lin(m_mat) == M
+
+    # Fixed contract (#107): v_matrix infers nv = size(v_matrix, 1), omitted v/v_matrix defaults to
+    # DEFAULT_NVARS = 6 and rejects nv > ndiffs(tpsa) with a clear error rather than length(::Nothing).
+    reproduced = !(ok_mat && r_mat == M) ||
+                 !(ok_init && r_init == M) ||
+                 exp_err > 1e-14 ||
+                 !(ok_q2nv && r_q2nv == 2) ||
+                 !(ok_t2nv && r_t2nv == 2) ||
+                 !(ok_q6 && r_q6 == 6) ||
+                 !(ok_t6 && r_t6 == 6) ||
+                 ok_q2 || occursin("length(::Nothing)", r_q2) ||
+                 ok_t2 || occursin("length(::Nothing)", r_t2)
+    println(reproduced ? "DEFECT REPRODUCED" : "NOT REPRODUCED")
+end
+
+main()

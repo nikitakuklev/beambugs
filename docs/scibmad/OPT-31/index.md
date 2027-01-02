@@ -12,7 +12,7 @@ hide:
 | Priority | P3 |
 | Failure | Silent wrong result |
 | Evidence | Reproduced, independently rechecked |
-| Last reproduced | 2026-12-05 on NonlinearNormalForm release [v0.5.5](https://github.com/bmad-sim/NonlinearNormalForm.jl/tree/v0.5.5) (`c9eeff4`) |
+| Last reproduced | 2027-01-02 on NonlinearNormalForm release [v0.7.0](https://github.com/bmad-sim/NonlinearNormalForm.jl/tree/v0.7.0) (`e21cf88`) |
 | Issue | [[gh:https://github.com/bmad-sim/NonlinearNormalForm.jl/issues/65]] |
 | Source | [`src/matrix.jl:144`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/matrix.jl#L144)<br>[`src/normal.jl:567-614`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/normal.jl#L567-L614)<br>[`matrix.jl:124-130`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/matrix.jl#L124-L130)<br>[`docs/src/index.md:9`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/docs/src/index.md#L9)<br>[`normal.jl:580-582`](https://github.com/bmad-sim/NonlinearNormalForm.jl/blob/c9eeff4fffe2b7b01d906e1ddf349930d2f7c09c/src/normal.jl#L580-L582) |
 
@@ -42,8 +42,8 @@ Run `julia OPT-31.jl`.
     # result for the known normalizer T, then repeats with the repeated angles separated by 10⁻⁵.
     # Finally it applies the degenerate-pair orthogonalization `orthogonalize_degenerate_pairs!` alone
     # to exact eigenvectors built from T and (1, i)/√2.
-    using SciBmad, LinearAlgebra, Printf
-    const NNF = SciBmad.NonlinearNormalForm
+    using NonlinearNormalForm, GTPSA, LinearAlgebra, Printf
+    const NNF = NonlinearNormalForm
     BLAS.set_num_threads(1)
     rotation(t) = [cos(t) sin(t); -sin(t) cos(t)]
     function main()
